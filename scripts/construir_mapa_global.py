@@ -35,17 +35,20 @@ ORDEN_FAMILIAS = [
 ]
 
 # Rutas de entrada por curso al inicio del año escolar:
-# 1.º básico usa OA clave de 1.º; 2.º a 8.º usan OA clave del curso anterior,
-# cubriendo múltiples Familias Diagnósticas.
+# 1.º básico usa OA basales de 1.º; 2.º a 8.º usan OA basales del curso anterior,
+# repartidos equilibradamente en Sesión 1 (Sentido Numérico, Racionales/Proporcionalidad,
+# Patrones/Álgebra) y Sesión 2 (Espacio/Formas, Magnitudes/Medición, Datos/Probabilidad).
+# 1.º–3.º cubren las 5 familias presentes en 1.º–2.º (6 OA: 3 S1 + 3 S2).
+# 4.º–8.º cubren las 6/6 Familias Diagnósticas completas (6–7 OA: 3–4 S1 + 3 S2).
 RUTAS_ENTRADA_POR_CURSO: dict[str, list[str]] = {
-    "1": ["MA01 OA 06", "MA01 OA 11", "MA01 OA 14", "MA01 OA 19"],
-    "2": ["MA01 OA 09", "MA01 OA 11", "MA01 OA 14", "MA01 OA 18"],
-    "3": ["MA02 OA 09", "MA02 OA 11", "MA02 OA 13", "MA02 OA 19"],
-    "4": ["MA03 OA 08", "MA03 OA 11", "MA03 OA 13", "MA03 OA 21"],
-    "5": ["MA04 OA 05", "MA04 OA 08", "MA04 OA 14", "MA04 OA 23"],
-    "6": ["MA05 OA 04", "MA05 OA 08", "MA05 OA 15", "MA05 OA 22"],
-    "7": ["MA06 OA 02", "MA06 OA 04", "MA06 OA 11", "MA06 OA 18"],
-    "8": ["MA07 OA 01", "MA07 OA 03", "MA07 OA 09", "MA07 OA 13"],
+    "1": ["MA01 OA 06", "MA01 OA 01", "MA01 OA 11", "MA01 OA 14", "MA01 OA 18", "MA01 OA 19"],
+    "2": ["MA01 OA 09", "MA01 OA 11", "MA01 OA 12", "MA01 OA 14", "MA01 OA 18", "MA01 OA 19"],
+    "3": ["MA02 OA 09", "MA02 OA 11", "MA02 OA 13", "MA02 OA 15", "MA02 OA 19", "MA02 OA 22"],
+    "4": ["MA03 OA 08", "MA03 OA 11", "MA03 OA 13", "MA03 OA 15", "MA03 OA 21", "MA03 OA 25"],
+    "5": ["MA04 OA 05", "MA04 OA 06", "MA04 OA 08", "MA04 OA 14", "MA04 OA 18", "MA04 OA 23", "MA04 OA 27"],
+    "6": ["MA05 OA 04", "MA05 OA 08", "MA05 OA 09", "MA05 OA 15", "MA05 OA 18", "MA05 OA 22", "MA05 OA 23"],
+    "7": ["MA06 OA 02", "MA06 OA 04", "MA06 OA 06", "MA06 OA 11", "MA06 OA 13", "MA06 OA 18", "MA06 OA 24"],
+    "8": ["MA07 OA 01", "MA07 OA 03", "MA07 OA 04", "MA07 OA 09", "MA07 OA 14", "MA07 OA 13", "MA07 OA 16"],
 }
 
 CAMPOS_OBLIGATORIOS_OA = [
@@ -302,8 +305,8 @@ def _validar_referencias(oas: dict[str, dict]) -> list[str]:
                         errores.append(f"{codigo}.preguntas.{pid}.oa_retroceso -> '{ref}'")
 
     for curso, lista_entrada in RUTAS_ENTRADA_POR_CURSO.items():
-        if not (3 <= len(lista_entrada) <= 4):
-            errores.append(f"rutas_entrada_por_curso[{curso}] debe tener 3 o 4 OA.")
+        if not (6 <= len(lista_entrada) <= 8):
+            errores.append(f"rutas_entrada_por_curso[{curso}] debe tener entre 6 y 8 OA.")
         curso_esperado = 1 if curso == "1" else int(curso) - 1
         for cod in lista_entrada:
             if cod not in validos:

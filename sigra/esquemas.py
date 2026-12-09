@@ -25,13 +25,20 @@ class InicioDiagnosticoEntrada(BaseModel):
     max_preguntas: int | None = Field(
         default=None,
         ge=2,
-        le=24,
+        le=30,
         strict=True,
-        description="Límite máximo de preguntas para evitar sesiones extensas o ciclos (por defecto 10, o 16 en modalidad completa).",
+        description="Límite máximo de preguntas para evitar sesiones extensas o ciclos (2 a 30; por defecto 10, o 16 en modalidad completa).",
     )
     modalidad: Literal["breve", "completa"] | None = Field(
         default=None,
         description="Modalidad opcional: 'breve' (10 preguntas por defecto) o 'completa' (16 preguntas por defecto).",
+    )
+    bloque: Literal["completo", "sesion_1", "sesion_2"] = Field(
+        default="completo",
+        description=(
+            "Bloque de evaluación por familias SIGRA: 'completo' (todas las familias), "
+            "'sesion_1' (Números, Racionales y Álgebra) o 'sesion_2' (Geometría, Medición y Datos)."
+        ),
     )
     max_descensos_por_rama: int | None = Field(
         default=None,

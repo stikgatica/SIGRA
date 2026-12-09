@@ -1,8 +1,8 @@
 ---
 curso: 3
 nivel: 3.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Medición
-oas: MA03 OA 06, MA03 OA 08, MA03 OA 09, MA03 OA 11, MA03 OA 13, MA03 OA 21
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA03 OA 06, MA03 OA 08, MA03 OA 09, MA03 OA 11, MA03 OA 13, MA03 OA 15, MA03 OA 21, MA03 OA 25
 fuente_oficial: Bases Curriculares Matemática 3.º básico (MINEDUC Chile)
 ---
 
@@ -440,3 +440,65 @@ Medir cuánta cinta se necesita para decorar el borde del diario mural de la sal
 - **Restar o multiplicar en vez de dividir** (`24 ÷ 6 -> 18`): lee si el problema pide "repartir en partes iguales" o "agrupar"; esa es señal de división.
 - **Confundir un producto en la tabla** (ej. pensar `6 × 8 = 42` en vez de `6 × 7 = 42`): comprueba siempre haciendo la multiplicación inversa. Si necesitas reforzar tablas de multiplicar, vuelve a `MA03 OA 08`.
 - **Pista de apoyo:** Dibuja los grupos y reparte elementos uno a uno, o pregunta: "¿qué número multiplicado por el divisor me da el total?".
+
+---
+
+## MA03 OA 15 — Relación entre figuras 3D y figuras 2D (redes de cuerpos geométricos)
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA03 OA 15`
+- **Curso y eje:** 3.º básico — Geometría
+- **Descripción oficial (MINEDUC):** Demostrar que comprenden la relación que existe entre figuras 3D y figuras 2D: construyendo una figura 3D a partir de una red (plantilla) y desplegando la figura 3D.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 3.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+Una **red o plantilla** es una figura plana (2D) que, al doblarse por sus aristas y pegarse, forma un cuerpo geométrico (3D). Cada parte plana de la red corresponde a una **cara** del cuerpo 3D: por ejemplo, un **cubo** se forma con `6` cuadrados iguales, un **paralelepípedo** con `6` rectángulos (o 4 rectángulos y 2 cuadrados) y una **pirámide de base cuadrada** con `1` cuadrado y `4` triángulos.
+
+### Procedimiento paso a paso
+1. Identifica qué **figuras 2D** aparecen en la red (cuadrados, rectángulos, triángulos o círculos).
+2. **Cuenta** cuántas caras de cada tipo tiene la red.
+3. Imagina doblar las caras hacia arriba desde la base para verificar si cierran el cuerpo completo sin que falte ninguna tapa ni se superpongan caras.
+4. Asocia la red con el cuerpo 3D correspondiente (cubo, paralelepípedo, prisma, pirámide, cilindro o cono).
+
+### Ejemplo resuelto
+**Problema:** Una plantilla plana está formada por `6` cuadrados del mismo tamaño unidos por sus lados (en forma de cruz). ¿Qué figura 3D se construye al doblarla?
+- **Paso 1:** Observamos la forma de las caras: todas son **cuadrados iguales**.
+- **Paso 2:** Contamos las caras: hay `6` cuadrados (base, 4 caras laterales y tapa superior).
+- **Paso 3:** Al doblar los cuadrados alrededor de la base, se cierra completamente un **cubo**.
+- **Respuesta:** La red construye un **cubo**.
+
+### Errores frecuentes y pistas de apoyo
+- **Confundir la red de un cuerpo con otro por no verificar la forma de las caras** (por ejemplo, confundir un cubo con una pirámide): revisa siempre si las caras laterales son rectángulos/cuadrados (prismas) o triángulos que se juntan en una cúspide (pirámides).
+- **Olvidar contar las tapas superior e inferior** (creer que `4` cuadrados bastan para un cubo): recuerda que un cuerpo cerrado necesita todas sus caras; repasa las características de figuras 3D en `MA02 OA 16` y figuras 2D en `MA02 OA 15`.
+- **Pista de apoyo:** Dibuja o recorta la red en papel y dóblala para comprobar qué caras quedan opuestas.
+
+---
+
+## MA03 OA 25 — Pictogramas y gráficos de barra simple con escala
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA03 OA 25`
+- **Curso y eje:** 3.º básico — Datos y Probabilidades
+- **Descripción oficial (MINEDUC):** Construir, leer e interpretar pictogramas y gráficos de barra simple con escala, de acuerdo a información recolectada o dada.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 3.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+En 3.º básico los **gráficos de barra simple** y los **pictogramas** usan escalas en el eje vertical o en la leyenda (como de `2 en 2`, `5 en 5` o `10 en 10`) para representar datos más grandes sin hacer gráficos gigantes. Además, cuando un dato queda exactamente **a la mitad** entre dos marcas de la escala (o aparece medio símbolo en un pictograma), su valor corresponde a la mitad del salto de la escala.
+
+### Procedimiento paso a paso
+1. Lee el título y los ejes del gráfico para identificar las categorías y qué se está midiendo.
+2. Verifica la **escala** del eje vertical o la clave del pictograma (de cuánto en cuánto avanzan las marcas).
+3. Determina el valor de cada barra o fila multiplicando la cantidad de símbolos por la escala; si hay **medio símbolo** o una barra llega a la mitad entre dos marcas, suma la mitad de la escala.
+4. Responde preguntas de comparación (diferencias, totales, categoría mayor o menor) usando los valores reales ya convertidos.
+
+### Ejemplo resuelto
+**Problema:** En un gráfico de barras sobre libros leídos en 3.º básico, el eje vertical avanza de `5 en 5` (`0, 5, 10, 15, 20`). La barra de cuentos llega a `15` y la barra de cómics llega a `20`. ¿Cuántos libros más de cómics que de cuentos se leyeron?
+- **Paso 1:** Leemos la escala del eje vertical: cada marca aumenta de `5 en 5`.
+- **Paso 2:** Identificamos los valores reales: cuentos = `15` libros; cómics = `20` libros.
+- **Paso 3:** Calculamos la diferencia: `20 - 15 = 5`.
+- **Respuesta:** Se leyeron **`5` libros más** de cómics que de cuentos.
+
+### Errores frecuentes y pistas de apoyo
+- **Contar cuadrículas de 1 en 1 ignorando la escala del eje** (decir que hay `1` libro de diferencia porque la barra sube 1 cuadro): mira siempre el número del eje donde termina cada barra (`MA02 OA 22`).
+- **No saber interpretar un valor a la mitad entre dos marcas o un medio símbolo:** divide la escala por `2` (por ejemplo, si un dibujo vale `4`, medio dibujo vale `2`; repasa `MA03 OA 09`).
+- **Pista de apoyo:** Escribe el número real encima de cada barra antes de sumar o restar para responder las preguntas.

@@ -1,8 +1,8 @@
 ---
 curso: 6
 nivel: 6.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición
-oas: MA06 OA 02, MA06 OA 03, MA06 OA 04, MA06 OA 06, MA06 OA 11, MA06 OA 13, MA06 OA 18
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA06 OA 02, MA06 OA 03, MA06 OA 04, MA06 OA 06, MA06 OA 11, MA06 OA 13, MA06 OA 18, MA06 OA 24
 fuente_oficial: Bases Curriculares Matemática 6.º básico (MINEDUC Chile)
 ---
 
@@ -459,3 +459,35 @@ El **área de superficie total** de un cuerpo geométrico es la suma de las áre
 - **Calcular el volumen en vez de la superficie** (`4 × 4 × 4 = 64`): recuerda que superficie es forrar las caras exteriores (`cm²`), mientras que volumen es llenar el interior (`cm³`).
 - **Multiplicar `6 × arista` sin elevar al cuadrado** (`6 × 4 = 24`) u **olvidar multiplicar por `2` las 3 caras del paralelepípedo**: dibuja o imagina la red de las 6 caras para asegurarte de contarlas todas.
 - **Pista de apoyo:** Si necesitas reforzar el cálculo de áreas de rectángulos y cuadrados, repasa `MA04 OA 23` y las redes de cuerpos en `MA06 OA 13`.
+
+---
+
+## MA06 OA 24 — Lectura e interpretación de gráficos de barra doble y circulares
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA06 OA 24`
+- **Curso y eje:** 6.º básico — Datos y Probabilidades
+- **Descripción oficial (MINEDUC):** Leer e interpretar gráficos de barra doble y circulares y comunicar sus conclusiones.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 6.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+- Un **gráfico de barra doble** permite comparar **dos grupos distintos** (por ejemplo, 6.º A y 6.º B, o mañana y tarde) dentro de las mismas categorías, diferenciándolos con colores o tramas explicados en la **leyenda**.
+- Un **gráfico circular** (o de sectores) representa un **total completo equivalente al `100%`**, dividido en sectores proporcionales al porcentaje o fracción de cada categoría (`50%` = la mitad, `25%` = un cuarto, `10%` = un décimo).
+
+### Procedimiento paso a paso
+1. **En gráficos de barra doble:** lee primero el título, la **leyenda** (qué color representa a cada grupo) y la escala del eje vertical; luego compara las dos barras de cada categoría.
+2. **En gráficos circulares:** verifica que la suma de todos los sectores sea `100%` y revisa cuál es el **total de datos (`N`)**.
+3. Para hallar la cantidad absoluta de un sector circular, calcula el porcentaje del total: `(porcentaje / 100) × total` (por ejemplo, `25%` de `200` es `200 ÷ 4 = 50`).
+4. Formula conclusiones claras respaldadas con cifras y porcentajes del gráfico.
+
+### Ejemplo resuelto
+**Problema:** En una encuesta a `200` estudiantes sobre su deporte favorito, el gráfico circular muestra que fútbol corresponde al `25%`, básquetbol al `50%` y atletismo al `25%`. ¿Cuántos estudiantes eligieron fútbol?
+- **Paso 1:** Identificamos el total encuestado (`200` estudiantes) y el porcentaje de fútbol (`25%`).
+- **Paso 2:** Recordamos que `25% = 25/100 = 1/4`.
+- **Paso 3:** Calculamos `25%` de `200`: `200 ÷ 4 = 50`.
+- **Respuesta:** **`50` estudiantes** eligieron fútbol (y `100` eligieron básquetbol).
+
+### Errores frecuentes y pistas de apoyo
+- **Confundir el porcentaje de un sector con la cantidad absoluta de elementos** (responder `25` estudiantes cuando el total es `200`): el porcentaje indica "de cada 100"; aplica siempre el porcentaje sobre el total (`MA06 OA 04`).
+- **Ignorar la leyenda en un gráfico de barra doble** e intercambiar los datos de los dos grupos: marca con el nombre del grupo cada color antes de leer o comparar (`MA05 OA 26`).
+- **Pista de apoyo:** Si necesitas reforzar el concepto de porcentaje y su relación con fracciones (`50% = 1/2`, `25% = 1/4`), repasa `MA06 OA 04`.

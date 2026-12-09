@@ -334,51 +334,71 @@
   "rutas_entrada_por_curso": {
     "1": [
       "MA01 OA 06",
+      "MA01 OA 01",
       "MA01 OA 11",
       "MA01 OA 14",
+      "MA01 OA 18",
       "MA01 OA 19"
     ],
     "2": [
       "MA01 OA 09",
       "MA01 OA 11",
+      "MA01 OA 12",
       "MA01 OA 14",
-      "MA01 OA 18"
+      "MA01 OA 18",
+      "MA01 OA 19"
     ],
     "3": [
       "MA02 OA 09",
       "MA02 OA 11",
       "MA02 OA 13",
-      "MA02 OA 19"
+      "MA02 OA 15",
+      "MA02 OA 19",
+      "MA02 OA 22"
     ],
     "4": [
       "MA03 OA 08",
       "MA03 OA 11",
       "MA03 OA 13",
-      "MA03 OA 21"
+      "MA03 OA 15",
+      "MA03 OA 21",
+      "MA03 OA 25"
     ],
     "5": [
       "MA04 OA 05",
+      "MA04 OA 06",
       "MA04 OA 08",
       "MA04 OA 14",
-      "MA04 OA 23"
+      "MA04 OA 18",
+      "MA04 OA 23",
+      "MA04 OA 27"
     ],
     "6": [
       "MA05 OA 04",
       "MA05 OA 08",
+      "MA05 OA 09",
       "MA05 OA 15",
-      "MA05 OA 22"
+      "MA05 OA 18",
+      "MA05 OA 22",
+      "MA05 OA 23"
     ],
     "7": [
       "MA06 OA 02",
       "MA06 OA 04",
+      "MA06 OA 06",
       "MA06 OA 11",
-      "MA06 OA 18"
+      "MA06 OA 13",
+      "MA06 OA 18",
+      "MA06 OA 24"
     ],
     "8": [
       "MA07 OA 01",
       "MA07 OA 03",
+      "MA07 OA 04",
       "MA07 OA 09",
-      "MA07 OA 13"
+      "MA07 OA 14",
+      "MA07 OA 13",
+      "MA07 OA 16"
     ]
   },
   "resumen_global": {

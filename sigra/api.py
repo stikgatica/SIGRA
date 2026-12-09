@@ -165,6 +165,7 @@ def iniciar_diagnostico(datos: InicioDiagnosticoEntrada):
         curso=datos.curso,
         max_preguntas=datos.max_preguntas,
         max_descensos_por_rama=datos.max_descensos_por_rama,
+        bloque=datos.bloque,
     )
 
 

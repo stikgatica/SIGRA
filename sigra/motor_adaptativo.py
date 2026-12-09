@@ -74,6 +74,27 @@ ESTADOS_CON_BRECHA = {
     "en_desarrollo_requiere_verificacion",
 }
 
+# Familias SIGRA incluidas en la Sesión 1 (eje numérico, racional y algebraico).
+FAMILIAS_BLOQUE_SESION_1 = {
+    "sentido_numerico_y_operaciones",
+    "racionales_proporcionalidad_y_potencias",
+    "patrones_algebra_y_funciones",
+}
+
+# Familias SIGRA incluidas en la Sesión 2 (geometría, medición y datos/azar).
+FAMILIAS_BLOQUE_SESION_2 = {
+    "espacio_formas_y_transformaciones",
+    "magnitudes_y_geometria_metrica",
+    "datos_estadistica_y_probabilidad",
+}
+
+# Etiquetas legibles para cada bloque de evaluación diagnóstica disponible.
+ETIQUETAS_BLOQUE = {
+    "completo": "Evaluación completa (todas las familias)",
+    "sesion_1": "Sesión 1: Números, Racionales y Álgebra",
+    "sesion_2": "Sesión 2: Geometría, Medición y Datos",
+}
+
 
 @dataclass
 class EstadoOA:
@@ -114,6 +135,8 @@ class SesionDiagnostica:
     oas_entrada: set[str] = field(default_factory=set)
     oas_entrada_orden: list[str] = field(default_factory=list)
     modalidad: str = "breve"
+    bloque: str = "completo"
+    bloque_etiqueta: str = ETIQUETAS_BLOQUE["completo"]
     max_descensos_por_rama: int = 2
     rama_por_oa: dict[str, str] = field(default_factory=dict)
     descensos_por_rama: dict[str, int] = field(default_factory=dict)
@@ -146,11 +169,51 @@ class MotorDiagnosticoAdaptativo:
         max_preguntas: int = 10,
         oas_iniciales: list[str] | None = None,
         max_descensos_por_rama: int | None = None,
+        bloque: str = "completo",
     ) -> dict:
         """Inicia una sesión para `curso` (1..8) manteniendo separado el nivel del contenido."""
+        if bloque not in ETIQUETAS_BLOQUE:
+            raise ValueError(
+                f"Bloque de evaluación inválido: '{bloque}'. "
+                f"Valores permitidos: {', '.join(ETIQUETAS_BLOQUE.keys())}."
+            )
+
         trace_id = nuevo_trace_id()
         sesion_id = uuid.uuid4().hex[:10]
         oas_entrada = list(oas_iniciales) if oas_iniciales else obtener_oas_de_entrada(curso)
+
+        if bloque in {"sesion_1", "sesion_2"}:
+            familias_bloque = (
+                FAMILIAS_BLOQUE_SESION_1
+                if bloque == "sesion_1"
+                else FAMILIAS_BLOQUE_SESION_2
+            )
+            oas_filtrados = [
+                oa for oa in oas_entrada if obtener_familia_principal(oa) in familias_bloque
+            ]
+            if not oas_filtrados:
+                oas_con_banco = self._oas_disponibles_en_banco()
+                for curso_fallback in range(curso - 1, 0, -1):
+                    candidatos_fallback = [
+                        codigo
+                        for codigo, ficha in MAPA_CURRICULAR.items()
+                        if ficha.get("curso") == curso_fallback
+                        and obtener_familia_principal(codigo) in familias_bloque
+                        and codigo in oas_con_banco
+                    ]
+                    if candidatos_fallback:
+                        oas_filtrados = candidatos_fallback
+                        break
+                if not oas_filtrados:
+                    oas_filtrados = [
+                        codigo
+                        for codigo, ficha in MAPA_CURRICULAR.items()
+                        if ficha.get("curso") == curso
+                        and obtener_familia_principal(codigo) in familias_bloque
+                        and codigo in oas_con_banco
+                    ]
+            oas_entrada = oas_filtrados
+
         modalidad = "breve" if max_preguntas <= 10 else "completa"
         limite_descensos = _calcular_max_descensos_por_rama(max_preguntas, max_descensos_por_rama)
 
@@ -162,6 +225,8 @@ class MotorDiagnosticoAdaptativo:
             oas_entrada=set(oas_entrada),
             oas_entrada_orden=list(oas_entrada),
             modalidad=modalidad,
+            bloque=bloque,
+            bloque_etiqueta=ETIQUETAS_BLOQUE[bloque],
             max_descensos_por_rama=limite_descensos,
             rama_por_oa={oa_cod: oa_cod for oa_cod in oas_entrada},
             trace_id=trace_id,
@@ -174,6 +239,7 @@ class MotorDiagnosticoAdaptativo:
             curso=curso,
             max_preguntas=max_preguntas,
             modalidad=modalidad,
+            bloque=bloque,
             max_descensos_por_rama=limite_descensos,
             oa_inicial=sesion.oa_actual,
         )
@@ -1042,6 +1108,8 @@ class MotorDiagnosticoAdaptativo:
             "sesion_id": sesion.sesion_id,
             "curso_evaluado": sesion.curso_estudiante,
             "modalidad": sesion.modalidad,
+            "bloque": sesion.bloque,
+            "bloque_etiqueta": sesion.bloque_etiqueta,
             "finalizada": sesion.finalizada,
             "estado_diagnostico": estado_global,
             "motivo_cierre": sesion.motivo_cierre or "en_curso",
@@ -1075,6 +1143,8 @@ class MotorDiagnosticoAdaptativo:
             "sesion_id": sesion.sesion_id,
             "curso_evaluado": sesion.curso_estudiante,
             "modalidad": sesion.modalidad,
+            "bloque": sesion.bloque,
+            "bloque_etiqueta": sesion.bloque_etiqueta,
             "nivel_contenido_actual": nivel_contenido,
             "finalizada": sesion.finalizada,
             "preguntas_respondidas": len(sesion.evidencias),

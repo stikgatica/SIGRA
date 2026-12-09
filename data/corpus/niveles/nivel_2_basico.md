@@ -1,8 +1,8 @@
 ---
 curso: 2
 nivel: 2.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición
-oas: MA02 OA 01, MA02 OA 09, MA02 OA 11, MA02 OA 13, MA02 OA 15, MA02 OA 19
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA02 OA 01, MA02 OA 09, MA02 OA 11, MA02 OA 13, MA02 OA 15, MA02 OA 19, MA02 OA 22
 fuente_oficial: Bases Curriculares Matemática 2.º básico (MINEDUC Chile)
 ---
 
@@ -423,3 +423,34 @@ Contar por saltos iguales (de 2 en 2, de 5 en 5, de 10 en 10 o de 100 en 100) no
 - **Repetir la misma centena al cruzar 90** (escribir `280, 290, 200` en vez de `300`): recuerda que después de 9 decenas se completa la centena siguiente.
 - **Cambiar el dígito equivocado al contar de 100 en 100** (ej. `345 -> 355` en vez de `445`): marca la columna de las centenas antes de saltar.
 - **Pista de apoyo:** Si te cuesta el conteo ascendente o descendente básico, repasa `MA01 OA 01` con una tabla de números o recta numérica.
+
+---
+
+## MA02 OA 22 — Pictogramas con escala y gráficos de barra simple
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA02 OA 22`
+- **Curso y eje:** 2.º básico — Datos y Probabilidades
+- **Descripción oficial (MINEDUC):** Construir, leer e interpretar pictogramas con escala y gráficos de barra simple.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 2.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+Un **pictograma con escala** usa dibujos o símbolos para mostrar datos, donde **cada dibujo vale más de 1** (por ejemplo, cada estrella representa 2, 5 o 10 votos). Un **gráfico de barra simple** muestra las mismas cantidades usando barras rectangulares cuya altura indica cuántos elementos hay en cada categoría. Leer siempre la **escala** o clave antes de contar evita confundir la cantidad de dibujos con la cantidad real de datos.
+
+### Procedimiento paso a paso
+1. Lee el **título** del gráfico y los nombres de las categorías para saber de qué tratan los datos.
+2. Busca la **escala** del pictograma (ej. `1 dibujo = 2 unidades` o `1 dibujo = 5 unidades`) o los números del eje vertical en el gráfico de barras.
+3. Para calcular el total de una categoría en un pictograma, cuenta los símbolos y **multiplica** (o cuenta de 2 en 2, 5 en 5 o 10 en 10) según la escala.
+4. Compara las categorías para responder preguntas como "¿cuál tiene más?", "¿cuál tiene menos?" o "¿cuántos más hay?".
+
+### Ejemplo resuelto
+**Problema:** En un pictograma de frutas favoritas de 2.º básico, **cada símbolo representa `2` estudiantes**. La fila de manzanas tiene `4` símbolos y la fila de plátanos tiene `3` símbolos. ¿Cuántos estudiantes prefieren manzanas?
+- **Paso 1:** Revisamos la escala: cada símbolo vale `2` estudiantes.
+- **Paso 2:** Contamos los símbolos de manzanas: hay `4` símbolos.
+- **Paso 3:** Contamos de 2 en 2 cuatro veces (`2, 4, 6, 8`) o multiplicamos `4 × 2 = 8`.
+- **Respuesta:** **`8` estudiantes** prefieren manzanas (y `3 × 2 = 6` prefieren plátanos).
+
+### Errores frecuentes y pistas de apoyo
+- **Ignorar la escala y contar cada símbolo como `1`** (responder `4` en vez de `8`): encierra en un círculo la clave de la escala antes de empezar a contar. Si necesitas reforzar el conteo de 2 en 2, 5 en 5 o 10 en 10, repasa `MA02 OA 01`.
+- **Sumar la cantidad de símbolos con el valor de la escala** (`4 + 2 = 6` en vez de `4 × 2 = 8`): recuerda que cada símbolo aporta un grupo completo del tamaño de la escala (`MA02 OA 11`).
+- **Pista de apoyo:** Si te cuesta leer pictogramas sin escala (1 a 1), repasa primero `MA01 OA 20`.

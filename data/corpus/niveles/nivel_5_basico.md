@@ -1,8 +1,8 @@
 ---
 curso: 5
 nivel: 5.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Medición, Datos y Probabilidades
-oas: MA05 OA 04, MA05 OA 05, MA05 OA 06, MA05 OA 07, MA05 OA 08, MA05 OA 09, MA05 OA 10, MA05 OA 15, MA05 OA 22, MA05 OA 23
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA05 OA 04, MA05 OA 05, MA05 OA 06, MA05 OA 07, MA05 OA 08, MA05 OA 09, MA05 OA 10, MA05 OA 15, MA05 OA 18, MA05 OA 22, MA05 OA 23
 fuente_oficial: Bases Curriculares Matemática 5.º básico (MINEDUC Chile)
 ---
 
@@ -582,3 +582,33 @@ El **área** mide la superficie interior de una figura en unidades cuadradas (`c
 - **Olvidar dividir por `2` en el triángulo** (`8 × 5 = 40 cm²`): recuerda que dos triángulos iguales forman el rectángulo completo, por eso un triángulo es la mitad.
 - **Usar un lado inclinado en lugar de la altura perpendicular:** busca siempre el segmento con ángulo recto (`90°`) respecto a la base.
 - **Pista de apoyo:** Si aún confundes área y perímetro o el área del rectángulo, repasa `MA04 OA 23`.
+
+---
+
+## MA05 OA 18 — Congruencia de figuras 2D mediante traslación, reflexión y rotación
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA05 OA 18`
+- **Curso y eje:** 5.º básico — Geometría
+- **Descripción oficial (MINEDUC):** Demostrar que comprenden el concepto de congruencia, usando la traslación, la reflexión y la rotación en cuadrículas y mediante software geométrico.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 5.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+Dos figuras 2D son **congruentes** cuando tienen exactamente la **misma forma y el mismo tamaño** (sus lados correspondientes miden lo mismo y sus ángulos correspondientes tienen igual medida). Si una figura se obtiene a partir de otra mediante una **traslación**, una **reflexión** o una **rotación** (o una combinación de ellas), ambas figuras son siempre congruentes porque estas transformaciones isométricas no deforman ni agrandan ni achican la figura.
+
+### Procedimiento paso a paso
+1. Compara la **forma** de ambas figuras (cantidad de lados y tipo de polígono).
+2. Verifica las **medidas de los lados y ángulos** correspondientes contando unidades en la cuadrícula.
+3. Comprueba si puedes superponer exactamente una figura sobre la otra usando una traslación, una reflexión o una rotación.
+4. Concluye que son congruentes solo si coinciden en forma **y** en todas sus medidas.
+
+### Ejemplo resuelto
+**Problema:** Un triángulo rectángulo en una cuadrícula tiene catetos de `3` y `4` unidades. Si se rota `90°` en sentido horario y luego se traslada `5` unidades a la derecha, ¿el triángulo resultante es congruente con el original?
+- **Paso 1:** Analizamos los movimientos aplicados: una rotación de `90°` y una traslación.
+- **Paso 2:** Ninguna de estas transformaciones isométricas cambia las longitudes de los lados ni las medidas de los ángulos; los catetos siguen midiendo `3` y `4` unidades.
+- **Respuesta:** **Sí, son congruentes**, porque mantienen exactamente la misma forma y el mismo tamaño aunque haya cambiado su posición y orientación.
+
+### Errores frecuentes y pistas de apoyo
+- **Creer que dos figuras dejan de ser congruentes por estar rotadas o reflejadas:** la orientación en el plano no afecta la congruencia; imagina recortar una figura y girarla o voltearla para superponerla sobre la otra (`MA04 OA 18`).
+- **Confundir congruencia con semejanza** (decir que dos cuadrados de lado `2 cm` y `4 cm` son congruentes porque "ambos son cuadrados"): para ser congruentes deben tener igual forma **y** exactamente las mismas medidas.
+- **Pista de apoyo:** Comprueba siempre contando los lados en la cuadrícula; si necesitas repasar traslación, reflexión y rotación, revisa `MA04 OA 18` y `MA04 OA 17`.

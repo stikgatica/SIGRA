@@ -1,8 +1,8 @@
 ---
 curso: 4
 nivel: 4.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Medición
-oas: MA04 OA 03, MA04 OA 05, MA04 OA 06, MA04 OA 08, MA04 OA 09, MA04 OA 10, MA04 OA 14, MA04 OA 23
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA04 OA 03, MA04 OA 05, MA04 OA 06, MA04 OA 08, MA04 OA 09, MA04 OA 10, MA04 OA 14, MA04 OA 18, MA04 OA 23, MA04 OA 27
 fuente_oficial: Bases Curriculares Matemática 4.º básico (MINEDUC Chile)
 ---
 
@@ -554,3 +554,68 @@ Una **ecuación** es una igualdad con un valor desconocido (representado con `�
 - **Elegir el valor límite en una inecuación estricta** (en `x + 5 < 12`, responder `7` en vez de un valor menor como `6`): recuerda que `7 + 5 = 12`, y `12` no es menor que `12`.
 - **Restar cuando corresponde sumar** (en `□ - 18 = 26`, calcular `26 - 18 = 8`): comprueba siempre reemplazando (`8 - 18` no da `26`).
 - **Pista de apoyo:** Si necesitas reforzar el equilibrio y la relación inversa, revisa `MA03 OA 13` o `MA02 OA 13` con el modelo de balanza.
+
+---
+
+## MA04 OA 18 — Traslación, rotación y reflexión de figuras 2D
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA04 OA 18`
+- **Curso y eje:** 4.º básico — Geometría
+- **Descripción oficial (MINEDUC):** Trasladar, rotar y reflejar figuras 2D.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 4.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+La **traslación**, la **reflexión** y la **rotación** son movimientos rígidos (transformaciones isométricas) que cambian la posición u orientación de una figura 2D **sin cambiar su forma ni su tamaño**:
+- **Traslación:** deslizar la figura en línea recta (derecha, izquierda, arriba o abajo) sin girarla ni voltearla.
+- **Reflexión:** voltear la figura como en un espejo respecto de una línea llamada **eje de simetría**; cada vértice queda a la misma distancia del eje, pero al lado opuesto.
+- **Rotación:** girar la figura alrededor de un punto o vértice en un ángulo determinado (por ejemplo, `90°`, `180°` o `270°` en sentido horario o antihorario).
+
+### Procedimiento paso a paso
+1. Marca todos los **vértices** de la figura original en la cuadrícula.
+2. **Para trasladar:** mueve cada vértice exactamente la misma cantidad de cuadrados horizontal y verticalmente, y luego une los nuevos vértices.
+3. **Para reflejar:** mide cuántos cuadrados separan cada vértice del eje de reflexión y ubícalo a esa misma distancia al otro lado del eje.
+4. **Para rotar:** identifica el punto de giro, el sentido (horario o antihorario) y el ángulo (`90°` = un cuarto de vuelta, `180°` = media vuelta), y gira cada lado manteniendo sus medidas.
+
+### Ejemplo resuelto
+**Problema:** Un triángulo tiene un vértice `A` en la columna `2`, fila `3` de una cuadrícula. Si trasladamos la figura `4` unidades hacia la derecha y `2` unidades hacia arriba, ¿en qué posición queda el vértice trasladado `A'`?
+- **Paso 1:** Partimos desde la columna `2` y avanzamos `4` unidades a la derecha: `2 + 4 = 6`.
+- **Paso 2:** Partimos desde la fila `3` y subimos `2` unidades: `3 + 2 = 5`.
+- **Paso 3:** Repetimos exactamente el mismo desplazamiento con los demás vértices del triángulo.
+- **Respuesta:** El vértice `A'` queda en la **columna `6`, fila `5`**, y la figura conserva exactamente su forma y tamaño.
+
+### Errores frecuentes y pistas de apoyo
+- **Medir la distancia entre bordes cercanos en una traslación** en vez de mover cada vértice el mismo número de unidades: sigue siempre un mismo vértice (`A -> A'`) para contar el desplazamiento (`MA03 OA 14`).
+- **Trasladar en vez de reflejar** (mover la figura al otro lado del eje sin invertir su orientación): recuerda que en una reflexión la figura se ve invertida como en un espejo (`MA04 OA 17`).
+- **Pista de apoyo:** Si necesitas repasar cómo reconocer traslaciones, reflexiones y rotaciones en el entorno, vuelve a `MA03 OA 17`.
+
+---
+
+## MA04 OA 27 — Lectura, interpretación y conclusiones en pictogramas y gráficos de barra
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA04 OA 27`
+- **Curso y eje:** 4.º básico — Datos y Probabilidades
+- **Descripción oficial (MINEDUC):** Leer e interpretar pictogramas y gráficos de barra simple con escala, y comunicar sus conclusiones.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 4.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+Interpretar un **pictograma** o un **gráfico de barra simple con escala** en 4.º básico significa ir más allá de leer una sola barra: implica comparar categorías, sumar grupos, calcular diferencias y **comunicar conclusiones fundamentadas** en la evidencia de los datos.
+
+### Procedimiento paso a paso
+1. Identifica el tema del gráfico, las categorías y la **escala** (valor de cada símbolo o intervalo del eje).
+2. Convierte cada categoría a su valor numérico real antes de hacer cálculos.
+3. Resuelve la operación que pide la pregunta (suma para totales, resta para diferencias, comparación para identificar el máximo o mínimo).
+4. Redacta o selecciona una conclusión breve que esté respaldada exactamente por los números del gráfico.
+
+### Ejemplo resuelto
+**Problema:** En un pictograma de talleres escolares, **cada ícono representa `4` estudiantes**. Robótica tiene `5` íconos y Música tiene `3` íconos. ¿Cuántos estudiantes más asisten a Robótica que a Música?
+- **Paso 1:** Calculamos el total de Robótica: `5 × 4 = 20` estudiantes.
+- **Paso 2:** Calculamos el total de Música: `3 × 4 = 12` estudiantes.
+- **Paso 3:** Restamos ambas cantidades: `20 - 12 = 8` (o `2` íconos de diferencia × `4` = `8`).
+- **Respuesta:** Asisten **`8` estudiantes más** a Robótica que a Música.
+
+### Errores frecuentes y pistas de apoyo
+- **Restar la cantidad de dibujos sin multiplicar por la escala** (`5 - 3 = 2` en vez de `8`): recuerda multiplicar siempre por el valor de la escala (`MA03 OA 25`).
+- **Sacar conclusiones que contradicen los datos o considerar solo una categoría** cuando se pregunta por dos categorías juntas: subraya las palabras clave de la pregunta ("en total", "más que", "diferencia") y verifica con los valores anotados.
+- **Pista de apoyo:** Anota al lado de cada fila o sobre cada barra el valor real ya multiplicado por la escala.

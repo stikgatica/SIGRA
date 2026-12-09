@@ -2,7 +2,7 @@
 curso: 7
 nivel: 7.º básico
 ejes: Números, Álgebra y Funciones, Geometría, Probabilidad y Estadística
-oas: MA07 OA 01, MA07 OA 02, MA07 OA 03, MA07 OA 04, MA07 OA 09, MA07 OA 13, MA07 OA 16
+oas: MA07 OA 01, MA07 OA 02, MA07 OA 03, MA07 OA 04, MA07 OA 09, MA07 OA 13, MA07 OA 14, MA07 OA 16
 fuente_oficial: Bases Curriculares Matemática 7.º básico (MINEDUC Chile)
 estado_validacion_relaciones: pendiente_revision_docente
 ---
@@ -474,3 +474,35 @@ En 7.º básico formalizamos las estrategias visuales de medición de superficie
 - **Olvidar dividir por `2`** en el triángulo o el trapecio, o **multiplicar las bases (`B × b`) en vez de sumarlas (`B + b`)**: recuerda que el trapecio duplicado forma un paralelogramo de base `(B + b)`.
 - **No respetar el paréntesis** al evaluar `((B + b) × h) / 2` o confundir la altura con un lado oblicuo: calcula siempre la suma `B + b` primero.
 - **Pista de apoyo:** Si necesitas reforzar el origen geométrico de estas áreas, repasa `MA05 OA 22`.
+
+---
+
+## MA07 OA 14 — Puntos en el plano cartesiano, pares ordenados y vectores
+
+### Identificación y Descripción Oficial (MINEDUC)
+- **Código oficial:** `MA07 OA 14`
+- **Curso y eje:** 7.º básico — Geometría
+- **Estado de validación de relaciones:** `pendiente_revision_docente`
+- **Descripción oficial (MINEDUC):** Identificar puntos en el plano cartesiano, usando pares ordenados y vectores de forma concreta (juegos) y pictórica.
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (`curriculumnacional.cl`).
+
+### Explicación conceptual (Elaboración SIGRA)
+El **plano cartesiano completo** está formado por dos ejes perpendiculares que se cruzan en el **origen `(0, 0)`**: el eje horizontal **`X`** (abscisas) y el eje vertical **`Y`** (ordenadas), dividiendo el plano en **cuatro cuadrantes** con números positivos y negativos. Cada punto se ubica con un **par ordenado `(x, y)`**, donde `x` indica el movimiento horizontal (derecha `+`, izquierda `-`) e `y` indica el movimiento vertical (arriba `+`, abajo `-`). Un **vector de desplazamiento `v = (a, b)`** traslada cualquier punto `(x, y)` a la nueva posición `(x + a, y + b)`.
+
+### Procedimiento paso a paso
+1. Para ubicar un punto `(x, y)`, parte siempre desde el origen `(0, 0)`.
+2. Muévete primero en el **eje horizontal `X`** según el primer número (hacia la derecha si es positivo, hacia la izquierda si es negativo).
+3. Desde ahí, muévete en el **eje vertical `Y`** según el segundo número (hacia arriba si es positivo, hacia abajo si es negativo).
+4. Para aplicar un **vector de traslación `(a, b)`** a un punto `(x, y)`, suma componente a componente: `P' = (x + a, y + b)`, cuidando los signos de los números enteros.
+
+### Ejemplo resuelto
+**Problema:** Un punto `P` está ubicado en `(-2, 3)` en el plano cartesiano. Si se traslada mediante el vector `v = (5, -4)`, ¿cuáles son las coordenadas del punto resultante `P'`?
+- **Paso 1:** Sumamos las primeras coordenadas (eje `X`): `-2 + 5 = 3`.
+- **Paso 2:** Sumamos las segundas coordenadas (eje `Y`): `3 + (-4) = -1`.
+- **Paso 3:** Escribimos el par ordenado resultante respetando el orden `(x, y)`.
+- **Respuesta:** El punto trasladado es **`P' = (3, -1)`** (ubicado en el cuarto cuadrante).
+
+### Errores frecuentes y pistas de apoyo
+- **Invertir el orden del par ordenado `(x, y)`** o confundir el signo de los cuadrantes (ubicar `(-2, 3)` como `(3, -2)`): recuerda la regla **"primero camino horizontal (`X`), luego subo o bajo (`Y`)"** (`MA05 OA 16`).
+- **Cometer errores de signos al sumar las componentes del vector** (por ejemplo, calcular `-2 + 5 = -7` o `3 + (-4) = 1`): repasa la adición y sustracción de números enteros en `MA07 OA 01`.
+- **Pista de apoyo:** Dibuja los signos de los cuatro cuadrantes (`I: (+,+)`, `II: (-,+)`, `III: (-,-)`, `IV: (+,-)`) como referencia rápida antes de ubicar puntos.
