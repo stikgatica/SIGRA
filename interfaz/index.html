@@ -6,380 +6,807 @@
   <title>SIGRA 2.0 — Evaluación Diagnóstica Adaptativa de Matemática</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f0f6ff;
+      --bg-docente: #f8fafc;
       --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --sky: #0284c7;
+      --accent-warm: #f59e0b;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #dbe4f0;
+      --border-docente: #cbd5e1;
       --ok-bg: #dcfce7;
       --ok-text: #166534;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
       --err-bg: #fee2e2;
       --err-text: #991b1b;
+      --radius-card: 18px;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --shadow-soft: 0 4px 14px rgba(37, 99, 235, 0.12);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.10), transparent 40%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      min-height: 100vh;
     }
-    .contenedor { max-width: 880px; margin: 2rem auto; padding: 0 1rem; }
+
+    body.modo-docente {
+      background: var(--bg-docente);
+    }
+
+    .contenedor {
+      max-width: 940px;
+      margin: 1.8rem auto 2.6rem;
+      padding: 0 1.1rem;
+    }
+
+    /* Header moderno con gradiente vibrante suave */
+    .encabezado-hero {
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #0d9488 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 22px;
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .encabezado-hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+
+    .hero-contenido {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-icono {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-texto {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .encabezado-hero h1 {
+      margin: 0 0 0.2rem;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .encabezado-hero .subtitulo {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.96rem;
+    }
+
+    .encabezado-hero .insignia {
+      margin-top: 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
     .tarjeta {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
-      margin-bottom: 1.2rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border-radius: var(--radius-card);
+      padding: 1.6rem 1.7rem;
+      margin-bottom: 1.3rem;
+      box-shadow: var(--shadow-card);
     }
-    h1 { margin: 0 0 0.25rem; font-size: 1.55rem; color: var(--primary); }
-    h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
-    .subtitulo { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    #vista-docente .tarjeta {
+      border-radius: 14px;
+      border-color: var(--border-docente);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 { margin: 0 0 0.25rem; font-size: 1.65rem; color: var(--primary); }
+    h2 { margin: 0 0 0.75rem; font-size: 1.28rem; color: var(--text); letter-spacing: -0.01em; }
+    h3 { margin: 1rem 0 0.55rem; font-size: 1.08rem; color: var(--text); }
+    .subtitulo { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
     .insignia {
-      display: inline-block;
-      margin-top: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
       margin-right: 0.4rem;
-      padding: 0.2rem 0.65rem;
+      padding: 0.28rem 0.8rem;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
     }
     .ok { background: var(--ok-bg); color: var(--ok-text); }
     .warn { background: var(--warn-bg); color: var(--warn-text); }
     .err { background: var(--err-bg); color: var(--err-text); }
-    .fila { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: end; }
-    label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
-    select, input[type="text"], textarea {
-      padding: 0.65rem 0.8rem;
+    .info-pill { background: #e0f2fe; color: #075985; }
+
+    /* Pestañas tipo píldora bien diferenciadas */
+    .barra-vistas {
+      display: inline-flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      background: #ffffff;
+      padding: 0.4rem;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font: inherit;
-      background: #fff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 1.3rem;
     }
-    input[type="text"] { width: 100%; max-width: 360px; }
-    textarea {
-      width: 100%;
-      min-height: 70px;
-      resize: vertical;
-    }
-    button {
-      background: var(--primary);
-      color: #fff;
+
+    .btn-vista {
+      background: transparent;
+      color: var(--text-soft);
       border: none;
-      border-radius: 8px;
-      padding: 0.7rem 1.2rem;
-      font-size: 0.96rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.65rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
     }
-    button:hover { background: var(--primary-hover); }
-    button:disabled { opacity: 0.6; cursor: wait; }
-    .btn-secundario { background: #374151; }
-    .btn-secundario:hover { background: #1f2937; }
-    .oculto { display: none; }
-    .enunciado {
-      font-size: 1.12rem;
-      font-weight: 600;
-      margin: 0.9rem 0;
-      padding: 0.9rem 1rem;
+
+    .btn-vista:hover {
       background: #eff6ff;
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
+      color: var(--primary);
+      transform: none;
+      box-shadow: none;
     }
+
+    .btn-vista.activo {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    #btn-vista-docente.activo {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.24);
+    }
+
+    .fila {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+
+    .grid-config-inicio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.38rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    select, input[type="text"], textarea {
+      padding: 0.72rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    input[type="text"] { max-width: 440px; }
+    textarea { min-height: 76px; resize: vertical; }
+
+    button {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem 1.4rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-grande {
+      padding: 0.95rem 1.75rem;
+      font-size: 1.05rem;
+      border-radius: 14px;
+    }
+
+    .btn-secundario {
+      background: #334155;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-secundario:hover {
+      background: #1e293b;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-verde {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.26);
+    }
+
+    .btn-verde:hover {
+      background: linear-gradient(135deg, #047857, #0f766e);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.32);
+    }
+
+    .oculto { display: none !important; }
+
+    /* Barra de progreso animada en evaluación */
+    .contenedor-progreso {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .cabecera-progreso {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    #texto-progreso-eval {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--indigo);
+    }
+
+    #barra-progreso-eval {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #barra-progreso-relleno {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #4f46e5 55%, #14b8a6 100%);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(79, 70, 229, 0.32);
+    }
+
+    .enunciado {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 1rem 0 1.15rem;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
     .meta { color: var(--muted); font-size: 0.88rem; }
-    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; }
-    th { background: #f9fafb; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-docente);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
     .aviso {
       background: var(--warn-bg);
       color: var(--warn-text);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
       font-size: 0.9rem;
-      margin-top: 0.8rem;
+      margin-top: 0.85rem;
     }
+
     .punto-partida {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
-      padding: 0.9rem 1rem;
-      border-radius: 8px;
-      margin: 0.8rem 0;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      margin: 0.85rem 0;
     }
+
     .bloque-descensos {
       background: #fff7ed;
       border: 1px solid #fdba74;
       color: #9a3412;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      margin: 0.8rem 0;
+      padding: 0.9rem 1.05rem;
+      border-radius: 12px;
+      margin: 0.85rem 0;
     }
+
     .bloque-descensos ul {
       margin: 0.45rem 0 0;
       padding-left: 1.2rem;
     }
+
     .badge-descenso {
       display: inline-block;
       background: #ffedd5;
       color: #9a3412;
       border: 1px solid #fdba74;
       border-radius: 999px;
-      padding: 0.15rem 0.6rem;
+      padding: 0.18rem 0.65rem;
       font-size: 0.8rem;
       font-weight: 700;
       margin-right: 0.35rem;
       margin-bottom: 0.25rem;
     }
-    .respuesta-rag { white-space: pre-line; margin-top: 0.75rem; background: #f9fafb; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
-    .bloque-desarrollo {
-      margin: 1rem 0;
+
+    .respuesta-rag {
+      white-space: pre-line;
+      margin-top: 0.75rem;
+      background: #f8fafc;
       padding: 1rem;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-docente);
     }
+
+    /* Pizarra mejorada */
+    .bloque-desarrollo {
+      margin: 1.1rem 0;
+      padding: 1.15rem;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+    }
+
     .bloque-desarrollo h3 {
       margin: 0 0 0.25rem;
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--text);
     }
+
     .controles-pizarra {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin: 0.6rem 0;
+      align-items: center;
+      margin: 0.7rem 0;
     }
+
     .btn-pizarra {
-      background: #e5e7eb;
-      color: var(--text);
-      padding: 0.4rem 0.8rem;
+      background: #ffffff;
+      color: var(--text-soft);
+      padding: 0.48rem 0.9rem;
       font-size: 0.86rem;
-      border: 1px solid var(--border);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: none;
     }
-    .btn-pizarra:hover { background: #d1d5db; }
+
+    .btn-pizarra:hover {
+      background: #f1f5f9;
+      transform: none;
+      box-shadow: none;
+    }
+
     .btn-pizarra.activo {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
+
+    .separador-pizarra {
+      width: 1px;
+      height: 24px;
+      background: #cbd5e1;
+      margin: 0 0.2rem;
+    }
+
+    .grupo-colores-pizarra {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.5rem;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 999px;
+    }
+
+    .btn-color-lapiz {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-color-lapiz:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px #64748b;
+    }
+
+    .btn-color-lapiz.activo {
+      box-shadow: 0 0 0 2.5px #0f172a;
+      transform: scale(1.12);
+    }
+
     .marco-pizarra {
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
       background: #ffffff;
       overflow: hidden;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.85rem;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
+
     #pizarra-desarrollo {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 230px;
       background: #ffffff;
       cursor: crosshair;
       touch-action: none;
     }
+
     .desarrollo-celda-texto {
       white-space: pre-line;
       font-size: 0.86rem;
       margin-bottom: 0.35rem;
     }
+
     .img-pizarra-informe {
       display: block;
       max-width: 240px;
       max-height: 120px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid var(--border-docente);
+      border-radius: 8px;
       background: #ffffff;
       margin-top: 0.25rem;
     }
-    .campo-grupo { margin-bottom: 0.9rem; }
+
+    .campo-grupo { margin-bottom: 1rem; }
+
     .aviso-privacidad {
       background: #eff6ff;
       color: #1e3a8a;
       border: 1px solid #bfdbfe;
-      padding: 0.55rem 0.8rem;
-      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
       font-size: 0.86rem;
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
     }
+
     .error-campo {
       color: var(--err-text);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-top: 0.35rem;
     }
+
     .encabezado-informe {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-docente);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 0.95rem;
     }
+
     .acciones-informe {
       display: flex;
       gap: 0.7rem;
       flex-wrap: wrap;
       margin-top: 1rem;
     }
+
     .acciones-respuesta {
       display: flex;
-      gap: 0.7rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
       align-items: center;
+      margin-top: 0.4rem;
     }
+
     .btn-omitir {
-      background: #6b7280;
-      color: #fff;
+      background: #64748b;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(100, 116, 139, 0.2);
     }
-    .btn-omitir:hover { background: #4b5563; }
+
+    .btn-omitir:hover {
+      background: #475569;
+      box-shadow: 0 6px 14px rgba(71, 85, 105, 0.25);
+    }
+
     .bloque-cda {
       background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 1rem;
+      border: 1px solid var(--border-docente);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
       margin: 1rem 0;
     }
-    .bloque-cda h3, .bloque-cda h2 {
-      margin-top: 0;
-    }
+
+    .bloque-cda h3, .bloque-cda h2 { margin-top: 0; }
+
     .grid-estados-cda {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 0.6rem;
-      margin: 0.7rem 0 0.9rem;
+      gap: 0.65rem;
+      margin: 0.75rem 0 0.95rem;
     }
+
     .tarjeta-estado-cda {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-docente);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
     }
+
     .tarjeta-estado-cda .conteo {
       display: block;
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.3rem;
+      font-weight: 800;
       color: var(--primary);
     }
+
     .nota-no-degradacion {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       color: #1e3a8a;
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
       font-size: 0.88rem;
-      margin-top: 0.8rem;
+      margin-top: 0.85rem;
     }
+
     .panel-grupal {
       margin-top: 1.1rem;
-      padding: 1rem;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 1.05rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-docente);
+      border-radius: 12px;
     }
+
     .grupo-tarjeta {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.65rem;
-    }
-    .barra-vistas {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-    .btn-vista {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-docente);
       border-radius: 10px;
-      padding: 0.65rem 1.15rem;
-      font-size: 0.95rem;
-      font-weight: 600;
+      padding: 0.8rem 0.95rem;
+      margin-bottom: 0.7rem;
     }
-    .btn-vista:hover {
-      background: #eff6ff;
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .btn-vista.activo {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+
+    /* Pantalla de cierre estudiantil celebratoria y cálida */
     .panel-cierre-estudiante {
       text-align: center;
-      padding: 2rem 1.4rem;
-      border-color: #a7f3d0;
-      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+      padding: 2.4rem 1.6rem;
+      border: 2px solid #86efac;
+      background:
+        radial-gradient(circle at top center, rgba(254, 240, 138, 0.35), transparent 55%),
+        linear-gradient(180deg, #f0fdf4 0%, #ffffff 62%);
     }
+
+    .insignia-celebracion {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    }
+
     .panel-cierre-estudiante h2 {
       color: #166534;
-      font-size: 1.45rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
     }
+
     .panel-cierre-estudiante p {
       max-width: 560px;
-      margin: 0.5rem auto;
-      color: var(--text);
+      margin: 0.55rem auto;
+      color: var(--text-soft);
+      font-size: 1rem;
     }
+
     .acciones-cierre {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.85rem;
       justify-content: center;
       flex-wrap: wrap;
-      margin-top: 1.3rem;
+      margin-top: 1.5rem;
     }
+
     .zona-archivo-docente {
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
     }
+
     input[type="file"] {
-      padding: 0.55rem 0.75rem;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      background: #f9fafb;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
       font: inherit;
       width: 100%;
     }
+
     .estado-vacio-docente {
-      background: #f9fafb;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 1.3rem;
       color: var(--muted);
       text-align: center;
     }
+
+    .acciones-inicio {
+      margin-top: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .tarjeta { padding: 1.2rem 1.1rem; }
+      .encabezado-hero { padding: 1.25rem 1.2rem; }
+      .encabezado-hero h1 { font-size: 1.45rem; }
+      .enunciado { font-size: 1.06rem; }
+    }
+
     @media print {
-      body { background: #fff; }
+      body { background: #ffffff !important; }
       .contenedor { margin: 0; max-width: 100%; padding: 0; }
       .tarjeta { border: none; box-shadow: none; padding: 0.4rem 0; }
+      .encabezado-hero { background: none; color: #0f172a; box-shadow: none; padding: 0 0 0.5rem; }
+      .encabezado-hero h1 { color: #1d4ed8; }
+      .encabezado-hero .subtitulo { color: #475569; }
       button, .no-imprimir, .barra-vistas, #estado-api, #vista-estudiante, #panel-inicio, #panel-evaluacion, #panel-cierre-estudiante, #panel-carga-docente { display: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="contenedor">
-    <header class="tarjeta">
-      <h1>SIGRA 2.0</h1>
-      <p class="subtitulo">Sistema Inteligente de Generación de Rutas de Aprendizaje — Evaluación diagnóstica adaptativa de Matemática (1.º a 8.º básico).</p>
-      <div id="estado-api" class="insignia warn">Comprobando estado de la API...</div>
+    <header class="encabezado-hero">
+      <div class="hero-contenido">
+        <div class="hero-icono" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M9.5 6.5V12.5M6.5 9.5H12.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="20" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M23.5 9.5H29.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="3" y="20" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M7 24L12 29M12 24L7 29" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="20" y="20" width="13" height="13" rx="3.5" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+            <path d="M23.5 26.5H29.5" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="26.5" cy="23.3" r="1.25" fill="#1e293b"/>
+            <circle cx="26.5" cy="29.7" r="1.25" fill="#1e293b"/>
+          </svg>
+        </div>
+        <div class="hero-texto">
+          <h1>SIGRA 2.0</h1>
+          <p class="subtitulo">Sistema Inteligente de Generación de Rutas de Aprendizaje — Evaluación diagnóstica adaptativa de Matemática (1.º a 8.º básico).</p>
+          <div id="estado-api" class="insignia warn">Comprobando estado de la API...</div>
+        </div>
+      </div>
     </header>
 
     <nav class="barra-vistas no-imprimir" aria-label="Navegación principal de vistas">
-      <button id="btn-vista-estudiante" type="button" class="btn-vista activo">Vista Estudiante</button>
-      <button id="btn-vista-docente" type="button" class="btn-vista">Panel Docente</button>
+      <button id="btn-vista-estudiante" type="button" class="btn-vista activo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M6 11V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Vista Estudiante
+      </button>
+      <button id="btn-vista-docente" type="button" class="btn-vista">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 21H16M12 18V21M7 9H17M7 13H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Panel Docente
+      </button>
     </nav>
 
     <div id="vista-estudiante">
       <section id="panel-inicio" class="tarjeta">
-        <h2>1. Selecciona el curso de inicio de año</h2>
-        <p class="meta">El diagnóstico evalúa aprendizajes clave de entrada del curso seleccionado. No registra datos personales en la API ni genera calificación oficial.</p>
+        <h2>1. Prepara tu diagnóstico de Matemática</h2>
+        <p class="meta">Esta actividad nos ayuda a descubrir tus fortalezas y cómo acompañarte mejor este año. No lleva nota ni registra tus datos personales en la API.</p>
+
         <div class="campo-grupo">
           <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a internet)</label>
           <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
@@ -388,7 +815,8 @@
           </div>
           <div id="error-nombre" class="error-campo oculto"></div>
         </div>
-        <div class="fila">
+
+        <div class="grid-config-inicio">
           <div>
             <label for="curso">Curso a diagnosticar</label>
             <select id="curso">
@@ -402,25 +830,48 @@
               <option value="8">8.º básico</option>
             </select>
           </div>
+
           <div>
-            <label for="modalidad-diagnostico">Modalidad de evaluación</label>
-            <select id="modalidad-diagnostico">
-              <option value="10" selected>Diagnóstico breve (10 preguntas — panorama rápido por familias)</option>
-              <option value="16">Diagnóstico completo (16 preguntas — equilibrio y mayor profundidad)</option>
-              <option value="20">Diagnóstico extendido (20 preguntas — descenso profundo multi-curso)</option>
+            <label for="bloque-diagnostico">Bloque o sesión de evaluación</label>
+            <select id="bloque-diagnostico">
+              <option value="completo" selected>Evaluación completa (todas las familias — máx. 30 preguntas)</option>
+              <option value="sesion_1">Sesión 1: Números, Racionales y Álgebra (recomendado 16 preguntas)</option>
+              <option value="sesion_2">Sesión 2: Geometría, Medición y Datos (recomendado 16 preguntas)</option>
             </select>
           </div>
-          <button id="btn-iniciar" type="button">Iniciar diagnóstico adaptativo</button>
+
+          <div>
+            <label for="modalidad-diagnostico">Cantidad máxima de preguntas</label>
+            <select id="modalidad-diagnostico">
+              <option value="10">Diagnóstico breve — 10 preguntas</option>
+              <option value="16">Diagnóstico por sesión — 16 preguntas</option>
+              <option value="20" selected>Diagnóstico estándar — 20 preguntas</option>
+              <option value="30">Diagnóstico completo — 30 preguntas máx.</option>
+            </select>
+          </div>
         </div>
-        <div id="vista-previa-ruta" class="meta" style="margin-top:0.8rem;"></div>
+
+        <div class="acciones-inicio">
+          <button id="btn-iniciar" type="button" class="btn-grande">Iniciar diagnóstico adaptativo</button>
+        </div>
+        <div id="vista-previa-ruta" class="meta" style="margin-top:0.9rem;"></div>
       </section>
 
       <section id="panel-evaluacion" class="tarjeta oculto">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 id="titulo-pregunta">Pregunta diagnóstica</h2>
-          <span id="progreso" class="insignia ok"></span>
+        <div class="contenedor-progreso">
+          <div class="cabecera-progreso">
+            <span id="texto-progreso-eval">Pregunta 1 de 20 (5%)</span>
+            <span id="progreso" class="insignia ok" style="margin:0;"></span>
+          </div>
+          <div id="barra-progreso-eval" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de la evaluación">
+            <div id="barra-progreso-relleno"></div>
+          </div>
         </div>
-        <div id="meta-oa" class="meta"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 id="titulo-pregunta" style="margin:0;">Pregunta diagnóstica</h2>
+        </div>
+        <div id="meta-oa" class="meta" style="margin-top:0.35rem;"></div>
         <div id="texto-enunciado" class="enunciado"></div>
 
         <form id="form-respuesta">
@@ -436,11 +887,18 @@
 
             <div class="controles-pizarra">
               <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
+              <div class="grupo-colores-pizarra" role="group" aria-label="Color del lápiz">
+                <button id="btn-color-azul" type="button" class="btn-color-lapiz activo" data-color="#1e3a8a" style="background:#1e3a8a;" title="Azul oscuro" aria-label="Lápiz azul oscuro"></button>
+                <button id="btn-color-rojo" type="button" class="btn-color-lapiz" data-color="#dc2626" style="background:#dc2626;" title="Rojo" aria-label="Lápiz rojo"></button>
+                <button id="btn-color-verde" type="button" class="btn-color-lapiz" data-color="#059669" style="background:#059669;" title="Verde" aria-label="Lápiz verde"></button>
+              </div>
+              <span class="separador-pizarra" aria-hidden="true"></span>
               <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
               <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
             </div>
+
             <div class="marco-pizarra">
-              <canvas id="pizarra-desarrollo" width="680" height="220" aria-label="Pizarra de desarrollo matemático"></canvas>
+              <canvas id="pizarra-desarrollo" width="680" height="230" aria-label="Pizarra de desarrollo matemático"></canvas>
             </div>
 
             <label for="desarrollo-escrito">Desarrollo escrito (opcional)</label>
@@ -448,20 +906,25 @@
           </div>
 
           <div class="acciones-respuesta">
-            <button id="btn-responder" type="submit">Enviar respuesta</button>
-            <button id="btn-no-se" type="button" class="btn-omitir">No sé / Omitir</button>
+            <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
+            <button id="btn-no-se" type="button" class="btn-omitir btn-grande">No sé / Omitir</button>
           </div>
         </form>
-        <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
+        <div id="feedback-ultimo" class="meta" style="margin-top:0.85rem;"></div>
       </section>
 
       <section id="panel-cierre-estudiante" class="tarjeta panel-cierre-estudiante oculto">
-        <h2>¡Muy buen trabajo! Terminaste tu evaluación diagnóstica.</h2>
-        <p id="mensaje-cierre-estudiante">Tu archivo de resultados ya está listo para entregárselo a tu profesor o profesora. Recuerda que esta actividad es para ayudarte a aprender mejor y no lleva nota.</p>
+        <div class="insignia-celebracion" aria-hidden="true">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>¡Excelente trabajo! Completaste tu diagnóstico</h2>
+        <p id="mensaje-cierre-estudiante">¡Muchas gracias por tu esfuerzo! Tu archivo de resultados ya está listo para entregárselo a tu profesor o profesora. Recuerda que esta actividad es solo para ayudarte a aprender mejor y no lleva nota.</p>
         <p class="meta">Tus respuestas y dibujos se guardan únicamente en el archivo que descargues en este computador.</p>
         <div class="acciones-cierre">
-          <button id="btn-descargar-paquete-docente" type="button">Guardar archivo para mi profesor (.json)</button>
-          <button id="btn-nuevo-estudiante" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
+          <button id="btn-descargar-paquete-docente" type="button" class="btn-grande btn-verde">Guardar archivo para mi profesor (.json)</button>
+          <button id="btn-nuevo-estudiante" type="button" class="btn-secundario btn-grande">Iniciar otro diagnóstico</button>
         </div>
       </section>
     </div>
@@ -539,6 +1002,7 @@
     let pizarraTieneTrazos = false;
     let pizarraDibujando = false;
     let pizarraModo = "lapiz";
+    let pizarraColorLapiz = "#1e3a8a";
 
     const estadoApi = document.getElementById("estado-api");
     const btnVistaEstudiante = document.getElementById("btn-vista-estudiante");
@@ -548,6 +1012,7 @@
     const inputNombreEstudiante = document.getElementById("nombre-estudiante");
     const errorNombre = document.getElementById("error-nombre");
     const selCurso = document.getElementById("curso");
+    const selBloque = document.getElementById("bloque-diagnostico");
     const selModalidad = document.getElementById("modalidad-diagnostico");
     const vistaPrevia = document.getElementById("vista-previa-ruta");
     const panelInicio = document.getElementById("panel-inicio");
@@ -560,6 +1025,9 @@
     const contadorArchivosDocente = document.getElementById("contador-archivos-docente");
     const avisoCargaDocente = document.getElementById("aviso-carga-docente");
     const progreso = document.getElementById("progreso");
+    const barraProgresoEval = document.getElementById("barra-progreso-eval");
+    const barraProgresoRelleno = document.getElementById("barra-progreso-relleno");
+    const textoProgresoEval = document.getElementById("texto-progreso-eval");
     const metaOa = document.getElementById("meta-oa");
     const textoEnunciado = document.getElementById("texto-enunciado");
     const inputRespuesta = document.getElementById("input-respuesta");
@@ -569,6 +1037,7 @@
     const btnPizarraLapiz = document.getElementById("btn-pizarra-lapiz");
     const btnPizarraBorrador = document.getElementById("btn-pizarra-borrador");
     const btnPizarraLimpiar = document.getElementById("btn-pizarra-limpiar");
+    const botonesColorLapiz = Array.from(document.querySelectorAll(".btn-color-lapiz"));
     const feedbackUltimo = document.getElementById("feedback-ultimo");
     const resumenResultado = document.getElementById("resumen-resultado");
     const bloqueRag = document.getElementById("bloque-rag");
@@ -602,6 +1071,7 @@
       vistaDocente.classList.toggle("oculto", !esDocente);
       btnVistaEstudiante.classList.toggle("activo", !esDocente);
       btnVistaDocente.classList.toggle("activo", esDocente);
+      document.body.classList.toggle("modo-docente", esDocente);
       if (esDocente) {
         actualizarPanelDocente();
       }
@@ -609,6 +1079,16 @@
 
     btnVistaEstudiante.addEventListener("click", () => cambiarVista("estudiante"));
     btnVistaDocente.addEventListener("click", () => cambiarVista("docente"));
+
+    // Sugerencia automática de cantidad de preguntas según bloque/sesión (siempre editable por el usuario)
+    selBloque.addEventListener("change", () => {
+      const bloque = selBloque.value;
+      if (bloque === "sesion_1" || bloque === "sesion_2") {
+        selModalidad.value = "16";
+      } else {
+        selModalidad.value = "20";
+      }
+    });
 
     function escaparHtml(texto) {
       return String(texto ?? "")
@@ -644,6 +1124,14 @@
       btnPizarraBorrador.classList.toggle("activo", pizarraModo === "borrador");
     }
 
+    function seleccionarColorPizarra(colorHex) {
+      pizarraColorLapiz = colorHex || "#1e3a8a";
+      botonesColorLapiz.forEach((btn) => {
+        btn.classList.toggle("activo", btn.dataset.color === pizarraColorLapiz);
+      });
+      seleccionarModoPizarra("lapiz");
+    }
+
     function obtenerCoordenadasPizarra(evento) {
       const rect = pizarraCanvas.getBoundingClientRect();
       const escalaX = rect.width ? pizarraCanvas.width / rect.width : 1;
@@ -661,8 +1149,8 @@
         pizarraCtx.strokeStyle = "#ffffff";
         pizarraCtx.lineWidth = 16;
       } else {
-        pizarraCtx.strokeStyle = "#1f2937";
-        pizarraCtx.lineWidth = 2.6;
+        pizarraCtx.strokeStyle = pizarraColorLapiz;
+        pizarraCtx.lineWidth = 2.8;
       }
     }
 
@@ -709,6 +1197,9 @@
     btnPizarraLapiz.addEventListener("click", () => seleccionarModoPizarra("lapiz"));
     btnPizarraBorrador.addEventListener("click", () => seleccionarModoPizarra("borrador"));
     btnPizarraLimpiar.addEventListener("click", limpiarPizarra);
+    botonesColorLapiz.forEach((btn) => {
+      btn.addEventListener("click", () => seleccionarColorPizarra(btn.dataset.color));
+    });
 
     // Inicializamos la pizarra con fondo blanco limpio
     limpiarPizarra();
@@ -858,13 +1349,37 @@
 
     selCurso.addEventListener("change", actualizarVistaPreviaCurso);
 
-    function etiquetaModalidad(res) {
-      const maxP = Number(res.max_preguntas || 10);
-      if (maxP >= 20) {
-        return `Diagnóstico extendido (máx. ${maxP} preguntas)`;
+    function etiquetaBloque(res) {
+      if (res && typeof res.bloque_etiqueta === "string" && res.bloque_etiqueta.trim()) {
+        return res.bloque_etiqueta.trim();
       }
-      if (res.modalidad === "completa" || maxP > 10) {
+      const bloque = res?.bloque || "";
+      if (bloque === "sesion_1") {
+        return "Sesión 1: Números, Racionales y Álgebra";
+      }
+      if (bloque === "sesion_2") {
+        return "Sesión 2: Geometría, Medición y Datos";
+      }
+      return "Evaluación completa";
+    }
+
+    function etiquetaBloqueCorta(res) {
+      const completa = etiquetaBloque(res);
+      if (completa.startsWith("Sesión 1")) return "Sesión 1";
+      if (completa.startsWith("Sesión 2")) return "Sesión 2";
+      return completa;
+    }
+
+    function etiquetaModalidad(res) {
+      const maxP = Number(res?.max_preguntas || 10);
+      if (maxP >= 30) {
         return `Diagnóstico completo (máx. ${maxP} preguntas)`;
+      }
+      if (maxP >= 20) {
+        return `Diagnóstico estándar (máx. ${maxP} preguntas)`;
+      }
+      if (maxP > 10) {
+        return `Diagnóstico por sesión (máx. ${maxP} preguntas)`;
       }
       return `Diagnóstico breve (máx. ${maxP} preguntas)`;
     }
@@ -899,9 +1414,19 @@
         </div>`;
     }
 
+    function actualizarBarraProgreso(respondidas, maxPreguntas) {
+      const total = Math.max(1, Number(maxPreguntas || 1));
+      const actual = Math.min(Number(respondidas || 0) + 1, total);
+      const porcentaje = Math.min(100, Math.max(0, Math.round((actual / total) * 100)));
+      textoProgresoEval.textContent = `Pregunta ${actual} de ${total} (${porcentaje}%)`;
+      barraProgresoRelleno.style.width = `${porcentaje}%`;
+      barraProgresoEval.setAttribute("aria-valuenow", String(porcentaje));
+    }
+
     function mostrarPregunta(estado) {
       const p = estado.pregunta_actual;
       preguntaActual = p;
+      actualizarBarraProgreso(estado.preguntas_respondidas, estado.max_preguntas);
       progreso.textContent = `Respondidas: ${estado.preguntas_respondidas} / máx. ${estado.max_preguntas}`;
       const badgeVal = p.estado_validacion === "pendiente_revision_docente"
         ? " [Pendiente revisión docente]"
@@ -1039,8 +1564,9 @@
       selectEstudianteDocente.innerHTML = paquetesDocenteLocal.map((paq, idx) => {
         const nombreEtiqueta = (paq.nombre_local && paq.nombre_local.trim()) ? paq.nombre_local.trim() : `Estudiante ${idx + 1}`;
         const cursoEtiqueta = paq.curso_evaluado || paq.resultado?.curso_evaluado || "?";
+        const bloqueTxt = etiquetaBloqueCorta(paq.resultado || paq);
         const fechaTxt = paq.fecha_local ? ` — ${paq.fecha_local}` : "";
-        return `<option value="${idx}">${escaparHtml(nombreEtiqueta)} (${escaparHtml(cursoEtiqueta)}.º básico)${escaparHtml(fechaTxt)}</option>`;
+        return `<option value="${idx}">${escaparHtml(nombreEtiqueta)} (${escaparHtml(cursoEtiqueta)}.º básico · ${escaparHtml(bloqueTxt)})${escaparHtml(fechaTxt)}</option>`;
       }).join("");
 
       selectEstudianteDocente.value = String(indicePaqueteDocenteActivo);
@@ -1174,14 +1700,16 @@
       const descensosHtml = construirBloqueDescensosHtml(res);
       const cdaHtml = construirBloqueCdaYRecomendacionesHtml(res, "h3");
       const modalidadTxt = etiquetaModalidad(res);
+      const bloqueTxt = etiquetaBloque(res);
       const familiasEvaluadasTxt = (res.familias_evaluadas || []).join(", ") || "—";
 
       resumenResultado.innerHTML = `
         <div class="encabezado-informe">
           <p style="margin:0;"><strong>Estudiante:</strong> ${escaparHtml(nombreVisible)} <span class="meta">(uso solo local)</span> |
              <strong>Fecha:</strong> ${escaparHtml(fechaUltimoInforme)}</p>
-          <p style="margin:0.35rem 0 0;"><strong>Modalidad:</strong> ${escaparHtml(modalidadTxt)} |
-             <strong>Familias evaluadas:</strong> ${escaparHtml(familiasEvaluadasTxt)}</p>
+          <p style="margin:0.35rem 0 0;"><strong>Sesión / Bloque:</strong> <span class="insignia info-pill" style="margin:0;">${escaparHtml(bloqueTxt)}</span> |
+             <strong>Modalidad:</strong> ${escaparHtml(modalidadTxt)}</p>
+          <p style="margin:0.35rem 0 0;"><strong>Familias evaluadas:</strong> ${escaparHtml(familiasEvaluadasTxt)}</p>
         </div>
         <p><strong>Curso diagnosticado:</strong> ${escaparHtml(res.curso_evaluado)}.º básico |
            <strong>Estado:</strong> <code>${escaparHtml(res.estado_diagnostico)}</code> |
@@ -1298,6 +1826,7 @@
       const descensosLocalHtml = construirBloqueDescensosHtml(res);
       const cdaLocalHtml = construirBloqueCdaYRecomendacionesHtml(res, "h2");
       const modalidadSegura = escaparHtml(etiquetaModalidad(res));
+      const bloqueSeguro = escaparHtml(etiquetaBloque(res));
       const familiasSeguras = escaparHtml((res.familias_evaluadas || []).join(", ") || "—");
 
       return `<!DOCTYPE html>
@@ -1336,7 +1865,8 @@
   <p class="meta">Mapa de Progresión Curricular SIGRA — Informe generado 100 % de forma local en el navegador. El nombre del estudiante no fue enviado a la API ni a internet.</p>
   <div class="encabezado">
     <p style="margin:0 0 0.35rem;"><strong>Estudiante:</strong> ${nombreSeguro} | <strong>Fecha:</strong> ${fechaSegura}</p>
-    <p style="margin:0 0 0.35rem;"><strong>Curso diagnosticado:</strong> ${cursoSeguro}.º básico | <strong>Modalidad:</strong> ${modalidadSegura} | <strong>Estado:</strong> <code>${estadoSeguro}</code></p>
+    <p style="margin:0 0 0.35rem;"><strong>Curso diagnosticado:</strong> ${cursoSeguro}.º básico | <strong>Sesión / Bloque:</strong> ${bloqueSeguro}</p>
+    <p style="margin:0 0 0.35rem;"><strong>Modalidad:</strong> ${modalidadSegura} | <strong>Estado:</strong> <code>${estadoSeguro}</code></p>
     <p style="margin:0 0 0.35rem;"><strong>Familias evaluadas:</strong> ${familiasSeguras}</p>
     <p style="margin:0;"><strong>Ruta recorrida:</strong> ${rutaSegura}</p>
   </div>
@@ -1420,6 +1950,8 @@
         fecha_local: fechaLocal,
         sesion_id: sesionId || res.sesion_id || null,
         curso_evaluado: Number(res.curso_evaluado),
+        bloque: res.bloque || selBloque.value || "completo",
+        bloque_etiqueta: etiquetaBloque(res),
         resultado: res,
         desarrollos_locales: normalizarAlmacenDesarrollos(desarrollosLocalesPorPregunta)
       };
@@ -1428,7 +1960,7 @@
       const idx = registrarPaqueteDocenteLocal(paquete);
       mostrarResultadoPaquete(paquete, idx >= 0 ? idx : 0);
 
-      // En Vista Estudiante mostramos solo la pantalla amable de cierre (sin tablas técnicas ni OA)
+      // En Vista Estudiante mostramos solo la pantalla celebratoria de cierre (sin tablas técnicas ni OA)
       panelEvaluacion.classList.add("oculto");
       panelInicio.classList.add("oculto");
       panelCierreEstudiante.classList.remove("oculto");
@@ -1469,12 +2001,13 @@
       nombreEstudianteLocal = nombre;
 
       const curso = Number(selCurso.value);
-      const maxPreguntas = Number(selModalidad.value || 10);
-      const modalidad = maxPreguntas <= 10 ? "breve" : "completa";
+      const maxPreguntas = Number(selModalidad.value || 20);
+      const bloque = selBloque.value || "completo";
+      // Jamás se envía el nombre del estudiante al servidor
       const r = await fetch("/api/diagnosticos/iniciar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ curso, max_preguntas: maxPreguntas, modalidad })
+        body: JSON.stringify({ curso, max_preguntas: maxPreguntas, bloque })
       });
       const d = await r.json();
       if (!r.ok) {
@@ -1592,6 +2125,8 @@
             fecha_local: typeof datos.fecha_local === "string" ? datos.fecha_local : "",
             sesion_id: datos.sesion_id || resultado.sesion_id || null,
             curso_evaluado: Number(datos.curso_evaluado || resultado.curso_evaluado),
+            bloque: datos.bloque || resultado.bloque || "completo",
+            bloque_etiqueta: datos.bloque_etiqueta || resultado.bloque_etiqueta || etiquetaBloque(resultado),
             resultado,
             desarrollos_locales: normalizarAlmacenDesarrollos(datos.desarrollos_locales)
           };

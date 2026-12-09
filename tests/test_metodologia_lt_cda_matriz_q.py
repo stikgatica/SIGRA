@@ -17,7 +17,17 @@ from sigra.diagnostico_cognitivo import (
     ESTADOS_CDA,
     evaluar_diagnostico_cognitivo,
 )
-from sigra.mapa_curricular import MAPA_CURRICULAR, obtener_familia_principal
+from sigra.mapa_curricular import (
+    FAMILIAS_SIGRA,
+    MAPA_CURRICULAR,
+    RUTAS_ENTRADA_POR_CURSO,
+    obtener_familia_principal,
+)
+from sigra.motor_adaptativo import (
+    FAMILIAS_BLOQUE_SESION_1,
+    FAMILIAS_BLOQUE_SESION_2,
+)
+from sigra.rag import recuperar_simulado
 from sigra.matriz_q import (
     MATRIZ_Q,
     MICROHABILIDADES,
@@ -597,3 +607,125 @@ def test_documentacion_marco_metodologico_completa_y_verificada():
         "Coherence Map",
     ):
         assert referencia in contenido, f"Falta la referencia verificada '{referencia}' en marco_metodologico.md"
+
+
+# ---------------------------------------------------------------------------
+# 8. Cobertura de familias 1.º-8.º, bloques sesión 1/2, tope 30, RAG y UI
+# ---------------------------------------------------------------------------
+
+
+def test_rutas_entrada_cubren_todas_las_familias_de_1_a_8(cliente_api):
+    r_mapa = cliente_api.get("/mapa-curricular")
+    assert r_mapa.status_code == 200
+    datos_mapa = r_mapa.json()
+    rutas_api = {int(curso): oas for curso, oas in datos_mapa["rutas_entrada_por_curso"].items()}
+
+    assert set(rutas_api.keys()) == set(range(1, 9))
+    assert rutas_api == RUTAS_ENTRADA_POR_CURSO
+
+    todas_las_familias = set(FAMILIAS_SIGRA.keys())
+    assert len(todas_las_familias) == 6
+
+    for curso in range(1, 9):
+        oas_entrada = rutas_api[curso]
+        familias_ruta = {obtener_familia_principal(oa) for oa in oas_entrada}
+        if curso <= 3:
+            # 1.º a 3.º básico no tienen OA de racionales/proporcionalidad/potencias:
+            # las rutas de entrada deben cubrir las 5 familias presentes en esos cursos.
+            assert len(familias_ruta) == 5, (
+                f"Curso {curso}.º debe cubrir las 5 familias presentes; cubrió {sorted(familias_ruta)}."
+            )
+        else:
+            # 4.º a 8.º básico deben cubrir las 6/6 Familias Diagnósticas SIGRA completas.
+            assert familias_ruta == todas_las_familias, (
+                f"Curso {curso}.º debe cubrir 6/6 familias; faltan {sorted(todas_las_familias - familias_ruta)}."
+            )
+
+
+def test_sesiones_1_y_2_y_tope_estricto_30_preguntas(cliente_api):
+    # Sesión 1 (6.º básico, 16 preguntas): solo Números, Racionales y Álgebra.
+    r_s1 = cliente_api.post(
+        "/diagnosticos/iniciar",
+        json={"curso": 6, "bloque": "sesion_1", "max_preguntas": 16},
+    )
+    assert r_s1.status_code == 200, r_s1.text
+    s1 = r_s1.json()
+    assert s1["bloque"] == "sesion_1"
+    assert isinstance(s1["bloque_etiqueta"], str) and "Sesión 1" in s1["bloque_etiqueta"]
+    assert s1["max_preguntas"] == 16
+    assert obtener_familia_principal(s1["pregunta_actual"]["oa"]) in FAMILIAS_BLOQUE_SESION_1
+
+    # Sesión 2 (6.º básico, 16 preguntas): solo Geometría, Medición y Datos.
+    r_s2 = cliente_api.post(
+        "/diagnosticos/iniciar",
+        json={"curso": 6, "bloque": "sesion_2", "max_preguntas": 16},
+    )
+    assert r_s2.status_code == 200, r_s2.text
+    s2 = r_s2.json()
+    assert s2["bloque"] == "sesion_2"
+    assert isinstance(s2["bloque_etiqueta"], str) and "Sesión 2" in s2["bloque_etiqueta"]
+    assert s2["max_preguntas"] == 16
+    assert obtener_familia_principal(s2["pregunta_actual"]["oa"]) in FAMILIAS_BLOQUE_SESION_2
+
+    # Evaluación completa con tope exacto de 30 preguntas: aceptada (HTTP 200).
+    r_30 = cliente_api.post(
+        "/diagnosticos/iniciar",
+        json={"curso": 6, "bloque": "completo", "max_preguntas": 30},
+    )
+    assert r_30.status_code == 200, r_30.text
+    d30 = r_30.json()
+    assert d30["bloque"] == "completo"
+    assert d30["max_preguntas"] == 30
+
+    # Superar el tope (31 preguntas): rechazado con HTTP 422 y codigo == "entrada_invalida".
+    r_31 = cliente_api.post(
+        "/diagnosticos/iniciar",
+        json={"curso": 6, "bloque": "completo", "max_preguntas": 31},
+    )
+    assert r_31.status_code == 422, r_31.text
+    err_31 = r_31.json()
+    assert err_31["codigo"] == "entrada_invalida"
+
+
+def test_respaldo_rag_en_todos_los_oas_de_entrada_1_a_8():
+    faltantes: list[tuple[int, str]] = []
+    for curso in range(1, 9):
+        for oa in RUTAS_ENTRADA_POR_CURSO[curso]:
+            ficha = MAPA_CURRICULAR[oa]
+            consulta = f"{oa} {ficha.get('titulo', '')}"
+            fragmentos = recuperar_simulado(consulta, oa=oa)
+            if len(fragmentos) < 1:
+                faltantes.append((curso, oa))
+    assert not faltantes, f"OAs de entrada sin respaldo RAG: {faltantes}"
+
+
+def test_interfaz_estudiantil_renovada_sesiones_progreso_y_colores_pizarra(cliente_interfaz):
+    r_home = cliente_interfaz.get("/")
+    assert r_home.status_code == 200
+    html = r_home.text
+
+    for marcador in (
+        "bloque-diagnostico",
+        "sesion_1",
+        "sesion_2",
+        "barra-progreso-eval",
+        "btn-color-azul",
+        "btn-color-rojo",
+        "btn-color-verde",
+    ):
+        assert marcador in html, f"Falta el elemento '{marcador}' en la interfaz web."
+
+    # Verificar que modalidad-diagnostico ofrece explícitamente la opción 30.
+    match_modalidad = re.search(
+        r'<select[^>]*id="modalidad-diagnostico"[^>]*>(.*?)</select>',
+        html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    assert match_modalidad is not None, "No se encontró <select id='modalidad-diagnostico'>."
+    assert 'value="30"' in match_modalidad.group(1), "Falta la opción value='30' en modalidad-diagnostico."
+
+    # Verificar que ninguna llamada fetch() envía `nombre_local`.
+    llamadas_fetch = re.findall(r"fetch\s*\([^;]*?\);", html, flags=re.DOTALL)
+    assert len(llamadas_fetch) >= 1, "No se detectaron llamadas fetch() en la interfaz."
+    for llamada in llamadas_fetch:
+        assert "nombre_local" not in llamada, f"Se detectó 'nombre_local' dentro de fetch(): {llamada}"
