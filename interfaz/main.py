@@ -3,6 +3,7 @@
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -66,6 +67,21 @@ def proxy_mapa(curso: int | None = Query(default=None)):
     return JSONResponse(status_code=codigo, content=datos)
 
 
+@app.get("/api/matriz-q")
+def proxy_matriz_q(
+    curso: int | None = Query(default=None),
+    oa: str | None = Query(default=None),
+):
+    params = {}
+    if curso is not None:
+        params["curso"] = str(curso)
+    if oa is not None and oa.strip():
+        params["oa"] = oa.strip()
+    ruta = f"/matriz-q?{urllib.parse.urlencode(params)}" if params else "/matriz-q"
+    codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
 @app.post("/api/diagnosticos/iniciar")
 async def proxy_iniciar(request: Request):
     cuerpo = await request.body()
@@ -83,6 +99,13 @@ async def proxy_responder(sesion_id: str, request: Request):
 @app.get("/api/diagnosticos/{sesion_id}/resultado")
 def proxy_resultado(sesion_id: str):
     codigo, datos = _reenviar_json(f"/diagnosticos/{sesion_id}/resultado", metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.post("/api/diagnosticos/informe-grupal")
+async def proxy_informe_grupal(request: Request):
+    cuerpo = await request.body()
+    codigo, datos = _reenviar_json("/diagnosticos/informe-grupal", metodo="POST", cuerpo=cuerpo)
     return JSONResponse(status_code=codigo, content=datos)
 
 

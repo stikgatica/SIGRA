@@ -10,12 +10,14 @@ from sigra.esquemas import (
     ConsultaEntrada,
     ErrorRespuesta,
     ExplicacionDiagnosticoEntrada,
+    InformeGrupalEntrada,
     InicioDiagnosticoEntrada,
     RespuestaConsulta,
     RespuestaDiagnosticoEntrada,
     SaludRespuesta,
     TemaDisponible,
 )
+from sigra.informes import construir_informe_grupal
 from sigra.mapa_curricular import (
     EJES_OFICIALES_MINEDUC,
     FAMILIAS_SIGRA,
@@ -25,6 +27,7 @@ from sigra.mapa_curricular import (
     RUTAS_ENTRADA_POR_CURSO,
     verificar_grafo_sin_ciclos,
 )
+from sigra.matriz_q import obtener_resumen_matriz_q
 from sigra.motor import MotorNoDisponibleError, motor_por_defecto
 from sigra.motor_adaptativo import motor_diagnostico_por_defecto
 from sigra.rag import (
@@ -146,6 +149,15 @@ def obtener_mapa_curricular(curso: int | None = Query(default=None, ge=1, le=8))
     }
 
 
+@app.get("/matriz-q")
+def obtener_matriz_q(
+    curso: int | None = Query(default=None, ge=1, le=8),
+    oa: str | None = Query(default=None),
+):
+    """Devuelve el resumen de la Matriz Q y microhabilidades (global o filtrado por curso/OA)."""
+    return obtener_resumen_matriz_q(curso=curso, oa=oa)
+
+
 @app.post("/diagnosticos/iniciar")
 def iniciar_diagnostico(datos: InicioDiagnosticoEntrada):
     """Inicia una evaluación diagnóstica adaptativa para un curso (1.º a 8.º básico)."""
@@ -162,8 +174,9 @@ def responder_diagnostico(sesion_id: str, datos: RespuestaDiagnosticoEntrada):
     try:
         return motor_diagnostico_por_defecto.registrar_respuesta(
             sesion_id=sesion_id,
-            respuesta_estudiante=datos.respuesta,
+            respuesta=datos.respuesta,
             desarrollo_escrito=datos.desarrollo_escrito,
+            tipo_respuesta=datos.tipo_respuesta,
         )
     except KeyError as exc:
         return JSONResponse(
@@ -175,6 +188,35 @@ def responder_diagnostico(sesion_id: str, datos: RespuestaDiagnosticoEntrada):
             status_code=409,
             content=ErrorRespuesta(codigo="sesion_finalizada", mensaje=str(exc)).model_dump(),
         )
+
+
+@app.post("/diagnosticos/informe-grupal")
+def informe_grupal_diagnostico(entrada: InformeGrupalEntrada):
+    """Construye el informe pedagógico grupal anónimo de un curso a partir de sesiones o resultados."""
+    items: list[dict] = []
+    for item in entrada.sesiones:
+        if item.resultado is not None:
+            resultado_sesion = item.resultado
+        else:
+            try:
+                resultado_sesion = motor_diagnostico_por_defecto.construir_resultado(
+                    str(item.sesion_id)
+                )
+            except KeyError as exc:
+                return JSONResponse(
+                    status_code=404,
+                    content=ErrorRespuesta(
+                        codigo="sesion_no_encontrada",
+                        mensaje=str(exc),
+                    ).model_dump(),
+                )
+        items.append(
+            {
+                "etiqueta_anonima": item.etiqueta_anonima,
+                "resultado": resultado_sesion,
+            }
+        )
+    return construir_informe_grupal(entrada.curso, items)
 
 
 @app.get("/diagnosticos/{sesion_id}/resultado")

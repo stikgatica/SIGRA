@@ -55,11 +55,14 @@ class RespuestaDiagnosticoEntrada(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     respuesta: str = Field(
-        ...,
-        min_length=1,
+        default="",
         max_length=80,
         strict=True,
         description="Respuesta matemática breve entregada por el estudiante.",
+    )
+    tipo_respuesta: Literal["respuesta", "no_se", "omision"] | None = Field(
+        default=None,
+        description="Tipo explícito de respuesta: 'respuesta', 'no_se' u 'omision'.",
     )
     desarrollo_escrito: str | None = Field(
         default=None,
@@ -77,6 +80,74 @@ class RespuestaDiagnosticoEntrada(BaseModel):
             raise ValueError("El desarrollo escrito debe ser una cadena de texto.")
         limpio = valor.strip()
         return limpio if limpio else None
+
+    @model_validator(mode="after")
+    def validar_respuesta_segun_tipo(self) -> "RespuestaDiagnosticoEntrada":
+        """Exige respuesta no vacía salvo cuando se declara 'no_se' u 'omision'."""
+        if self.tipo_respuesta in {"no_se", "omision"}:
+            return self
+        if not self.respuesta:
+            raise ValueError(
+                "La respuesta no puede estar vacía cuando tipo_respuesta no es 'no_se' u 'omision'."
+            )
+        return self
+
+
+class SesionGrupalItem(BaseModel):
+    """Elemento anónimo para construir un informe pedagógico grupal de curso."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    etiqueta_anonima: str | None = Field(
+        default=None,
+        max_length=60,
+        description="Etiqueta anónima del estudiante (ej. 'Estudiante 1'); nunca datos personales.",
+    )
+    sesion_id: str | None = Field(
+        default=None,
+        description="Identificador de una sesión ya registrada en memoria.",
+    )
+    resultado: dict | None = Field(
+        default=None,
+        description="Resultado diagnóstico completo provisto directamente.",
+    )
+
+    @field_validator("etiqueta_anonima", "sesion_id", mode="before")
+    @classmethod
+    def normalizar_textos_opcionales(cls, valor: object) -> object:
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("El campo debe ser una cadena de texto.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+    @model_validator(mode="after")
+    def validar_fuente_sesion(self) -> "SesionGrupalItem":
+        """Exige `sesion_id` o `resultado` para poder incluir la sesión en el informe grupal."""
+        if self.sesion_id is None and self.resultado is None:
+            raise ValueError("Cada ítem debe incluir 'sesion_id' o 'resultado'.")
+        return self
+
+
+class InformeGrupalEntrada(BaseModel):
+    """Contrato para generar un informe pedagógico grupal anónimo por curso."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    curso: int = Field(
+        ...,
+        ge=1,
+        le=8,
+        strict=True,
+        description="Curso escolar (1.º a 8.º básico).",
+    )
+    sesiones: list[SesionGrupalItem] = Field(
+        ...,
+        min_length=1,
+        max_length=60,
+        description="Lista de sesiones anónimas del curso (1 a 60).",
+    )
 
 
 class ExplicacionDiagnosticoEntrada(BaseModel):

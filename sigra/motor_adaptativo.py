@@ -34,6 +34,11 @@ from sigra.banco_preguntas import (
     obtener_siguiente_pregunta_para_oa,
     verificar_respuesta,
 )
+from sigra.diagnostico_cognitivo import (
+    clasificar_tipo_respuesta,
+    evaluar_diagnostico_cognitivo,
+)
+from sigra.informes import construir_informe_individual
 from sigra.mapa_curricular import (
     MAPA_CURRICULAR,
     buscar_prerrequisitos_evaluables,
@@ -51,6 +56,7 @@ from sigra.mapa_curricular import (
     obtener_subcampo,
     obtener_subhabilidades,
 )
+from sigra.matriz_q import obtener_microhabilidades_de_pregunta
 from sigra.trazas import nuevo_trace_id, registrar_evento
 
 NOTA_ORIENTADORA = (
@@ -106,6 +112,7 @@ class SesionDiagnostica:
     max_preguntas: int
     cola_oas: list[str]
     oas_entrada: set[str] = field(default_factory=set)
+    oas_entrada_orden: list[str] = field(default_factory=list)
     modalidad: str = "breve"
     max_descensos_por_rama: int = 2
     rama_por_oa: dict[str, str] = field(default_factory=dict)
@@ -120,6 +127,7 @@ class SesionDiagnostica:
     estados_oa: dict[str, EstadoOA] = field(default_factory=dict)
     orden_ruta: list[str] = field(default_factory=list)
     evidencias: list[dict] = field(default_factory=list)
+    bitacora_decisiones: list[dict] = field(default_factory=list)
     finalizada: bool = False
     motivo_cierre: str = ""
     trace_id: str = ""
@@ -152,6 +160,7 @@ class MotorDiagnosticoAdaptativo:
             max_preguntas=max_preguntas,
             cola_oas=list(oas_entrada),
             oas_entrada=set(oas_entrada),
+            oas_entrada_orden=list(oas_entrada),
             modalidad=modalidad,
             max_descensos_por_rama=limite_descensos,
             rama_por_oa={oa_cod: oa_cod for oa_cod in oas_entrada},
@@ -179,25 +188,41 @@ class MotorDiagnosticoAdaptativo:
     def registrar_respuesta(
         self,
         sesion_id: str,
-        respuesta_estudiante: str,
+        respuesta: str = "",
         desarrollo_escrito: str | None = None,
+        tipo_respuesta: str | None = None,
     ) -> dict:
-        """Evalúa la respuesta, clasifica distractor/error y decide confirmar, retroceder o avanzar."""
+        """Evalúa la respuesta, clasifica tipo/distractor y decide confirmar, retroceder o avanzar."""
         sesion = self.obtener_sesion(sesion_id)
         if sesion.finalizada or sesion.pregunta_actual is None or sesion.oa_actual is None:
             raise ValueError("La sesión diagnóstica ya finalizó. Consulta su resultado.")
 
         pregunta = sesion.pregunta_actual
         oa = sesion.oa_actual
-        verificacion = verificar_respuesta(pregunta, respuesta_estudiante)
-        es_correcta = bool(verificacion["es_correcta"])
-        info_error = verificacion["diagnostico_error"]
+        respuesta_texto = respuesta if isinstance(respuesta, str) else ""
+        tipo_resp = clasificar_tipo_respuesta(respuesta_texto, tipo_respuesta)
 
-        dificultad_matematica = info_error.get("dificultad_matematica") if info_error else None
+        if tipo_resp in {"omision", "no_se"}:
+            es_correcta = False
+            info_error = None
+            codigo_error = None
+            tipo_error = None
+            dificultad_matematica = (
+                "Respuesta omitida o declarada como 'No sé'; requiere exploración guiada."
+            )
+        else:
+            verificacion = verificar_respuesta(pregunta, respuesta_texto)
+            es_correcta = bool(verificacion["es_correcta"])
+            info_error = verificacion["diagnostico_error"]
+            codigo_error = info_error.get("codigo_error") if info_error else None
+            tipo_error = info_error["tipo_error"] if info_error else None
+            dificultad_matematica = info_error.get("dificultad_matematica") if info_error else None
+
         desarrollo_limpio = (
             desarrollo_escrito.strip() if isinstance(desarrollo_escrito, str) else None
         )
         desarrollo_limpio = desarrollo_limpio or None
+        microhabilidades_pregunta = obtener_microhabilidades_de_pregunta(pregunta["id"])
 
         sesion.preguntas_usadas.add(pregunta["id"])
         sesion.evidencias.append(
@@ -207,16 +232,32 @@ class MotorDiagnosticoAdaptativo:
                 "curso_contenido": obtener_oa(oa)["curso"],
                 "variante": pregunta["variante"],
                 "enunciado": pregunta["enunciado"],
-                "respuesta_recibida": respuesta_estudiante.strip(),
+                "respuesta_recibida": respuesta_texto.strip(),
                 "respuesta_esperada": pregunta["respuesta_modelo"],
+                "tipo_respuesta": tipo_resp,
                 "es_correcta": es_correcta,
-                "codigo_error": info_error.get("codigo_error") if info_error else None,
-                "tipo_error": info_error["tipo_error"] if info_error else None,
+                "codigo_error": codigo_error,
+                "tipo_error": tipo_error,
                 "dificultad_matematica": dificultad_matematica,
                 "oa_retroceso_sugerido": info_error.get("oa_retroceso") if info_error else None,
                 "desarrollo_escrito": desarrollo_limpio,
+                "microhabilidades": microhabilidades_pregunta,
             }
         )
+        paso_actual = len(sesion.evidencias)
+
+        def _anotar_decision(decision: str, justificacion: str) -> None:
+            sesion.bitacora_decisiones.append(
+                {
+                    "paso": paso_actual,
+                    "oa": oa,
+                    "pregunta_id": pregunta["id"],
+                    "tipo_respuesta": tipo_resp,
+                    "es_correcta": es_correcta,
+                    "decision": decision,
+                    "justificacion": justificacion,
+                }
+            )
 
         registro_oa = sesion.estados_oa[oa]
         if dificultad_matematica:
@@ -232,6 +273,10 @@ class MotorDiagnosticoAdaptativo:
                 registro_oa.aciertos += 1
                 registro_oa.estado = "recuperado_tras_reforzamiento"
                 sesion.oas_cerrados.add(oa)
+                _anotar_decision(
+                    "recuperado_tras_reforzamiento",
+                    f"Acierto en verificación de retorno para {oa}; aprendizaje recuperado.",
+                )
             else:
                 registro_oa.errores += 1
                 # Exploración de prerrequisitos alternativos si la ruta principal no explicó la brecha.
@@ -258,14 +303,30 @@ class MotorDiagnosticoAdaptativo:
                         }
                     )
                     sesion.cola_oas.insert(0, alternativo)
+                    _anotar_decision(
+                        f"descenso_alternativo:{alternativo}",
+                        f"Fallo en verificación de retorno para {oa} ({tipo_resp}); exploración del prerrequisito alternativo {alternativo}.",
+                    )
                 else:
                     registro_oa.estado = "requiere_apoyo"
                     sesion.oas_cerrados.add(oa)
+                    _anotar_decision(
+                        "cierre_requiere_apoyo",
+                        f"Fallo en verificación de retorno para {oa} ({tipo_resp}) sin prerrequisito alternativo disponible; cierre como requiere_apoyo.",
+                    )
 
             sesion.oa_actual = None
             sesion.pregunta_actual = None
             self._avanzar_siguiente_pregunta(sesion)
-            return self._construir_respuesta_turno(sesion, pregunta, oa, es_correcta, info_error)
+            return self._construir_respuesta_turno(
+                sesion,
+                pregunta,
+                oa,
+                es_correcta,
+                info_error,
+                tipo_respuesta=tipo_resp,
+                dificultad_matematica=dificultad_matematica,
+            )
 
         if es_correcta:
             registro_oa.aciertos += 1
@@ -288,6 +349,10 @@ class MotorDiagnosticoAdaptativo:
                 sesion.finalizada = True
                 sesion.motivo_cierre = "limite_preguntas_alcanzado"
                 self._consolidar_estados_pendientes_al_cierre(sesion)
+                _anotar_decision(
+                    "cierre_limite_preguntas",
+                    f"Se alcanzó el límite de {sesion.max_preguntas} preguntas tras el primer intento en {oa}; cierre como evidencia_insuficiente.",
+                )
             else:
                 es_prerrequisito = oa not in sesion.oas_entrada
                 if es_prerrequisito and not es_correcta:
@@ -307,23 +372,44 @@ class MotorDiagnosticoAdaptativo:
                                 dificultad_matematica=dificultad_matematica,
                                 es_agil=True,
                             )
+                            _anotar_decision(
+                                f"descenso_agil:{pendientes_nuevos[0]}",
+                                f"Fallo en primer intento de prerrequisito {oa} ({tipo_resp}); descenso ágil hacia {pendientes_nuevos[0]}.",
+                            )
                             sesion.oas_cerrados.add(oa)
                             sesion.oa_actual = None
                             sesion.pregunta_actual = None
                             self._avanzar_siguiente_pregunta(sesion)
                             return self._construir_respuesta_turno(
-                                sesion, pregunta, oa, es_correcta, info_error
+                                sesion,
+                                pregunta,
+                                oa,
+                                es_correcta,
+                                info_error,
+                                tipo_respuesta=tipo_resp,
+                                dificultad_matematica=dificultad_matematica,
                             )
 
                 variante = obtener_siguiente_pregunta_para_oa(oa, sesion.preguntas_usadas, self._banco)
                 if variante is not None:
                     sesion.pregunta_actual = variante
+                    _anotar_decision(
+                        "confirmar_variante_mismo_oa",
+                        (
+                            f"Primer intento en {oa} ({'acierto' if es_correcta else tipo_resp}); "
+                            f"se presenta variante {variante['variante']} del mismo OA para confirmar evidencia."
+                        ),
+                    )
                 else:
                     registro_oa.estado = "evidencia_insuficiente"
                     sesion.oas_cerrados.add(oa)
                     sesion.oa_actual = None
                     sesion.pregunta_actual = None
                     self._avanzar_siguiente_pregunta(sesion)
+                    _anotar_decision(
+                        "cierre_evidencia_insuficiente",
+                        f"Sin variante adicional disponible en {oa} tras el primer intento; cierre como evidencia_insuficiente.",
+                    )
         else:
             # Paso 2: con 2 intentos en el OA clasificamos y aplicamos retroceso o retorno.
             if registro_oa.aciertos == 2:
@@ -337,8 +423,26 @@ class MotorDiagnosticoAdaptativo:
                                 sesion.retornos_por_oa.get(oa_origen, 0) + 1
                             )
                             sesion.cola_oas.insert(0, f"RETORNO::{oa_origen}")
+                            _anotar_decision(
+                                f"retorno_a_oa:{oa_origen}",
+                                f"Prerrequisito {oa} consolidado (2/2); se programa verificación de retorno en {oa_origen}.",
+                            )
+                        else:
+                            _anotar_decision(
+                                "prerrequisito_recuperado",
+                                f"Prerrequisito {oa} consolidado (2/2); límite de retornos alcanzado para {oa_origen}.",
+                            )
+                    else:
+                        _anotar_decision(
+                            "prerrequisito_recuperado",
+                            f"Prerrequisito {oa} consolidado con 2/2 aciertos.",
+                        )
                 else:
                     registro_oa.estado = "logrado_en_diagnostico"
+                    _anotar_decision(
+                        "oa_logrado",
+                        f"OA de entrada {oa} consolidado con 2/2 aciertos.",
+                    )
             elif registro_oa.errores == 2:
                 registro_oa.estado = "requiere_apoyo"
                 if obtener_retroceso_principal(oa) is None:
@@ -361,6 +465,10 @@ class MotorDiagnosticoAdaptativo:
                     )
                     if sin_prerrequisito_evaluable:
                         registro_oa.estado = "evidencia_insuficiente"
+                        _anotar_decision(
+                            "cierre_evidencia_insuficiente",
+                            f"Dificultad persistente (0/2) en {oa} sin prerrequisito evaluable en el banco.",
+                        )
                     elif pendientes_nuevos:
                         # Bajamos primero por el prerrequisito más prioritario (error o principal),
                         # dejando los alternativos disponibles si el retorno posterior vuelve a fallar.
@@ -372,15 +480,41 @@ class MotorDiagnosticoAdaptativo:
                             dificultad_matematica=dificultad_matematica,
                             es_agil=False,
                         )
+                        _anotar_decision(
+                            f"descenso_prerrequisito:{pendientes_nuevos[0]}",
+                            f"Dificultad persistente (0/2) en {oa}; descenso hacia el prerrequisito {pendientes_nuevos[0]}.",
+                        )
+                    else:
+                        _anotar_decision(
+                            "cierre_requiere_apoyo",
+                            f"Dificultad persistente (0/2) en {oa} sin prerrequisitos pendientes nuevos; cierre como requiere_apoyo.",
+                        )
+                else:
+                    _anotar_decision(
+                        "cierre_requiere_apoyo",
+                        f"Dificultad persistente (0/2) en {oa}; cierre como requiere_apoyo respetando presupuesto de rama/sesión.",
+                    )
             else:
                 registro_oa.estado = "en_desarrollo_requiere_verificacion"
+                _anotar_decision(
+                    "en_desarrollo_requiere_verificacion",
+                    f"Evidencia mixta (1 acierto y 1 fallo) en {oa}; requiere verificación docente.",
+                )
 
             sesion.oas_cerrados.add(oa)
             sesion.oa_actual = None
             sesion.pregunta_actual = None
             self._avanzar_siguiente_pregunta(sesion)
 
-        return self._construir_respuesta_turno(sesion, pregunta, oa, es_correcta, info_error)
+        return self._construir_respuesta_turno(
+            sesion,
+            pregunta,
+            oa,
+            es_correcta,
+            info_error,
+            tipo_respuesta=tipo_resp,
+            dificultad_matematica=dificultad_matematica,
+        )
 
     def _registrar_descenso(
         self,
@@ -528,6 +662,8 @@ class MotorDiagnosticoAdaptativo:
         oa: str,
         es_correcta: bool,
         info_error: dict | None,
+        tipo_respuesta: str = "respuesta",
+        dificultad_matematica: str | None = None,
     ) -> dict:
         registrar_evento(
             "diagnostico_respuesta",
@@ -535,19 +671,26 @@ class MotorDiagnosticoAdaptativo:
             oa=oa,
             nivel_contenido=obtener_oa(oa)["curso"],
             es_correcta=es_correcta,
+            tipo_respuesta=tipo_respuesta,
             preguntas_respondidas=len(sesion.evidencias),
             finalizada=sesion.finalizada,
         )
         estado = self._estado_publico(sesion)
+        dificultad_final = (
+            dificultad_matematica
+            if dificultad_matematica is not None
+            else (info_error.get("dificultad_matematica") if info_error else None)
+        )
         estado["ultima_evaluacion"] = {
             "pregunta_id": pregunta["id"],
             "oa": oa,
+            "tipo_respuesta": tipo_respuesta,
             "es_correcta": es_correcta,
             "respuesta_esperada": pregunta["respuesta_modelo"],
             "pista": None if es_correcta else pregunta.get("pista"),
             "codigo_error": info_error.get("codigo_error") if info_error else None,
             "tipo_error": info_error["tipo_error"] if info_error else None,
-            "dificultad_matematica": info_error.get("dificultad_matematica") if info_error else None,
+            "dificultad_matematica": dificultad_final,
             "estrategia_superacion": info_error["estrategia_superacion"] if info_error else None,
             "oa_retroceso_sugerido": info_error.get("oa_retroceso") if info_error else None,
             "fuente_diagnostico": info_error.get("fuente_diagnostico") if info_error else None,
@@ -882,7 +1025,20 @@ class MotorDiagnosticoAdaptativo:
             rutas_reforzamiento_sugeridas,
         ) = self._construir_desglose_sigra(sesion, oas_evaluados)
 
-        return {
+        oas_relevantes: list[str] = []
+        for oa_cod in list(sesion.oas_entrada_orden) + [
+            paso.replace(" (retorno)", "") for paso in sesion.orden_ruta
+        ]:
+            if oa_cod and oa_cod not in oas_relevantes:
+                oas_relevantes.append(oa_cod)
+
+        diagnostico_cognitivo = evaluar_diagnostico_cognitivo(
+            curso_evaluado=sesion.curso_estudiante,
+            oas_relevantes=oas_relevantes,
+            evidencias=list(sesion.evidencias),
+        )
+
+        resultado = {
             "sesion_id": sesion.sesion_id,
             "curso_evaluado": sesion.curso_estudiante,
             "modalidad": sesion.modalidad,
@@ -904,9 +1060,13 @@ class MotorDiagnosticoAdaptativo:
             "nivel_por_contenido": nivel_por_contenido,
             "familias_evaluadas": familias_evaluadas,
             "rutas_reforzamiento_sugeridas": rutas_reforzamiento_sugeridas,
+            "diagnostico_cognitivo": diagnostico_cognitivo,
+            "bitacora_decisiones": list(sesion.bitacora_decisiones),
             "nota_orientadora": NOTA_ORIENTADORA,
             "trace_id": sesion.trace_id,
         }
+        resultado["informe_pedagogico"] = construir_informe_individual(resultado)
+        return resultado
 
     def _estado_publico(self, sesion: SesionDiagnostica) -> dict:
         """Devuelve la vista actual de la sesión separando curso del estudiante y del contenido."""

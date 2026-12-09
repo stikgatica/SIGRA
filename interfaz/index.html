@@ -224,6 +224,68 @@
       flex-wrap: wrap;
       margin-top: 1rem;
     }
+    .acciones-respuesta {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-omitir {
+      background: #6b7280;
+      color: #fff;
+    }
+    .btn-omitir:hover { background: #4b5563; }
+    .bloque-cda {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+    .bloque-cda h3, .bloque-cda h2 {
+      margin-top: 0;
+    }
+    .grid-estados-cda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.6rem;
+      margin: 0.7rem 0 0.9rem;
+    }
+    .tarjeta-estado-cda {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+    }
+    .tarjeta-estado-cda .conteo {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .nota-no-degradacion {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      margin-top: 0.8rem;
+    }
+    .panel-grupal {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .grupo-tarjeta {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.65rem;
+    }
     @media print {
       body { background: #fff; }
       .contenedor { margin: 0; max-width: 100%; padding: 0; }
@@ -310,7 +372,10 @@
           <textarea id="desarrollo-escrito" rows="2" placeholder="Ej: Dividí 600 entre 6 y luego 18 entre 6..."></textarea>
         </div>
 
-        <button id="btn-responder" type="submit">Enviar respuesta</button>
+        <div class="acciones-respuesta">
+          <button id="btn-responder" type="submit">Enviar respuesta</button>
+          <button id="btn-no-se" type="button" class="btn-omitir">No sé / Omitir</button>
+        </div>
       </form>
       <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
     </section>
@@ -322,8 +387,12 @@
       <div id="acciones-informe" class="acciones-informe no-imprimir">
         <button id="btn-descargar-informe" type="button">Descargar informe local (.html)</button>
         <button id="btn-imprimir-pdf" type="button" class="btn-secundario">Imprimir / Guardar PDF</button>
+        <button id="btn-agregar-grupo" type="button" class="btn-secundario">Agregar al grupo anónimo</button>
+        <button id="btn-informe-grupal" type="button" class="btn-secundario">Ver agrupamientos flexibles del curso</button>
         <button id="btn-nuevo" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
       </div>
+      <div id="estado-grupo-anonimo" class="meta no-imprimir" style="margin-top:0.6rem;"></div>
+      <div id="panel-informe-grupal" class="panel-grupal oculto"></div>
     </section>
   </main>
 
@@ -334,6 +403,8 @@
     let ultimaExplicacionRag = null;
     let fechaUltimoInforme = "";
     let preguntaActual = null;
+    // Acumulador anónimo en memoria local: solo guarda sesion_id, curso y etiqueta ("Estudiante 1", etc.), jamás nombres reales.
+    let sesionesGrupoAnonimo = [];
 
     // Almacenamiento solo en memoria local del navegador para desarrollos (texto e imagen PNG)
     let desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
@@ -365,6 +436,8 @@
     const feedbackUltimo = document.getElementById("feedback-ultimo");
     const resumenResultado = document.getElementById("resumen-resultado");
     const bloqueRag = document.getElementById("bloque-rag");
+    const estadoGrupoAnonimo = document.getElementById("estado-grupo-anonimo");
+    const panelInformeGrupal = document.getElementById("panel-informe-grupal");
 
     function crearAlmacenDesarrollosVacio() {
       return {
@@ -683,6 +756,92 @@
       inputRespuesta.focus();
     }
 
+    function construirBloqueCdaYRecomendacionesHtml(res, nivelTitulo = "h3") {
+      const diag = res.diagnostico_cognitivo || {};
+      const informe = res.informe_pedagogico || {};
+      const estadosCda = diag.resumen_estados || informe.microhabilidades_por_estado?.resumen || null;
+      const fortalezas = informe.fortalezas_matematicas || [];
+      const recomendaciones = informe.recomendaciones_docentes || [];
+      const criterioNoDeg = informe.criterio_no_degradacion_global ||
+        "SIGRA no clasifica globalmente a un estudiante en un curso inferior por presentar dificultades en un único campo matemático.";
+
+      if (!estadosCda && !fortalezas.length && !recomendaciones.length) {
+        return "";
+      }
+
+      const tarjetasEstados = estadosCda ? `
+        <div class="grid-estados-cda">
+          <div class="tarjeta-estado-cda">
+            <span class="conteo">${escaparHtml(estadosCda.logrado ?? 0)}</span>
+            <small>Logrado (<code>logrado</code>)</small>
+          </div>
+          <div class="tarjeta-estado-cda">
+            <span class="conteo">${escaparHtml(estadosCda.en_desarrollo ?? 0)}</span>
+            <small>En desarrollo (<code>en_desarrollo</code>)</small>
+          </div>
+          <div class="tarjeta-estado-cda">
+            <span class="conteo">${escaparHtml(estadosCda.requiere_reforzamiento ?? 0)}</span>
+            <small>Requiere reforzamiento (<code>requiere_reforzamiento</code>)</small>
+          </div>
+          <div class="tarjeta-estado-cda">
+            <span class="conteo">${escaparHtml(estadosCda.evidencia_insuficiente ?? 0)}</span>
+            <small>Evidencia insuficiente (<code>evidencia_insuficiente</code>)</small>
+          </div>
+          <div class="tarjeta-estado-cda">
+            <span class="conteo">${escaparHtml(estadosCda.no_evaluado ?? 0)}</span>
+            <small>No evaluado (<code>no_evaluado</code>)</small>
+          </div>
+        </div>` : "";
+
+      const fortalezasHtml = fortalezas.length
+        ? `<p style="margin:0.5rem 0 0.25rem;"><strong>Fortalezas identificadas:</strong></p>
+           <ul style="margin:0.2rem 0 0.6rem; padding-left:1.25rem;">
+             ${fortalezas.slice(0, 8).map(f => `<li>${escaparHtml(f.descripcion || f.referencia || "")}</li>`).join("")}
+           </ul>`
+        : `<p class="meta">Aún no se registran fortalezas consolidadas en esta sesión.</p>`;
+
+      const recomendacionesHtml = recomendaciones.length
+        ? `<p style="margin:0.5rem 0 0.25rem;"><strong>Recomendaciones docentes:</strong></p>
+           <ul style="margin:0.2rem 0 0.6rem; padding-left:1.25rem;">
+             ${recomendaciones.map(r => `<li>${escaparHtml(r)}</li>`).join("")}
+           </ul>`
+        : "";
+
+      const notaMetodologica = diag.nota_metodologica
+        ? `<p class="meta" style="margin:0.5rem 0 0;">${escaparHtml(diag.nota_metodologica)}</p>`
+        : "";
+
+      return `
+        <div class="bloque-cda">
+          <${nivelTitulo}>Diagnóstico por microhabilidades (CDA) y recomendaciones docentes</${nivelTitulo}>
+          ${tarjetasEstados}
+          ${fortalezasHtml}
+          ${recomendacionesHtml}
+          <div class="nota-no-degradacion">
+            <strong>Principio pedagógico SIGRA:</strong> ${escaparHtml(criterioNoDeg)}
+          </div>
+          ${notaMetodologica}
+        </div>`;
+    }
+
+    function etiquetaResultadoEvidencia(e) {
+      if (e.es_correcta) return "Acierto";
+      if (e.tipo_respuesta === "no_se") return "No sé";
+      if (e.tipo_respuesta === "omision") return "Omisión";
+      return "Error";
+    }
+
+    function actualizarIndicadorGrupoAnonimo() {
+      if (!sesionesGrupoAnonimo.length) {
+        estadoGrupoAnonimo.textContent = "Grupo anónimo del curso: 0 estudiantes agregados (solo se envían códigos anónimos como 'Estudiante 1').";
+        return;
+      }
+      const resumen = sesionesGrupoAnonimo
+        .map(s => `${s.etiqueta_anonima} (${s.curso}.º)`)
+        .join(", ");
+      estadoGrupoAnonimo.textContent = `Grupo anónimo acumulado (${sesionesGrupoAnonimo.length}): ${resumen}.`;
+    }
+
     function mostrarResultado(res) {
       ultimoResultado = res;
       ultimaExplicacionRag = null;
@@ -711,9 +870,9 @@
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
           <td>${escaparHtml(e.enunciado)}</td>
-          <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
+          <td><code>${escaparHtml(e.respuesta_recibida || (e.tipo_respuesta === "omision" ? "(omitida)" : ""))}</code></td>
           <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
-          <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+          <td>${escaparHtml(etiquetaResultadoEvidencia(e))}</td>
           <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
 
@@ -763,6 +922,7 @@
         : "";
 
       const descensosHtml = construirBloqueDescensosHtml(res);
+      const cdaHtml = construirBloqueCdaYRecomendacionesHtml(res, "h3");
       const modalidadTxt = etiquetaModalidad(res);
       const familiasEvaluadasTxt = (res.familias_evaluadas || []).join(", ") || "—";
 
@@ -778,6 +938,7 @@
            <strong>Ruta recorrida:</strong> ${escaparHtml(res.ruta_recorrida.join(" → "))}</p>
         ${descensosHtml}
         ${puntoHtml}
+        ${cdaHtml}
         ${seccionFamiliaHtml}
         ${seccionContenidoHtml}
         <h3>OA evaluados</h3>
@@ -786,6 +947,8 @@
         <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead><tbody>${filasEv}</tbody></table>
         <div class="aviso">${escaparHtml(res.nota_orientadora)}</div>
       `;
+
+      actualizarIndicadorGrupoAnonimo();
 
       if (res.punto_partida_sugerido) {
         bloqueRag.innerHTML = `<button id="btn-rag" type="button">Ver explicación pedagógica de apoyo (RAG con fuentes)</button><div id="salida-rag"></div>`;
@@ -814,9 +977,9 @@
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
           <td>${escaparHtml(e.enunciado)}</td>
-          <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
+          <td><code>${escaparHtml(e.respuesta_recibida || (e.tipo_respuesta === "omision" ? "(omitida)" : ""))}</code></td>
           <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
-          <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+          <td>${escaparHtml(etiquetaResultadoEvidencia(e))}</td>
           <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
 
@@ -883,6 +1046,7 @@
         ? escaparHtml(res.nota_orientadora)
         : "Este informe tiene carácter orientador y pedagógico; no constituye calificación oficial.";
       const descensosLocalHtml = construirBloqueDescensosHtml(res);
+      const cdaLocalHtml = construirBloqueCdaYRecomendacionesHtml(res, "h2");
       const modalidadSegura = escaparHtml(etiquetaModalidad(res));
       const familiasSeguras = escaparHtml((res.familias_evaluadas || []).join(", ") || "—");
 
@@ -901,6 +1065,12 @@
     .bloque-descensos { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; }
     .bloque-descensos ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
     .badge-descenso { display: inline-block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; margin-right: 0.35rem; margin-bottom: 0.25rem; }
+    .bloque-cda { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+    .bloque-cda h2 { margin-top: 0; }
+    .grid-estados-cda { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; margin: 0.7rem 0 0.9rem; }
+    .tarjeta-estado-cda { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.55rem 0.7rem; }
+    .tarjeta-estado-cda .conteo { display: block; font-size: 1.2rem; font-weight: 700; color: #1d4ed8; }
+    .nota-no-degradacion { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.88rem; margin-top: 0.8rem; }
     .respuesta-rag { white-space: pre-line; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
     .desarrollo-celda-texto { white-space: pre-line; font-size: 0.86rem; margin-bottom: 0.35rem; }
     .img-pizarra-informe { display: block; max-width: 240px; max-height: 120px; border: 1px solid #d1d5db; border-radius: 6px; background: #ffffff; margin-top: 0.25rem; }
@@ -922,6 +1092,7 @@
   </div>
   ${descensosLocalHtml}
   ${puntoHtml}
+  ${cdaLocalHtml}
   ${seccionFamiliaLocalHtml}
   ${seccionContenidoLocalHtml}
   <h2>OA evaluados</h2>
@@ -1012,10 +1183,9 @@
       mostrarPregunta(d);
     });
 
-    document.getElementById("form-respuesta").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const respuesta = inputRespuesta.value.trim();
-      if (!respuesta || !sesionId) return;
+    async function enviarRespuestaDiagnostico(respuestaTexto, tipoRespuesta = null) {
+      if (!sesionId) return;
+      if (!tipoRespuesta && !respuestaTexto) return;
 
       const desarrollo = textareaDesarrollo.value.trim();
       const imagenPizarra = pizarraTieneTrazos ? pizarraCanvas.toDataURL("image/png") : "";
@@ -1023,7 +1193,8 @@
 
       // Nunca se envía el nombre del estudiante al backend
       const payloadRespuesta = {
-        respuesta,
+        respuesta: respuestaTexto,
+        ...(tipoRespuesta ? { tipo_respuesta: tipoRespuesta } : {}),
         ...(desarrollo ? { desarrollo_escrito: desarrollo } : {})
       };
 
@@ -1043,14 +1214,130 @@
       guardarDesarrolloLocal(preguntaRespondida, u, desarrollo, imagenPizarra);
       limpiarPizarraYDesarrollo();
 
-      feedbackUltimo.textContent = u
-        ? `Última pregunta (${u.oa}): ${u.es_correcta ? "Acierto" : "Error"} (esperada: ${u.respuesta_esperada}).`
-        : "";
+      if (u) {
+        const estadoTxt = u.es_correcta
+          ? "Acierto"
+          : (u.tipo_respuesta === "no_se" ? "No sé / Omitida" : (u.tipo_respuesta === "omision" ? "Omitida" : "Error"));
+        feedbackUltimo.textContent = `Última pregunta (${u.oa}): ${estadoTxt} (esperada: ${u.respuesta_esperada}).`;
+      } else {
+        feedbackUltimo.textContent = "";
+      }
       if (d.finalizada) {
         preguntaActual = null;
         mostrarResultado(d.resultado);
       } else {
         mostrarPregunta(d);
+      }
+    }
+
+    document.getElementById("form-respuesta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const respuesta = inputRespuesta.value.trim();
+      if (!respuesta || !sesionId) return;
+      await enviarRespuestaDiagnostico(respuesta, null);
+    });
+
+    document.getElementById("btn-no-se").addEventListener("click", async () => {
+      if (!sesionId) return;
+      await enviarRespuestaDiagnostico("No sé", "no_se");
+    });
+
+    document.getElementById("btn-agregar-grupo").addEventListener("click", () => {
+      if (!ultimoResultado || !ultimoResultado.sesion_id) return;
+      const yaExiste = sesionesGrupoAnonimo.some(s => s.sesion_id === ultimoResultado.sesion_id);
+      if (!yaExiste) {
+        const indice = sesionesGrupoAnonimo.length + 1;
+        sesionesGrupoAnonimo.push({
+          sesion_id: ultimoResultado.sesion_id,
+          curso: Number(ultimoResultado.curso_evaluado),
+          etiqueta_anonima: `Estudiante ${indice}`
+        });
+      }
+      actualizarIndicadorGrupoAnonimo();
+    });
+
+    document.getElementById("btn-informe-grupal").addEventListener("click", async () => {
+      const cursoObjetivo = ultimoResultado ? Number(ultimoResultado.curso_evaluado) : Number(selCurso.value);
+      let sesionesParaCurso = sesionesGrupoAnonimo.filter(s => s.curso === cursoObjetivo);
+
+      // Si aún no se agregó manualmente, incluir de forma anónima la sesión actual
+      if (!sesionesParaCurso.length && ultimoResultado?.sesion_id) {
+        const etiqueta = `Estudiante ${sesionesGrupoAnonimo.length + 1}`;
+        const nuevo = {
+          sesion_id: ultimoResultado.sesion_id,
+          curso: cursoObjetivo,
+          etiqueta_anonima: etiqueta
+        };
+        sesionesGrupoAnonimo.push(nuevo);
+        sesionesParaCurso = [nuevo];
+        actualizarIndicadorGrupoAnonimo();
+      }
+
+      if (!sesionesParaCurso.length) {
+        panelInformeGrupal.classList.remove("oculto");
+        panelInformeGrupal.innerHTML = "<p class='meta'>Agrega al menos una sesión anónima antes de consultar el informe grupal.</p>";
+        return;
+      }
+
+      panelInformeGrupal.classList.remove("oculto");
+      panelInformeGrupal.innerHTML = "<p class='meta'>Generando agrupamientos flexibles del curso (solo etiquetas anónimas)...</p>";
+
+      try {
+        // Jamás se envían nombres reales; solo sesion_id y etiqueta_anonima ("Estudiante 1", etc.)
+        const payload = {
+          curso: cursoObjetivo,
+          sesiones: sesionesParaCurso.map(s => ({
+            etiqueta_anonima: s.etiqueta_anonima,
+            sesion_id: s.sesion_id
+          }))
+        };
+        const r = await fetch("/api/diagnosticos/informe-grupal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json();
+        if (!r.ok) {
+          panelInformeGrupal.innerHTML = `<div class="aviso">${escaparHtml(d.mensaje || "No se pudo generar el informe grupal.")}</div>`;
+          return;
+        }
+
+        const filasFamGrupo = (d.resumen_por_familia || []).map(f => `
+          <tr>
+            <td><strong>${escaparHtml(f.familia_nombre)}</strong></td>
+            <td>${escaparHtml(f.total_evaluados)}</td>
+            <td>${escaparHtml(f.consolidado)} (${escaparHtml(f.porcentaje_consolidado)}%)</td>
+            <td>${escaparHtml(f.en_verificacion)}</td>
+            <td>${escaparHtml(f.requiere_apoyo)}</td>
+          </tr>`).join("");
+
+        const gruposHtml = (d.agrupamientos_flexibles || []).length
+          ? d.agrupamientos_flexibles.map(g => `
+            <div class="grupo-tarjeta">
+              <strong>${escaparHtml(g.nombre_grupo)}</strong> (${escaparHtml(g.cantidad_estudiantes)} estudiante/s)<br />
+              <small><strong>Integrantes anónimos:</strong> ${escaparHtml((g.estudiantes || []).join(", "))}</small><br />
+              <small><strong>Objetivo:</strong> ${escaparHtml(g.objetivo_pedagogico)}</small><br />
+              <small><strong>Actividad sugerida:</strong> ${escaparHtml(g.actividad_sugerida)}</small><br />
+              <small class="meta">${escaparHtml(g.criterio_flexibilidad)}</small>
+            </div>`).join("")
+          : "<p class='meta'>Sin agrupamientos específicos adicionales.</p>";
+
+        const recsGrupoHtml = (d.recomendaciones_docentes_curso || []).length
+          ? `<ul>${d.recomendaciones_docentes_curso.map(rec => `<li>${escaparHtml(rec)}</li>`).join("")}</ul>`
+          : "";
+
+        panelInformeGrupal.innerHTML = `
+          <h3 style="margin-top:0;">Agrupamientos flexibles del curso — ${escaparHtml(d.curso)}.º básico (${escaparHtml(d.total_estudiantes)} estudiante/s anónimo/s)</h3>
+          ${filasFamGrupo ? `<table><thead><tr><th>Familia matemática</th><th>Evaluados</th><th>Consolidado</th><th>En verificación</th><th>Requiere apoyo</th></tr></thead><tbody>${filasFamGrupo}</tbody></table>` : ""}
+          <h4>Agrupamientos flexibles sugeridos</h4>
+          ${gruposHtml}
+          ${recsGrupoHtml ? `<h4>Recomendaciones docentes para el curso</h4>${recsGrupoHtml}` : ""}
+          <div class="nota-no-degradacion">
+            <strong>Principio pedagógico y privacidad:</strong> ${escaparHtml(d.criterio_no_degradacion_global || "")} ${escaparHtml(d.nota_privacidad || "")}
+          </div>
+        `;
+      } catch {
+        panelInformeGrupal.innerHTML = "<div class='aviso'>Error de red al consultar el informe grupal.</div>";
       }
     });
 
@@ -1093,6 +1380,8 @@
       errorNombre.classList.add("oculto");
       resumenResultado.innerHTML = "";
       bloqueRag.innerHTML = "";
+      panelInformeGrupal.innerHTML = "";
+      panelInformeGrupal.classList.add("oculto");
       panelResultado.classList.add("oculto");
       panelInicio.classList.remove("oculto");
     });
