@@ -3,6 +3,8 @@
 Usa exclusivamente `cliente_api` y `cliente_interfaz` (`ClienteASGI` en `tests/conftest.py`).
 """
 
+import json
+import re
 from pathlib import Path
 
 from sigra.banco_preguntas import BANCO_PREGUNTAS, INDICE_PREGUNTAS
@@ -468,6 +470,102 @@ def test_interfaz_contiene_controles_cda_no_se_e_informe_grupal(cliente_interfaz
         "Diagnóstico por microhabilidades (CDA)",
     ):
         assert marcador in html, f"Falta el elemento '{marcador}' en la interfaz web."
+
+
+def test_interfaz_separa_vista_estudiante_y_panel_docente_privado(cliente_interfaz):
+    r_home = cliente_interfaz.get("/")
+    assert r_home.status_code == 200
+    html = r_home.text
+
+    for marcador in (
+        "btn-vista-estudiante",
+        "btn-vista-docente",
+        "vista-estudiante",
+        "panel-cierre-estudiante",
+        "btn-descargar-paquete-docente",
+        "vista-docente",
+        "input-archivos-docente",
+        "select-estudiante-docente",
+        "mapaEtiquetaANombre",
+    ):
+        assert marcador in html, f"Falta el marcador '{marcador}' en la interfaz web."
+
+    coincidencia = re.search(
+        r'<section[^>]*id="panel-cierre-estudiante"[^>]*>(.*?)</section>',
+        html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    assert coincidencia is not None, "No se encontró el bloque <section id='panel-cierre-estudiante'>."
+    bloque_cierre = coincidencia.group(1)
+    bloque_cierre_lower = bloque_cierre.lower()
+
+    assert "<table" not in bloque_cierre_lower
+    assert "<thead" not in bloque_cierre_lower
+    assert "requiere_apoyo" not in bloque_cierre_lower
+    assert "requiere apoyo" not in bloque_cierre_lower
+
+
+def test_informe_grupal_desde_resultados_json_de_distintos_pcs(cliente_api):
+    # Simula 3 resultados exportados en .json desde 3 PCs distintos (sin compartir sesion_id).
+    _sid_1, res_1 = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        modalidad="breve",
+        estrategia_respuesta=lambda pregunta, _paso: {"respuesta": _respuesta_correcta(pregunta)},
+    )
+    _sid_2, res_2 = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        modalidad="breve",
+        estrategia_respuesta=lambda _pregunta, _paso: {"respuesta": "999999"},
+    )
+    _sid_3, res_3 = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        modalidad="breve",
+        estrategia_respuesta=lambda _pregunta, paso: (
+            {"respuesta": "", "tipo_respuesta": "no_se"}
+            if paso % 2 == 1
+            else {"respuesta": "", "tipo_respuesta": "omision"}
+        ),
+    )
+
+    # Serialización/deserialización JSON como ocurriría al transferir archivos entre distintos PCs.
+    res_pc_1 = json.loads(json.dumps(res_1))
+    res_pc_2 = json.loads(json.dumps(res_2))
+    res_pc_3 = json.loads(json.dumps(res_3))
+
+    payload_multi_pc = {
+        "curso": 6,
+        "sesiones": [
+            {"etiqueta_anonima": "Estudiante 1", "resultado": res_pc_1},
+            {"etiqueta_anonima": "Estudiante 2", "resultado": res_pc_2},
+            {"etiqueta_anonima": "Estudiante 3", "resultado": res_pc_3},
+        ],
+    }
+    r_grupal = cliente_api.post("/diagnosticos/informe-grupal", json=payload_multi_pc)
+    assert r_grupal.status_code == 200, r_grupal.text
+    grupal = r_grupal.json()
+
+    assert grupal["total_estudiantes"] == 3
+    assert len(grupal["agrupamientos_flexibles"]) > 0
+    assert grupal["clasificacion_global_curso_inferior"] is False
+
+    # Confirmar rechazo HTTP 422 (extra="forbid") si se intenta enviar nombre_local dentro de una sesión.
+    r_422_nombre_local = cliente_api.post(
+        "/diagnosticos/informe-grupal",
+        json={
+            "curso": 6,
+            "sesiones": [
+                {
+                    "etiqueta_anonima": "Estudiante 1",
+                    "resultado": res_pc_1,
+                    "nombre_local": "Sofía Pérez",
+                }
+            ],
+        },
+    )
+    assert r_422_nombre_local.status_code == 422
 
 
 # ---------------------------------------------------------------------------

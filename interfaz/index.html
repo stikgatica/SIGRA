@@ -286,11 +286,80 @@
       padding: 0.75rem 0.9rem;
       margin-bottom: 0.65rem;
     }
+    .barra-vistas {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .btn-vista {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .btn-vista:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-vista.activo {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .panel-cierre-estudiante {
+      text-align: center;
+      padding: 2rem 1.4rem;
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+    }
+    .panel-cierre-estudiante h2 {
+      color: #166534;
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .panel-cierre-estudiante p {
+      max-width: 560px;
+      margin: 0.5rem auto;
+      color: var(--text);
+    }
+    .acciones-cierre {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.3rem;
+    }
+    .zona-archivo-docente {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    input[type="file"] {
+      padding: 0.55rem 0.75rem;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: #f9fafb;
+      font: inherit;
+      width: 100%;
+    }
+    .estado-vacio-docente {
+      background: #f9fafb;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      color: var(--muted);
+      text-align: center;
+    }
     @media print {
       body { background: #fff; }
       .contenedor { margin: 0; max-width: 100%; padding: 0; }
       .tarjeta { border: none; box-shadow: none; padding: 0.4rem 0; }
-      button, .no-imprimir, #estado-api, #panel-inicio, #panel-evaluacion { display: none !important; }
+      button, .no-imprimir, .barra-vistas, #estado-api, #vista-estudiante, #panel-inicio, #panel-evaluacion, #panel-cierre-estudiante, #panel-carga-docente { display: none !important; }
     }
   </style>
 </head>
@@ -302,98 +371,149 @@
       <div id="estado-api" class="insignia warn">Comprobando estado de la API...</div>
     </header>
 
-    <section id="panel-inicio" class="tarjeta">
-      <h2>1. Selecciona el curso de inicio de año</h2>
-      <p class="meta">El diagnóstico evalúa aprendizajes clave de entrada del curso seleccionado. No registra datos personales en la API ni genera calificación oficial.</p>
-      <div class="campo-grupo">
-        <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a internet)</label>
-        <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
-        <div class="aviso-privacidad">
-          Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe descargable o impreso y jamás se transmite al servidor ni a internet.
-        </div>
-        <div id="error-nombre" class="error-campo oculto"></div>
-      </div>
-      <div class="fila">
-        <div>
-          <label for="curso">Curso a diagnosticar</label>
-          <select id="curso">
-            <option value="1">1.º básico</option>
-            <option value="2">2.º básico</option>
-            <option value="3">3.º básico</option>
-            <option value="4">4.º básico</option>
-            <option value="5">5.º básico</option>
-            <option value="6" selected>6.º básico</option>
-            <option value="7">7.º básico</option>
-            <option value="8">8.º básico</option>
-          </select>
-        </div>
-        <div>
-          <label for="modalidad-diagnostico">Modalidad de evaluación</label>
-          <select id="modalidad-diagnostico">
-            <option value="10" selected>Diagnóstico breve (10 preguntas — panorama rápido por familias)</option>
-            <option value="16">Diagnóstico completo (16 preguntas — equilibrio y mayor profundidad)</option>
-            <option value="20">Diagnóstico extendido (20 preguntas — descenso profundo multi-curso)</option>
-          </select>
-        </div>
-        <button id="btn-iniciar" type="button">Iniciar diagnóstico adaptativo</button>
-      </div>
-      <div id="vista-previa-ruta" class="meta" style="margin-top:0.8rem;"></div>
-    </section>
+    <nav class="barra-vistas no-imprimir" aria-label="Navegación principal de vistas">
+      <button id="btn-vista-estudiante" type="button" class="btn-vista activo">Vista Estudiante</button>
+      <button id="btn-vista-docente" type="button" class="btn-vista">Panel Docente</button>
+    </nav>
 
-    <section id="panel-evaluacion" class="tarjeta oculto">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <h2 id="titulo-pregunta">Pregunta diagnóstica</h2>
-        <span id="progreso" class="insignia ok"></span>
-      </div>
-      <div id="meta-oa" class="meta"></div>
-      <div id="texto-enunciado" class="enunciado"></div>
-
-      <form id="form-respuesta">
+    <div id="vista-estudiante">
+      <section id="panel-inicio" class="tarjeta">
+        <h2>1. Selecciona el curso de inicio de año</h2>
+        <p class="meta">El diagnóstico evalúa aprendizajes clave de entrada del curso seleccionado. No registra datos personales en la API ni genera calificación oficial.</p>
         <div class="campo-grupo">
-          <label for="input-respuesta">Tu respuesta matemática</label>
-          <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
-        </div>
-
-        <!-- Sección opcional de desarrollo con pizarra táctil/mouse y cuadro de texto -->
-        <div class="bloque-desarrollo">
-          <h3>Tu desarrollo (opcional)</h3>
-          <p class="meta" style="margin:0 0 0.5rem;">Usa la pizarra o el cuadro de texto para anotar o dibujar cómo resolviste el ejercicio.</p>
-
-          <div class="controles-pizarra">
-            <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
-            <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
-            <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
+          <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a internet)</label>
+          <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
+          <div class="aviso-privacidad">
+            Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe descargable o impreso y jamás se transmite al servidor ni a internet.
           </div>
-          <div class="marco-pizarra">
-            <canvas id="pizarra-desarrollo" width="680" height="220" aria-label="Pizarra de desarrollo matemático"></canvas>
+          <div id="error-nombre" class="error-campo oculto"></div>
+        </div>
+        <div class="fila">
+          <div>
+            <label for="curso">Curso a diagnosticar</label>
+            <select id="curso">
+              <option value="1">1.º básico</option>
+              <option value="2">2.º básico</option>
+              <option value="3">3.º básico</option>
+              <option value="4">4.º básico</option>
+              <option value="5">5.º básico</option>
+              <option value="6" selected>6.º básico</option>
+              <option value="7">7.º básico</option>
+              <option value="8">8.º básico</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalidad-diagnostico">Modalidad de evaluación</label>
+            <select id="modalidad-diagnostico">
+              <option value="10" selected>Diagnóstico breve (10 preguntas — panorama rápido por familias)</option>
+              <option value="16">Diagnóstico completo (16 preguntas — equilibrio y mayor profundidad)</option>
+              <option value="20">Diagnóstico extendido (20 preguntas — descenso profundo multi-curso)</option>
+            </select>
+          </div>
+          <button id="btn-iniciar" type="button">Iniciar diagnóstico adaptativo</button>
+        </div>
+        <div id="vista-previa-ruta" class="meta" style="margin-top:0.8rem;"></div>
+      </section>
+
+      <section id="panel-evaluacion" class="tarjeta oculto">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 id="titulo-pregunta">Pregunta diagnóstica</h2>
+          <span id="progreso" class="insignia ok"></span>
+        </div>
+        <div id="meta-oa" class="meta"></div>
+        <div id="texto-enunciado" class="enunciado"></div>
+
+        <form id="form-respuesta">
+          <div class="campo-grupo">
+            <label for="input-respuesta">Tu respuesta matemática</label>
+            <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
           </div>
 
-          <label for="desarrollo-escrito">Desarrollo escrito (opcional)</label>
-          <textarea id="desarrollo-escrito" rows="2" placeholder="Ej: Dividí 600 entre 6 y luego 18 entre 6..."></textarea>
-        </div>
+          <!-- Sección opcional de desarrollo con pizarra táctil/mouse y cuadro de texto -->
+          <div class="bloque-desarrollo">
+            <h3>Tu desarrollo (opcional)</h3>
+            <p class="meta" style="margin:0 0 0.5rem;">Usa la pizarra o el cuadro de texto para anotar o dibujar cómo resolviste el ejercicio.</p>
 
-        <div class="acciones-respuesta">
-          <button id="btn-responder" type="submit">Enviar respuesta</button>
-          <button id="btn-no-se" type="button" class="btn-omitir">No sé / Omitir</button>
-        </div>
-      </form>
-      <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
-    </section>
+            <div class="controles-pizarra">
+              <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
+              <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
+              <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
+            </div>
+            <div class="marco-pizarra">
+              <canvas id="pizarra-desarrollo" width="680" height="220" aria-label="Pizarra de desarrollo matemático"></canvas>
+            </div>
 
-    <section id="panel-resultado" class="tarjeta oculto">
-      <h2>Informe Diagnóstico y Ruta Sugerida</h2>
-      <div id="resumen-resultado"></div>
-      <div id="bloque-rag" style="margin-top:1rem;"></div>
-      <div id="acciones-informe" class="acciones-informe no-imprimir">
-        <button id="btn-descargar-informe" type="button">Descargar informe local (.html)</button>
-        <button id="btn-imprimir-pdf" type="button" class="btn-secundario">Imprimir / Guardar PDF</button>
-        <button id="btn-agregar-grupo" type="button" class="btn-secundario">Agregar al grupo anónimo</button>
-        <button id="btn-informe-grupal" type="button" class="btn-secundario">Ver agrupamientos flexibles del curso</button>
-        <button id="btn-nuevo" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
-      </div>
-      <div id="estado-grupo-anonimo" class="meta no-imprimir" style="margin-top:0.6rem;"></div>
-      <div id="panel-informe-grupal" class="panel-grupal oculto"></div>
-    </section>
+            <label for="desarrollo-escrito">Desarrollo escrito (opcional)</label>
+            <textarea id="desarrollo-escrito" rows="2" placeholder="Ej: Dividí 600 entre 6 y luego 18 entre 6..."></textarea>
+          </div>
+
+          <div class="acciones-respuesta">
+            <button id="btn-responder" type="submit">Enviar respuesta</button>
+            <button id="btn-no-se" type="button" class="btn-omitir">No sé / Omitir</button>
+          </div>
+        </form>
+        <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
+      </section>
+
+      <section id="panel-cierre-estudiante" class="tarjeta panel-cierre-estudiante oculto">
+        <h2>¡Muy buen trabajo! Terminaste tu evaluación diagnóstica.</h2>
+        <p id="mensaje-cierre-estudiante">Tu archivo de resultados ya está listo para entregárselo a tu profesor o profesora. Recuerda que esta actividad es para ayudarte a aprender mejor y no lleva nota.</p>
+        <p class="meta">Tus respuestas y dibujos se guardan únicamente en el archivo que descargues en este computador.</p>
+        <div class="acciones-cierre">
+          <button id="btn-descargar-paquete-docente" type="button">Guardar archivo para mi profesor (.json)</button>
+          <button id="btn-nuevo-estudiante" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="vista-docente" class="oculto">
+      <section id="panel-carga-docente" class="tarjeta no-imprimir">
+        <h2>1. Cargar resultados de estudiantes (uno o varios PCs)</h2>
+        <p class="meta">Sube uno o varios archivos <code>.json</code> entregados por tus estudiantes desde distintos computadores. Los nombres se muestran únicamente en tu navegador local y jamás se envían al servidor.</p>
+        <div class="zona-archivo-docente">
+          <div>
+            <label for="input-archivos-docente">Seleccionar archivos de resultados (.json)</label>
+            <input id="input-archivos-docente" type="file" multiple accept=".json" />
+          </div>
+          <div class="fila">
+            <div style="flex:1; min-width:240px;">
+              <label for="select-estudiante-docente">Estudiante seleccionado para revisión individual</label>
+              <select id="select-estudiante-docente" style="width:100%;">
+                <option value="">Sin resultados cargados aún</option>
+              </select>
+            </div>
+            <div id="contador-archivos-docente" class="insignia warn">0 archivos cargados</div>
+          </div>
+          <div id="aviso-carga-docente" class="meta"></div>
+        </div>
+      </section>
+
+      <section id="estado-vacio-docente" class="tarjeta estado-vacio-docente no-imprimir">
+        Aún no hay resultados cargados en el Panel Docente. Completa un diagnóstico en <strong>Vista Estudiante</strong> o sube uno o varios archivos <code>.json</code> en la sección superior.
+      </section>
+
+      <section id="panel-resultado" class="tarjeta oculto">
+        <h2>2. Revisión Individual Detallada — Informe Diagnóstico y Ruta Sugerida</h2>
+        <div id="resumen-resultado"></div>
+        <div id="bloque-rag" style="margin-top:1rem;"></div>
+        <div id="acciones-informe" class="acciones-informe no-imprimir">
+          <button id="btn-descargar-informe" type="button">Descargar informe local (.html)</button>
+          <button id="btn-imprimir-pdf" type="button" class="btn-secundario">Imprimir / Guardar PDF</button>
+          <button id="btn-agregar-grupo" type="button" class="btn-secundario">Agregar al grupo anónimo</button>
+          <button id="btn-nuevo" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
+        </div>
+      </section>
+
+      <section id="seccion-informe-grupal" class="tarjeta">
+        <h2>3. Informe Grupal del Curso</h2>
+        <p class="meta">Genera agrupamientos flexibles del curso usando todos los resultados cargados del mismo curso. Solo se envían etiquetas anónimas (<code>Estudiante 1</code>, <code>Estudiante 2</code>, …) y resultados académicos; jamás nombres reales.</p>
+        <div class="acciones-informe no-imprimir" style="margin-top:0.5rem;">
+          <button id="btn-informe-grupal" type="button" class="btn-secundario">Ver agrupamientos flexibles del curso</button>
+        </div>
+        <div id="estado-grupo-anonimo" class="meta no-imprimir" style="margin-top:0.6rem;"></div>
+        <div id="panel-informe-grupal" class="panel-grupal oculto"></div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -403,11 +523,17 @@
     let ultimaExplicacionRag = null;
     let fechaUltimoInforme = "";
     let preguntaActual = null;
-    // Acumulador anónimo en memoria local: solo guarda sesion_id, curso y etiqueta ("Estudiante 1", etc.), jamás nombres reales.
+    // Acumulador anónimo en memoria local: solo guarda sesion_id, curso, resultado y etiqueta ("Estudiante 1", etc.), jamás nombres reales.
     let sesionesGrupoAnonimo = [];
+    // Lista local en memoria del navegador con paquetes terminados o cargados (.json) para el Panel Docente.
+    let paquetesDocenteLocal = [];
+    let indicePaqueteDocenteActivo = -1;
+    let ultimoPaqueteEstudiante = null;
+    let nombreDocenteActivo = "";
 
     // Almacenamiento solo en memoria local del navegador para desarrollos (texto e imagen PNG)
     let desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
+    let desarrollosDocenteActivo = crearAlmacenDesarrollosVacio();
 
     // Estado de la pizarra de dibujo (<canvas>)
     let pizarraTieneTrazos = false;
@@ -415,6 +541,10 @@
     let pizarraModo = "lapiz";
 
     const estadoApi = document.getElementById("estado-api");
+    const btnVistaEstudiante = document.getElementById("btn-vista-estudiante");
+    const btnVistaDocente = document.getElementById("btn-vista-docente");
+    const vistaEstudiante = document.getElementById("vista-estudiante");
+    const vistaDocente = document.getElementById("vista-docente");
     const inputNombreEstudiante = document.getElementById("nombre-estudiante");
     const errorNombre = document.getElementById("error-nombre");
     const selCurso = document.getElementById("curso");
@@ -422,7 +552,13 @@
     const vistaPrevia = document.getElementById("vista-previa-ruta");
     const panelInicio = document.getElementById("panel-inicio");
     const panelEvaluacion = document.getElementById("panel-evaluacion");
+    const panelCierreEstudiante = document.getElementById("panel-cierre-estudiante");
     const panelResultado = document.getElementById("panel-resultado");
+    const estadoVacioDocente = document.getElementById("estado-vacio-docente");
+    const inputArchivosDocente = document.getElementById("input-archivos-docente");
+    const selectEstudianteDocente = document.getElementById("select-estudiante-docente");
+    const contadorArchivosDocente = document.getElementById("contador-archivos-docente");
+    const avisoCargaDocente = document.getElementById("aviso-carga-docente");
     const progreso = document.getElementById("progreso");
     const metaOa = document.getElementById("meta-oa");
     const textoEnunciado = document.getElementById("texto-enunciado");
@@ -447,6 +583,32 @@
         historial: []
       };
     }
+
+    function normalizarAlmacenDesarrollos(origen) {
+      if (!origen || typeof origen !== "object") {
+        return crearAlmacenDesarrollosVacio();
+      }
+      return {
+        porPreguntaId: origen.porPreguntaId && typeof origen.porPreguntaId === "object" ? { ...origen.porPreguntaId } : {},
+        porOa: origen.porOa && typeof origen.porOa === "object" ? { ...origen.porOa } : {},
+        porClave: origen.porClave && typeof origen.porClave === "object" ? { ...origen.porClave } : {},
+        historial: Array.isArray(origen.historial) ? origen.historial.map(item => ({ ...item })) : []
+      };
+    }
+
+    function cambiarVista(vista) {
+      const esDocente = vista === "docente";
+      vistaEstudiante.classList.toggle("oculto", esDocente);
+      vistaDocente.classList.toggle("oculto", !esDocente);
+      btnVistaEstudiante.classList.toggle("activo", !esDocente);
+      btnVistaDocente.classList.toggle("activo", esDocente);
+      if (esDocente) {
+        actualizarPanelDocente();
+      }
+    }
+
+    btnVistaEstudiante.addEventListener("click", () => cambiarVista("estudiante"));
+    btnVistaDocente.addEventListener("click", () => cambiarVista("docente"));
 
     function escaparHtml(texto) {
       return String(texto ?? "")
@@ -582,17 +744,18 @@
     }
 
     function buscarDesarrolloParaEvidencia(evidencia, indice) {
+      const almacen = desarrollosDocenteActivo || desarrollosLocalesPorPregunta;
       const pid = evidencia.pregunta_id || evidencia.id;
-      if (pid && desarrollosLocalesPorPregunta.porPreguntaId[String(pid)]) {
-        return desarrollosLocalesPorPregunta.porPreguntaId[String(pid)];
+      if (pid && almacen.porPreguntaId[String(pid)]) {
+        return almacen.porPreguntaId[String(pid)];
       }
       if (evidencia.oa && evidencia.variante) {
         const clave = `${evidencia.oa}__${evidencia.variante}`;
-        if (desarrollosLocalesPorPregunta.porClave[clave]) {
-          return desarrollosLocalesPorPregunta.porClave[clave];
+        if (almacen.porClave[clave]) {
+          return almacen.porClave[clave];
         }
       }
-      const porIndice = desarrollosLocalesPorPregunta.historial[indice];
+      const porIndice = almacen.historial[indice];
       if (porIndice && (!evidencia.oa || porIndice.oa === evidencia.oa)) {
         return porIndice;
       }
@@ -620,13 +783,14 @@
     }
 
     function obtenerDesarrolloParaExplicacion() {
+      const almacen = desarrollosDocenteActivo || desarrollosLocalesPorPregunta;
       const tieneContenido = (reg) => Boolean(reg && (reg.desarrollo_escrito || reg.imagen_pizarra_base64));
       const oaObjetivo = ultimoResultado?.punto_partida_sugerido?.oa || "";
       let elegido = null;
 
       // 1. Prioriza el último registro con desarrollo del OA sugerido como punto de partida
-      if (oaObjetivo && desarrollosLocalesPorPregunta.porOa[oaObjetivo]) {
-        const listaOa = desarrollosLocalesPorPregunta.porOa[oaObjetivo];
+      if (oaObjetivo && almacen.porOa[oaObjetivo]) {
+        const listaOa = almacen.porOa[oaObjetivo];
         for (let i = listaOa.length - 1; i >= 0; i--) {
           if (tieneContenido(listaOa[i])) {
             elegido = listaOa[i];
@@ -637,7 +801,7 @@
 
       // 2. Si no hubo desarrollo en ese OA, busca el último OA con error que sí tenga desarrollo
       if (!elegido) {
-        const historial = desarrollosLocalesPorPregunta.historial;
+        const historial = almacen.historial;
         for (let i = historial.length - 1; i >= 0; i--) {
           if (historial[i].es_correcta === false && tieneContenido(historial[i])) {
             elegido = historial[i];
@@ -832,28 +996,114 @@
     }
 
     function actualizarIndicadorGrupoAnonimo() {
-      if (!sesionesGrupoAnonimo.length) {
-        estadoGrupoAnonimo.textContent = "Grupo anónimo del curso: 0 estudiantes agregados (solo se envían códigos anónimos como 'Estudiante 1').";
+      const totalPaquetes = paquetesDocenteLocal.length;
+      if (!totalPaquetes && !sesionesGrupoAnonimo.length) {
+        estadoGrupoAnonimo.textContent = "Grupo anónimo del curso: 0 estudiantes cargados (solo se envían códigos anónimos como 'Estudiante 1').";
         return;
       }
-      const resumen = sesionesGrupoAnonimo
-        .map(s => `${s.etiqueta_anonima} (${s.curso}.º)`)
-        .join(", ");
-      estadoGrupoAnonimo.textContent = `Grupo anónimo acumulado (${sesionesGrupoAnonimo.length}): ${resumen}.`;
+      const cursos = {};
+      paquetesDocenteLocal.forEach((p) => {
+        const c = Number(p.curso_evaluado || p.resultado?.curso_evaluado);
+        if (Number.isFinite(c)) {
+          cursos[c] = (cursos[c] || 0) + 1;
+        }
+      });
+      const resumenCursos = Object.entries(cursos)
+        .sort((a, b) => Number(a[0]) - Number(b[0]))
+        .map(([c, cant]) => `${c}.º básico: ${cant}`)
+        .join(" | ");
+      const extraManual = sesionesGrupoAnonimo.length
+        ? ` — Lote manual anónimo: ${sesionesGrupoAnonimo.length}.`
+        : "";
+      estadoGrupoAnonimo.textContent = `Resultados disponibles para informe grupal (${totalPaquetes}): ${resumenCursos || "sin curso"}${extraManual}`;
     }
 
-    function mostrarResultado(res) {
+    function actualizarSelectorEstudiantesDocente() {
+      const total = paquetesDocenteLocal.length;
+      contadorArchivosDocente.textContent = total === 1 ? "1 archivo cargado" : `${total} archivos cargados`;
+      contadorArchivosDocente.className = total > 0 ? "insignia ok" : "insignia warn";
+
+      if (!total) {
+        selectEstudianteDocente.innerHTML = `<option value="">Sin resultados cargados aún</option>`;
+        indicePaqueteDocenteActivo = -1;
+        estadoVacioDocente.classList.remove("oculto");
+        panelResultado.classList.add("oculto");
+        actualizarIndicadorGrupoAnonimo();
+        return;
+      }
+
+      if (indicePaqueteDocenteActivo < 0 || indicePaqueteDocenteActivo >= total) {
+        indicePaqueteDocenteActivo = total - 1;
+      }
+
+      selectEstudianteDocente.innerHTML = paquetesDocenteLocal.map((paq, idx) => {
+        const nombreEtiqueta = (paq.nombre_local && paq.nombre_local.trim()) ? paq.nombre_local.trim() : `Estudiante ${idx + 1}`;
+        const cursoEtiqueta = paq.curso_evaluado || paq.resultado?.curso_evaluado || "?";
+        const fechaTxt = paq.fecha_local ? ` — ${paq.fecha_local}` : "";
+        return `<option value="${idx}">${escaparHtml(nombreEtiqueta)} (${escaparHtml(cursoEtiqueta)}.º básico)${escaparHtml(fechaTxt)}</option>`;
+      }).join("");
+
+      selectEstudianteDocente.value = String(indicePaqueteDocenteActivo);
+      estadoVacioDocente.classList.add("oculto");
+      actualizarIndicadorGrupoAnonimo();
+    }
+
+    function actualizarPanelDocente() {
+      actualizarSelectorEstudiantesDocente();
+      if (indicePaqueteDocenteActivo >= 0 && paquetesDocenteLocal[indicePaqueteDocenteActivo]) {
+        mostrarResultadoPaquete(paquetesDocenteLocal[indicePaqueteDocenteActivo], indicePaqueteDocenteActivo);
+      }
+    }
+
+    function registrarPaqueteDocenteLocal(paquete) {
+      if (!paquete || !paquete.resultado) return -1;
+      const sid = paquete.sesion_id || paquete.resultado.sesion_id || null;
+      const existenteIdx = sid
+        ? paquetesDocenteLocal.findIndex(p => (p.sesion_id || p.resultado?.sesion_id) === sid)
+        : -1;
+      if (existenteIdx >= 0) {
+        paquetesDocenteLocal[existenteIdx] = paquete;
+        indicePaqueteDocenteActivo = existenteIdx;
+      } else {
+        paquetesDocenteLocal.push(paquete);
+        indicePaqueteDocenteActivo = paquetesDocenteLocal.length - 1;
+      }
+      actualizarSelectorEstudiantesDocente();
+      return indicePaqueteDocenteActivo;
+    }
+
+    function mostrarResultadoPaquete(paquete, indice = 0) {
+      if (!paquete || !paquete.resultado) return;
+      nombreDocenteActivo = (paquete.nombre_local && paquete.nombre_local.trim())
+        ? paquete.nombre_local.trim()
+        : `Estudiante ${indice + 1}`;
+      fechaUltimoInforme = paquete.fecha_local || "";
+      desarrollosDocenteActivo = normalizarAlmacenDesarrollos(paquete.desarrollos_locales);
+      mostrarResultado(paquete.resultado, {
+        nombreLocal: nombreDocenteActivo,
+        fechaLocal: fechaUltimoInforme,
+        sesionIdPaquete: paquete.sesion_id || paquete.resultado.sesion_id || null
+      });
+    }
+
+    function mostrarResultado(res, opciones = {}) {
       ultimoResultado = res;
       ultimaExplicacionRag = null;
-      fechaUltimoInforme = new Date().toLocaleString("es-CL", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+      if (opciones.fechaLocal) {
+        fechaUltimoInforme = opciones.fechaLocal;
+      } else if (!fechaUltimoInforme) {
+        fechaUltimoInforme = new Date().toLocaleString("es-CL", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+      const nombreVisible = opciones.nombreLocal || nombreDocenteActivo || nombreEstudianteLocal || "Estudiante";
+      nombreDocenteActivo = nombreVisible;
 
-      panelEvaluacion.classList.add("oculto");
+      estadoVacioDocente.classList.add("oculto");
       panelResultado.classList.remove("oculto");
       bloqueRag.innerHTML = "";
 
@@ -928,7 +1178,7 @@
 
       resumenResultado.innerHTML = `
         <div class="encabezado-informe">
-          <p style="margin:0;"><strong>Estudiante:</strong> ${escaparHtml(nombreEstudianteLocal)} <span class="meta">(uso solo local)</span> |
+          <p style="margin:0;"><strong>Estudiante:</strong> ${escaparHtml(nombreVisible)} <span class="meta">(uso solo local)</span> |
              <strong>Fecha:</strong> ${escaparHtml(fechaUltimoInforme)}</p>
           <p style="margin:0.35rem 0 0;"><strong>Modalidad:</strong> ${escaparHtml(modalidadTxt)} |
              <strong>Familias evaluadas:</strong> ${escaparHtml(familiasEvaluadasTxt)}</p>
@@ -958,7 +1208,7 @@
 
     function generarHtmlInformeLocal() {
       const res = ultimoResultado;
-      const nombreSeguro = escaparHtml(nombreEstudianteLocal);
+      const nombreSeguro = escaparHtml(nombreDocenteActivo || nombreEstudianteLocal || "Estudiante");
       const fechaSegura = escaparHtml(fechaUltimoInforme);
       const cursoSeguro = escaparHtml(res.curso_evaluado);
       const estadoSeguro = escaparHtml(res.estado_diagnostico);
@@ -1115,16 +1365,32 @@
 
     async function cargarExplicacionRag() {
       const salida = document.getElementById("salida-rag");
+      const paqueteActivo = indicePaqueteDocenteActivo >= 0 ? paquetesDocenteLocal[indicePaqueteDocenteActivo] : null;
+      const sesionIdConsulta = paqueteActivo?.sesion_id || ultimoResultado?.sesion_id || sesionId;
+
+      if (!sesionIdConsulta) {
+        salida.innerHTML = `<div class="aviso"><strong>Explicación en vivo no disponible:</strong> este resultado no tiene un identificador de sesión activa en este servidor. La explicación pedagógica en vivo con Gemini + RAG está disponible para las sesiones realizadas en esta instancia del servidor.</div>`;
+        return;
+      }
+
       salida.innerHTML = "<p class='meta'>Consultando explicación pedagógica respaldada por fuentes...</p>";
       try {
         // Envía de forma anónima el desarrollo escrito y/o dibujo en pizarra del OA prioritario (si existen)
         const cuerpoAnonimo = obtenerDesarrolloParaExplicacion();
-        const r = await fetch(`/api/diagnosticos/${sesionId}/explicacion`, {
+        const r = await fetch(`/api/diagnosticos/${sesionIdConsulta}/explicacion`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(cuerpoAnonimo)
         });
         const d = await r.json();
+        if (r.status === 404) {
+          const pp = ultimoResultado?.punto_partida_sugerido;
+          const resumenLocal = pp
+            ? `<br /><strong>Punto de partida en el informe local:</strong> ${escaparHtml(pp.oa)} (${escaparHtml(pp.curso_oa)}.º básico) — ${escaparHtml(pp.habilidad)}. ${escaparHtml(pp.motivo || "")}`
+            : "";
+          salida.innerHTML = `<div class="aviso"><strong>Sesión no activa en este servidor (404):</strong> la explicación pedagógica en vivo con Gemini + RAG requiere una sesión activa en la memoria de este servidor (si el archivo <code>.json</code> fue traído desde otro PC o tras reiniciar el servidor, puedes usar igualmente el informe completo y las recomendaciones docentes locales).${resumenLocal}</div>`;
+          return;
+        }
         if (!r.ok) {
           salida.innerHTML = `<div class="aviso"><strong>Apoyo RAG no disponible (${escaparHtml(d.codigo || r.status)}):</strong> ${escaparHtml(d.mensaje)}</div>`;
           return;
@@ -1138,6 +1404,49 @@
       } catch {
         salida.innerHTML = "<div class='aviso'>Error de red al solicitar la explicación de apoyo.</div>";
       }
+    }
+
+    function finalizarDiagnosticoEstudiante(res) {
+      const fechaLocal = new Date().toLocaleString("es-CL", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const paquete = {
+        version: "3.0",
+        nombre_local: nombreEstudianteLocal,
+        fecha_local: fechaLocal,
+        sesion_id: sesionId || res.sesion_id || null,
+        curso_evaluado: Number(res.curso_evaluado),
+        resultado: res,
+        desarrollos_locales: normalizarAlmacenDesarrollos(desarrollosLocalesPorPregunta)
+      };
+
+      ultimoPaqueteEstudiante = paquete;
+      const idx = registrarPaqueteDocenteLocal(paquete);
+      mostrarResultadoPaquete(paquete, idx >= 0 ? idx : 0);
+
+      // En Vista Estudiante mostramos solo la pantalla amable de cierre (sin tablas técnicas ni OA)
+      panelEvaluacion.classList.add("oculto");
+      panelInicio.classList.add("oculto");
+      panelCierreEstudiante.classList.remove("oculto");
+    }
+
+    function reiniciarFlujoEstudiante() {
+      sesionId = null;
+      nombreEstudianteLocal = "";
+      preguntaActual = null;
+      desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
+      limpiarPizarraYDesarrollo();
+      inputNombreEstudiante.value = "";
+      errorNombre.textContent = "";
+      errorNombre.classList.add("oculto");
+      feedbackUltimo.textContent = "";
+      panelEvaluacion.classList.add("oculto");
+      panelCierreEstudiante.classList.add("oculto");
+      panelInicio.classList.remove("oculto");
     }
 
     inputNombreEstudiante.addEventListener("input", () => {
@@ -1178,7 +1487,7 @@
       limpiarPizarraYDesarrollo();
       feedbackUltimo.textContent = "";
       panelInicio.classList.add("oculto");
-      panelResultado.classList.add("oculto");
+      panelCierreEstudiante.classList.add("oculto");
       panelEvaluacion.classList.remove("oculto");
       mostrarPregunta(d);
     });
@@ -1224,7 +1533,7 @@
       }
       if (d.finalizada) {
         preguntaActual = null;
-        mostrarResultado(d.resultado);
+        finalizarDiagnosticoEstudiante(d.resultado);
       } else {
         mostrarPregunta(d);
       }
@@ -1242,54 +1551,158 @@
       await enviarRespuestaDiagnostico("No sé", "no_se");
     });
 
+    document.getElementById("btn-descargar-paquete-docente").addEventListener("click", () => {
+      if (!ultimoPaqueteEstudiante) return;
+      const contenidoJson = JSON.stringify(ultimoPaqueteEstudiante, null, 2);
+      const blob = new Blob([contenidoJson], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const cursoArchivo = ultimoPaqueteEstudiante.curso_evaluado || ultimoPaqueteEstudiante.resultado?.curso_evaluado || "sin_curso";
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `sigra_estudiante_curso_${cursoArchivo}.json`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("btn-nuevo-estudiante").addEventListener("click", () => {
+      reiniciarFlujoEstudiante();
+    });
+
+    inputArchivosDocente.addEventListener("change", async (e) => {
+      const archivos = Array.from(e.target.files || []);
+      if (!archivos.length) return;
+
+      let cargadosOk = 0;
+      const errores = [];
+
+      for (const archivo of archivos) {
+        try {
+          const texto = await archivo.text();
+          const datos = JSON.parse(texto);
+          const resultado = datos?.resultado;
+          if (!resultado || typeof resultado !== "object" || !resultado.curso_evaluado || !Array.isArray(resultado.oas_evaluados)) {
+            errores.push(`${archivo.name}: formato no válido de paquete SIGRA.`);
+            continue;
+          }
+          const paquete = {
+            version: datos.version || "3.0",
+            nombre_local: typeof datos.nombre_local === "string" ? datos.nombre_local : "",
+            fecha_local: typeof datos.fecha_local === "string" ? datos.fecha_local : "",
+            sesion_id: datos.sesion_id || resultado.sesion_id || null,
+            curso_evaluado: Number(datos.curso_evaluado || resultado.curso_evaluado),
+            resultado,
+            desarrollos_locales: normalizarAlmacenDesarrollos(datos.desarrollos_locales)
+          };
+          registrarPaqueteDocenteLocal(paquete);
+          cargadosOk += 1;
+        } catch {
+          errores.push(`${archivo.name}: no se pudo leer como JSON válido.`);
+        }
+      }
+
+      if (cargadosOk > 0 && indicePaqueteDocenteActivo >= 0) {
+        mostrarResultadoPaquete(paquetesDocenteLocal[indicePaqueteDocenteActivo], indicePaqueteDocenteActivo);
+      }
+
+      const partesAviso = [];
+      if (cargadosOk > 0) {
+        partesAviso.push(`Se cargaron ${cargadosOk} archivo(s) correctamente en el navegador local.`);
+      }
+      if (errores.length) {
+        partesAviso.push(`Archivos omitidos: ${errores.join(" ")}`);
+      }
+      avisoCargaDocente.textContent = partesAviso.join(" ");
+      inputArchivosDocente.value = "";
+    });
+
+    selectEstudianteDocente.addEventListener("change", () => {
+      const idx = Number(selectEstudianteDocente.value);
+      if (Number.isInteger(idx) && idx >= 0 && paquetesDocenteLocal[idx]) {
+        indicePaqueteDocenteActivo = idx;
+        mostrarResultadoPaquete(paquetesDocenteLocal[idx], idx);
+      }
+    });
+
     document.getElementById("btn-agregar-grupo").addEventListener("click", () => {
-      if (!ultimoResultado || !ultimoResultado.sesion_id) return;
-      const yaExiste = sesionesGrupoAnonimo.some(s => s.sesion_id === ultimoResultado.sesion_id);
+      if (!ultimoResultado) return;
+      const sid = ultimoResultado.sesion_id || null;
+      const yaExiste = sid && sesionesGrupoAnonimo.some(s => s.sesion_id === sid);
       if (!yaExiste) {
         const indice = sesionesGrupoAnonimo.length + 1;
         sesionesGrupoAnonimo.push({
-          sesion_id: ultimoResultado.sesion_id,
+          sesion_id: sid,
           curso: Number(ultimoResultado.curso_evaluado),
-          etiqueta_anonima: `Estudiante ${indice}`
+          etiqueta_anonima: `Estudiante ${indice}`,
+          resultado: ultimoResultado
         });
       }
       actualizarIndicadorGrupoAnonimo();
     });
 
     document.getElementById("btn-informe-grupal").addEventListener("click", async () => {
-      const cursoObjetivo = ultimoResultado ? Number(ultimoResultado.curso_evaluado) : Number(selCurso.value);
-      let sesionesParaCurso = sesionesGrupoAnonimo.filter(s => s.curso === cursoObjetivo);
+      const paqueteActivo = indicePaqueteDocenteActivo >= 0 ? paquetesDocenteLocal[indicePaqueteDocenteActivo] : null;
+      const cursoObjetivo = paqueteActivo
+        ? Number(paqueteActivo.curso_evaluado || paqueteActivo.resultado?.curso_evaluado)
+        : (ultimoResultado
+            ? Number(ultimoResultado.curso_evaluado)
+            : (paquetesDocenteLocal.length
+                ? Number(paquetesDocenteLocal[0].curso_evaluado || paquetesDocenteLocal[0].resultado?.curso_evaluado)
+                : Number(selCurso.value)));
 
-      // Si aún no se agregó manualmente, incluir de forma anónima la sesión actual
-      if (!sesionesParaCurso.length && ultimoResultado?.sesion_id) {
-        const etiqueta = `Estudiante ${sesionesGrupoAnonimo.length + 1}`;
-        const nuevo = {
-          sesion_id: ultimoResultado.sesion_id,
-          curso: cursoObjetivo,
-          etiqueta_anonima: etiqueta
-        };
-        sesionesGrupoAnonimo.push(nuevo);
-        sesionesParaCurso = [nuevo];
-        actualizarIndicadorGrupoAnonimo();
-      }
+      // Reúne todos los resultados cargados del curso objetivo sin duplicar
+      const sesionesParaCurso = [];
+      const idsVistos = new Set();
+
+      paquetesDocenteLocal.forEach((p) => {
+        const cursoPaq = Number(p.curso_evaluado || p.resultado?.curso_evaluado);
+        if (cursoPaq !== cursoObjetivo || !p.resultado) return;
+        const sid = p.sesion_id || p.resultado.sesion_id || null;
+        if (sid && idsVistos.has(sid)) return;
+        if (sid) idsVistos.add(sid);
+        sesionesParaCurso.push({
+          sesion_id: sid,
+          resultado: p.resultado,
+          nombreSoloLocal: (p.nombre_local && p.nombre_local.trim()) ? p.nombre_local.trim() : ""
+        });
+      });
+
+      sesionesGrupoAnonimo.forEach((s) => {
+        if (Number(s.curso) !== cursoObjetivo) return;
+        if (s.sesion_id && idsVistos.has(s.sesion_id)) return;
+        if (s.sesion_id) idsVistos.add(s.sesion_id);
+        sesionesParaCurso.push({
+          sesion_id: s.sesion_id,
+          resultado: s.resultado || null,
+          nombreSoloLocal: ""
+        });
+      });
 
       if (!sesionesParaCurso.length) {
         panelInformeGrupal.classList.remove("oculto");
-        panelInformeGrupal.innerHTML = "<p class='meta'>Agrega al menos una sesión anónima antes de consultar el informe grupal.</p>";
+        panelInformeGrupal.innerHTML = "<p class='meta'>Carga al menos un archivo <code>.json</code> o completa un diagnóstico del curso antes de consultar el informe grupal.</p>";
         return;
       }
 
+      // Diccionario 100 % local en el navegador del docente para mostrar nombres reales sin enviarlos jamás a la API
+      const mapaEtiquetaANombre = {};
+      const sesionesAnonimasApi = sesionesParaCurso.map((s, idx) => {
+        const etiqueta = `Estudiante ${idx + 1}`;
+        mapaEtiquetaANombre[etiqueta] = s.nombreSoloLocal || etiqueta;
+        return s.resultado
+          ? { etiqueta_anonima: etiqueta, resultado: s.resultado }
+          : { etiqueta_anonima: etiqueta, sesion_id: s.sesion_id };
+      });
+
       panelInformeGrupal.classList.remove("oculto");
-      panelInformeGrupal.innerHTML = "<p class='meta'>Generando agrupamientos flexibles del curso (solo etiquetas anónimas)...</p>";
+      panelInformeGrupal.innerHTML = "<p class='meta'>Generando agrupamientos flexibles del curso (solo etiquetas anónimas hacia la API)...</p>";
 
       try {
-        // Jamás se envían nombres reales; solo sesion_id y etiqueta_anonima ("Estudiante 1", etc.)
+        // Jamás se envían nombres reales ni datos personales; solo etiqueta_anonima ("Estudiante 1", etc.) y resultado académico
         const payload = {
           curso: cursoObjetivo,
-          sesiones: sesionesParaCurso.map(s => ({
-            etiqueta_anonima: s.etiqueta_anonima,
-            sesion_id: s.sesion_id
-          }))
+          sesiones: sesionesAnonimasApi
         };
         const r = await fetch("/api/diagnosticos/informe-grupal", {
           method: "POST",
@@ -1312,14 +1725,19 @@
           </tr>`).join("");
 
         const gruposHtml = (d.agrupamientos_flexibles || []).length
-          ? d.agrupamientos_flexibles.map(g => `
+          ? d.agrupamientos_flexibles.map(g => {
+            const nombresIntegrantes = (g.estudiantes || []).map(
+              etiqueta => escaparHtml(mapaEtiquetaANombre[etiqueta] || etiqueta)
+            ).join(", ");
+            return `
             <div class="grupo-tarjeta">
               <strong>${escaparHtml(g.nombre_grupo)}</strong> (${escaparHtml(g.cantidad_estudiantes)} estudiante/s)<br />
-              <small><strong>Integrantes anónimos:</strong> ${escaparHtml((g.estudiantes || []).join(", "))}</small><br />
+              <small><strong>Integrantes (vista local):</strong> ${nombresIntegrantes || "—"}</small><br />
               <small><strong>Objetivo:</strong> ${escaparHtml(g.objetivo_pedagogico)}</small><br />
               <small><strong>Actividad sugerida:</strong> ${escaparHtml(g.actividad_sugerida)}</small><br />
               <small class="meta">${escaparHtml(g.criterio_flexibilidad)}</small>
-            </div>`).join("")
+            </div>`;
+          }).join("")
           : "<p class='meta'>Sin agrupamientos específicos adicionales.</p>";
 
         const recsGrupoHtml = (d.recomendaciones_docentes_curso || []).length
@@ -1327,7 +1745,10 @@
           : "";
 
         panelInformeGrupal.innerHTML = `
-          <h3 style="margin-top:0;">Agrupamientos flexibles del curso — ${escaparHtml(d.curso)}.º básico (${escaparHtml(d.total_estudiantes)} estudiante/s anónimo/s)</h3>
+          <h3 style="margin-top:0;">Agrupamientos flexibles del curso — ${escaparHtml(d.curso)}.º básico (${escaparHtml(d.total_estudiantes)} estudiante/s)</h3>
+          <div class="aviso-privacidad" style="margin-bottom:0.8rem;">
+            Privacidad local: los nombres reales en los agrupamientos se resuelven únicamente en este navegador del docente y jamás se envían a la API ni a la nube.
+          </div>
           ${filasFamGrupo ? `<table><thead><tr><th>Familia matemática</th><th>Evaluados</th><th>Consolidado</th><th>En verificación</th><th>Requiere apoyo</th></tr></thead><tbody>${filasFamGrupo}</tbody></table>` : ""}
           <h4>Agrupamientos flexibles sugeridos</h4>
           ${gruposHtml}
@@ -1346,7 +1767,8 @@
       const contenido = generarHtmlInformeLocal();
       const blob = new Blob([contenido], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const nombreArchivoSeguro = nombreEstudianteLocal
+      const nombreBase = nombreDocenteActivo || nombreEstudianteLocal || "estudiante";
+      const nombreArchivoSeguro = nombreBase
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -1367,25 +1789,11 @@
     });
 
     document.getElementById("btn-nuevo").addEventListener("click", () => {
-      sesionId = null;
-      nombreEstudianteLocal = "";
-      ultimoResultado = null;
-      ultimaExplicacionRag = null;
-      fechaUltimoInforme = "";
-      preguntaActual = null;
-      desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
-      limpiarPizarraYDesarrollo();
-      inputNombreEstudiante.value = "";
-      errorNombre.textContent = "";
-      errorNombre.classList.add("oculto");
-      resumenResultado.innerHTML = "";
-      bloqueRag.innerHTML = "";
-      panelInformeGrupal.innerHTML = "";
-      panelInformeGrupal.classList.add("oculto");
-      panelResultado.classList.add("oculto");
-      panelInicio.classList.remove("oculto");
+      reiniciarFlujoEstudiante();
+      cambiarVista("estudiante");
     });
 
+    actualizarIndicadorGrupoAnonimo();
     cargarSaludYMapa();
   </script>
 </body>
