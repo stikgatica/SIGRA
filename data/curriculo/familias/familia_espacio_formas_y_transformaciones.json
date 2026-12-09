@@ -718,28 +718,33 @@
           "id": "P-MA02-14-B",
           "oa": "MA02 OA 14",
           "variante": "B",
-          "enunciado": "En un dibujo, un gato está parado frente a un árbol. Si el gato camina 2 pasos hacia la derecha del dibujo y luego 1 paso hacia arriba, ¿en qué dirección dio su último paso? (arriba, abajo, derecha o izquierda)",
+          "enunciado": "En un dibujo de una repisa hay cuatro objetos ordenados en fila de izquierda a derecha: taza, plato, vaso y cuchara. ¿Qué objeto está inmediatamente a la derecha del plato?",
           "respuestas_validas": [
-            "arriba",
-            "hacia arriba"
+            "vaso",
+            "el vaso"
           ],
-          "respuesta_modelo": "arriba",
-          "pista": "Lee en orden los dos movimientos del gato y fíjate cuál hizo al final.",
-          "error_tipico_asociado": "E-MA02-14-02",
+          "respuesta_modelo": "vaso",
+          "pista": "Ubica el plato en la fila (segundo desde la izquierda) y mira cuál objeto está justo a su lado derecho.",
+          "error_tipico_asociado": "E-MA02-14-01",
           "errores_por_respuesta": {
-            "derecha": {
-              "codigo_error": "E-MA02-14-02",
-              "dificultad": "Confunde el primer movimiento con el último",
+            "taza": {
+              "codigo_error": "E-MA02-14-01",
+              "dificultad": "Mira hacia la izquierda del plato en vez de la derecha",
               "oa_retroceso": "MA01 OA 13"
             },
-            "abajo": {
+            "cuchara": {
               "codigo_error": "E-MA02-14-02",
-              "dificultad": "Invierte la dirección vertical",
+              "dificultad": "Avanza hasta el extremo derecho saltándose el objeto inmediato",
+              "oa_retroceso": "MA01 OA 13"
+            },
+            "plato": {
+              "codigo_error": "E-MA02-14-01",
+              "dificultad": "Repite el objeto referente en lugar del objeto a su derecha",
               "oa_retroceso": "MA01 OA 13"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! El último paso del gato fue hacia arriba.",
-          "retroalimentacion_incorrecta": "Revisa la secuencia: primero caminó a la derecha y después dio 1 paso hacia arriba."
+          "retroalimentacion_correcta": "¡Correcto! Siguiendo el orden de izquierda a derecha (taza, plato, vaso, cuchara), el vaso está inmediatamente a la derecha del plato.",
+          "retroalimentacion_incorrecta": "Ubica el plato en la fila ordenada de izquierda a derecha; a su izquierda está la taza y justo a su derecha está el vaso."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -1291,41 +1296,41 @@
           "id": "P-MA03-14-A",
           "oa": "MA03 OA 14",
           "variante": "A",
-          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), un tesoro está en B2. Si avanzas 2 casillas hacia la derecha, ¿en qué casilla quedas? (escribe letra y número, por ejemplo A1)",
+          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), una estrella está ubicada en la columna B y en la fila 3. ¿Cómo se escribe la ubicación de la estrella usando letra y número? (por ejemplo, A1)",
           "respuestas_validas": [
-            "D2",
-            "d2",
-            "D 2",
-            "d 2"
+            "B3",
+            "b3",
+            "B 3",
+            "b 3"
           ],
-          "respuesta_modelo": "D2",
-          "pista": "Al moverte hacia la derecha cambia la columna (B -> C -> D), pero la fila 2 se mantiene igual.",
-          "error_tipico_asociado": "E-MA03-14-02",
+          "respuesta_modelo": "B3",
+          "pista": "Escribe primero la letra de la columna (B) y luego el número de la fila (3).",
+          "error_tipico_asociado": "E-MA03-14-01",
           "errores_por_respuesta": {
+            "3B": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Invierte el orden columna-fila al escribir primero el número y luego la letra",
+              "oa_retroceso": "MA02 OA 14"
+            },
             "C2": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Intercambia la posición de columna y fila",
+              "oa_retroceso": "MA02 OA 14"
+            },
+            "B2": {
               "codigo_error": "E-MA03-14-02",
-              "dificultad": "Cuenta la casilla inicial como primer paso o avanza solo 1",
-              "oa_retroceso": "MA02 OA 14"
-            },
-            "B4": {
-              "codigo_error": "E-MA03-14-01",
-              "dificultad": "Se mueve en fila (vertical) en vez de columna (horizontal)",
-              "oa_retroceso": "MA02 OA 14"
-            },
-            "2D": {
-              "codigo_error": "E-MA03-14-01",
-              "dificultad": "Invierte el orden columna-fila",
+              "dificultad": "Confunde el número de fila en la cuadrícula",
               "oa_retroceso": "MA02 OA 14"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al avanzar 2 casillas a la derecha desde B2 pasas por C2 y llegas a D2.",
-          "retroalimentacion_incorrecta": "Recuerda contar los saltos sin contar B2: primer salto a C2, segundo salto a D2."
+          "retroalimentacion_correcta": "¡Excelente! La columna B y la fila 3 forman la ubicación B3.",
+          "retroalimentacion_incorrecta": "Recuerda escribir primero la letra de la columna (B) y después el número de la fila (3): B3."
         },
         {
           "id": "P-MA03-14-B",
           "oa": "MA03 OA 14",
           "variante": "B",
-          "enunciado": "En la misma cuadrícula (columnas A, B, C, D de izquierda a derecha y filas 1, 2, 3, 4 de abajo hacia arriba), una rana está en C1 y salta 2 casillas hacia arriba. ¿A qué casilla llega?",
+          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), una rana está en la casilla C2 y salta 1 casilla hacia arriba. ¿A qué casilla llega? (escribe letra y número, por ejemplo A1)",
           "respuestas_validas": [
             "C3",
             "c3",
@@ -1333,27 +1338,32 @@
             "c 3"
           ],
           "respuesta_modelo": "C3",
-          "pista": "Al subir cambia el número de fila (1 -> 2 -> 3) y la columna C no cambia.",
-          "error_tipico_asociado": "E-MA03-14-01",
+          "pista": "Al subir 1 casilla se mantiene la columna C y la fila aumenta en 1 (de 2 a 3).",
+          "error_tipico_asociado": "E-MA03-14-02",
           "errores_por_respuesta": {
             "C2": {
               "codigo_error": "E-MA03-14-02",
-              "dificultad": "Cuenta la casilla de inicio como primer salto",
+              "dificultad": "Cuenta la casilla de inicio como el salto sin avanzar",
               "oa_retroceso": "MA02 OA 14"
             },
-            "A1": {
+            "D2": {
               "codigo_error": "E-MA03-14-01",
-              "dificultad": "Se desplaza horizontalmente en lugar de subir",
+              "dificultad": "Se desplaza hacia la derecha en lugar de subir",
               "oa_retroceso": "MA02 OA 14"
             },
             "3C": {
               "codigo_error": "E-MA03-14-01",
               "dificultad": "Invierte el orden letra-número",
               "oa_retroceso": "MA02 OA 14"
+            },
+            "C1": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Baja una casilla en lugar de subir",
+              "oa_retroceso": "MA02 OA 14"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Desde C1, al subir 2 casillas llegas a C3.",
-          "retroalimentacion_incorrecta": "Al subir mantienes la columna C y sumas 2 a la fila: 1 + 2 = 3, es decir, C3."
+          "retroalimentacion_correcta": "¡Muy bien! Al saltar 1 casilla hacia arriba desde C2, la rana llega a C3.",
+          "retroalimentacion_incorrecta": "Mantén la columna C y sube 1 fila desde 2: 2 + 1 = 3, por lo que llega a C3."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -2110,7 +2120,7 @@
           "id": "P-MA04-15-B",
           "oa": "MA04 OA 15",
           "variante": "B",
-          "enunciado": "En el mismo mapa, el hospital está en B2 y la biblioteca está en D2. ¿Cuántas casillas hacia la derecha (este) debes avanzar desde el hospital para llegar a la biblioteca? (escribe solo el número)",
+          "enunciado": "En un mapa con cuadrícula (columnas A, B, C, D, E de izquierda a derecha; filas 1, 2, 3, 4, 5 de abajo hacia arriba), el hospital está en B2 y la biblioteca está en D2. ¿Cuántas casillas hacia la derecha (este) debes avanzar desde el hospital para llegar a la biblioteca? (escribe solo el número)",
           "respuestas_validas": [
             "2",
             "dos",
@@ -2460,6 +2470,42 @@
           "id": "P-MA04-17-A",
           "oa": "MA04 OA 17",
           "variante": "A",
+          "enunciado": "Al doblar una letra mayúscula por una línea vertical justo al medio para que ambas mitades coincidan exactamente, ¿cuál de estas dos letras tiene línea de simetría vertical: la letra A o la letra F?",
+          "respuestas_validas": [
+            "A",
+            "a",
+            "la A",
+            "la a",
+            "letra A",
+            "la letra A"
+          ],
+          "respuesta_modelo": "A",
+          "pista": "Imagina doblar cada letra por la mitad vertical: los lados izquierdo y derecho deben quedar exactamente iguales, como en un espejo.",
+          "error_tipico_asociado": "E-MA04-17-01",
+          "errores_por_respuesta": {
+            "F": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            },
+            "f": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            },
+            "la F": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La letra A tiene una línea de simetría vertical porque su mitad izquierda y su mitad derecha coinciden exactamente al doblarla.",
+          "retroalimentacion_incorrecta": "Si doblas la letra F por la mitad vertical, sus trazos quedan solo a un lado y no coinciden; en cambio, la letra A es simétrica."
+        },
+        {
+          "id": "P-MA04-17-B",
+          "oa": "MA04 OA 17",
+          "variante": "B",
           "enunciado": "¿Cuántos ejes (líneas) de simetría tiene un cuadrado en total? (escribe solo el número)",
           "respuestas_validas": [
             "4",
@@ -2483,34 +2529,6 @@
           },
           "retroalimentacion_correcta": "¡Excelente! Un cuadrado tiene 4 ejes de simetría: 1 vertical, 1 horizontal y 2 diagonales.",
           "retroalimentacion_incorrecta": "Además del doblez vertical y el horizontal, un cuadrado también coincide exactamente al doblarlo por sus 2 diagonales (4 en total)."
-        },
-        {
-          "id": "P-MA04-17-B",
-          "oa": "MA04 OA 17",
-          "variante": "B",
-          "enunciado": "¿Cuántos ejes de simetría tiene un rectángulo (que no es cuadrado)? (escribe solo el número)",
-          "respuestas_validas": [
-            "2",
-            "dos",
-            "2 ejes"
-          ],
-          "respuesta_modelo": "2",
-          "pista": "Prueba imaginar doblar una hoja rectangular: coincide al doblarla a lo largo y a lo ancho, pero ¿coinciden las esquinas al doblarla por la diagonal?",
-          "error_tipico_asociado": "E-MA04-17-01",
-          "errores_por_respuesta": {
-            "4": {
-              "codigo_error": "E-MA04-17-01",
-              "dificultad": "Cree erróneamente que las diagonales de un rectángulo son ejes de simetría",
-              "oa_retroceso": "MA03 OA 17"
-            },
-            "1": {
-              "codigo_error": "E-MA04-17-02",
-              "dificultad": "Identifica solo uno de los dos ejes ortogonales",
-              "oa_retroceso": "MA03 OA 17"
-            }
-          },
-          "retroalimentacion_correcta": "¡Muy bien! Un rectángulo no cuadrado tiene exactamente 2 ejes de simetría (uno vertical y uno horizontal).",
-          "retroalimentacion_incorrecta": "Al doblar un rectángulo por su diagonal las esquinas NO coinciden; solo tiene 2 ejes de simetría (vertical y horizontal)."
         }
       ],
       "ejercicios_reforzamiento": [

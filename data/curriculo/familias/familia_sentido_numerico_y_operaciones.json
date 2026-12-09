@@ -123,64 +123,64 @@
         {
           "id": "P-MA01-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 5 en 5 hacia adelante: 15, 20, 25, ___. ¿Qué número va en el espacio?",
+          "enunciado": "En un juego de saltos de 5 en 5, una rana pasa por 5, 10 y 15. ¿En qué número caerá en el siguiente salto?",
           "respuestas_validas": [
-            "30",
-            "treinta"
+            "20",
+            "veinte"
           ],
-          "respuesta_modelo": "30",
-          "pista": "Desde 25, avanza 5 pasos más usando los dedos de una mano: 26, 27, 28, 29...",
+          "respuesta_modelo": "20",
+          "pista": "Desde 15, avanza 5 pasos más usando los dedos de una mano: 16, 17, 18, 19...",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "26": {
+            "16": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Avanzó de 1 en 1 en lugar de 5 en 5.",
               "oa_retroceso": null
             },
-            "20": {
+            "10": {
               "codigo_error": "ERR-MA01-01-B",
               "dificultad": "Retrocedió 5 en lugar de avanzar hacia adelante.",
               "oa_retroceso": null
             },
-            "35": {
+            "25": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Saltó un término adicional de la secuencia.",
               "oa_retroceso": null
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al contar de 5 en 5 hacia adelante desde 25 llegas exactamente a 30.",
-          "retroalimentacion_incorrecta": "Fíjate en cuánto aumenta cada número: de 15 a 20 hay 5, y de 20 a 25 hay 5. Suma 5 a 25 para obtener 30."
+          "retroalimentacion_correcta": "¡Muy bien! Al contar de 5 en 5 hacia adelante desde 15 llegas exactamente a 20.",
+          "retroalimentacion_incorrecta": "Fíjate en cuánto aumenta cada salto: de 5 a 10 hay 5, y de 10 a 15 hay 5. Suma 5 a 15 para obtener 20."
         },
         {
           "id": "P-MA01-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 2 en 2 hacia atrás desde 20: 20, 18, 16, ___. ¿Qué número sigue?",
+          "enunciado": "Si cuentas de 2 en 2 hacia atrás desde 14: 14, 12, 10, ___. ¿Qué número viene después?",
           "respuestas_validas": [
-            "14",
-            "catorce"
+            "8",
+            "ocho"
           ],
-          "respuesta_modelo": "14",
-          "pista": "Desde 16, retrocede 2 pasos hacia atrás: 15 y luego...",
+          "respuesta_modelo": "8",
+          "pista": "Desde 10, retrocede 2 pasos hacia atrás: 9 y luego...",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "15": {
+            "9": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Retrocedió de 1 en 1 en vez de 2 en 2.",
               "oa_retroceso": null
             },
-            "18": {
+            "12": {
               "codigo_error": "ERR-MA01-01-B",
               "dificultad": "Avanzó 2 en lugar de retroceder.",
               "oa_retroceso": null
             },
-            "12": {
+            "6": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Retrocedió 4 unidades saltándose el término inmediato.",
               "oa_retroceso": null
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al contar de 2 en 2 hacia atrás desde 16, el número que sigue es 14.",
-          "retroalimentacion_incorrecta": "Como estamos contando hacia atrás de 2 en 2, a 16 debemos quitarle 2: 16, 15, 14."
+          "retroalimentacion_correcta": "¡Excelente! Al contar de 2 en 2 hacia atrás desde 10, el número que sigue es 8.",
+          "retroalimentacion_incorrecta": "Como estamos contando hacia atrás de 2 en 2, a 10 debemos quitarle 2: 10, 9, 8."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -1534,35 +1534,35 @@
         {
           "id": "P-MA01-09-A",
           "variante": "A",
-          "enunciado": "Matías tiene 8 lápices y su hermana le regala 5 lápices más. ¿Cuántos lápices tiene Matías en total?",
+          "enunciado": "Matías tiene 7 lápices y su hermana le regala 5 lápices más. ¿Cuántos lápices tiene Matías en total?",
           "respuestas_validas": [
-            "13",
-            "trece",
-            "13 lapices",
-            "13 lápices"
+            "12",
+            "doce",
+            "12 lapices",
+            "12 lápices"
           ],
-          "respuesta_modelo": "13",
-          "pista": "Como le regalan lápices, debes juntar 8 y 5. Empieza en 8 y avanza 5 pasos (o completa 10 con 2 y suma los 3 que quedan).",
+          "respuesta_modelo": "12",
+          "pista": "Como le regalan lápices, debes juntar 7 y 5. Completa 10 agregando 3 a 7 y suma los 2 que quedan.",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
-            "3": {
+            "2": {
               "codigo_error": "ERR-MA01-09-A",
-              "dificultad": "Restó 8 - 5 en lugar de sumar los lápices regalados.",
+              "dificultad": "Restó 7 - 5 en lugar de sumar los lápices regalados.",
               "oa_retroceso": "MA01 OA 06"
             },
-            "12": {
+            "11": {
               "codigo_error": "ERR-MA01-09-B",
               "dificultad": "Error de cálculo al cruzar la decena.",
               "oa_retroceso": "MA01 OA 07"
             },
-            "14": {
+            "13": {
               "codigo_error": "ERR-MA01-09-B",
               "dificultad": "Error de cálculo al cruzar la decena.",
               "oa_retroceso": "MA01 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 8 lápices más 5 lápices que le regalan dan 13 lápices en total.",
-          "retroalimentacion_incorrecta": "Como le regalan lápices, debes sumar: 8 + 2 = 10, y 10 + 3 = 13."
+          "retroalimentacion_correcta": "¡Excelente! 7 lápices más 5 lápices que le regalan dan 12 lápices en total.",
+          "retroalimentacion_incorrecta": "Como le regalan lápices, debes sumar: 7 + 3 = 10, y 10 + 2 = 12."
         },
         {
           "id": "P-MA01-09-B",
@@ -1910,59 +1910,59 @@
         {
           "id": "P-MA02-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 10 en 10 hacia adelante: 270, 280, 290, ___",
+          "enunciado": "Un tren avanza de 10 en 10 por las estaciones: 170, 180, 190, ___. ¿Qué número tiene la siguiente estación?",
           "respuestas_validas": [
-            "300",
-            "trescientos"
+            "200",
+            "doscientos"
           ],
-          "respuesta_modelo": "300",
-          "pista": "Después de 90 viene 100, así que después de 290 se completa una nueva centena.",
+          "respuesta_modelo": "200",
+          "pista": "Después de 9 decenas viene una nueva centena: 190 + 10.",
           "error_tipico_asociado": "ERR-MA02-01-A",
           "errores_por_respuesta": {
-            "200": {
+            "100": {
               "codigo_error": "ERR-MA02-01-A",
               "dificultad": "Reinició las decenas sin aumentar la centena.",
               "oa_retroceso": "MA01 OA 01"
             },
-            "291": {
+            "191": {
               "codigo_error": "ERR-MA02-01-B",
               "dificultad": "Avanzó de 1 en 1 en lugar de 10 en 10.",
               "oa_retroceso": "MA01 OA 01"
             },
-            "310": {
+            "210": {
               "codigo_error": "ERR-MA02-01-A",
-              "dificultad": "Se saltó la centena exacta 300.",
+              "dificultad": "Saltó directamente 20 unidades al cruzar la centena.",
               "oa_retroceso": "MA01 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al sumar 10 a 290 se completa la centena siguiente: 300.",
-          "retroalimentacion_incorrecta": "Fíjate: 290 tiene 2 centenas y 9 decenas. Al agregar 1 decena más, completas 3 centenas: 300."
+          "retroalimentacion_correcta": "¡Muy bien! Al sumar 10 a 190 se completa la nueva centena y llegas a 200.",
+          "retroalimentacion_incorrecta": "Cuando cuentas de 10 en 10 desde 190, 90 + 10 forma 100 más, por lo que 190 + 10 = 200."
         },
         {
           "id": "P-MA02-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 100 en 100 hacia atrás: 650, 550, 450, ___",
+          "enunciado": "Cuenta de 100 en 100 hacia atrás desde 400: 400, 300, 200, ___. ¿Qué número completa la secuencia?",
           "respuestas_validas": [
-            "350",
-            "trescientos cincuenta"
+            "100",
+            "cien"
           ],
-          "respuesta_modelo": "350",
-          "pista": "Solo disminuye en 1 el dígito de las centenas; el 50 se mantiene.",
+          "respuesta_modelo": "100",
+          "pista": "Solo disminuye en 1 el dígito de las centenas: 4, 3, 2...",
           "error_tipico_asociado": "ERR-MA02-01-B",
           "errores_por_respuesta": {
-            "440": {
+            "190": {
               "codigo_error": "ERR-MA02-01-B",
-              "dificultad": "Restó 10 en lugar de 100.",
+              "dificultad": "Restó 10 en lugar de restar 100.",
               "oa_retroceso": "MA01 OA 08"
             },
-            "550": {
+            "300": {
               "codigo_error": "ERR-MA02-01-A",
-              "dificultad": "Avanzó 100 en vez de retroceder.",
+              "dificultad": "Sumó 100 en lugar de contar hacia atrás.",
               "oa_retroceso": "MA01 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al retroceder 100 desde 450 llegas a 350.",
-          "retroalimentacion_incorrecta": "Al contar hacia atrás de 100 en 100, bajas una centena cada vez: 650, 550, 450, 350."
+          "retroalimentacion_correcta": "¡Excelente! Al retroceder 100 desde 200 se obtiene 100.",
+          "retroalimentacion_incorrecta": "Al contar de 100 en 100 hacia atrás, quitas 1 centena cada vez: 200 - 100 = 100."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -2103,7 +2103,7 @@
         {
           "id": "P-MA02-02-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: setenta y seis.",
+          "enunciado": "La profesora dictó el número \"setenta y seis\". ¿Cómo se escribe usando solo dígitos?",
           "respuestas_validas": [
             "76"
           ],
@@ -2310,7 +2310,7 @@
         {
           "id": "P-MA02-03-B",
           "variante": "B",
-          "enunciado": "Observa los números: 84, 48 y 79. ¿Cuál es el MENOR?",
+          "enunciado": "En un tablero aparecen los puntajes 84, 48 y 79. ¿Cuál es el puntaje MENOR?",
           "respuestas_validas": [
             "48",
             "cuarenta y ocho"
@@ -2841,7 +2841,7 @@
         {
           "id": "P-MA02-06-B",
           "variante": "B",
-          "enunciado": "Usa la estrategia de mitades y reversibilidad para calcular: 16 - 8 = ___",
+          "enunciado": "Si sabes que el doble de 8 es 16, ¿cuánto es 16 - 8 usando mitades y reversibilidad?",
           "respuestas_validas": [
             "8",
             "ocho"
@@ -2999,7 +2999,7 @@
         {
           "id": "P-MA02-07-A",
           "variante": "A",
-          "enunciado": "En el número 84, ¿cuál es el valor posicional del dígito 8?",
+          "enunciado": "En una rifa salió el boleto número 84. ¿Cuántas unidades representa el dígito 8 en esa posición?",
           "respuestas_validas": [
             "80",
             "ochenta"
@@ -3025,7 +3025,7 @@
         {
           "id": "P-MA02-07-B",
           "variante": "B",
-          "enunciado": "¿Qué número tiene 6 decenas y 2 unidades?",
+          "enunciado": "Si juntas 6 grupos de diez monedas y 2 monedas sueltas, ¿qué número obtienes?",
           "respuestas_validas": [
             "62",
             "sesenta y dos"
@@ -3197,28 +3197,29 @@
         {
           "id": "P-MA02-08-B",
           "variante": "B",
-          "enunciado": "Calcula: 0 + 48 = ___",
+          "enunciado": "Si comienzas un juego con 0 puntos y ganas 29 en el primer turno, ¿cuántos puntos tienes? (0 + 29 = ___)",
           "respuestas_validas": [
-            "48",
-            "cuarenta y ocho"
+            "29",
+            "veintinueve",
+            "29 puntos"
           ],
-          "respuesta_modelo": "48",
-          "pista": "Si a 0 le agregas 48, el total es 48.",
+          "respuesta_modelo": "29",
+          "pista": "Sumar 0 significa no agregar nada al 29.",
           "error_tipico_asociado": "ERR-MA02-08-A",
           "errores_por_respuesta": {
             "0": {
               "codigo_error": "ERR-MA02-08-A",
-              "dificultad": "Asumió que operar con 0 siempre da 0.",
+              "dificultad": "Confundió el efecto del 0 en la adición con la multiplicación.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "49": {
+            "30": {
               "codigo_error": "ERR-MA02-08-B",
-              "dificultad": "Aumentó en 1 al sumar 0.",
+              "dificultad": "Sumó 1 en lugar de 0.",
               "oa_retroceso": "MA01 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! El 0 es el elemento neutro de la suma: 0 + 48 = 48.",
-          "retroalimentacion_incorrecta": "Sumar 0 significa no agregar nada, por lo tanto 0 + 48 sigue siendo 48."
+          "retroalimentacion_correcta": "¡Exacto! Sumar 0 no cambia el valor del número: 0 + 29 = 29.",
+          "retroalimentacion_incorrecta": "Recuerda que el 0 es el elemento neutro de la suma: 0 + 29 sigue siendo 29."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -3391,35 +3392,35 @@
         {
           "id": "P-MA02-09-B",
           "variante": "B",
-          "enunciado": "Martina reunió 68 láminas y regaló 23 a su hermano. ¿Cuántas láminas le quedaron a Martina?",
+          "enunciado": "Martina reunió 58 láminas y regaló 23 a su hermano. ¿Cuántas láminas le quedaron a Martina?",
           "respuestas_validas": [
-            "45",
-            "45 laminas",
-            "45 láminas",
-            "cuarenta y cinco"
+            "35",
+            "35 laminas",
+            "35 láminas",
+            "treinta y cinco"
           ],
-          "respuesta_modelo": "45",
-          "pista": "Resta las unidades (8 - 3) y luego resta las decenas (60 - 20).",
+          "respuesta_modelo": "35",
+          "pista": "Resta las unidades (8 - 3) y luego las decenas (50 - 20).",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "91": {
+            "81": {
               "codigo_error": "ERR-MA02-09-A",
-              "dificultad": "Sumó 68 + 23 en lugar de restar las láminas regaladas.",
+              "dificultad": "Sumó 58 + 23 en lugar de restar las láminas regaladas.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "46": {
+            "36": {
               "codigo_error": "ERR-MA02-09-B",
-              "dificultad": "Error al restar las unidades 8 - 3.",
+              "dificultad": "Error de cálculo en la sustracción de unidades.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "55": {
+            "45": {
               "codigo_error": "ERR-MA02-09-B",
-              "dificultad": "Error al restar las decenas 60 - 20.",
+              "dificultad": "Error de cálculo al restar las decenas.",
               "oa_retroceso": "MA02 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 60 - 20 = 40 y 8 - 3 = 5, por lo que le quedaron 45 láminas.",
-          "retroalimentacion_incorrecta": "Como regaló láminas, debes restar por valor posicional: 60 - 20 = 40 y 8 - 3 = 5, resultado 45."
+          "retroalimentacion_correcta": "¡Muy bien! 58 - 23 = 35 láminas.",
+          "retroalimentacion_incorrecta": "Como regaló láminas, debes restar: 8 - 3 = 5 unidades y 50 - 20 = 30, así que quedan 35."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -3583,7 +3584,7 @@
         {
           "id": "P-MA02-10-B",
           "variante": "B",
-          "enunciado": "Usa la familia de operaciones para encontrar el número que falta: 24 + ___ = 39",
+          "enunciado": "En una caja había 24 fichas y se agregaron algunas más hasta completar 39. ¿Cuántas fichas se agregaron? (24 + ___ = 39)",
           "respuestas_validas": [
             "15",
             "quince"
@@ -3949,59 +3950,59 @@
         {
           "id": "P-MA03-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 4 en 4 hacia adelante: 16, 20, 24, ___",
+          "enunciado": "En una recta numérica se avanza de 4 en 4 desde 424: 424, 428, 432, ___. ¿Qué número sigue?",
           "respuestas_validas": [
-            "28",
-            "veintiocho"
+            "436",
+            "cuatrocientos treinta y seis"
           ],
-          "respuesta_modelo": "28",
-          "pista": "Agrega 4 al número 24.",
+          "respuesta_modelo": "436",
+          "pista": "Cada término aumenta en 4 unidades: suma 4 a 432.",
           "error_tipico_asociado": "ERR-MA03-01-A",
           "errores_por_respuesta": {
-            "26": {
+            "434": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Sumó 2 en lugar de 4.",
+              "dificultad": "Avanzó de 2 en 2 en lugar de 4 en 4.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "27": {
+            "435": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Sumó 3 en lugar de 4.",
+              "dificultad": "Avanzó 3 unidades en lugar de 4.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "32": {
+            "440": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Saltó un término adicional de la secuencia.",
+              "dificultad": "Saltó dos pasos de 4 en lugar de uno.",
               "oa_retroceso": "MA02 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 24 + 4 = 28.",
-          "retroalimentacion_incorrecta": "Como la secuencia avanza de 4 en 4, suma 4 a 24 para obtener 28."
+          "retroalimentacion_correcta": "¡Muy bien! Al contar de 4 en 4 desde 432 se obtiene 436.",
+          "retroalimentacion_incorrecta": "La secuencia avanza de 4 en 4: 432 + 4 = 436."
         },
         {
           "id": "P-MA03-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 10 en 10 hacia adelante empezando en 385: 385, 395, ___",
+          "enunciado": "Si comienzas en 685 y cuentas de 10 en 10 hacia adelante: 685, 695, ___. ¿Cuál es el siguiente número?",
           "respuestas_validas": [
-            "405",
-            "cuatrocientos cinco"
+            "705",
+            "setecientos cinco"
           ],
-          "respuesta_modelo": "405",
-          "pista": "Aumenta 10 a 395: las 9 decenas pasan a completar una nueva centena (400) y se mantienen las 5 unidades.",
+          "respuesta_modelo": "705",
+          "pista": "El dígito de las unidades (5) se mantiene y aumenta 1 decena al pasar del 690 al 700.",
           "error_tipico_asociado": "ERR-MA03-01-B",
           "errores_por_respuesta": {
-            "305": {
+            "605": {
               "codigo_error": "ERR-MA03-01-B",
-              "dificultad": "No aumentó la centena al pasar de 9 decenas a 0.",
+              "dificultad": "Pasó las decenas a 0 sin aumentar la centena de 6 a 7.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "400": {
+            "700": {
               "codigo_error": "ERR-MA03-01-B",
-              "dificultad": "Perdió las 5 unidades al cambiar de centena.",
+              "dificultad": "Redondeó a la centena exacta perdiendo las 5 unidades.",
               "oa_retroceso": "MA02 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 395 + 10 = 405.",
-          "retroalimentacion_incorrecta": "Al sumar 10 a 395, las 39 decenas pasan a ser 40 decenas (400) y se conservan las 5 unidades: 405."
+          "retroalimentacion_correcta": "¡Excelente! Al sumar 10 a 695 cruzas la centena manteniendo el 5 en las unidades: 705.",
+          "retroalimentacion_incorrecta": "Recuerda que al contar de 10 en 10 desde 695 solo cambian las decenas y centenas: 695 + 10 = 705."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4136,7 +4137,7 @@
         {
           "id": "P-MA03-02-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: quinientos ocho.",
+          "enunciado": "En un letrero se lee \"quinientos ocho\". Escribe ese número con cifras.",
           "respuestas_validas": [
             "508"
           ],
@@ -4522,28 +4523,28 @@
         {
           "id": "P-MA03-04-B",
           "variante": "B",
-          "enunciado": "Calcula mentalmente usando 'sumar en vez de restar': 60 - 27 = ___",
+          "enunciado": "Calcula mentalmente usando 'sumar en vez de restar': 70 - 27 = ___",
           "respuestas_validas": [
-            "33",
-            "treinta y tres"
+            "43",
+            "cuarenta y tres"
           ],
-          "respuesta_modelo": "33",
-          "pista": "Desde 27 faltan 3 para llegar a 30, y desde 30 faltan 30 para llegar a 60.",
+          "respuesta_modelo": "43",
+          "pista": "Pregúntate cuánto falta desde 27 para llegar a 70: primero 27 + 3 = 30, y de 30 a 70 faltan 40.",
           "error_tipico_asociado": "ERR-MA03-04-B",
           "errores_por_respuesta": {
-            "47": {
+            "57": {
               "codigo_error": "ERR-MA03-04-B",
-              "dificultad": "Hizo 60 - 20 = 40 y dejó el 7 sin restar.",
+              "dificultad": "Restó las decenas y sumó las unidades en vez de restarlas.",
               "oa_retroceso": "MA02 OA 06"
             },
-            "43": {
+            "53": {
               "codigo_error": "ERR-MA03-04-A",
-              "dificultad": "Error al descontar la decena extra al restar 7.",
+              "dificultad": "Olvidó ajustar una decena al completar a 30.",
               "oa_retroceso": "MA02 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! De 27 a 30 hay 3, y de 30 a 60 hay 30; en total 33.",
-          "retroalimentacion_incorrecta": "Piensa cuánto le falta a 27 para llegar a 60: 27 + 3 = 30, y 30 + 30 = 60. La diferencia es 33."
+          "retroalimentacion_correcta": "¡Muy bien! De 27 a 30 faltan 3, y de 30 a 70 faltan 40; en total 3 + 40 = 43.",
+          "retroalimentacion_incorrecta": "Para calcular 70 - 27 sumando hacia adelante: 27 + 3 = 30, y 30 + 40 = 70. Entonces 70 - 27 = 43."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4679,7 +4680,7 @@
         {
           "id": "P-MA03-05-A",
           "variante": "A",
-          "enunciado": "En el número 742, ¿cuál es el valor posicional del dígito 7?",
+          "enunciado": "Observa el puntaje 742 en un tablero. ¿Qué valor tiene el dígito 7 según el lugar que ocupa?",
           "respuestas_validas": [
             "700",
             "setecientos"
@@ -5079,7 +5080,7 @@
         {
           "id": "P-MA03-07-B",
           "variante": "B",
-          "enunciado": "Sabemos que 340 + 260 = 600. Usando la familia de operaciones, ¿cuánto es 600 - 260?",
+          "enunciado": "Una tienda vendió 340 cuadernos en la mañana y 260 en la tarde, sumando 600 en total. Usando la relación inversa, ¿cuánto es 600 - 260?",
           "respuestas_validas": [
             "340",
             "trescientos cuarenta"
@@ -5281,14 +5282,15 @@
         {
           "id": "P-MA03-08-B",
           "variante": "B",
-          "enunciado": "Si hay 8 cajas con 4 lápices cada una, ¿cuántos lápices hay en total?",
+          "enunciado": "En una huerta hay 8 hileras con 4 plantas de tomate en cada una. ¿Cuántas plantas de tomate hay en total?",
           "respuestas_validas": [
             "32",
-            "32 lápices",
-            "32 lapices"
+            "32 plantas",
+            "32 plantas de tomate",
+            "treinta y dos"
           ],
           "respuesta_modelo": "32",
-          "pista": "Hay 8 grupos iguales de 4 lápices. Calcula 8 × 4 (también puedes hacer el doble de 4 × 4).",
+          "pista": "Son 8 grupos de 4 plantas: calcula 8 × 4.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
             "12": {
@@ -5307,8 +5309,8 @@
               "oa_retroceso": "MA03 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 8 cajas con 4 lápices cada una son 8 × 4 = 32 lápices.",
-          "retroalimentacion_incorrecta": "Hay 8 grupos iguales de 4 lápices: 8 × 4 = 32 (el doble de 4 × 4 = 16)."
+          "retroalimentacion_correcta": "¡Muy bien! 8 hileras por 4 plantas cada una dan 8 × 4 = 32 plantas en total.",
+          "retroalimentacion_incorrecta": "Como cada una de las 8 hileras tiene 4 plantas, debes multiplicar 8 × 4 = 32."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -5646,28 +5648,28 @@
         {
           "id": "P-MA03-10-A",
           "variante": "A",
-          "enunciado": "Un cuaderno cuesta $650. Si pagas con $1000, ¿cuánto dinero recibes de vuelto? (Escribe solo el número)",
+          "enunciado": "Un lápiz pasta cuesta $320. Si pagas con una moneda de $500, ¿cuánto dinero recibes de vuelto? (Escribe solo el número)",
           "respuestas_validas": [
-            "350",
-            "$350"
+            "180",
+            "$180"
           ],
-          "respuesta_modelo": "350",
-          "pista": "Para calcular el vuelto debes restar 1000 - 650.",
+          "respuesta_modelo": "180",
+          "pista": "Para saber el vuelto debes restar el precio a lo que pagaste: 500 - 320.",
           "error_tipico_asociado": "ERR-MA03-10-B",
           "errores_por_respuesta": {
-            "450": {
+            "280": {
               "codigo_error": "ERR-MA03-10-B",
-              "dificultad": "Error de canje al restar 1000 - 650 (olvidó descontar una centena).",
+              "dificultad": "Error de canje en las centenas al restar 500 - 320.",
               "oa_retroceso": "MA03 OA 06"
             },
-            "1650": {
+            "820": {
               "codigo_error": "ERR-MA03-10-A",
-              "dificultad": "Sumó 1000 + 650 en lugar de restar para hallar el vuelto.",
+              "dificultad": "Sumó el precio y la moneda en lugar de restar para hallar el vuelto.",
               "oa_retroceso": "MA03 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 1000 - 650 = 350, así que recibes $350 de vuelto.",
-          "retroalimentacion_incorrecta": "Calcula cuánto falta desde 650 hasta 1000: 650 + 50 = 700, y 700 + 300 = 1000; el vuelto es $350."
+          "retroalimentacion_correcta": "¡Exacto! 500 - 320 = $180 de vuelto.",
+          "retroalimentacion_incorrecta": "Para calcular el vuelto, resta el costo al dinero entregado: 500 - 320 = 180."
         },
         {
           "id": "P-MA03-10-B",
@@ -5835,7 +5837,7 @@
         {
           "id": "P-MA04-01-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: cinco mil cuarenta y siete.",
+          "enunciado": "En un recibo aparece escrito \"cinco mil cuarenta y siete\". ¿Cómo se anota esa cantidad con cifras?",
           "respuestas_validas": [
             "5047",
             "5.047",
@@ -5862,7 +5864,7 @@
         {
           "id": "P-MA04-01-B",
           "variante": "B",
-          "enunciado": "En el número 8365, ¿cuál es el valor posicional del dígito 8?",
+          "enunciado": "Una localidad tiene 8 365 habitantes. ¿Cuál es el valor posicional del dígito 8 en esa cifra?",
           "respuestas_validas": [
             "8000",
             "8.000",
@@ -6417,54 +6419,54 @@
         {
           "id": "P-MA04-04-A",
           "variante": "A",
-          "enunciado": "Si hay 7 cajas vacías (con 0 lápices en cada caja), ¿cuál es el resultado de 7 × 0?",
+          "enunciado": "En una estantería hay 9 bandejas vacías (con 0 libros en cada una). ¿Cuál es el resultado de 9 × 0?",
           "respuestas_validas": [
             "0",
             "cero"
           ],
           "respuesta_modelo": "0",
-          "pista": "7 grupos de 0 elementos equivalen a 0 + 0 + 0 + 0 + 0 + 0 + 0.",
+          "pista": "Si tienes 9 bandejas y en ninguna hay libros, ¿cuántos libros tienes en total?",
           "error_tipico_asociado": "ERR-MA04-04-A",
           "errores_por_respuesta": {
-            "7": {
+            "9": {
               "codigo_error": "ERR-MA04-04-A",
-              "dificultad": "Confundió la propiedad del 0 en la multiplicación con la de la suma.",
+              "dificultad": "Confundió la propiedad del 0 en la multiplicación con la de la adición.",
               "oa_retroceso": "MA03 OA 08"
             },
             "1": {
               "codigo_error": "ERR-MA04-04-A",
-              "dificultad": "Confundió el efecto del 0 con el del 1.",
+              "dificultad": "Confundió el resultado de multiplicar por 0 con el neutro multiplicativo.",
               "oa_retroceso": "MA03 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Todo número multiplicado por 0 es igual a 0.",
-          "retroalimentacion_incorrecta": "Si tienes 7 cajas vacías, en total hay 0 lápices: 7 × 0 = 0."
+          "retroalimentacion_correcta": "¡Excelente! Todo número multiplicado por 0 da 0: 9 × 0 = 0.",
+          "retroalimentacion_incorrecta": "9 bandejas con 0 libros cada una suman 0 libros en total: 9 × 0 = 0."
         },
         {
           "id": "P-MA04-04-B",
           "variante": "B",
-          "enunciado": "Calcula: 48 ÷ 1 = ___",
+          "enunciado": "Aplica la propiedad del 1 en la división: 135 ÷ 1 = ___",
           "respuestas_validas": [
-            "48",
-            "cuarenta y ocho"
+            "135",
+            "ciento treinta y cinco"
           ],
-          "respuesta_modelo": "48",
-          "pista": "Si repartes 48 elementos en 1 solo grupo, ¿cuántos quedan en ese grupo?",
+          "respuesta_modelo": "135",
+          "pista": "Si repartes 135 elementos en 1 solo grupo, ¿cuántos quedan en ese grupo?",
           "error_tipico_asociado": "ERR-MA04-04-B",
           "errores_por_respuesta": {
             "1": {
               "codigo_error": "ERR-MA04-04-B",
-              "dificultad": "Confundió 48 ÷ 1 con 48 ÷ 48.",
+              "dificultad": "Confundió dividir por 1 con dividir un número por sí mismo.",
               "oa_retroceso": "MA03 OA 09"
             },
             "0": {
               "codigo_error": "ERR-MA04-04-B",
-              "dificultad": "Creyó que dividir por 1 anula el número.",
+              "dificultad": "Confundió la propiedad del 1 con la del 0.",
               "oa_retroceso": "MA03 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! Al dividir cualquier número por 1, el resultado es el mismo número: 48.",
-          "retroalimentacion_incorrecta": "Repartir 48 en 1 solo grupo deja los 48 completos en ese grupo: 48 ÷ 1 = 48."
+          "retroalimentacion_correcta": "¡Muy bien! Todo número dividido por 1 mantiene su valor: 135 ÷ 1 = 135.",
+          "retroalimentacion_incorrecta": "Al dividir cualquier número por 1, el cociente es el mismo número: 135 ÷ 1 = 135."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -6648,32 +6650,33 @@
         {
           "id": "P-MA04-05-B",
           "variante": "B",
-          "enunciado": "Calcula: 215 × 4 =",
+          "enunciado": "Multiplica: 215 × 3 = ___",
           "respuestas_validas": [
-            "860"
+            "645",
+            "seiscientos cuarenta y cinco"
           ],
-          "respuesta_modelo": "860",
-          "pista": "Multiplica primero las unidades (5 × 4 = 20), anota el 0 y guarda 2 decenas de reserva para sumarlas después de calcular 1 × 4.",
+          "respuesta_modelo": "645",
+          "pista": "Multiplica por partes: 200 × 3 = 600, 10 × 3 = 30 y 5 × 3 = 15. Luego suma.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "840": {
+            "635": {
               "codigo_error": "ERR-MA04-05-A",
-              "dificultad": "Olvidó sumar la reserva 2 en las decenas.",
+              "dificultad": "Olvidó sumar la reserva de 5 × 3 = 15 en las decenas.",
               "oa_retroceso": "MA04 OA 01"
             },
-            "920": {
+            "675": {
               "codigo_error": "ERR-MA04-05-B",
-              "dificultad": "Sumó la reserva 2 al dígito 1 antes de multiplicar por 4.",
+              "dificultad": "Sumó la reserva antes de multiplicar las decenas.",
               "oa_retroceso": "MA04 OA 02"
             },
-            "8600": {
+            "6315": {
               "codigo_error": "ERR-MA04-05-A",
-              "dificultad": "Agregó un cero extra al resultado.",
+              "dificultad": "Escribió cada producto parcial sin reagrupar el valor posicional.",
               "oa_retroceso": "MA04 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 200×4 = 800, 10×4 = 40 y 5×4 = 20; 800 + 40 + 20 = 860.",
-          "retroalimentacion_incorrecta": "Multiplica por partes: 5×4=20 (escribes 0 y reservas 2), 1×4+2=6, 2×4=8. Resultado: 860."
+          "retroalimentacion_correcta": "¡Excelente! 200 × 3 = 600, 10 × 3 = 30 y 5 × 3 = 15; sumando todo obtienes 645.",
+          "retroalimentacion_incorrecta": "Descompón 215 en 200 + 10 + 5 y multiplica cada parte por 3: 600 + 30 + 15 = 645."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -6859,12 +6862,14 @@
         {
           "id": "P-MA04-06-B",
           "variante": "B",
-          "enunciado": "Calcula la división exacta: 96 ÷ 3 =",
+          "enunciado": "Si se reparten 96 semillas en 3 maceteros con igual cantidad, ¿cuántas semillas van en cada macetero?",
           "respuestas_validas": [
-            "32"
+            "32",
+            "32 semillas",
+            "treinta y dos"
           ],
           "respuesta_modelo": "32",
-          "pista": "Piensa en cuántas veces cabe el 3 en 9 decenas y cuántas veces cabe en 6 unidades.",
+          "pista": "Divide primero las 9 decenas entre 3 (90 ÷ 3 = 30) y luego las 6 unidades entre 3 (6 ÷ 3 = 2).",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
             "36": {
@@ -6883,8 +6888,8 @@
               "oa_retroceso": "MA03 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 90 ÷ 3 = 30 y 6 ÷ 3 = 2, entonces 96 ÷ 3 = 32.",
-          "retroalimentacion_incorrecta": "Divide por partes: 9 decenas ÷ 3 = 3 decenas (30) y 6 unidades ÷ 3 = 2. Total: 32."
+          "retroalimentacion_correcta": "¡Muy bien! 96 ÷ 3 = 32 semillas en cada macetero.",
+          "retroalimentacion_incorrecta": "Al dividir 96 entre 3: 90 ÷ 3 = 30 y 6 ÷ 3 = 2, por lo tanto van 32 semillas en cada macetero."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -7032,59 +7037,59 @@
         {
           "id": "P-MA04-07-A",
           "variante": "A",
-          "enunciado": "Sofía compró 3 cuadernos a $240 cada uno y pagó con un billete de $1000. ¿Cuánto dinero recibió de vuelto? (Escribe solo el número)",
+          "enunciado": "Sofía compró 3 cuadernos a $450 cada uno y pagó con un billete de $2000. ¿Cuánto dinero recibió de vuelto? (Escribe solo el número)",
           "respuestas_validas": [
-            "280",
-            "$280"
+            "650",
+            "$650"
           ],
-          "respuesta_modelo": "280",
-          "pista": "Primero calcula cuánto cuestan los 3 cuadernos (240 × 3) y luego resta ese total de 1000.",
+          "respuesta_modelo": "650",
+          "pista": "Hazlo en dos pasos: primero calcula el total de los 3 cuadernos (3 × 450) y luego réstalo a 2000.",
           "error_tipico_asociado": "ERR-MA04-07-A",
           "errores_por_respuesta": {
-            "720": {
+            "1350": {
               "codigo_error": "ERR-MA04-07-A",
-              "dificultad": "Calculó el costo total de los cuadernos pero olvidó calcular el vuelto.",
+              "dificultad": "Calculó el gasto total pero olvidó restarlo a 2000 para obtener el vuelto.",
               "oa_retroceso": "MA03 OA 10"
             },
-            "760": {
+            "1550": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Restó solo el precio de 1 cuaderno ($240) a $1000.",
+              "dificultad": "Restó el precio de un solo cuaderno sin multiplicar por 3.",
               "oa_retroceso": "MA04 OA 05"
             },
-            "380": {
+            "750": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Error de canje al restar 1000 - 720.",
+              "dificultad": "Error de canje al restar 2000 - 1350.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 3 × $240 = $720, y el vuelto es $1000 - $720 = $280.",
-          "retroalimentacion_incorrecta": "Son dos pasos: 1) Costo total = 240 × 3 = $720. 2) Vuelto = 1000 - 720 = $280."
+          "retroalimentacion_correcta": "¡Excelente! Los 3 cuadernos cuestan 3 × 450 = $1350, y el vuelto es 2000 - 1350 = $650.",
+          "retroalimentacion_incorrecta": "Primero multiplica 3 × 450 = 1350 para saber el gasto, y luego resta 2000 - 1350 = 650."
         },
         {
           "id": "P-MA04-07-B",
           "variante": "B",
-          "enunciado": "Cuatro amigos compraron juntos un regalo que costó $920 y lo pagaron en partes iguales. ¿Cuánto pagó cada amigo? (Escribe solo el número)",
+          "enunciado": "Cuatro amigos compraron juntos un regalo que costó $1200 y lo pagaron en partes iguales. ¿Cuánto pagó cada amigo? (Escribe solo el número)",
           "respuestas_validas": [
-            "230",
-            "$230"
+            "300",
+            "$300"
           ],
-          "respuesta_modelo": "230",
-          "pista": "Divide 92 ÷ 4 y agrega el cero de las decenas.",
+          "respuesta_modelo": "300",
+          "pista": "Debes repartir $1200 en 4 partes iguales: piensa en 12 ÷ 4 y agrega los dos ceros.",
           "error_tipico_asociado": "ERR-MA04-07-B",
           "errores_por_respuesta": {
-            "3680": {
+            "4800": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Multiplicó 920 × 4 en lugar de dividir el costo entre 4.",
+              "dificultad": "Multiplicó 1200 × 4 en lugar de dividir en partes iguales.",
               "oa_retroceso": "MA04 OA 06"
             },
-            "210": {
+            "400": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Error de división en 92 ÷ 4.",
+              "dificultad": "Dividió por 3 en lugar de 4.",
               "oa_retroceso": "MA04 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 920 ÷ 4 = 230, así que cada amigo pagó $230.",
-          "retroalimentacion_incorrecta": "Como reparten $920 en 4 partes iguales, divide: 800 ÷ 4 = 200 y 120 ÷ 4 = 30; total $230."
+          "retroalimentacion_correcta": "¡Muy bien! Al repartir $1200 en partes iguales entre 4 amigos, cada uno pagó $300.",
+          "retroalimentacion_incorrecta": "Para repartir en partes iguales debes dividir: 1200 ÷ 4 = 300."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -7210,7 +7215,7 @@
         {
           "id": "P-MA05-01-A",
           "variante": "A",
-          "enunciado": "En el número 4 720 500, ¿cuál es el valor posicional del dígito 7?",
+          "enunciado": "Un censo registró 4 720 500 personas en una región. ¿A cuántas unidades equivale el dígito 7 en ese número?",
           "respuestas_validas": [
             "700000",
             "700.000",
@@ -7585,54 +7590,55 @@
         {
           "id": "P-MA05-03-A",
           "variante": "A",
-          "enunciado": "Calcula: 24 × 13 = ___",
+          "enunciado": "Resuelve la multiplicación de dos dígitos por dos dígitos: 34 × 26 = ___",
           "respuestas_validas": [
-            "312",
-            "trescientos doce"
+            "884",
+            "ochocientos ochenta y cuatro"
           ],
-          "respuesta_modelo": "312",
-          "pista": "Calcula 24 × 3 = 72 y 24 × 10 = 240; luego suma ambos resultados.",
+          "respuesta_modelo": "884",
+          "pista": "Calcula por partes: 34 × 20 = 680 y 34 × 6 = 204. Luego suma ambos resultados.",
           "error_tipico_asociado": "ERR-MA05-03-A",
           "errores_por_respuesta": {
-            "96": {
+            "272": {
               "codigo_error": "ERR-MA05-03-A",
-              "dificultad": "No desplazó el segundo producto parcial (sumó 72 + 24 en vez de 72 + 240).",
+              "dificultad": "No desplazó el segundo producto parcial (sumó 204 + 68 en vez de 204 + 680).",
               "oa_retroceso": "MA05 OA 02"
             },
-            "302": {
+            "864": {
               "codigo_error": "ERR-MA05-03-B",
-              "dificultad": "Olvidó la reserva al sumar 72 + 240.",
+              "dificultad": "Error de reserva al sumar los productos parciales.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 24 × 3 = 72 y 24 × 10 = 240; 72 + 240 = 312.",
-          "retroalimentacion_incorrecta": "Recuerda el valor posicional del 1 en 13 (es 10): 24 × 3 = 72 y 24 × 10 = 240. Sumando obtienes 312."
+          "retroalimentacion_correcta": "¡Excelente! 34 × 20 = 680 y 34 × 6 = 204; al sumarlos obtienes 884.",
+          "retroalimentacion_incorrecta": "Descompón el 26 en 20 + 6: 34 × 20 = 680 y 34 × 6 = 204. Luego suma 680 + 204 = 884."
         },
         {
           "id": "P-MA05-03-B",
           "variante": "B",
-          "enunciado": "En un auditorio hay 15 filas con 26 sillas en cada fila. ¿Cuántas sillas hay en total?",
+          "enunciado": "En un auditorio hay 25 filas con 38 sillas en cada fila. ¿Cuántas sillas hay en total?",
           "respuestas_validas": [
-            "390",
-            "trescientos noventa"
+            "950",
+            "950 sillas",
+            "novecientos cincuenta"
           ],
-          "respuesta_modelo": "390",
-          "pista": "Multiplica 26 × 15 (puedes calcular 26 × 10 + 26 × 5).",
+          "respuesta_modelo": "950",
+          "pista": "Multiplica 25 × 38 descomponiendo: 25 × 30 = 750 y 25 × 8 = 200.",
           "error_tipico_asociado": "ERR-MA05-03-A",
           "errores_por_respuesta": {
-            "156": {
+            "275": {
               "codigo_error": "ERR-MA05-03-A",
-              "dificultad": "Sumó 130 + 26 sin desplazar el segundo producto parcial.",
+              "dificultad": "No consideró el valor posicional de las decenas al multiplicar por 30.",
               "oa_retroceso": "MA05 OA 02"
             },
-            "41": {
+            "63": {
               "codigo_error": "ERR-MA05-03-B",
-              "dificultad": "Sumó 15 + 26 en lugar de multiplicar.",
+              "dificultad": "Sumó 25 + 38 en lugar de multiplicar filas por sillas.",
               "oa_retroceso": "MA04 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 26 × 10 = 260 y 26 × 5 = 130; 260 + 130 = 390 sillas.",
-          "retroalimentacion_incorrecta": "Descompón el 15 en 10 + 5: 26 × 10 = 260 y 26 × 5 = 130. Al sumar obtienes 390."
+          "retroalimentacion_correcta": "¡Muy bien! 25 × 30 = 750 y 25 × 8 = 200; en total hay 950 sillas.",
+          "retroalimentacion_incorrecta": "Multiplica 25 × 38 por partes: 25 × 30 = 750 y 25 × 8 = 200. Al sumar obtienes 950 sillas."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -7768,7 +7774,7 @@
         {
           "id": "P-MA05-04-A",
           "variante": "A",
-          "enunciado": "Calcula la división exacta: 618 ÷ 6 = ___",
+          "enunciado": "Determina el cociente de la división: 618 ÷ 6 = ___",
           "respuestas_validas": [
             "103",
             "ciento tres"
@@ -8712,65 +8718,65 @@
         {
           "id": "P-MA07-01-A",
           "variante": "A",
-          "enunciado": "Calcula con números enteros: -5 + 8 =",
+          "enunciado": "Calcula la adición de números enteros: -15 + 28 = ___",
           "respuestas_validas": [
-            "3",
-            "+3"
+            "13",
+            "+13"
           ],
-          "respuesta_modelo": "3",
-          "pista": "Ubícate en -5 en la recta numérica y avanza 8 espacios hacia la derecha (los positivos). ¿En qué número llegas?",
+          "respuesta_modelo": "13",
+          "pista": "Como tienen signos distintos, resta sus valores absolutos (28 - 15) y conserva el signo del número con mayor valor absoluto.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
+            "-43": {
+              "codigo_error": "ERR-MA07-01-A",
+              "dificultad": "Sumó los valores absolutos conservando el signo negativo.",
+              "oa_retroceso": "MA04 OA 03"
+            },
             "-13": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó los valores absolutos y conservó el signo negativo.",
+              "dificultad": "Restó bien los valores absolutos pero asignó el signo del número de menor magnitud.",
               "oa_retroceso": "MA04 OA 03"
             },
-            "-3": {
-              "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Calculó la diferencia 8 - 5 pero asignó signo negativo erróneamente.",
-              "oa_retroceso": "MA04 OA 03"
-            },
-            "13": {
+            "43": {
               "codigo_error": "ERR-MA07-01-B",
-              "dificultad": "Ignoró el signo negativo del -5 y sumó 5 + 8.",
+              "dificultad": "Ignoró el signo negativo y sumó 15 + 28.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Si partes en -5 y avanzas 8 unidades hacia la derecha en la recta numérica, llegas a 3.",
-          "retroalimentacion_incorrecta": "Ubícate en -5 y avanza 8 pasos a la derecha: con 5 pasos llegas a 0, y con los 3 restantes llegas a +3."
+          "retroalimentacion_correcta": "¡Muy bien! Al sumar -15 + 28 restamos 28 - 15 = 13 y el resultado es positivo porque 28 tiene mayor valor absoluto.",
+          "retroalimentacion_incorrecta": "En -15 + 28 los signos son distintos: restas 28 - 15 = 13 y queda positivo (+13) porque 28 > 15."
         },
         {
           "id": "P-MA07-01-B",
           "variante": "B",
-          "enunciado": "Si la temperatura está en 2 °C y baja 6 °C, ¿en cuántos grados queda? (incluye el signo):",
+          "enunciado": "Si la temperatura está en 6 °C y baja 14 °C, ¿en cuántos grados queda? (incluye el signo):",
           "respuestas_validas": [
-            "-4",
-            "-4°c",
-            "-4 °c"
+            "-8",
+            "-8°c",
+            "-8 °c"
           ],
-          "respuesta_modelo": "-4",
-          "pista": "Desde 2 °C, al bajar 2 °C llegas a 0 °C. ¿Cuántos grados más debes seguir bajando bajo cero?",
+          "respuesta_modelo": "-8",
+          "pista": "Bajar 14 °C desde 6 °C corresponde a calcular 6 - 14: primero bajas 6 hasta 0 °C y luego bajas los 8 °C restantes.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "4": {
+            "8": {
               "codigo_error": "ERR-MA07-01-B",
-              "dificultad": "Calculó 6 - 2 = 4 olvidando que la temperatura bajó bajo cero (-4).",
+              "dificultad": "Restó 14 - 6 pero olvidó escribir el signo negativo.",
               "oa_retroceso": "MA04 OA 03"
             },
-            "8": {
+            "20": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó 2 + 6 en lugar de bajar 6 grados.",
+              "dificultad": "Sumó las temperaturas en lugar de restar el descenso.",
               "oa_retroceso": "MA06 OA 02"
             },
-            "-8": {
+            "-20": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó 2 y 6 con signo negativo en vez de restar desde +2.",
+              "dificultad": "Sumó 6 + 14 y agregó signo negativo en lugar de restar.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Si estás en 2 °C y bajas 6 °C, pasas por 0 °C y quedas en -4 °C.",
-          "retroalimentacion_incorrecta": "Desde 2 °C, al bajar 2 °C llegas a 0 °C, y todavía faltan 4 °C más por bajar: 2 - 6 = -4 °C."
+          "retroalimentacion_correcta": "¡Exacto! Desde 6 °C bajas 6 °C hasta llegar a 0 °C y luego 8 °C más bajo cero, quedando en -8 °C.",
+          "retroalimentacion_incorrecta": "Bajar 14 °C desde 6 °C es 6 - 14 = -8 °C (8 grados bajo cero)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -8932,63 +8938,63 @@
         {
           "id": "P-MA08-01-A",
           "variante": "A",
-          "enunciado": "Calcula: (-6) × (-4) =",
+          "enunciado": "Resuelve la multiplicación de números enteros: (-8) × (-7) = ___",
           "respuestas_validas": [
-            "24",
-            "+24"
+            "56",
+            "+56"
           ],
-          "respuesta_modelo": "24",
-          "pista": "Multiplica primero los valores absolutos (6 × 4) y recuerda que el producto de dos números con igual signo es positivo.",
+          "respuesta_modelo": "56",
+          "pista": "Multiplica 8 × 7 y aplica la regla de signos: negativo por negativo da positivo.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "-24": {
+            "-56": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Asignó signo negativo pensando que 'menos y menos da menos' como en la suma.",
+              "dificultad": "Aplicó incorrectamente la regla de signos (conservó el negativo al multiplicar dos negativos).",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-10": {
+            "-15": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó (-6) + (-4) en lugar de multiplicar.",
+              "dificultad": "Sumó los números negativos (-8 + -7) en lugar de multiplicarlos.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "10": {
+            "15": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó los valores absolutos en vez de multiplicar.",
+              "dificultad": "Sumó 8 + 7 en lugar de multiplicar.",
               "oa_retroceso": "MA06 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El producto de dos enteros negativos es positivo: (-6) × (-4) = 24.",
-          "retroalimentacion_incorrecta": "Recuerda la regla de los signos en la multiplicación: dos factores con igual signo dan resultado positivo, por eso (-6) × (-4) = +24."
+          "retroalimentacion_correcta": "¡Excelente! 8 × 7 = 56 y, al multiplicar dos números negativos, el resultado es positivo: 56.",
+          "retroalimentacion_incorrecta": "Recuerda que (-8) × (-7) es producto de dos negativos, por lo que da positivo: +56."
         },
         {
           "id": "P-MA08-01-B",
           "variante": "B",
-          "enunciado": "Calcula: (-36) ÷ 9 =",
+          "enunciado": "Resuelve la división de números enteros: (-72) ÷ 9 = ___",
           "respuestas_validas": [
-            "-4"
+            "-8"
           ],
-          "respuesta_modelo": "-4",
-          "pista": "Divide 36 entre 9 y analiza el signo: al dividir dos números con distinto signo, el cociente es negativo.",
+          "respuesta_modelo": "-8",
+          "pista": "Divide 72 ÷ 9 y aplica la regla de signos: negativo dividido por positivo da negativo.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "4": {
+            "8": {
               "codigo_error": "ERR-MA08-01-B",
-              "dificultad": "Dividió los valores absolutos pero omitió el signo negativo del cociente.",
+              "dificultad": "Calculó 72 ÷ 9 = 8 pero omitió el signo negativo del cociente.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-27": {
+            "-63": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó -36 + 9 en lugar de dividir.",
+              "dificultad": "Sumó -72 + 9 en lugar de dividir.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-3": {
+            "-7": {
               "codigo_error": "ERR-MA08-01-B",
-              "dificultad": "Error de tabla en 36 ÷ 9.",
+              "dificultad": "Error en la tabla del 9 al dividir 72 ÷ 9.",
               "oa_retroceso": "MA05 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al dividir un entero negativo por uno positivo, el cociente es negativo: (-36) ÷ 9 = -4.",
-          "retroalimentacion_incorrecta": "Primero divide 36 ÷ 9 = 4. Como los signos son distintos (- y +), el resultado es negativo: -4."
+          "retroalimentacion_correcta": "¡Muy bien! 72 ÷ 9 = 8 y, como los signos son distintos, el cociente es -8.",
+          "retroalimentacion_incorrecta": "Al dividir un número negativo (-72) por uno positivo (9), el resultado es negativo: -8."
         }
       ],
       "ejercicios_reforzamiento": [

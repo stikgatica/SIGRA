@@ -512,64 +512,64 @@
         {
           "id": "P-MA01-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 5 en 5 hacia adelante: 15, 20, 25, ___. ¿Qué número va en el espacio?",
+          "enunciado": "En un juego de saltos de 5 en 5, una rana pasa por 5, 10 y 15. ¿En qué número caerá en el siguiente salto?",
           "respuestas_validas": [
-            "30",
-            "treinta"
+            "20",
+            "veinte"
           ],
-          "respuesta_modelo": "30",
-          "pista": "Desde 25, avanza 5 pasos más usando los dedos de una mano: 26, 27, 28, 29...",
+          "respuesta_modelo": "20",
+          "pista": "Desde 15, avanza 5 pasos más usando los dedos de una mano: 16, 17, 18, 19...",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "26": {
+            "16": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Avanzó de 1 en 1 en lugar de 5 en 5.",
               "oa_retroceso": null
             },
-            "20": {
+            "10": {
               "codigo_error": "ERR-MA01-01-B",
               "dificultad": "Retrocedió 5 en lugar de avanzar hacia adelante.",
               "oa_retroceso": null
             },
-            "35": {
+            "25": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Saltó un término adicional de la secuencia.",
               "oa_retroceso": null
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al contar de 5 en 5 hacia adelante desde 25 llegas exactamente a 30.",
-          "retroalimentacion_incorrecta": "Fíjate en cuánto aumenta cada número: de 15 a 20 hay 5, y de 20 a 25 hay 5. Suma 5 a 25 para obtener 30."
+          "retroalimentacion_correcta": "¡Muy bien! Al contar de 5 en 5 hacia adelante desde 15 llegas exactamente a 20.",
+          "retroalimentacion_incorrecta": "Fíjate en cuánto aumenta cada salto: de 5 a 10 hay 5, y de 10 a 15 hay 5. Suma 5 a 15 para obtener 20."
         },
         {
           "id": "P-MA01-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 2 en 2 hacia atrás desde 20: 20, 18, 16, ___. ¿Qué número sigue?",
+          "enunciado": "Si cuentas de 2 en 2 hacia atrás desde 14: 14, 12, 10, ___. ¿Qué número viene después?",
           "respuestas_validas": [
-            "14",
-            "catorce"
+            "8",
+            "ocho"
           ],
-          "respuesta_modelo": "14",
-          "pista": "Desde 16, retrocede 2 pasos hacia atrás: 15 y luego...",
+          "respuesta_modelo": "8",
+          "pista": "Desde 10, retrocede 2 pasos hacia atrás: 9 y luego...",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "15": {
+            "9": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Retrocedió de 1 en 1 en vez de 2 en 2.",
               "oa_retroceso": null
             },
-            "18": {
+            "12": {
               "codigo_error": "ERR-MA01-01-B",
               "dificultad": "Avanzó 2 en lugar de retroceder.",
               "oa_retroceso": null
             },
-            "12": {
+            "6": {
               "codigo_error": "ERR-MA01-01-A",
               "dificultad": "Retrocedió 4 unidades saltándose el término inmediato.",
               "oa_retroceso": null
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al contar de 2 en 2 hacia atrás desde 16, el número que sigue es 14.",
-          "retroalimentacion_incorrecta": "Como estamos contando hacia atrás de 2 en 2, a 16 debemos quitarle 2: 16, 15, 14."
+          "retroalimentacion_correcta": "¡Excelente! Al contar de 2 en 2 hacia atrás desde 10, el número que sigue es 8.",
+          "retroalimentacion_incorrecta": "Como estamos contando hacia atrás de 2 en 2, a 10 debemos quitarle 2: 10, 9, 8."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -2068,35 +2068,35 @@
         {
           "id": "P-MA01-09-A",
           "variante": "A",
-          "enunciado": "Matías tiene 8 lápices y su hermana le regala 5 lápices más. ¿Cuántos lápices tiene Matías en total?",
+          "enunciado": "Matías tiene 7 lápices y su hermana le regala 5 lápices más. ¿Cuántos lápices tiene Matías en total?",
           "respuestas_validas": [
-            "13",
-            "trece",
-            "13 lapices",
-            "13 lápices"
+            "12",
+            "doce",
+            "12 lapices",
+            "12 lápices"
           ],
-          "respuesta_modelo": "13",
-          "pista": "Como le regalan lápices, debes juntar 8 y 5. Empieza en 8 y avanza 5 pasos (o completa 10 con 2 y suma los 3 que quedan).",
+          "respuesta_modelo": "12",
+          "pista": "Como le regalan lápices, debes juntar 7 y 5. Completa 10 agregando 3 a 7 y suma los 2 que quedan.",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
-            "3": {
+            "2": {
               "codigo_error": "ERR-MA01-09-A",
-              "dificultad": "Restó 8 - 5 en lugar de sumar los lápices regalados.",
+              "dificultad": "Restó 7 - 5 en lugar de sumar los lápices regalados.",
               "oa_retroceso": "MA01 OA 06"
             },
-            "12": {
+            "11": {
               "codigo_error": "ERR-MA01-09-B",
               "dificultad": "Error de cálculo al cruzar la decena.",
               "oa_retroceso": "MA01 OA 07"
             },
-            "14": {
+            "13": {
               "codigo_error": "ERR-MA01-09-B",
               "dificultad": "Error de cálculo al cruzar la decena.",
               "oa_retroceso": "MA01 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 8 lápices más 5 lápices que le regalan dan 13 lápices en total.",
-          "retroalimentacion_incorrecta": "Como le regalan lápices, debes sumar: 8 + 2 = 10, y 10 + 3 = 13."
+          "retroalimentacion_correcta": "¡Excelente! 7 lápices más 5 lápices que le regalan dan 12 lápices en total.",
+          "retroalimentacion_incorrecta": "Como le regalan lápices, debes sumar: 7 + 3 = 10, y 10 + 2 = 12."
         },
         {
           "id": "P-MA01-09-B",
@@ -2685,28 +2685,28 @@
           "id": "P-MA01-12-B",
           "oa": "MA01 OA 12",
           "variante": "B",
-          "enunciado": "¿Qué número falta para que la igualdad represente una balanza en equilibrio? 5 + 3 = 4 + ___",
+          "enunciado": "¿Qué número falta para que la balanza quede en equilibrio? 6 + ___ = 10",
           "respuestas_validas": [
             "4",
             "cuatro"
           ],
           "respuesta_modelo": "4",
-          "pista": "Primero suma 5 + 3 = 8. Luego busca qué número sumado con 4 también da 8.",
+          "pista": "Cuenta cuánto le falta a 6 para llegar a 10.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "8": {
+            "16": {
               "codigo_error": "ERR-MA01-12-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 06"
             },
-            "12": {
-              "codigo_error": "ERR-MA01-12-01",
-              "dificultad": "dificultad_conceptual",
-              "oa_retroceso": "MA01 OA 06"
+            "3": {
+              "codigo_error": "ERR-MA01-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA01 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 5 + 3 = 8 y 4 + 4 = 8, por eso ambos lados son iguales.",
-          "retroalimentacion_incorrecta": "El signo '=' indica que ambos lados valen lo mismo. Como 5 + 3 = 8, al otro lado necesitamos 4 + 4 = 8."
+          "retroalimentacion_correcta": "¡Muy bien! 6 + 4 = 10, así ambos lados de la balanza quedan en equilibrio.",
+          "retroalimentacion_incorrecta": "Para llegar de 6 a 10 faltan 4, porque 6 + 4 = 10."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -3488,29 +3488,30 @@
         {
           "id": "P-MA01-16-B",
           "variante": "B",
-          "enunciado": "Para medir cuánto tarda un compañero en cruzar la sala, Diego contó 9 pasos al mismo ritmo y luego midió cuánto tardó en escribir su nombre, contando 15 pasos al mismo ritmo. ¿Cuántos pasos más duró escribir su nombre?",
+          "enunciado": "Para medir cuánto tarda cada actividad, Diego contó 5 pasos al mismo ritmo al cruzar la sala y 9 pasos al mismo ritmo al escribir su nombre. ¿Qué actividad duró MENOS tiempo: cruzar la sala o escribir su nombre?",
           "respuestas_validas": [
-            "6",
-            "6 pasos",
-            "seis"
+            "cruzar la sala",
+            "cruzar",
+            "la sala",
+            "sala"
           ],
-          "respuesta_modelo": "6",
-          "pista": "Cuenta desde 9 hasta 15 o calcula la diferencia: 15 - 9.",
-          "error_tipico_asociado": "ERR-MA01-16-02",
+          "respuesta_modelo": "cruzar la sala",
+          "pista": "Compara los números 5 y 9: la actividad con menos pasos al mismo ritmo duró menos tiempo.",
+          "error_tipico_asociado": "ERR-MA01-16-01",
           "errores_por_respuesta": {
-            "24": {
+            "escribir su nombre": {
               "codigo_error": "ERR-MA01-16-01",
-              "dificultad": "Suma ambas duraciones en lugar de comparar la diferencia.",
-              "oa_retroceso": "MA01 OA 09"
+              "dificultad": "Invierte la relación entre menor cantidad de unidades y menor duración.",
+              "oa_retroceso": "MA01 OA 04"
             },
-            "5": {
-              "codigo_error": "ERR-MA01-16-02",
-              "dificultad": "Error de conteo en la comparación de duraciones.",
-              "oa_retroceso": "MA01 OA 01"
+            "nombre": {
+              "codigo_error": "ERR-MA01-16-01",
+              "dificultad": "Invierte la relación entre menor cantidad de unidades y menor duración.",
+              "oa_retroceso": "MA01 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Escribir su nombre duró 6 pasos más que cruzar la sala (15 - 9 = 6).",
-          "retroalimentacion_incorrecta": "Para saber cuánto más duró, compara 15 y 9 restando 15 - 9 = 6."
+          "retroalimentacion_correcta": "¡Excelente! Como 5 pasos es menor que 9 pasos al mismo ritmo, cruzar la sala duró menos tiempo.",
+          "retroalimentacion_incorrecta": "Fíjate en la cantidad de pasos: 5 es menor que 9, por eso cruzar la sala tomó menos tiempo."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4471,59 +4472,59 @@
         {
           "id": "P-MA02-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 10 en 10 hacia adelante: 270, 280, 290, ___",
+          "enunciado": "Un tren avanza de 10 en 10 por las estaciones: 170, 180, 190, ___. ¿Qué número tiene la siguiente estación?",
           "respuestas_validas": [
-            "300",
-            "trescientos"
+            "200",
+            "doscientos"
           ],
-          "respuesta_modelo": "300",
-          "pista": "Después de 90 viene 100, así que después de 290 se completa una nueva centena.",
+          "respuesta_modelo": "200",
+          "pista": "Después de 9 decenas viene una nueva centena: 190 + 10.",
           "error_tipico_asociado": "ERR-MA02-01-A",
           "errores_por_respuesta": {
-            "200": {
+            "100": {
               "codigo_error": "ERR-MA02-01-A",
               "dificultad": "Reinició las decenas sin aumentar la centena.",
               "oa_retroceso": "MA01 OA 01"
             },
-            "291": {
+            "191": {
               "codigo_error": "ERR-MA02-01-B",
               "dificultad": "Avanzó de 1 en 1 en lugar de 10 en 10.",
               "oa_retroceso": "MA01 OA 01"
             },
-            "310": {
+            "210": {
               "codigo_error": "ERR-MA02-01-A",
-              "dificultad": "Se saltó la centena exacta 300.",
+              "dificultad": "Saltó directamente 20 unidades al cruzar la centena.",
               "oa_retroceso": "MA01 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al sumar 10 a 290 se completa la centena siguiente: 300.",
-          "retroalimentacion_incorrecta": "Fíjate: 290 tiene 2 centenas y 9 decenas. Al agregar 1 decena más, completas 3 centenas: 300."
+          "retroalimentacion_correcta": "¡Muy bien! Al sumar 10 a 190 se completa la nueva centena y llegas a 200.",
+          "retroalimentacion_incorrecta": "Cuando cuentas de 10 en 10 desde 190, 90 + 10 forma 100 más, por lo que 190 + 10 = 200."
         },
         {
           "id": "P-MA02-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 100 en 100 hacia atrás: 650, 550, 450, ___",
+          "enunciado": "Cuenta de 100 en 100 hacia atrás desde 400: 400, 300, 200, ___. ¿Qué número completa la secuencia?",
           "respuestas_validas": [
-            "350",
-            "trescientos cincuenta"
+            "100",
+            "cien"
           ],
-          "respuesta_modelo": "350",
-          "pista": "Solo disminuye en 1 el dígito de las centenas; el 50 se mantiene.",
+          "respuesta_modelo": "100",
+          "pista": "Solo disminuye en 1 el dígito de las centenas: 4, 3, 2...",
           "error_tipico_asociado": "ERR-MA02-01-B",
           "errores_por_respuesta": {
-            "440": {
+            "190": {
               "codigo_error": "ERR-MA02-01-B",
-              "dificultad": "Restó 10 en lugar de 100.",
+              "dificultad": "Restó 10 en lugar de restar 100.",
               "oa_retroceso": "MA01 OA 08"
             },
-            "550": {
+            "300": {
               "codigo_error": "ERR-MA02-01-A",
-              "dificultad": "Avanzó 100 en vez de retroceder.",
+              "dificultad": "Sumó 100 en lugar de contar hacia atrás.",
               "oa_retroceso": "MA01 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al retroceder 100 desde 450 llegas a 350.",
-          "retroalimentacion_incorrecta": "Al contar hacia atrás de 100 en 100, bajas una centena cada vez: 650, 550, 450, 350."
+          "retroalimentacion_correcta": "¡Excelente! Al retroceder 100 desde 200 se obtiene 100.",
+          "retroalimentacion_incorrecta": "Al contar de 100 en 100 hacia atrás, quitas 1 centena cada vez: 200 - 100 = 100."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4683,7 +4684,7 @@
         {
           "id": "P-MA02-02-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: setenta y seis.",
+          "enunciado": "La profesora dictó el número \"setenta y seis\". ¿Cómo se escribe usando solo dígitos?",
           "respuestas_validas": [
             "76"
           ],
@@ -4910,7 +4911,7 @@
         {
           "id": "P-MA02-03-B",
           "variante": "B",
-          "enunciado": "Observa los números: 84, 48 y 79. ¿Cuál es el MENOR?",
+          "enunciado": "En un tablero aparecen los puntajes 84, 48 y 79. ¿Cuál es el puntaje MENOR?",
           "respuestas_validas": [
             "48",
             "cuarenta y ocho"
@@ -5496,7 +5497,7 @@
         {
           "id": "P-MA02-06-B",
           "variante": "B",
-          "enunciado": "Usa la estrategia de mitades y reversibilidad para calcular: 16 - 8 = ___",
+          "enunciado": "Si sabes que el doble de 8 es 16, ¿cuánto es 16 - 8 usando mitades y reversibilidad?",
           "respuestas_validas": [
             "8",
             "ocho"
@@ -5672,7 +5673,7 @@
         {
           "id": "P-MA02-07-A",
           "variante": "A",
-          "enunciado": "En el número 84, ¿cuál es el valor posicional del dígito 8?",
+          "enunciado": "En una rifa salió el boleto número 84. ¿Cuántas unidades representa el dígito 8 en esa posición?",
           "respuestas_validas": [
             "80",
             "ochenta"
@@ -5698,7 +5699,7 @@
         {
           "id": "P-MA02-07-B",
           "variante": "B",
-          "enunciado": "¿Qué número tiene 6 decenas y 2 unidades?",
+          "enunciado": "Si juntas 6 grupos de diez monedas y 2 monedas sueltas, ¿qué número obtienes?",
           "respuestas_validas": [
             "62",
             "sesenta y dos"
@@ -5891,28 +5892,29 @@
         {
           "id": "P-MA02-08-B",
           "variante": "B",
-          "enunciado": "Calcula: 0 + 48 = ___",
+          "enunciado": "Si comienzas un juego con 0 puntos y ganas 29 en el primer turno, ¿cuántos puntos tienes? (0 + 29 = ___)",
           "respuestas_validas": [
-            "48",
-            "cuarenta y ocho"
+            "29",
+            "veintinueve",
+            "29 puntos"
           ],
-          "respuesta_modelo": "48",
-          "pista": "Si a 0 le agregas 48, el total es 48.",
+          "respuesta_modelo": "29",
+          "pista": "Sumar 0 significa no agregar nada al 29.",
           "error_tipico_asociado": "ERR-MA02-08-A",
           "errores_por_respuesta": {
             "0": {
               "codigo_error": "ERR-MA02-08-A",
-              "dificultad": "Asumió que operar con 0 siempre da 0.",
+              "dificultad": "Confundió el efecto del 0 en la adición con la multiplicación.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "49": {
+            "30": {
               "codigo_error": "ERR-MA02-08-B",
-              "dificultad": "Aumentó en 1 al sumar 0.",
+              "dificultad": "Sumó 1 en lugar de 0.",
               "oa_retroceso": "MA01 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! El 0 es el elemento neutro de la suma: 0 + 48 = 48.",
-          "retroalimentacion_incorrecta": "Sumar 0 significa no agregar nada, por lo tanto 0 + 48 sigue siendo 48."
+          "retroalimentacion_correcta": "¡Exacto! Sumar 0 no cambia el valor del número: 0 + 29 = 29.",
+          "retroalimentacion_incorrecta": "Recuerda que el 0 es el elemento neutro de la suma: 0 + 29 sigue siendo 29."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -6101,35 +6103,35 @@
         {
           "id": "P-MA02-09-B",
           "variante": "B",
-          "enunciado": "Martina reunió 68 láminas y regaló 23 a su hermano. ¿Cuántas láminas le quedaron a Martina?",
+          "enunciado": "Martina reunió 58 láminas y regaló 23 a su hermano. ¿Cuántas láminas le quedaron a Martina?",
           "respuestas_validas": [
-            "45",
-            "45 laminas",
-            "45 láminas",
-            "cuarenta y cinco"
+            "35",
+            "35 laminas",
+            "35 láminas",
+            "treinta y cinco"
           ],
-          "respuesta_modelo": "45",
-          "pista": "Resta las unidades (8 - 3) y luego resta las decenas (60 - 20).",
+          "respuesta_modelo": "35",
+          "pista": "Resta las unidades (8 - 3) y luego las decenas (50 - 20).",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "91": {
+            "81": {
               "codigo_error": "ERR-MA02-09-A",
-              "dificultad": "Sumó 68 + 23 en lugar de restar las láminas regaladas.",
+              "dificultad": "Sumó 58 + 23 en lugar de restar las láminas regaladas.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "46": {
+            "36": {
               "codigo_error": "ERR-MA02-09-B",
-              "dificultad": "Error al restar las unidades 8 - 3.",
+              "dificultad": "Error de cálculo en la sustracción de unidades.",
               "oa_retroceso": "MA01 OA 09"
             },
-            "55": {
+            "45": {
               "codigo_error": "ERR-MA02-09-B",
-              "dificultad": "Error al restar las decenas 60 - 20.",
+              "dificultad": "Error de cálculo al restar las decenas.",
               "oa_retroceso": "MA02 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 60 - 20 = 40 y 8 - 3 = 5, por lo que le quedaron 45 láminas.",
-          "retroalimentacion_incorrecta": "Como regaló láminas, debes restar por valor posicional: 60 - 20 = 40 y 8 - 3 = 5, resultado 45."
+          "retroalimentacion_correcta": "¡Muy bien! 58 - 23 = 35 láminas.",
+          "retroalimentacion_incorrecta": "Como regaló láminas, debes restar: 8 - 3 = 5 unidades y 50 - 20 = 30, así que quedan 35."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -6315,7 +6317,7 @@
         {
           "id": "P-MA02-10-B",
           "variante": "B",
-          "enunciado": "Usa la familia de operaciones para encontrar el número que falta: 24 + ___ = 39",
+          "enunciado": "En una caja había 24 fichas y se agregaron algunas más hasta completar 39. ¿Cuántas fichas se agregaron? (24 + ___ = 39)",
           "respuestas_validas": [
             "15",
             "quince"
@@ -6966,29 +6968,29 @@
         {
           "id": "P-MA02-13-B",
           "variante": "B",
-          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 4 = 10 + ___",
+          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 6 = 10 + ___",
           "respuestas_validas": [
-            "3",
-            "tres"
+            "5",
+            "cinco"
           ],
-          "respuesta_modelo": "3",
-          "pista": "Calcula cuánto vale 9 + 4; el lado derecho también debe sumar esa misma cantidad.",
+          "respuesta_modelo": "5",
+          "pista": "Calcula cuánto vale 9 + 6; el lado derecho también debe sumar esa misma cantidad.",
           "error_tipico_asociado": "dificultad_conceptual",
           "oa": "MA02 OA 13",
           "errores_por_respuesta": {
-            "13": {
+            "15": {
               "codigo_error": "ERR-MA02-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 12"
             },
-            "23": {
+            "25": {
               "codigo_error": "ERR-MA02-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 9 + 4 = 13 y 10 + 3 = 13, así la balanza queda en equilibrio.",
-          "retroalimentacion_incorrecta": "Recuerda que ambos lados deben sumar lo mismo: 9 + 4 = 13, entonces al lado derecho 10 + 3 = 13."
+          "retroalimentacion_correcta": "¡Muy bien! 9 + 6 = 15 y 10 + 5 = 15, así la balanza queda en equilibrio.",
+          "retroalimentacion_incorrecta": "Recuerda que ambos lados deben sumar lo mismo: 9 + 6 = 15, entonces al lado derecho 10 + 5 = 15."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -7177,28 +7179,33 @@
           "id": "P-MA02-14-B",
           "oa": "MA02 OA 14",
           "variante": "B",
-          "enunciado": "En un dibujo, un gato está parado frente a un árbol. Si el gato camina 2 pasos hacia la derecha del dibujo y luego 1 paso hacia arriba, ¿en qué dirección dio su último paso? (arriba, abajo, derecha o izquierda)",
+          "enunciado": "En un dibujo de una repisa hay cuatro objetos ordenados en fila de izquierda a derecha: taza, plato, vaso y cuchara. ¿Qué objeto está inmediatamente a la derecha del plato?",
           "respuestas_validas": [
-            "arriba",
-            "hacia arriba"
+            "vaso",
+            "el vaso"
           ],
-          "respuesta_modelo": "arriba",
-          "pista": "Lee en orden los dos movimientos del gato y fíjate cuál hizo al final.",
-          "error_tipico_asociado": "E-MA02-14-02",
+          "respuesta_modelo": "vaso",
+          "pista": "Ubica el plato en la fila (segundo desde la izquierda) y mira cuál objeto está justo a su lado derecho.",
+          "error_tipico_asociado": "E-MA02-14-01",
           "errores_por_respuesta": {
-            "derecha": {
-              "codigo_error": "E-MA02-14-02",
-              "dificultad": "Confunde el primer movimiento con el último",
+            "taza": {
+              "codigo_error": "E-MA02-14-01",
+              "dificultad": "Mira hacia la izquierda del plato en vez de la derecha",
               "oa_retroceso": "MA01 OA 13"
             },
-            "abajo": {
+            "cuchara": {
               "codigo_error": "E-MA02-14-02",
-              "dificultad": "Invierte la dirección vertical",
+              "dificultad": "Avanza hasta el extremo derecho saltándose el objeto inmediato",
+              "oa_retroceso": "MA01 OA 13"
+            },
+            "plato": {
+              "codigo_error": "E-MA02-14-01",
+              "dificultad": "Repite el objeto referente en lugar del objeto a su derecha",
               "oa_retroceso": "MA01 OA 13"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! El último paso del gato fue hacia arriba.",
-          "retroalimentacion_incorrecta": "Revisa la secuencia: primero caminó a la derecha y después dio 1 paso hacia arriba."
+          "retroalimentacion_correcta": "¡Correcto! Siguiendo el orden de izquierda a derecha (taza, plato, vaso, cuchara), el vaso está inmediatamente a la derecha del plato.",
+          "retroalimentacion_incorrecta": "Ubica el plato en la fila ordenada de izquierda a derecha; a su izquierda está la taza y justo a su derecha está el vaso."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -9132,59 +9139,59 @@
         {
           "id": "P-MA03-01-A",
           "variante": "A",
-          "enunciado": "Completa la secuencia contando de 4 en 4 hacia adelante: 16, 20, 24, ___",
+          "enunciado": "En una recta numérica se avanza de 4 en 4 desde 424: 424, 428, 432, ___. ¿Qué número sigue?",
           "respuestas_validas": [
-            "28",
-            "veintiocho"
+            "436",
+            "cuatrocientos treinta y seis"
           ],
-          "respuesta_modelo": "28",
-          "pista": "Agrega 4 al número 24.",
+          "respuesta_modelo": "436",
+          "pista": "Cada término aumenta en 4 unidades: suma 4 a 432.",
           "error_tipico_asociado": "ERR-MA03-01-A",
           "errores_por_respuesta": {
-            "26": {
+            "434": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Sumó 2 en lugar de 4.",
+              "dificultad": "Avanzó de 2 en 2 en lugar de 4 en 4.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "27": {
+            "435": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Sumó 3 en lugar de 4.",
+              "dificultad": "Avanzó 3 unidades en lugar de 4.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "32": {
+            "440": {
               "codigo_error": "ERR-MA03-01-A",
-              "dificultad": "Saltó un término adicional de la secuencia.",
+              "dificultad": "Saltó dos pasos de 4 en lugar de uno.",
               "oa_retroceso": "MA02 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 24 + 4 = 28.",
-          "retroalimentacion_incorrecta": "Como la secuencia avanza de 4 en 4, suma 4 a 24 para obtener 28."
+          "retroalimentacion_correcta": "¡Muy bien! Al contar de 4 en 4 desde 432 se obtiene 436.",
+          "retroalimentacion_incorrecta": "La secuencia avanza de 4 en 4: 432 + 4 = 436."
         },
         {
           "id": "P-MA03-01-B",
           "variante": "B",
-          "enunciado": "Cuenta de 10 en 10 hacia adelante empezando en 385: 385, 395, ___",
+          "enunciado": "Si comienzas en 685 y cuentas de 10 en 10 hacia adelante: 685, 695, ___. ¿Cuál es el siguiente número?",
           "respuestas_validas": [
-            "405",
-            "cuatrocientos cinco"
+            "705",
+            "setecientos cinco"
           ],
-          "respuesta_modelo": "405",
-          "pista": "Aumenta 10 a 395: las 9 decenas pasan a completar una nueva centena (400) y se mantienen las 5 unidades.",
+          "respuesta_modelo": "705",
+          "pista": "El dígito de las unidades (5) se mantiene y aumenta 1 decena al pasar del 690 al 700.",
           "error_tipico_asociado": "ERR-MA03-01-B",
           "errores_por_respuesta": {
-            "305": {
+            "605": {
               "codigo_error": "ERR-MA03-01-B",
-              "dificultad": "No aumentó la centena al pasar de 9 decenas a 0.",
+              "dificultad": "Pasó las decenas a 0 sin aumentar la centena de 6 a 7.",
               "oa_retroceso": "MA02 OA 01"
             },
-            "400": {
+            "700": {
               "codigo_error": "ERR-MA03-01-B",
-              "dificultad": "Perdió las 5 unidades al cambiar de centena.",
+              "dificultad": "Redondeó a la centena exacta perdiendo las 5 unidades.",
               "oa_retroceso": "MA02 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 395 + 10 = 405.",
-          "retroalimentacion_incorrecta": "Al sumar 10 a 395, las 39 decenas pasan a ser 40 decenas (400) y se conservan las 5 unidades: 405."
+          "retroalimentacion_correcta": "¡Excelente! Al sumar 10 a 695 cruzas la centena manteniendo el 5 en las unidades: 705.",
+          "retroalimentacion_incorrecta": "Recuerda que al contar de 10 en 10 desde 695 solo cambian las decenas y centenas: 695 + 10 = 705."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -9337,7 +9344,7 @@
         {
           "id": "P-MA03-02-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: quinientos ocho.",
+          "enunciado": "En un letrero se lee \"quinientos ocho\". Escribe ese número con cifras.",
           "respuestas_validas": [
             "508"
           ],
@@ -9761,28 +9768,28 @@
         {
           "id": "P-MA03-04-B",
           "variante": "B",
-          "enunciado": "Calcula mentalmente usando 'sumar en vez de restar': 60 - 27 = ___",
+          "enunciado": "Calcula mentalmente usando 'sumar en vez de restar': 70 - 27 = ___",
           "respuestas_validas": [
-            "33",
-            "treinta y tres"
+            "43",
+            "cuarenta y tres"
           ],
-          "respuesta_modelo": "33",
-          "pista": "Desde 27 faltan 3 para llegar a 30, y desde 30 faltan 30 para llegar a 60.",
+          "respuesta_modelo": "43",
+          "pista": "Pregúntate cuánto falta desde 27 para llegar a 70: primero 27 + 3 = 30, y de 30 a 70 faltan 40.",
           "error_tipico_asociado": "ERR-MA03-04-B",
           "errores_por_respuesta": {
-            "47": {
+            "57": {
               "codigo_error": "ERR-MA03-04-B",
-              "dificultad": "Hizo 60 - 20 = 40 y dejó el 7 sin restar.",
+              "dificultad": "Restó las decenas y sumó las unidades en vez de restarlas.",
               "oa_retroceso": "MA02 OA 06"
             },
-            "43": {
+            "53": {
               "codigo_error": "ERR-MA03-04-A",
-              "dificultad": "Error al descontar la decena extra al restar 7.",
+              "dificultad": "Olvidó ajustar una decena al completar a 30.",
               "oa_retroceso": "MA02 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! De 27 a 30 hay 3, y de 30 a 60 hay 30; en total 33.",
-          "retroalimentacion_incorrecta": "Piensa cuánto le falta a 27 para llegar a 60: 27 + 3 = 30, y 30 + 30 = 60. La diferencia es 33."
+          "retroalimentacion_correcta": "¡Muy bien! De 27 a 30 faltan 3, y de 30 a 70 faltan 40; en total 3 + 40 = 43.",
+          "retroalimentacion_incorrecta": "Para calcular 70 - 27 sumando hacia adelante: 27 + 3 = 30, y 30 + 40 = 70. Entonces 70 - 27 = 43."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -9937,7 +9944,7 @@
         {
           "id": "P-MA03-05-A",
           "variante": "A",
-          "enunciado": "En el número 742, ¿cuál es el valor posicional del dígito 7?",
+          "enunciado": "Observa el puntaje 742 en un tablero. ¿Qué valor tiene el dígito 7 según el lugar que ocupa?",
           "respuestas_validas": [
             "700",
             "setecientos"
@@ -10378,7 +10385,7 @@
         {
           "id": "P-MA03-07-B",
           "variante": "B",
-          "enunciado": "Sabemos que 340 + 260 = 600. Usando la familia de operaciones, ¿cuánto es 600 - 260?",
+          "enunciado": "Una tienda vendió 340 cuadernos en la mañana y 260 en la tarde, sumando 600 en total. Usando la relación inversa, ¿cuánto es 600 - 260?",
           "respuestas_validas": [
             "340",
             "trescientos cuarenta"
@@ -10596,14 +10603,15 @@
         {
           "id": "P-MA03-08-B",
           "variante": "B",
-          "enunciado": "Si hay 8 cajas con 4 lápices cada una, ¿cuántos lápices hay en total?",
+          "enunciado": "En una huerta hay 8 hileras con 4 plantas de tomate en cada una. ¿Cuántas plantas de tomate hay en total?",
           "respuestas_validas": [
             "32",
-            "32 lápices",
-            "32 lapices"
+            "32 plantas",
+            "32 plantas de tomate",
+            "treinta y dos"
           ],
           "respuesta_modelo": "32",
-          "pista": "Hay 8 grupos iguales de 4 lápices. Calcula 8 × 4 (también puedes hacer el doble de 4 × 4).",
+          "pista": "Son 8 grupos de 4 plantas: calcula 8 × 4.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
             "12": {
@@ -10622,8 +10630,8 @@
               "oa_retroceso": "MA03 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 8 cajas con 4 lápices cada una son 8 × 4 = 32 lápices.",
-          "retroalimentacion_incorrecta": "Hay 8 grupos iguales de 4 lápices: 8 × 4 = 32 (el doble de 4 × 4 = 16)."
+          "retroalimentacion_correcta": "¡Muy bien! 8 hileras por 4 plantas cada una dan 8 × 4 = 32 plantas en total.",
+          "retroalimentacion_incorrecta": "Como cada una de las 8 hileras tiene 4 plantas, debes multiplicar 8 × 4 = 32."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -11006,28 +11014,28 @@
         {
           "id": "P-MA03-10-A",
           "variante": "A",
-          "enunciado": "Un cuaderno cuesta $650. Si pagas con $1000, ¿cuánto dinero recibes de vuelto? (Escribe solo el número)",
+          "enunciado": "Un lápiz pasta cuesta $320. Si pagas con una moneda de $500, ¿cuánto dinero recibes de vuelto? (Escribe solo el número)",
           "respuestas_validas": [
-            "350",
-            "$350"
+            "180",
+            "$180"
           ],
-          "respuesta_modelo": "350",
-          "pista": "Para calcular el vuelto debes restar 1000 - 650.",
+          "respuesta_modelo": "180",
+          "pista": "Para saber el vuelto debes restar el precio a lo que pagaste: 500 - 320.",
           "error_tipico_asociado": "ERR-MA03-10-B",
           "errores_por_respuesta": {
-            "450": {
+            "280": {
               "codigo_error": "ERR-MA03-10-B",
-              "dificultad": "Error de canje al restar 1000 - 650 (olvidó descontar una centena).",
+              "dificultad": "Error de canje en las centenas al restar 500 - 320.",
               "oa_retroceso": "MA03 OA 06"
             },
-            "1650": {
+            "820": {
               "codigo_error": "ERR-MA03-10-A",
-              "dificultad": "Sumó 1000 + 650 en lugar de restar para hallar el vuelto.",
+              "dificultad": "Sumó el precio y la moneda en lugar de restar para hallar el vuelto.",
               "oa_retroceso": "MA03 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 1000 - 650 = 350, así que recibes $350 de vuelto.",
-          "retroalimentacion_incorrecta": "Calcula cuánto falta desde 650 hasta 1000: 650 + 50 = 700, y 700 + 300 = 1000; el vuelto es $350."
+          "retroalimentacion_correcta": "¡Exacto! 500 - 320 = $180 de vuelto.",
+          "retroalimentacion_incorrecta": "Para calcular el vuelto, resta el costo al dinero entregado: 500 - 320 = 180."
         },
         {
           "id": "P-MA03-10-B",
@@ -11457,28 +11465,28 @@
           "id": "P-MA03-12-B",
           "oa": "MA03 OA 12",
           "variante": "B",
-          "enunciado": "Observa el patrón numérico: 84, 77, 70, 63, ___. ¿Qué número continúa la secuencia?",
+          "enunciado": "Observa el patrón numérico: 75, 68, 61, 54, ___. ¿Qué número continúa la secuencia?",
           "respuestas_validas": [
-            "56",
-            "cincuenta y seis"
+            "47",
+            "cuarenta y siete"
           ],
-          "respuesta_modelo": "56",
-          "pista": "Calcula cuánto disminuye de 84 a 77 y de 77 a 70; luego resta ese mismo valor a 63.",
+          "respuesta_modelo": "47",
+          "pista": "Calcula cuánto disminuye de 75 a 68 y de 68 a 61; luego resta ese mismo valor a 54.",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
-            "57": {
+            "48": {
               "codigo_error": "ERR-MA03-12-02",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA03 OA 06"
             },
-            "53": {
+            "44": {
               "codigo_error": "ERR-MA03-12-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA02 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Exacto! El patrón resta 7 en cada paso, por lo que 63 - 7 = 56.",
-          "retroalimentacion_incorrecta": "Fíjate en la regla: 84 - 7 = 77, 77 - 7 = 70, 70 - 7 = 63. Entonces 63 - 7 = 56."
+          "retroalimentacion_correcta": "¡Exacto! El patrón resta 7 en cada paso, por lo que 54 - 7 = 47.",
+          "retroalimentacion_incorrecta": "Fíjate en la regla: 75 - 7 = 68, 68 - 7 = 61, 61 - 7 = 54. Entonces 54 - 7 = 47."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -11635,54 +11643,56 @@
         {
           "id": "P-MA03-13-A",
           "variante": "A",
-          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 14 = 32",
+          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 5 = 12",
           "respuestas_validas": [
-            "18"
+            "7",
+            "siete"
           ],
-          "respuesta_modelo": "18",
-          "pista": "Piensa: ¿qué número sumado con 14 da 32? Puedes usar la operación inversa: 32 - 14.",
+          "respuesta_modelo": "7",
+          "pista": "Piensa: ¿qué número sumado con 5 da 12? Puedes usar la operación inversa: 12 - 5.",
           "error_tipico_asociado": "error_procedimiento",
           "oa": "MA03 OA 13",
           "errores_por_respuesta": {
-            "46": {
+            "17": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 07"
             },
-            "22": {
+            "6": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA02 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Usando la operación inversa: 32 - 14 = 18, y comprobamos que 18 + 14 = 32.",
-          "retroalimentacion_incorrecta": "Como △ + 14 = 32, debes restar 14 a 32 (no sumarlo). 32 - 14 = 18."
+          "retroalimentacion_correcta": "¡Excelente! Usando la operación inversa: 12 - 5 = 7, y comprobamos que 7 + 5 = 12.",
+          "retroalimentacion_incorrecta": "Como △ + 5 = 12, debes restar 5 a 12 (no sumarlo). 12 - 5 = 7."
         },
         {
           "id": "P-MA03-13-B",
           "variante": "B",
-          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 50 - □ = 27",
+          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 10 - □ = 4",
           "respuestas_validas": [
-            "23"
+            "6",
+            "seis"
           ],
-          "respuesta_modelo": "23",
-          "pista": "Si tenías 50 y después de quitar □ te quedaron 27, ¿cuánto quitaste? Calcula 50 - 27 y luego comprueba.",
+          "respuesta_modelo": "6",
+          "pista": "Si tenías 10 y después de quitar □ te quedaron 4, ¿cuánto quitaste? Calcula 10 - 4 y luego comprueba.",
           "error_tipico_asociado": "dificultad_conceptual",
           "oa": "MA03 OA 13",
           "errores_por_respuesta": {
-            "77": {
+            "14": {
               "codigo_error": "ERR-MA03-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA03 OA 07"
             },
-            "33": {
+            "5": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA02 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 50 - 23 = 27, por lo tanto □ = 23.",
-          "retroalimentacion_incorrecta": "Si a 50 le quitas □ y quedan 27, □ debe ser menor que 50. Calcula 50 - 27 = 23 y comprueba."
+          "retroalimentacion_correcta": "¡Muy bien! 10 - 6 = 4, por lo tanto □ = 6.",
+          "retroalimentacion_incorrecta": "Si a 10 le quitas □ y quedan 4, □ debe ser menor que 10. Calcula 10 - 4 = 6 y comprueba."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -11847,41 +11857,41 @@
           "id": "P-MA03-14-A",
           "oa": "MA03 OA 14",
           "variante": "A",
-          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), un tesoro está en B2. Si avanzas 2 casillas hacia la derecha, ¿en qué casilla quedas? (escribe letra y número, por ejemplo A1)",
+          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), una estrella está ubicada en la columna B y en la fila 3. ¿Cómo se escribe la ubicación de la estrella usando letra y número? (por ejemplo, A1)",
           "respuestas_validas": [
-            "D2",
-            "d2",
-            "D 2",
-            "d 2"
+            "B3",
+            "b3",
+            "B 3",
+            "b 3"
           ],
-          "respuesta_modelo": "D2",
-          "pista": "Al moverte hacia la derecha cambia la columna (B -> C -> D), pero la fila 2 se mantiene igual.",
-          "error_tipico_asociado": "E-MA03-14-02",
+          "respuesta_modelo": "B3",
+          "pista": "Escribe primero la letra de la columna (B) y luego el número de la fila (3).",
+          "error_tipico_asociado": "E-MA03-14-01",
           "errores_por_respuesta": {
+            "3B": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Invierte el orden columna-fila al escribir primero el número y luego la letra",
+              "oa_retroceso": "MA02 OA 14"
+            },
             "C2": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Intercambia la posición de columna y fila",
+              "oa_retroceso": "MA02 OA 14"
+            },
+            "B2": {
               "codigo_error": "E-MA03-14-02",
-              "dificultad": "Cuenta la casilla inicial como primer paso o avanza solo 1",
-              "oa_retroceso": "MA02 OA 14"
-            },
-            "B4": {
-              "codigo_error": "E-MA03-14-01",
-              "dificultad": "Se mueve en fila (vertical) en vez de columna (horizontal)",
-              "oa_retroceso": "MA02 OA 14"
-            },
-            "2D": {
-              "codigo_error": "E-MA03-14-01",
-              "dificultad": "Invierte el orden columna-fila",
+              "dificultad": "Confunde el número de fila en la cuadrícula",
               "oa_retroceso": "MA02 OA 14"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al avanzar 2 casillas a la derecha desde B2 pasas por C2 y llegas a D2.",
-          "retroalimentacion_incorrecta": "Recuerda contar los saltos sin contar B2: primer salto a C2, segundo salto a D2."
+          "retroalimentacion_correcta": "¡Excelente! La columna B y la fila 3 forman la ubicación B3.",
+          "retroalimentacion_incorrecta": "Recuerda escribir primero la letra de la columna (B) y después el número de la fila (3): B3."
         },
         {
           "id": "P-MA03-14-B",
           "oa": "MA03 OA 14",
           "variante": "B",
-          "enunciado": "En la misma cuadrícula (columnas A, B, C, D de izquierda a derecha y filas 1, 2, 3, 4 de abajo hacia arriba), una rana está en C1 y salta 2 casillas hacia arriba. ¿A qué casilla llega?",
+          "enunciado": "En una cuadrícula con columnas A, B, C, D (de izquierda a derecha) y filas 1, 2, 3, 4 (de abajo hacia arriba), una rana está en la casilla C2 y salta 1 casilla hacia arriba. ¿A qué casilla llega? (escribe letra y número, por ejemplo A1)",
           "respuestas_validas": [
             "C3",
             "c3",
@@ -11889,27 +11899,32 @@
             "c 3"
           ],
           "respuesta_modelo": "C3",
-          "pista": "Al subir cambia el número de fila (1 -> 2 -> 3) y la columna C no cambia.",
-          "error_tipico_asociado": "E-MA03-14-01",
+          "pista": "Al subir 1 casilla se mantiene la columna C y la fila aumenta en 1 (de 2 a 3).",
+          "error_tipico_asociado": "E-MA03-14-02",
           "errores_por_respuesta": {
             "C2": {
               "codigo_error": "E-MA03-14-02",
-              "dificultad": "Cuenta la casilla de inicio como primer salto",
+              "dificultad": "Cuenta la casilla de inicio como el salto sin avanzar",
               "oa_retroceso": "MA02 OA 14"
             },
-            "A1": {
+            "D2": {
               "codigo_error": "E-MA03-14-01",
-              "dificultad": "Se desplaza horizontalmente en lugar de subir",
+              "dificultad": "Se desplaza hacia la derecha en lugar de subir",
               "oa_retroceso": "MA02 OA 14"
             },
             "3C": {
               "codigo_error": "E-MA03-14-01",
               "dificultad": "Invierte el orden letra-número",
               "oa_retroceso": "MA02 OA 14"
+            },
+            "C1": {
+              "codigo_error": "E-MA03-14-01",
+              "dificultad": "Baja una casilla en lugar de subir",
+              "oa_retroceso": "MA02 OA 14"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Desde C1, al subir 2 casillas llegas a C3.",
-          "retroalimentacion_incorrecta": "Al subir mantienes la columna C y sumas 2 a la fila: 1 + 2 = 3, es decir, C3."
+          "retroalimentacion_correcta": "¡Muy bien! Al saltar 1 casilla hacia arriba desde C2, la rana llega a C3.",
+          "retroalimentacion_incorrecta": "Mantén la columna C y sube 1 fila desde 2: 2 + 1 = 3, por lo que llega a C3."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -13368,66 +13383,66 @@
         {
           "id": "P-MA03-21-A",
           "variante": "A",
-          "enunciado": "Un cuadrado tiene lados de 6 cm. ¿Cuál es su perímetro en centímetros?",
+          "enunciado": "Un cuadrado tiene lados de 3 cm. ¿Cuál es su perímetro en centímetros?",
           "respuestas_validas": [
-            "24",
-            "24 cm",
-            "24cm"
+            "12",
+            "12 cm",
+            "12cm"
           ],
-          "respuesta_modelo": "24",
-          "pista": "Un cuadrado tiene 4 lados de igual medida. Suma los 4 lados: 6 + 6 + 6 + 6 (o calcula 4 × 6).",
+          "respuesta_modelo": "12",
+          "pista": "Un cuadrado tiene 4 lados de igual medida. Suma los 4 lados: 3 + 3 + 3 + 3 (o calcula 4 × 3).",
           "error_tipico_asociado": "ERR-MA03-21-02",
           "errores_por_respuesta": {
-            "36": {
+            "9": {
               "codigo_error": "ERR-MA03-21-02",
-              "dificultad": "Calcula 6 × 6 (área) en lugar de sumar los 4 lados.",
+              "dificultad": "Calcula 3 × 3 (área) o suma solo tres lados en lugar de los cuatro.",
               "oa_retroceso": "MA02 OA 19"
             },
-            "12": {
+            "6": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo dos lados (6 + 6) en vez de los cuatro.",
+              "dificultad": "Suma solo dos lados (3 + 3) en vez de los cuatro.",
               "oa_retroceso": "MA02 OA 15"
             },
-            "18": {
+            "7": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo tres lados del cuadrado.",
+              "dificultad": "Suma la medida del lado con la cantidad de lados (3 + 4).",
               "oa_retroceso": "MA02 OA 15"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Un cuadrado tiene 4 lados de 6 cm, así que su perímetro es 6 + 6 + 6 + 6 = 24 cm.",
-          "retroalimentacion_incorrecta": "El perímetro es la suma de los 4 lados del cuadrado: 6 + 6 + 6 + 6 = 24 cm."
+          "retroalimentacion_correcta": "¡Muy bien! Un cuadrado tiene 4 lados de 3 cm, así que su perímetro es 3 + 3 + 3 + 3 = 12 cm.",
+          "retroalimentacion_incorrecta": "El perímetro es la suma de los 4 lados del cuadrado: 3 + 3 + 3 + 3 = 12 cm."
         },
         {
           "id": "P-MA03-21-B",
           "variante": "B",
-          "enunciado": "Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su perímetro en centímetros?",
+          "enunciado": "Un rectángulo mide 5 cm de largo y 2 cm de ancho. ¿Cuál es su perímetro en centímetros?",
           "respuestas_validas": [
-            "26",
-            "26 cm",
-            "26cm"
+            "14",
+            "14 cm",
+            "14cm"
           ],
-          "respuesta_modelo": "26",
-          "pista": "Recuerda que el rectángulo tiene 4 lados: dos lados de 8 cm y dos lados de 5 cm. Suma los cuatro lados.",
+          "respuesta_modelo": "14",
+          "pista": "Recuerda que el rectángulo tiene 4 lados: dos lados de 5 cm y dos lados de 2 cm. Suma los cuatro lados.",
           "error_tipico_asociado": "ERR-MA03-21-01",
           "errores_por_respuesta": {
-            "13": {
+            "7": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma únicamente un largo y un ancho (8 + 5) omitiendo los otros dos lados.",
+              "dificultad": "Suma únicamente un largo y un ancho (5 + 2) omitiendo los otros dos lados.",
               "oa_retroceso": "MA02 OA 15"
             },
-            "40": {
+            "10": {
               "codigo_error": "ERR-MA03-21-02",
-              "dificultad": "Multiplica 8 × 5 (área) en lugar de sumar los cuatro lados.",
+              "dificultad": "Multiplica 5 × 2 (área) en lugar de sumar los cuatro lados.",
               "oa_retroceso": "MA02 OA 19"
             },
-            "21": {
+            "12": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo tres lados (8 + 8 + 5).",
+              "dificultad": "Suma solo tres lados (5 + 5 + 2).",
               "oa_retroceso": "MA02 OA 15"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El rectángulo tiene dos lados de 8 cm y dos de 5 cm: 8 + 5 + 8 + 5 = 26 cm.",
-          "retroalimentacion_incorrecta": "No olvides los 4 lados del rectángulo: 8 + 8 + 5 + 5 = 26 cm."
+          "retroalimentacion_correcta": "¡Excelente! El rectángulo tiene dos lados de 5 cm y dos de 2 cm: 5 + 2 + 5 + 2 = 14 cm.",
+          "retroalimentacion_incorrecta": "No olvides los 4 lados del rectángulo: 5 + 5 + 2 + 2 = 14 cm."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -14266,33 +14281,33 @@
           "id": "P-MA03-25-A",
           "oa": "MA03 OA 25",
           "variante": "A",
-          "enunciado": "En un gráfico de barras sobre libros prestados, la escala del eje vertical va de 5 en 5 (0, 5, 10, 15, 20, 25). La barra de Cuentos sube 4 marcas desde el 0. ¿Cuántos libros de Cuentos se prestaron?",
+          "enunciado": "En un gráfico de barras sobre libros prestados, la escala del eje vertical va de 5 en 5. La barra de Cuentos sube 6 marcas desde el 0 y la barra de Cómics sube 4 marcas. ¿Cuántos libros más de Cuentos que de Cómics se prestaron?",
           "respuestas_validas": [
-            "20",
-            "20 libros"
+            "10",
+            "10 libros"
           ],
-          "respuesta_modelo": "20",
-          "pista": "Cada marca vale 5 libros. Cuenta de 5 en 5 cuatro veces (4 × 5).",
+          "respuesta_modelo": "10",
+          "pista": "Cada marca vale 5 libros: Cuentos tiene 6 × 5 = 30 y Cómics tiene 4 × 5 = 20. Luego resta ambos valores.",
           "error_tipico_asociado": "ERR_DAT_03_25_01",
           "errores_por_respuesta": {
-            "4": {
+            "2": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Cuenta la cantidad de marcas sin aplicar la escala de 5 en 5.",
+              "dificultad": "Resta la cantidad de marcas (6 - 4) sin aplicar la escala de 5 en 5.",
               "oa_retroceso": "MA02 OA 22"
             },
-            "9": {
+            "50": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Suma 4 + 5 en vez de multiplicar 4 × 5.",
-              "oa_retroceso": "MA03 OA 08"
+              "dificultad": "Suma las cantidades de ambas barras (30 + 20) en vez de calcular la diferencia.",
+              "oa_retroceso": "MA03 OA 23"
             },
-            "15": {
+            "30": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Cuenta el 0 como la primera marca al avanzar de 5 en 5.",
+              "dificultad": "Responde solo la cantidad de Cuentos sin restar los libros de Cómics.",
               "oa_retroceso": "MA02 OA 22"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al avanzar 4 marcas de 5 en 5 se llega a 20 libros (4 × 5 = 20).",
-          "retroalimentacion_incorrecta": "Como cada marca representa 5 libros, 4 marcas equivalen a 5, 10, 15, 20 libros."
+          "retroalimentacion_correcta": "¡Muy bien! Cuentos tiene 6 × 5 = 30 libros y Cómics tiene 4 × 5 = 20 libros; la diferencia es 30 - 20 = 10 libros más.",
+          "retroalimentacion_incorrecta": "Recuerda aplicar la escala de 5 en 5 a cada barra: Cuentos son 30 libros y Cómics son 20 libros, por lo que se prestaron 30 - 20 = 10 libros más."
         },
         {
           "id": "P-MA03-25-B",
@@ -14527,7 +14542,7 @@
           "id": "P-MA03-26-B",
           "oa": "MA03 OA 26",
           "variante": "B",
-          "enunciado": "En el mismo diagrama de puntos (sobre 0 hay 2 puntos, sobre 1 hay 5 puntos, sobre 2 hay 3 puntos y sobre 3 hay 1 punto), ¿cuántos amigos tienen 2 o más hermanos?",
+          "enunciado": "En un diagrama de puntos sobre la cantidad de hermanos de un grupo de amigos (sobre el 0 hay 2 puntos, sobre el 1 hay 5 puntos, sobre el 2 hay 3 puntos y sobre el 3 hay 1 punto), ¿cuántos amigos tienen 2 o más hermanos?",
           "respuestas_validas": [
             "4",
             "4 amigos"
@@ -14723,7 +14738,7 @@
         {
           "id": "P-MA04-01-A",
           "variante": "A",
-          "enunciado": "Escribe con cifras el número: cinco mil cuarenta y siete.",
+          "enunciado": "En un recibo aparece escrito \"cinco mil cuarenta y siete\". ¿Cómo se anota esa cantidad con cifras?",
           "respuestas_validas": [
             "5047",
             "5.047",
@@ -14750,7 +14765,7 @@
         {
           "id": "P-MA04-01-B",
           "variante": "B",
-          "enunciado": "En el número 8365, ¿cuál es el valor posicional del dígito 8?",
+          "enunciado": "Una localidad tiene 8 365 habitantes. ¿Cuál es el valor posicional del dígito 8 en esa cifra?",
           "respuestas_validas": [
             "8000",
             "8.000",
@@ -15369,54 +15384,54 @@
         {
           "id": "P-MA04-04-A",
           "variante": "A",
-          "enunciado": "Si hay 7 cajas vacías (con 0 lápices en cada caja), ¿cuál es el resultado de 7 × 0?",
+          "enunciado": "En una estantería hay 9 bandejas vacías (con 0 libros en cada una). ¿Cuál es el resultado de 9 × 0?",
           "respuestas_validas": [
             "0",
             "cero"
           ],
           "respuesta_modelo": "0",
-          "pista": "7 grupos de 0 elementos equivalen a 0 + 0 + 0 + 0 + 0 + 0 + 0.",
+          "pista": "Si tienes 9 bandejas y en ninguna hay libros, ¿cuántos libros tienes en total?",
           "error_tipico_asociado": "ERR-MA04-04-A",
           "errores_por_respuesta": {
-            "7": {
+            "9": {
               "codigo_error": "ERR-MA04-04-A",
-              "dificultad": "Confundió la propiedad del 0 en la multiplicación con la de la suma.",
+              "dificultad": "Confundió la propiedad del 0 en la multiplicación con la de la adición.",
               "oa_retroceso": "MA03 OA 08"
             },
             "1": {
               "codigo_error": "ERR-MA04-04-A",
-              "dificultad": "Confundió el efecto del 0 con el del 1.",
+              "dificultad": "Confundió el resultado de multiplicar por 0 con el neutro multiplicativo.",
               "oa_retroceso": "MA03 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Todo número multiplicado por 0 es igual a 0.",
-          "retroalimentacion_incorrecta": "Si tienes 7 cajas vacías, en total hay 0 lápices: 7 × 0 = 0."
+          "retroalimentacion_correcta": "¡Excelente! Todo número multiplicado por 0 da 0: 9 × 0 = 0.",
+          "retroalimentacion_incorrecta": "9 bandejas con 0 libros cada una suman 0 libros en total: 9 × 0 = 0."
         },
         {
           "id": "P-MA04-04-B",
           "variante": "B",
-          "enunciado": "Calcula: 48 ÷ 1 = ___",
+          "enunciado": "Aplica la propiedad del 1 en la división: 135 ÷ 1 = ___",
           "respuestas_validas": [
-            "48",
-            "cuarenta y ocho"
+            "135",
+            "ciento treinta y cinco"
           ],
-          "respuesta_modelo": "48",
-          "pista": "Si repartes 48 elementos en 1 solo grupo, ¿cuántos quedan en ese grupo?",
+          "respuesta_modelo": "135",
+          "pista": "Si repartes 135 elementos en 1 solo grupo, ¿cuántos quedan en ese grupo?",
           "error_tipico_asociado": "ERR-MA04-04-B",
           "errores_por_respuesta": {
             "1": {
               "codigo_error": "ERR-MA04-04-B",
-              "dificultad": "Confundió 48 ÷ 1 con 48 ÷ 48.",
+              "dificultad": "Confundió dividir por 1 con dividir un número por sí mismo.",
               "oa_retroceso": "MA03 OA 09"
             },
             "0": {
               "codigo_error": "ERR-MA04-04-B",
-              "dificultad": "Creyó que dividir por 1 anula el número.",
+              "dificultad": "Confundió la propiedad del 1 con la del 0.",
               "oa_retroceso": "MA03 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! Al dividir cualquier número por 1, el resultado es el mismo número: 48.",
-          "retroalimentacion_incorrecta": "Repartir 48 en 1 solo grupo deja los 48 completos en ese grupo: 48 ÷ 1 = 48."
+          "retroalimentacion_correcta": "¡Muy bien! Todo número dividido por 1 mantiene su valor: 135 ÷ 1 = 135.",
+          "retroalimentacion_incorrecta": "Al dividir cualquier número por 1, el cociente es el mismo número: 135 ÷ 1 = 135."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -15618,32 +15633,33 @@
         {
           "id": "P-MA04-05-B",
           "variante": "B",
-          "enunciado": "Calcula: 215 × 4 =",
+          "enunciado": "Multiplica: 215 × 3 = ___",
           "respuestas_validas": [
-            "860"
+            "645",
+            "seiscientos cuarenta y cinco"
           ],
-          "respuesta_modelo": "860",
-          "pista": "Multiplica primero las unidades (5 × 4 = 20), anota el 0 y guarda 2 decenas de reserva para sumarlas después de calcular 1 × 4.",
+          "respuesta_modelo": "645",
+          "pista": "Multiplica por partes: 200 × 3 = 600, 10 × 3 = 30 y 5 × 3 = 15. Luego suma.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "840": {
+            "635": {
               "codigo_error": "ERR-MA04-05-A",
-              "dificultad": "Olvidó sumar la reserva 2 en las decenas.",
+              "dificultad": "Olvidó sumar la reserva de 5 × 3 = 15 en las decenas.",
               "oa_retroceso": "MA04 OA 01"
             },
-            "920": {
+            "675": {
               "codigo_error": "ERR-MA04-05-B",
-              "dificultad": "Sumó la reserva 2 al dígito 1 antes de multiplicar por 4.",
+              "dificultad": "Sumó la reserva antes de multiplicar las decenas.",
               "oa_retroceso": "MA04 OA 02"
             },
-            "8600": {
+            "6315": {
               "codigo_error": "ERR-MA04-05-A",
-              "dificultad": "Agregó un cero extra al resultado.",
+              "dificultad": "Escribió cada producto parcial sin reagrupar el valor posicional.",
               "oa_retroceso": "MA04 OA 01"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 200×4 = 800, 10×4 = 40 y 5×4 = 20; 800 + 40 + 20 = 860.",
-          "retroalimentacion_incorrecta": "Multiplica por partes: 5×4=20 (escribes 0 y reservas 2), 1×4+2=6, 2×4=8. Resultado: 860."
+          "retroalimentacion_correcta": "¡Excelente! 200 × 3 = 600, 10 × 3 = 30 y 5 × 3 = 15; sumando todo obtienes 645.",
+          "retroalimentacion_incorrecta": "Descompón 215 en 200 + 10 + 5 y multiplica cada parte por 3: 600 + 30 + 15 = 645."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -15854,12 +15870,14 @@
         {
           "id": "P-MA04-06-B",
           "variante": "B",
-          "enunciado": "Calcula la división exacta: 96 ÷ 3 =",
+          "enunciado": "Si se reparten 96 semillas en 3 maceteros con igual cantidad, ¿cuántas semillas van en cada macetero?",
           "respuestas_validas": [
-            "32"
+            "32",
+            "32 semillas",
+            "treinta y dos"
           ],
           "respuesta_modelo": "32",
-          "pista": "Piensa en cuántas veces cabe el 3 en 9 decenas y cuántas veces cabe en 6 unidades.",
+          "pista": "Divide primero las 9 decenas entre 3 (90 ÷ 3 = 30) y luego las 6 unidades entre 3 (6 ÷ 3 = 2).",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
             "36": {
@@ -15878,8 +15896,8 @@
               "oa_retroceso": "MA03 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 90 ÷ 3 = 30 y 6 ÷ 3 = 2, entonces 96 ÷ 3 = 32.",
-          "retroalimentacion_incorrecta": "Divide por partes: 9 decenas ÷ 3 = 3 decenas (30) y 6 unidades ÷ 3 = 2. Total: 32."
+          "retroalimentacion_correcta": "¡Muy bien! 96 ÷ 3 = 32 semillas en cada macetero.",
+          "retroalimentacion_incorrecta": "Al dividir 96 entre 3: 90 ÷ 3 = 30 y 6 ÷ 3 = 2, por lo tanto van 32 semillas en cada macetero."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -16049,59 +16067,59 @@
         {
           "id": "P-MA04-07-A",
           "variante": "A",
-          "enunciado": "Sofía compró 3 cuadernos a $240 cada uno y pagó con un billete de $1000. ¿Cuánto dinero recibió de vuelto? (Escribe solo el número)",
+          "enunciado": "Sofía compró 3 cuadernos a $450 cada uno y pagó con un billete de $2000. ¿Cuánto dinero recibió de vuelto? (Escribe solo el número)",
           "respuestas_validas": [
-            "280",
-            "$280"
+            "650",
+            "$650"
           ],
-          "respuesta_modelo": "280",
-          "pista": "Primero calcula cuánto cuestan los 3 cuadernos (240 × 3) y luego resta ese total de 1000.",
+          "respuesta_modelo": "650",
+          "pista": "Hazlo en dos pasos: primero calcula el total de los 3 cuadernos (3 × 450) y luego réstalo a 2000.",
           "error_tipico_asociado": "ERR-MA04-07-A",
           "errores_por_respuesta": {
-            "720": {
+            "1350": {
               "codigo_error": "ERR-MA04-07-A",
-              "dificultad": "Calculó el costo total de los cuadernos pero olvidó calcular el vuelto.",
+              "dificultad": "Calculó el gasto total pero olvidó restarlo a 2000 para obtener el vuelto.",
               "oa_retroceso": "MA03 OA 10"
             },
-            "760": {
+            "1550": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Restó solo el precio de 1 cuaderno ($240) a $1000.",
+              "dificultad": "Restó el precio de un solo cuaderno sin multiplicar por 3.",
               "oa_retroceso": "MA04 OA 05"
             },
-            "380": {
+            "750": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Error de canje al restar 1000 - 720.",
+              "dificultad": "Error de canje al restar 2000 - 1350.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 3 × $240 = $720, y el vuelto es $1000 - $720 = $280.",
-          "retroalimentacion_incorrecta": "Son dos pasos: 1) Costo total = 240 × 3 = $720. 2) Vuelto = 1000 - 720 = $280."
+          "retroalimentacion_correcta": "¡Excelente! Los 3 cuadernos cuestan 3 × 450 = $1350, y el vuelto es 2000 - 1350 = $650.",
+          "retroalimentacion_incorrecta": "Primero multiplica 3 × 450 = 1350 para saber el gasto, y luego resta 2000 - 1350 = 650."
         },
         {
           "id": "P-MA04-07-B",
           "variante": "B",
-          "enunciado": "Cuatro amigos compraron juntos un regalo que costó $920 y lo pagaron en partes iguales. ¿Cuánto pagó cada amigo? (Escribe solo el número)",
+          "enunciado": "Cuatro amigos compraron juntos un regalo que costó $1200 y lo pagaron en partes iguales. ¿Cuánto pagó cada amigo? (Escribe solo el número)",
           "respuestas_validas": [
-            "230",
-            "$230"
+            "300",
+            "$300"
           ],
-          "respuesta_modelo": "230",
-          "pista": "Divide 92 ÷ 4 y agrega el cero de las decenas.",
+          "respuesta_modelo": "300",
+          "pista": "Debes repartir $1200 en 4 partes iguales: piensa en 12 ÷ 4 y agrega los dos ceros.",
           "error_tipico_asociado": "ERR-MA04-07-B",
           "errores_por_respuesta": {
-            "3680": {
+            "4800": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Multiplicó 920 × 4 en lugar de dividir el costo entre 4.",
+              "dificultad": "Multiplicó 1200 × 4 en lugar de dividir en partes iguales.",
               "oa_retroceso": "MA04 OA 06"
             },
-            "210": {
+            "400": {
               "codigo_error": "ERR-MA04-07-B",
-              "dificultad": "Error de división en 92 ÷ 4.",
+              "dificultad": "Dividió por 3 en lugar de 4.",
               "oa_retroceso": "MA04 OA 06"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 920 ÷ 4 = 230, así que cada amigo pagó $230.",
-          "retroalimentacion_incorrecta": "Como reparten $920 en 4 partes iguales, divide: 800 ÷ 4 = 200 y 120 ÷ 4 = 30; total $230."
+          "retroalimentacion_correcta": "¡Muy bien! Al repartir $1200 en partes iguales entre 4 amigos, cada uno pagó $300.",
+          "retroalimentacion_incorrecta": "Para repartir en partes iguales debes dividir: 1200 ÷ 4 = 300."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -17563,55 +17581,56 @@
           "id": "P-MA04-14-A",
           "oa": "MA04 OA 14",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación aplicando la operación inversa: □ - 18 = 26. ¿Qué número representa □?",
+          "enunciado": "Resuelve la ecuación encontrando el valor del símbolo: □ + 8 = 17. ¿Qué número representa □?",
           "respuestas_validas": [
-            "44",
-            "cuarenta y cuatro"
+            "9",
+            "nueve"
           ],
-          "respuesta_modelo": "44",
-          "pista": "Si a un número le restas 18 y obtienes 26, suma 26 + 18 para encontrarlo.",
+          "respuesta_modelo": "9",
+          "pista": "Piensa qué número sumado con 8 da 17. Aplica la operación inversa: 17 - 8.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "8": {
+            "25": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 13"
             },
-            "34": {
+            "8": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_calculo",
-              "oa_retroceso": "MA04 OA 03"
+              "oa_retroceso": "MA03 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! 26 + 18 = 44, y comprobamos que 44 - 18 = 26.",
-          "retroalimentacion_incorrecta": "Como se está restando 18 a □, usa la operación inversa (sumar): 26 + 18 = 44."
+          "retroalimentacion_correcta": "¡Correcto! 17 - 8 = 9, y comprobamos que 9 + 8 = 17.",
+          "retroalimentacion_incorrecta": "Como se está sumando 8 a □, usa la operación inversa (restar): 17 - 8 = 9."
         },
         {
           "id": "P-MA04-14-B",
           "oa": "MA04 OA 14",
           "variante": "B",
-          "enunciado": "En la inecuación △ + 9 < 20, ¿cuál es el mayor número natural que puede tomar △?",
+          "enunciado": "Resuelve la ecuación aplicando la operación inversa: △ - 6 = 10. ¿Qué número representa △?",
           "respuestas_validas": [
-            "10",
-            "diez"
+            "16",
+            "dieciséis",
+            "dieciseis"
           ],
-          "respuesta_modelo": "10",
-          "pista": "Primero calcula 20 - 9 = 11. Recuerda que △ + 9 debe ser estrictamente menor que 20, no igual.",
-          "error_tipico_asociado": "dificultad_conceptual",
+          "respuesta_modelo": "16",
+          "pista": "Si a un número le restas 6 y obtienes 10, suma 10 + 6 para encontrarlo.",
+          "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "11": {
-              "codigo_error": "ERR-MA04-14-01",
-              "dificultad": "dificultad_conceptual",
-              "oa_retroceso": "MA02 OA 13"
-            },
-            "19": {
+            "4": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 13"
+            },
+            "15": {
+              "codigo_error": "ERR-MA04-14-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA03 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Como △ < 11, el mayor número natural que cumple la desigualdad es 10 (10 + 9 = 19 < 20).",
-          "retroalimentacion_incorrecta": "Si △ fuera 11, daría 11 + 9 = 20, que no es menor que 20. El mayor número natural posible es 10."
+          "retroalimentacion_correcta": "¡Excelente! 10 + 6 = 16, y comprobamos que 16 - 6 = 10.",
+          "retroalimentacion_incorrecta": "Como se está restando 6 a △, usa la operación inversa (sumar): 10 + 6 = 16."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -17801,7 +17820,7 @@
           "id": "P-MA04-15-B",
           "oa": "MA04 OA 15",
           "variante": "B",
-          "enunciado": "En el mismo mapa, el hospital está en B2 y la biblioteca está en D2. ¿Cuántas casillas hacia la derecha (este) debes avanzar desde el hospital para llegar a la biblioteca? (escribe solo el número)",
+          "enunciado": "En un mapa con cuadrícula (columnas A, B, C, D, E de izquierda a derecha; filas 1, 2, 3, 4, 5 de abajo hacia arriba), el hospital está en B2 y la biblioteca está en D2. ¿Cuántas casillas hacia la derecha (este) debes avanzar desde el hospital para llegar a la biblioteca? (escribe solo el número)",
           "respuestas_validas": [
             "2",
             "dos",
@@ -18189,6 +18208,42 @@
           "id": "P-MA04-17-A",
           "oa": "MA04 OA 17",
           "variante": "A",
+          "enunciado": "Al doblar una letra mayúscula por una línea vertical justo al medio para que ambas mitades coincidan exactamente, ¿cuál de estas dos letras tiene línea de simetría vertical: la letra A o la letra F?",
+          "respuestas_validas": [
+            "A",
+            "a",
+            "la A",
+            "la a",
+            "letra A",
+            "la letra A"
+          ],
+          "respuesta_modelo": "A",
+          "pista": "Imagina doblar cada letra por la mitad vertical: los lados izquierdo y derecho deben quedar exactamente iguales, como en un espejo.",
+          "error_tipico_asociado": "E-MA04-17-01",
+          "errores_por_respuesta": {
+            "F": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            },
+            "f": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            },
+            "la F": {
+              "codigo_error": "E-MA04-17-01",
+              "dificultad": "No verifica que al doblar la letra F verticalmente sus mitades no coinciden",
+              "oa_retroceso": "MA03 OA 17"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La letra A tiene una línea de simetría vertical porque su mitad izquierda y su mitad derecha coinciden exactamente al doblarla.",
+          "retroalimentacion_incorrecta": "Si doblas la letra F por la mitad vertical, sus trazos quedan solo a un lado y no coinciden; en cambio, la letra A es simétrica."
+        },
+        {
+          "id": "P-MA04-17-B",
+          "oa": "MA04 OA 17",
+          "variante": "B",
           "enunciado": "¿Cuántos ejes (líneas) de simetría tiene un cuadrado en total? (escribe solo el número)",
           "respuestas_validas": [
             "4",
@@ -18212,34 +18267,6 @@
           },
           "retroalimentacion_correcta": "¡Excelente! Un cuadrado tiene 4 ejes de simetría: 1 vertical, 1 horizontal y 2 diagonales.",
           "retroalimentacion_incorrecta": "Además del doblez vertical y el horizontal, un cuadrado también coincide exactamente al doblarlo por sus 2 diagonales (4 en total)."
-        },
-        {
-          "id": "P-MA04-17-B",
-          "oa": "MA04 OA 17",
-          "variante": "B",
-          "enunciado": "¿Cuántos ejes de simetría tiene un rectángulo (que no es cuadrado)? (escribe solo el número)",
-          "respuestas_validas": [
-            "2",
-            "dos",
-            "2 ejes"
-          ],
-          "respuesta_modelo": "2",
-          "pista": "Prueba imaginar doblar una hoja rectangular: coincide al doblarla a lo largo y a lo ancho, pero ¿coinciden las esquinas al doblarla por la diagonal?",
-          "error_tipico_asociado": "E-MA04-17-01",
-          "errores_por_respuesta": {
-            "4": {
-              "codigo_error": "E-MA04-17-01",
-              "dificultad": "Cree erróneamente que las diagonales de un rectángulo son ejes de simetría",
-              "oa_retroceso": "MA03 OA 17"
-            },
-            "1": {
-              "codigo_error": "E-MA04-17-02",
-              "dificultad": "Identifica solo uno de los dos ejes ortogonales",
-              "oa_retroceso": "MA03 OA 17"
-            }
-          },
-          "retroalimentacion_correcta": "¡Muy bien! Un rectángulo no cuadrado tiene exactamente 2 ejes de simetría (uno vertical y uno horizontal).",
-          "retroalimentacion_incorrecta": "Al doblar un rectángulo por su diagonal las esquinas NO coinciden; solo tiene 2 ejes de simetría (vertical y horizontal)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -19503,29 +19530,29 @@
         {
           "id": "P-MA04-23-A",
           "variante": "A",
-          "enunciado": "Un rectángulo mide 6 cm de largo y 4 cm de ancho. ¿Cuál es su área en cm²?",
+          "enunciado": "Un rectángulo mide 5 cm de largo y 3 cm de ancho. ¿Cuál es su área en cm²?",
           "respuestas_validas": [
-            "24",
-            "24 cm2",
-            "24 cm²"
+            "15",
+            "15 cm2",
+            "15 cm²"
           ],
-          "respuesta_modelo": "24 cm²",
+          "respuesta_modelo": "15 cm²",
           "pista": "El área de un rectángulo cuenta cuántos cuadraditos de 1 cm² caben adentro: multiplica largo × ancho.",
           "error_tipico_asociado": "ERR-MA04-23-01",
           "errores_por_respuesta": {
-            "20": {
+            "16": {
               "codigo_error": "ERR-MA04-23-01",
-              "dificultad": "Calcula el perímetro (6+4+6+4) en lugar del área.",
+              "dificultad": "Calcula el perímetro (5 + 3 + 5 + 3) en lugar del área.",
               "oa_retroceso": "MA03 OA 21"
             },
-            "10": {
+            "8": {
               "codigo_error": "ERR-MA04-23-02",
-              "dificultad": "Suma largo + ancho en lugar de multiplicar.",
+              "dificultad": "Suma largo + ancho (5 + 3) en lugar de multiplicar.",
               "oa_retroceso": "MA03 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! El área del rectángulo es largo × ancho = 6 cm × 4 cm = 24 cm².",
-          "retroalimentacion_incorrecta": "Para el área multiplicamos largo por ancho: 6 × 4 = 24 cm² (no sumamos los lados)."
+          "retroalimentacion_correcta": "¡Muy bien! El área del rectángulo es largo × ancho = 5 cm × 3 cm = 15 cm².",
+          "retroalimentacion_incorrecta": "Para el área multiplicamos largo por ancho: 5 × 3 = 15 cm² (no sumamos los lados)."
         },
         {
           "id": "P-MA04-23-B",
@@ -19941,28 +19968,34 @@
           "id": "P-MA04-25-A",
           "oa": "MA04 OA 25",
           "variante": "A",
-          "enunciado": "En una encuesta a 20 estudiantes del 4.º A, 12 prefieren Fútbol y 8 Básquetbol. En una muestra aleatoria de 20 estudiantes del colegio, 10 prefieren Fútbol y 10 Básquetbol. ¿Cuántos votos más obtuvo Fútbol en el 4.º A que en la muestra del colegio?",
+          "enunciado": "En una encuesta a 40 estudiantes de 4.º básico, 26 prefieren Fútbol y el resto prefiere Básquetbol. En una muestra aleatoria de 40 estudiantes del colegio, 19 prefieren Fútbol y 21 Básquetbol. ¿Cuántos estudiantes más prefieren Básquetbol en la muestra del colegio que en 4.º básico?",
           "respuestas_validas": [
-            "2",
-            "2 votos"
+            "7",
+            "7 estudiantes",
+            "7 votos"
           ],
-          "respuesta_modelo": "2",
-          "pista": "Compara los votos de Fútbol en ambos grupos: 12 y 10.",
+          "respuesta_modelo": "7",
+          "pista": "Primero calcula cuántos prefieren Básquetbol en 4.º básico (40 - 26) y luego compáralo con los 21 de la muestra del colegio.",
           "error_tipico_asociado": "ERR_DAT_04_25_01",
           "errores_por_respuesta": {
-            "4": {
+            "14": {
               "codigo_error": "ERR_DAT_04_25_01",
-              "dificultad": "Calcula la diferencia interna del 4.º A (12 - 8) en vez de comparar ambos grupos.",
+              "dificultad": "Calcula solo cuántos prefieren Básquetbol en 4.º básico sin comparar con la muestra del colegio.",
               "oa_retroceso": "MA03 OA 23"
             },
-            "22": {
+            "5": {
               "codigo_error": "ERR_DAT_04_25_01",
-              "dificultad": "Suma los votos de Fútbol de ambos grupos en vez de restarlos.",
+              "dificultad": "Resta 26 - 21 comparando Fútbol de un grupo con Básquetbol del otro.",
+              "oa_retroceso": "MA03 OA 23"
+            },
+            "35": {
+              "codigo_error": "ERR_DAT_04_25_01",
+              "dificultad": "Suma los votos de Básquetbol de ambos grupos (14 + 21) en vez de restarlos.",
               "oa_retroceso": "MA03 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! En el 4.º A Fútbol tuvo 12 votos y en la muestra del colegio 10; la diferencia es 12 - 10 = 2 votos.",
-          "retroalimentacion_incorrecta": "Debes comparar Fútbol en los dos grupos: 12 votos en el 4.º A menos 10 votos en la muestra = 2 votos más."
+          "retroalimentacion_correcta": "¡Muy bien! En 4.º básico 40 - 26 = 14 prefieren Básquetbol y en la muestra del colegio son 21; la diferencia es 21 - 14 = 7 estudiantes más.",
+          "retroalimentacion_incorrecta": "Primero obtén Básquetbol en 4.º básico (40 - 26 = 14) y luego réstalo a los 21 de la muestra del colegio: 21 - 14 = 7."
         },
         {
           "id": "P-MA04-25-B",
@@ -20402,28 +20435,33 @@
           "id": "P-MA04-27-B",
           "oa": "MA04 OA 27",
           "variante": "B",
-          "enunciado": "En un gráfico de barras sobre mascotas atendidas en una veterinaria (escala de 10 en 10): Perros = 40, Gatos = 35, Aves = 15. ¿Cuántas mascotas en total se atendieron entre Gatos y Aves?",
+          "enunciado": "En un gráfico de barras sobre mascotas atendidas en una veterinaria, el eje vertical va de 10 en 10. La barra de Perros llega a 40, la barra de Gatos queda justo a la mitad entre 30 y 40, y la barra de Aves queda justo a la mitad entre 10 y 20. ¿Cuántas mascotas en total se atendieron entre Gatos y Aves?",
           "respuestas_validas": [
             "50",
             "50 mascotas"
           ],
           "respuesta_modelo": "50",
-          "pista": "Suma los valores de las barras de Gatos (35) y Aves (15).",
+          "pista": "La mitad entre 30 y 40 es 35, y la mitad entre 10 y 20 es 15. Luego suma ambos valores.",
           "error_tipico_asociado": "ERR_DAT_04_27_02",
           "errores_por_respuesta": {
+            "40": {
+              "codigo_error": "ERR_DAT_04_27_01",
+              "dificultad": "Lee los extremos inferiores de cada intervalo (30 + 10) ignorando los puntos medios.",
+              "oa_retroceso": "MA03 OA 25"
+            },
             "90": {
               "codigo_error": "ERR_DAT_04_27_02",
-              "dificultad": "Suma todas las categorías incluyendo Perros.",
+              "dificultad": "Suma todas las categorías incluyendo Perros (40 + 35 + 15).",
               "oa_retroceso": "MA03 OA 25"
             },
             "20": {
               "codigo_error": "ERR_DAT_04_27_02",
-              "dificultad": "Resta Gatos y Aves en lugar de sumarlos.",
+              "dificultad": "Resta Gatos y Aves (35 - 15) en lugar de sumarlos.",
               "oa_retroceso": "MA03 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 35 Gatos + 15 Aves = 50 mascotas atendidas entre ambas categorías.",
-          "retroalimentacion_incorrecta": "Lee solo las barras pedidas (Gatos = 35 y Aves = 15) y súmalas: 35 + 15 = 50."
+          "retroalimentacion_correcta": "¡Excelente! Gatos corresponde a 35 y Aves a 15, por lo que 35 + 15 = 50 mascotas atendidas entre ambas categorías.",
+          "retroalimentacion_incorrecta": "En una escala de 10 en 10, la mitad entre 30 y 40 es 35 y la mitad entre 10 y 20 es 15. Al sumarlas: 35 + 15 = 50."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -20574,7 +20612,7 @@
         {
           "id": "P-MA05-01-A",
           "variante": "A",
-          "enunciado": "En el número 4 720 500, ¿cuál es el valor posicional del dígito 7?",
+          "enunciado": "Un censo registró 4 720 500 personas en una región. ¿A cuántas unidades equivale el dígito 7 en ese número?",
           "respuestas_validas": [
             "700000",
             "700.000",
@@ -20989,54 +21027,55 @@
         {
           "id": "P-MA05-03-A",
           "variante": "A",
-          "enunciado": "Calcula: 24 × 13 = ___",
+          "enunciado": "Resuelve la multiplicación de dos dígitos por dos dígitos: 34 × 26 = ___",
           "respuestas_validas": [
-            "312",
-            "trescientos doce"
+            "884",
+            "ochocientos ochenta y cuatro"
           ],
-          "respuesta_modelo": "312",
-          "pista": "Calcula 24 × 3 = 72 y 24 × 10 = 240; luego suma ambos resultados.",
+          "respuesta_modelo": "884",
+          "pista": "Calcula por partes: 34 × 20 = 680 y 34 × 6 = 204. Luego suma ambos resultados.",
           "error_tipico_asociado": "ERR-MA05-03-A",
           "errores_por_respuesta": {
-            "96": {
+            "272": {
               "codigo_error": "ERR-MA05-03-A",
-              "dificultad": "No desplazó el segundo producto parcial (sumó 72 + 24 en vez de 72 + 240).",
+              "dificultad": "No desplazó el segundo producto parcial (sumó 204 + 68 en vez de 204 + 680).",
               "oa_retroceso": "MA05 OA 02"
             },
-            "302": {
+            "864": {
               "codigo_error": "ERR-MA05-03-B",
-              "dificultad": "Olvidó la reserva al sumar 72 + 240.",
+              "dificultad": "Error de reserva al sumar los productos parciales.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 24 × 3 = 72 y 24 × 10 = 240; 72 + 240 = 312.",
-          "retroalimentacion_incorrecta": "Recuerda el valor posicional del 1 en 13 (es 10): 24 × 3 = 72 y 24 × 10 = 240. Sumando obtienes 312."
+          "retroalimentacion_correcta": "¡Excelente! 34 × 20 = 680 y 34 × 6 = 204; al sumarlos obtienes 884.",
+          "retroalimentacion_incorrecta": "Descompón el 26 en 20 + 6: 34 × 20 = 680 y 34 × 6 = 204. Luego suma 680 + 204 = 884."
         },
         {
           "id": "P-MA05-03-B",
           "variante": "B",
-          "enunciado": "En un auditorio hay 15 filas con 26 sillas en cada fila. ¿Cuántas sillas hay en total?",
+          "enunciado": "En un auditorio hay 25 filas con 38 sillas en cada fila. ¿Cuántas sillas hay en total?",
           "respuestas_validas": [
-            "390",
-            "trescientos noventa"
+            "950",
+            "950 sillas",
+            "novecientos cincuenta"
           ],
-          "respuesta_modelo": "390",
-          "pista": "Multiplica 26 × 15 (puedes calcular 26 × 10 + 26 × 5).",
+          "respuesta_modelo": "950",
+          "pista": "Multiplica 25 × 38 descomponiendo: 25 × 30 = 750 y 25 × 8 = 200.",
           "error_tipico_asociado": "ERR-MA05-03-A",
           "errores_por_respuesta": {
-            "156": {
+            "275": {
               "codigo_error": "ERR-MA05-03-A",
-              "dificultad": "Sumó 130 + 26 sin desplazar el segundo producto parcial.",
+              "dificultad": "No consideró el valor posicional de las decenas al multiplicar por 30.",
               "oa_retroceso": "MA05 OA 02"
             },
-            "41": {
+            "63": {
               "codigo_error": "ERR-MA05-03-B",
-              "dificultad": "Sumó 15 + 26 en lugar de multiplicar.",
+              "dificultad": "Sumó 25 + 38 en lugar de multiplicar filas por sillas.",
               "oa_retroceso": "MA04 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 26 × 10 = 260 y 26 × 5 = 130; 260 + 130 = 390 sillas.",
-          "retroalimentacion_incorrecta": "Descompón el 15 en 10 + 5: 26 × 10 = 260 y 26 × 5 = 130. Al sumar obtienes 390."
+          "retroalimentacion_correcta": "¡Muy bien! 25 × 30 = 750 y 25 × 8 = 200; en total hay 950 sillas.",
+          "retroalimentacion_incorrecta": "Multiplica 25 × 38 por partes: 25 × 30 = 750 y 25 × 8 = 200. Al sumar obtienes 950 sillas."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -21192,7 +21231,7 @@
         {
           "id": "P-MA05-04-A",
           "variante": "A",
-          "enunciado": "Calcula la división exacta: 618 ÷ 6 = ___",
+          "enunciado": "Determina el cociente de la división: 618 ÷ 6 = ___",
           "respuestas_validas": [
             "103",
             "ciento tres"
@@ -22038,7 +22077,7 @@
           "id": "P-MA05-08-A",
           "oa": "MA05 OA 08",
           "variante": "A",
-          "enunciado": "Convierte la fracción impropia 7/4 a número mixto (ejemplo: 1 3/4):",
+          "enunciado": "Convierte la fracción impropia 7/4 a número mixto (ejemplo: 2 1/5):",
           "respuestas_validas": [
             "1 3/4",
             "1 y 3/4"
@@ -22509,7 +22548,7 @@
           "id": "P-MA05-10-A",
           "oa": "MA05 OA 10",
           "variante": "A",
-          "enunciado": "¿Qué número decimal corresponde a la fracción 1/2? (ejemplo: 0,5)",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 1/2? (usa coma decimal, por ejemplo: 0,4)",
           "respuestas_validas": [
             "0.5",
             "0,5"
@@ -22541,7 +22580,7 @@
           "id": "P-MA05-10-B",
           "oa": "MA05 OA 10",
           "variante": "B",
-          "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (ejemplo: 0,75)",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (usa coma decimal, por ejemplo: 0,45)",
           "respuestas_validas": [
             "0.75",
             "0,75"
@@ -22743,7 +22782,7 @@
           "id": "P-MA05-11-A",
           "oa": "MA05 OA 11",
           "variante": "A",
-          "enunciado": "Entre 0,2 y 0,185, ¿cuál número decimal es mayor?",
+          "enunciado": "Al comparar los decimales 0,2 y 0,185 hasta la milésima, ¿cuál de los dos es mayor?",
           "respuestas_validas": [
             "0,2",
             "0.2",
@@ -23223,35 +23262,35 @@
           "id": "P-MA05-13-B",
           "oa": "MA05 OA 13",
           "variante": "B",
-          "enunciado": "Una botella tiene 2,5 litros de jugo. Si se sirven 0,75 litros y luego 0,625 litros, ¿cuántos litros quedan en la botella?",
+          "enunciado": "Una botella tiene 2,5 litros de jugo y se sirven 0,625 litros. ¿Cuántos litros quedan en la botella?",
           "respuestas_validas": [
-            "1,125",
-            "1.125",
-            "1,125 L",
-            "1.125 L"
+            "1,875",
+            "1.875",
+            "1,875 L",
+            "1.875 L"
           ],
-          "respuesta_modelo": "1,125",
-          "pista": "Primero suma lo servido: 0,750 + 0,625 = 1,375. Luego réstalo a 2,500.",
-          "error_tipico_asociado": "ERR-MA05-13-01",
+          "respuesta_modelo": "1,875",
+          "pista": "Escribe 2,5 con tres cifras decimales (2,500), alinea las comas y resta 0,625.",
+          "error_tipico_asociado": "ERR-MA05-13-02",
           "errores_por_respuesta": {
-            "1,375": {
+            "3,125": {
               "codigo_error": "ERR-MA05-13-01",
-              "dificultad": "Calcula solo el total servido y olvida restarlo a los 2,5 litros",
+              "dificultad": "Suma las cantidades en lugar de restar lo servido",
               "oa_retroceso": "MA05 OA 06"
             },
-            "1,225": {
+            "1,975": {
               "codigo_error": "ERR-MA05-13-02",
-              "dificultad": "Error de canje al restar 2,500 - 1,375",
+              "dificultad": "Error de canje al restar 2,500 - 0,625",
               "oa_retroceso": "MA05 OA 12"
             },
-            "3,875": {
-              "codigo_error": "ERR-MA05-13-01",
-              "dificultad": "Suma todas las cantidades en lugar de restar lo servido",
-              "oa_retroceso": "MA05 OA 06"
+            "2,125": {
+              "codigo_error": "ERR-MA05-13-02",
+              "dificultad": "Resta 0,625 sin completar con ceros ni realizar el canje en los décimos",
+              "oa_retroceso": "MA05 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Se sirvieron 1,375 L y quedaron 2,500 - 1,375 = 1,125 litros.",
-          "retroalimentacion_incorrecta": "Este problema tiene dos pasos: 1) Suma lo servido (0,750 + 0,625 = 1,375 L). 2) Resta al total inicial (2,500 - 1,375 = 1,125 L)."
+          "retroalimentacion_correcta": "¡Excelente! Al escribir 2,5 como 2,500 y restar 0,625 quedan 1,875 litros de jugo.",
+          "retroalimentacion_incorrecta": "Completa con ceros para alinear hasta la milésima y resta con canje: 2,500 - 0,625 = 1,875 litros."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -26284,7 +26323,7 @@
           "id": "P-MA05-27-B",
           "oa": "MA05 OA 27",
           "variante": "B",
-          "enunciado": "En el mismo diagrama de tallo y hojas (Tallo 1: 4, 7 | Tallo 2: 0, 3, 5 | Tallo 3: 1; clave 2 | 3 = 23), ¿cuál es el dato mayor del conjunto?",
+          "enunciado": "En un diagrama de tallo y hojas de edades (clave: 2 | 3 = 23): Tallo 1 tiene hojas 4, 7; Tallo 2 tiene hojas 0, 3, 5; Tallo 3 tiene hoja 1. ¿Cuál es el dato mayor del conjunto?",
           "respuestas_validas": [
             "31"
           ],
@@ -26920,7 +26959,7 @@
           "id": "P-MA06-03-A",
           "oa": "MA06 OA 03",
           "variante": "A",
-          "enunciado": "En un grupo hay 4 niñas y 8 niños. Escribe la razón simplificada entre niñas y niños (ejemplo: 1:2):",
+          "enunciado": "En un grupo hay 4 niñas y 8 niños. Escribe la razón simplificada entre niñas y niños (ejemplo: 2:5):",
           "respuestas_validas": [
             "1:2",
             "1/2"
@@ -26952,7 +26991,7 @@
           "id": "P-MA06-03-B",
           "oa": "MA06 OA 03",
           "variante": "B",
-          "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 2:3):",
+          "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 3:4):",
           "respuestas_validas": [
             "2:3",
             "2/3"
@@ -27589,64 +27628,69 @@
           "id": "P-MA06-06-A",
           "oa": "MA06 OA 06",
           "variante": "A",
-          "enunciado": "Calcula: 1 1/2 + 1/4 = (escribe como número mixto o fracción impropia, ej. 1 3/4 o 7/4):",
+          "enunciado": "Calcula: 1 2/3 + 5/6 = (escribe como número mixto o fracción impropia, por ejemplo: 2 1/4 o 9/4):",
           "respuestas_validas": [
-            "1 3/4",
-            "7/4"
+            "2 1/2",
+            "2 y 1/2",
+            "5/2",
+            "2 3/6",
+            "15/6"
           ],
-          "respuesta_modelo": "1 3/4 (o 7/4)",
-          "pista": "Transforma 1/2 a cuartos (2/4) para que ambas fracciones tengan el mismo denominador, y luego suma.",
+          "respuesta_modelo": "2 1/2 (o 5/2)",
+          "pista": "Transforma 2/3 a sextos (4/6), suma 1 4/6 + 5/6 y agrupa 6/6 como 1 entero adicional.",
           "error_tipico_asociado": "ERR-MA06-06-02",
           "errores_por_respuesta": {
-            "1 2/6": {
+            "1 7/9": {
               "codigo_error": "ERR-MA06-06-02",
               "dificultad": "Suma numeradores y denominadores de las fracciones sin igualar denominador",
               "oa_retroceso": "MA05 OA 09"
             },
-            "5/4": {
-              "codigo_error": "ERR-MA06-06-02",
-              "dificultad": "No amplifica 1/2 a 2/4 al operar o convierte mal 1 1/2",
-              "oa_retroceso": "MA06 OA 05"
-            },
-            "1 2/4": {
+            "1 7/6": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Cambia el denominador de 1/2 a 4 sin amplificar el numerador",
+              "dificultad": "Cambia el denominador de 2/3 a 6 sin amplificar el numerador a 4",
               "oa_retroceso": "MA05 OA 09"
+            },
+            "1 9/6": {
+              "codigo_error": "ERR-MA06-06-02",
+              "dificultad": "Deja una fracción impropia dentro del número mixto sin agrupar el entero adicional",
+              "oa_retroceso": "MA06 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 1 1/2 = 1 2/4, y al sumar 1/4 obtienes 1 3/4 (o 7/4).",
-          "retroalimentacion_incorrecta": "Iguala las fracciones a cuartos: 1/2 = 2/4. Entonces 1 2/4 + 1/4 = 1 3/4 (equivalente a 7/4)."
+          "retroalimentacion_correcta": "¡Excelente! 1 2/3 = 1 4/6; al sumar 5/6 obtienes 1 9/6 = 2 3/6 = 2 1/2 (o 5/2).",
+          "retroalimentacion_incorrecta": "Iguala a sextos: 1 2/3 = 1 4/6. Suma 1 4/6 + 5/6 = 1 9/6 y convierte 9/6 en 1 3/6 para obtener 2 3/6 = 2 1/2 (o 5/2)."
         },
         {
           "id": "P-MA06-06-B",
           "oa": "MA06 OA 06",
           "variante": "B",
-          "enunciado": "Calcula: 5/4 - 1/2 = (escribe como a/b):",
+          "enunciado": "Calcula: 7/4 - 2/3 = (escribe como número mixto o fracción impropia, por ejemplo: 1 1/5 o 6/5):",
           "respuestas_validas": [
-            "3/4"
+            "13/12",
+            "1 1/12",
+            "1 y 1/12"
           ],
-          "respuesta_modelo": "3/4",
-          "pista": "Amplifica 1/2 para escribirlo con denominador 4 (2/4) y luego resta los numeradores.",
+          "respuesta_modelo": "13/12 (o 1 1/12)",
+          "pista": "Busca el mínimo común múltiplo de 4 y 3 (que es 12), amplifica ambas fracciones a doceavos y luego resta.",
           "error_tipico_asociado": "ERR-MA06-06-01",
           "errores_por_respuesta": {
-            "4/2": {
+            "5/1": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Resta numeradores (5-1) y denominadores (4-2) por separado",
+              "dificultad": "Resta numeradores (7-2) y denominadores (4-3) por separado",
               "oa_retroceso": "MA05 OA 09"
             },
-            "2": {
+            "5": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Obtiene 4/2 por restar términos horizontalmente y simplifica a 2",
+              "dificultad": "Resta términos horizontalmente (7-2)/(4-3) = 5/1 = 5",
               "oa_retroceso": "MA05 OA 09"
             },
-            "4/4": {
+            "5/12": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Iguala denominador a 4 sin amplificar 1/2 a 2/4",
+              "dificultad": "Iguala el denominador a 12 pero resta los numeradores originales (7-2) sin amplificar",
               "oa_retroceso": "MA05 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Como 1/2 = 2/4, entonces 5/4 - 2/4 = 3/4.",
-          "retroalimentacion_incorrecta": "Antes de restar debes igualar denominadores: 1/2 = 2/4. Luego resta 5/4 - 2/4 = 3/4."
+          "retroalimentacion_correcta": "¡Muy bien! Con denominador común 12, 7/4 = 21/12 y 2/3 = 8/12, entonces 21/12 - 8/12 = 13/12 (o 1 1/12).",
+          "retroalimentacion_incorrecta": "Primero amplifica ambas fracciones a denominador 12: 7/4 = 21/12 y 2/3 = 8/12. Luego resta: 21/12 - 8/12 = 13/12 (o 1 1/12)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -28692,29 +28736,34 @@
           "id": "P-MA06-11-A",
           "oa": "MA06 OA 11",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: x + 9 = 17. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 4x = 28. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "8",
-            "x=8",
-            "x = 8"
+            "7",
+            "x=7",
+            "x = 7"
           ],
-          "respuesta_modelo": "8",
-          "pista": "Para dejar sola la x, resta 9 en ambos lados de la igualdad: 17 - 9.",
+          "respuesta_modelo": "7",
+          "pista": "Como 4 está multiplicando a x, divide ambos lados por 4: 28 ÷ 4.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "26": {
+            "24": {
               "codigo_error": "ERR-MA06-11-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA05 OA 15"
             },
-            "7": {
+            "32": {
               "codigo_error": "ERR-MA06-11-02",
-              "dificultad": "error_calculo",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 15"
+            },
+            "112": {
+              "codigo_error": "ERR-MA06-11-01",
+              "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Restando 9 en ambos lados obtienes x = 17 - 9 = 8.",
-          "retroalimentacion_incorrecta": "Para mantener el equilibrio debes restar 9 en ambos lados: 17 - 9 = 8."
+          "retroalimentacion_correcta": "¡Muy bien! Dividiendo ambos lados por 4 obtienes x = 28 ÷ 4 = 7, y comprobamos que 4 × 7 = 28.",
+          "retroalimentacion_incorrecta": "Para despejar x en 4x = 28 debes usar la operación inversa de multiplicar, que es dividir por 4: 28 ÷ 4 = 7."
         },
         {
           "id": "P-MA06-11-B",
@@ -30433,66 +30482,66 @@
         {
           "id": "P-MA06-19-A",
           "variante": "A",
-          "enunciado": "Una pecera con forma de paralelepípedo mide 10 cm de largo, 4 cm de ancho y 5 cm de alto. ¿Cuál es su volumen en cm³?",
+          "enunciado": "Una pecera con forma de paralelepípedo mide 5 cm de largo, 4 cm de ancho y 3 cm de alto. ¿Cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "200",
-            "200 cm3",
-            "200 cm³"
+            "60",
+            "60 cm3",
+            "60 cm³"
           ],
-          "respuesta_modelo": "200 cm³",
-          "pista": "Multiplica las tres dimensiones: largo × ancho × alto (10 × 4 × 5).",
+          "respuesta_modelo": "60 cm³",
+          "pista": "Multiplica las tres dimensiones: largo × ancho × alto (5 × 4 × 3).",
           "error_tipico_asociado": "ERR-MA06-19-02",
           "errores_por_respuesta": {
-            "19": {
+            "12": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Suma las dimensiones (10 + 4 + 5) en lugar de multiplicarlas.",
+              "dificultad": "Suma las dimensiones (5 + 4 + 3) en lugar de multiplicarlas.",
               "oa_retroceso": "MA04 OA 24"
             },
-            "220": {
+            "94": {
               "codigo_error": "ERR-MA06-19-02",
               "dificultad": "Calcula el área de superficie total en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
             },
-            "40": {
+            "20": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Calcula solo el área de la base (10 × 4) y olvida multiplicar por la altura.",
+              "dificultad": "Calcula solo el área de la base (5 × 4) y olvida multiplicar por la altura.",
               "oa_retroceso": "MA04 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El volumen es 10 cm × 4 cm × 5 cm = 200 cm³.",
-          "retroalimentacion_incorrecta": "Para el volumen de un paralelepípedo multiplicamos largo × ancho × alto: 10 × 4 × 5 = 200 cm³."
+          "retroalimentacion_correcta": "¡Excelente! El volumen es 5 cm × 4 cm × 3 cm = 60 cm³.",
+          "retroalimentacion_incorrecta": "Para el volumen de un paralelepípedo multiplicamos largo × ancho × alto: 5 × 4 × 3 = 60 cm³."
         },
         {
           "id": "P-MA06-19-B",
           "variante": "B",
-          "enunciado": "Un cubo de madera tiene aristas de 5 cm. ¿Cuál es su volumen en cm³?",
+          "enunciado": "Un cubo de madera tiene aristas de 4 cm. ¿Cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "125",
-            "125 cm3",
-            "125 cm³"
+            "64",
+            "64 cm3",
+            "64 cm³"
           ],
-          "respuesta_modelo": "125 cm³",
-          "pista": "Multiplica arista × arista × arista: 5 × 5 × 5.",
+          "respuesta_modelo": "64 cm³",
+          "pista": "Multiplica arista × arista × arista: 4 × 4 × 4.",
           "error_tipico_asociado": "ERR-MA06-19-01",
           "errores_por_respuesta": {
-            "15": {
+            "12": {
               "codigo_error": "ERR-MA06-19-01",
-              "dificultad": "Multiplica 5 × 3 en vez de 5 × 5 × 5.",
+              "dificultad": "Multiplica 4 × 3 en vez de 4 × 4 × 4.",
               "oa_retroceso": "MA04 OA 24"
             },
-            "150": {
+            "96": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Calcula el área de superficie (6 × 25) en lugar del volumen.",
+              "dificultad": "Calcula el área de superficie (6 × 16) en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
             },
-            "25": {
+            "16": {
               "codigo_error": "ERR-MA06-19-01",
-              "dificultad": "Calcula solo el área de una cara (5 × 5) sin multiplicar por la altura.",
+              "dificultad": "Calcula solo el área de una cara (4 × 4) sin multiplicar por la altura.",
               "oa_retroceso": "MA04 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 5 × 5 = 25 (una capa) y 25 × 5 = 125 cm³.",
-          "retroalimentacion_incorrecta": "El volumen del cubo es 5 × 5 × 5 = 125 cm³ (no 5 × 3)."
+          "retroalimentacion_correcta": "¡Muy bien! 4 × 4 = 16 (una capa) y 16 × 4 = 64 cm³.",
+          "retroalimentacion_incorrecta": "El volumen del cubo es 4 × 4 × 4 = 64 cm³ (no 4 × 3)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -30670,30 +30719,30 @@
         {
           "id": "P-MA06-20-B",
           "variante": "B",
-          "enunciado": "Un ángulo es un poco MÁS ABIERTO que un ángulo recto (90°). En el transportador el rayo coincide con la marca donde aparecen 70° y 110°. ¿Cuál es la medida correcta del ángulo?",
+          "enunciado": "Para construir un ángulo de 115° con transportador, el primer rayo se ubica en la marca de 20° (en vez de 0°). ¿En qué marca de la misma escala debe ubicarse el segundo rayo?",
           "respuestas_validas": [
-            "110",
-            "110°",
-            "110º",
-            "110 grados"
+            "135",
+            "135°",
+            "135º",
+            "135 grados"
           ],
-          "respuesta_modelo": "110°",
-          "pista": "Si es más abierto que 90°, su medida tiene que ser mayor que 90°.",
+          "respuesta_modelo": "135°",
+          "pista": "Como el primer rayo parte en 20° y el ángulo debe medir 115°, suma 20° + 115° en la misma escala.",
           "error_tipico_asociado": "ERR-MA06-20-02",
           "errores_por_respuesta": {
-            "70": {
+            "115": {
               "codigo_error": "ERR-MA06-20-02",
-              "dificultad": "Elige la escala equivocada contradiciendo la estimación (>90°).",
+              "dificultad": "Ubica el segundo rayo en 115° asumiendo que el primero estaba en 0°.",
               "oa_retroceso": "MA04 OA 19"
             },
-            "70°": {
+            "95": {
               "codigo_error": "ERR-MA06-20-02",
-              "dificultad": "Elige la escala equivocada contradiciendo la estimación (>90°).",
+              "dificultad": "Resta 115° - 20° en lugar de sumar el desplazamiento inicial.",
               "oa_retroceso": "MA04 OA 19"
             }
           },
-          "retroalimentacion_correcta": "¡Exacto! Como es mayor que 90°, la lectura correcta del transportador es 110°.",
-          "retroalimentacion_incorrecta": "Tu estimación indica que es mayor que 90°, por lo tanto corresponde leer 110° y no 70°."
+          "retroalimentacion_correcta": "¡Exacto! Partiendo desde 20°, al avanzar 115° el segundo rayo llega a 20° + 115° = 135°.",
+          "retroalimentacion_incorrecta": "Como el ángulo no parte en 0° sino en 20°, sumamos 20° + 115° = 135° para ubicar el segundo rayo."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -31714,65 +31763,65 @@
         {
           "id": "P-MA07-01-A",
           "variante": "A",
-          "enunciado": "Calcula con números enteros: -5 + 8 =",
+          "enunciado": "Calcula la adición de números enteros: -15 + 28 = ___",
           "respuestas_validas": [
-            "3",
-            "+3"
+            "13",
+            "+13"
           ],
-          "respuesta_modelo": "3",
-          "pista": "Ubícate en -5 en la recta numérica y avanza 8 espacios hacia la derecha (los positivos). ¿En qué número llegas?",
+          "respuesta_modelo": "13",
+          "pista": "Como tienen signos distintos, resta sus valores absolutos (28 - 15) y conserva el signo del número con mayor valor absoluto.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
+            "-43": {
+              "codigo_error": "ERR-MA07-01-A",
+              "dificultad": "Sumó los valores absolutos conservando el signo negativo.",
+              "oa_retroceso": "MA04 OA 03"
+            },
             "-13": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó los valores absolutos y conservó el signo negativo.",
+              "dificultad": "Restó bien los valores absolutos pero asignó el signo del número de menor magnitud.",
               "oa_retroceso": "MA04 OA 03"
             },
-            "-3": {
-              "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Calculó la diferencia 8 - 5 pero asignó signo negativo erróneamente.",
-              "oa_retroceso": "MA04 OA 03"
-            },
-            "13": {
+            "43": {
               "codigo_error": "ERR-MA07-01-B",
-              "dificultad": "Ignoró el signo negativo del -5 y sumó 5 + 8.",
+              "dificultad": "Ignoró el signo negativo y sumó 15 + 28.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Si partes en -5 y avanzas 8 unidades hacia la derecha en la recta numérica, llegas a 3.",
-          "retroalimentacion_incorrecta": "Ubícate en -5 y avanza 8 pasos a la derecha: con 5 pasos llegas a 0, y con los 3 restantes llegas a +3."
+          "retroalimentacion_correcta": "¡Muy bien! Al sumar -15 + 28 restamos 28 - 15 = 13 y el resultado es positivo porque 28 tiene mayor valor absoluto.",
+          "retroalimentacion_incorrecta": "En -15 + 28 los signos son distintos: restas 28 - 15 = 13 y queda positivo (+13) porque 28 > 15."
         },
         {
           "id": "P-MA07-01-B",
           "variante": "B",
-          "enunciado": "Si la temperatura está en 2 °C y baja 6 °C, ¿en cuántos grados queda? (incluye el signo):",
+          "enunciado": "Si la temperatura está en 6 °C y baja 14 °C, ¿en cuántos grados queda? (incluye el signo):",
           "respuestas_validas": [
-            "-4",
-            "-4°c",
-            "-4 °c"
+            "-8",
+            "-8°c",
+            "-8 °c"
           ],
-          "respuesta_modelo": "-4",
-          "pista": "Desde 2 °C, al bajar 2 °C llegas a 0 °C. ¿Cuántos grados más debes seguir bajando bajo cero?",
+          "respuesta_modelo": "-8",
+          "pista": "Bajar 14 °C desde 6 °C corresponde a calcular 6 - 14: primero bajas 6 hasta 0 °C y luego bajas los 8 °C restantes.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "4": {
+            "8": {
               "codigo_error": "ERR-MA07-01-B",
-              "dificultad": "Calculó 6 - 2 = 4 olvidando que la temperatura bajó bajo cero (-4).",
+              "dificultad": "Restó 14 - 6 pero olvidó escribir el signo negativo.",
               "oa_retroceso": "MA04 OA 03"
             },
-            "8": {
+            "20": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó 2 + 6 en lugar de bajar 6 grados.",
+              "dificultad": "Sumó las temperaturas en lugar de restar el descenso.",
               "oa_retroceso": "MA06 OA 02"
             },
-            "-8": {
+            "-20": {
               "codigo_error": "ERR-MA07-01-A",
-              "dificultad": "Sumó 2 y 6 con signo negativo en vez de restar desde +2.",
+              "dificultad": "Sumó 6 + 14 y agregó signo negativo en lugar de restar.",
               "oa_retroceso": "MA04 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Si estás en 2 °C y bajas 6 °C, pasas por 0 °C y quedas en -4 °C.",
-          "retroalimentacion_incorrecta": "Desde 2 °C, al bajar 2 °C llegas a 0 °C, y todavía faltan 4 °C más por bajar: 2 - 6 = -4 °C."
+          "retroalimentacion_correcta": "¡Exacto! Desde 6 °C bajas 6 °C hasta llegar a 0 °C y luego 8 °C más bajo cero, quedando en -8 °C.",
+          "retroalimentacion_incorrecta": "Bajar 14 °C desde 6 °C es 6 - 14 = -8 °C (8 grados bajo cero)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -32185,55 +32234,64 @@
           "id": "P-MA07-03-A",
           "oa": "MA07 OA 03",
           "variante": "A",
-          "enunciado": "Calcula: (2/3) × (3/4) = (escribe como a/b):",
+          "enunciado": "En un huerto, 4/5 del terreno tiene verduras y 2/3 de esa parte corresponde a lechugas. ¿Qué fracción del terreno total tiene lechugas? (escribe como a/b):",
           "respuestas_validas": [
-            "1/2",
-            "6/12"
+            "8/15"
           ],
-          "respuesta_modelo": "1/2 (o 6/12)",
-          "pista": "Multiplica los numeradores entre sí (2 × 3) y los denominadores entre sí (3 × 4). Luego, si puedes, simplifica.",
+          "respuesta_modelo": "8/15",
+          "pista": "Para hallar una fracción de otra fracción, multiplica (2/3) × (4/5): numerador por numerador y denominador por denominador.",
           "error_tipico_asociado": "ERR-MA07-03-02",
           "errores_por_respuesta": {
-            "8/9": {
+            "6/8": {
               "codigo_error": "ERR-MA07-03-02",
-              "dificultad": "Multiplica cruzado en lugar de numerador por numerador y denominador por denominador",
+              "dificultad": "Suma numeradores y denominadores en lugar de multiplicar las fracciones",
               "oa_retroceso": "MA07 OA 02"
             },
-            "5/7": {
+            "10/12": {
               "codigo_error": "ERR-MA07-03-02",
-              "dificultad": "Suma los términos en lugar de multiplicarlos",
+              "dificultad": "Multiplica cruzado (2×5)/(3×4) en vez de multiplicar en línea",
+              "oa_retroceso": "MA07 OA 02"
+            },
+            "5/6": {
+              "codigo_error": "ERR-MA07-03-02",
+              "dificultad": "Multiplica cruzado y simplifica 10/12 a 5/6",
               "oa_retroceso": "MA07 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! (2×3)/(3×4) = 6/12, que simplificado es 1/2.",
-          "retroalimentacion_incorrecta": "En la multiplicación de fracciones se multiplica en línea: (2×3)/(3×4) = 6/12 = 1/2."
+          "retroalimentacion_correcta": "¡Excelente! Multiplicando en línea: (2 × 4) / (3 × 5) = 8/15 del terreno total.",
+          "retroalimentacion_incorrecta": "Calcula los 2/3 de 4/5 multiplicando numeradores entre sí y denominadores entre sí: (2 × 4) / (3 × 5) = 8/15."
         },
         {
           "id": "P-MA07-03-B",
           "oa": "MA07 OA 03",
           "variante": "B",
-          "enunciado": "Calcula: (1/2) ÷ (1/4) =",
+          "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
           "respuestas_validas": [
-            "2",
-            "4/2"
+            "6",
+            "6 vasos"
           ],
-          "respuesta_modelo": "2",
-          "pista": "Piensa cuántos cuartos caben en la mitad de un entero, o multiplica 1/2 por la fracción invertida de 1/4.",
+          "respuesta_modelo": "6",
+          "pista": "Plantea la división 1,5 ÷ 0,25. Amplifica ambos números por 100 para dividir 150 ÷ 25.",
           "error_tipico_asociado": "ERR-MA07-03-01",
           "errores_por_respuesta": {
-            "1/8": {
+            "0,6": {
               "codigo_error": "ERR-MA07-03-01",
-              "dificultad": "Multiplica las fracciones sin invertir el divisor 1/4",
-              "oa_retroceso": "MA07 OA 02"
+              "dificultad": "Ubica mal la coma decimal al dividir 1,5 ÷ 0,25",
+              "oa_retroceso": "MA06 OA 07"
             },
-            "1/2": {
+            "60": {
               "codigo_error": "ERR-MA07-03-01",
-              "dificultad": "Invierte la primera fracción en vez de la segunda",
-              "oa_retroceso": "MA07 OA 02"
+              "dificultad": "Amplifica dividendo y divisor por potencias de 10 diferentes",
+              "oa_retroceso": "MA06 OA 07"
+            },
+            "4": {
+              "codigo_error": "ERR-MA07-03-01",
+              "dificultad": "Calcula cuántos vasos de 0,25 L caben en 1 litro en vez de en 1,5 litros",
+              "oa_retroceso": "MA06 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! (1/2) ÷ (1/4) = (1/2) × (4/1) = 4/2 = 2.",
-          "retroalimentacion_incorrecta": "Para dividir fracciones multiplica la primera por el inverso de la segunda: (1/2) × (4/1) = 4/2 = 2."
+          "retroalimentacion_correcta": "¡Muy bien! Al amplificar ambos términos por 100 obtienes 150 ÷ 25 = 6 vasos completos.",
+          "retroalimentacion_incorrecta": "Para dividir 1,5 ÷ 0,25 multiplica ambos números por 100 para eliminar las comas: 150 ÷ 25 = 6 vasos."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -33548,29 +33606,34 @@
           "id": "P-MA07-09-A",
           "oa": "MA07 OA 09",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 4x - 7 = 25. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "5",
-            "x=5",
-            "x = 5"
+            "8",
+            "x=8",
+            "x = 8"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Primero resta 5 a ambos lados de la ecuación para despejar 3x; luego divide por 3.",
+          "respuesta_modelo": "8",
+          "pista": "Primero suma 7 a ambos lados de la ecuación para despejar 4x; luego divide por 4.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "25": {
+            "18": {
               "codigo_error": "ERR-MA07-09-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 11"
             },
-            "15": {
+            "32": {
+              "codigo_error": "ERR-MA07-09-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 11"
+            },
+            "4.5": {
               "codigo_error": "ERR-MA07-09-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 11"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Restas 5 en ambos lados (3x = 15) y luego divides por 3 para obtener x = 5.",
-          "retroalimentacion_incorrecta": "Primero resta 5 a 20 (queda 3x = 15) y luego divide 15 entre 3 para obtener x = 5."
+          "retroalimentacion_correcta": "¡Muy bien! Sumas 7 en ambos lados (4x = 32) y luego divides por 4 para obtener x = 8.",
+          "retroalimentacion_incorrecta": "Primero suma 7 a 25 (queda 4x = 32) y luego divide 32 entre 4 para obtener x = 8."
         },
         {
           "id": "P-MA07-09-B",
@@ -34034,37 +34097,37 @@
         {
           "id": "P-MA07-11-B",
           "variante": "B",
-          "enunciado": "Un plato circular tiene un radio de 5 cm. Usando π ≈ 3,14, ¿cuál es su área aproximada en cm²?",
+          "enunciado": "Un plato circular tiene un radio de 3 cm. Usando π ≈ 3,14, ¿cuál es su área aproximada en cm²?",
           "respuestas_validas": [
-            "78,5",
-            "78.5",
-            "78,5 cm2",
-            "78.5 cm2",
-            "78,5 cm²",
-            "78.5 cm²"
+            "28,26",
+            "28.26",
+            "28,26 cm2",
+            "28.26 cm2",
+            "28,26 cm²",
+            "28.26 cm²"
           ],
-          "respuesta_modelo": "78,5 cm²",
-          "pista": "El área del círculo es A = π × r × r. Primero calcula 5 × 5 = 25 y luego multiplica 3,14 × 25.",
+          "respuesta_modelo": "28,26 cm²",
+          "pista": "El área del círculo es A = π × r × r. Primero calcula 3 × 3 = 9 y luego multiplica 3,14 × 9.",
           "error_tipico_asociado": "ERR-MA07-11-01",
           "errores_por_respuesta": {
-            "31,4": {
+            "18,84": {
               "codigo_error": "ERR-MA07-11-02",
-              "dificultad": "Calcula el perímetro (2 × 3,14 × 5) o multiplica r × 2 en lugar de r².",
+              "dificultad": "Calcula el perímetro (2 × 3,14 × 3) en lugar del área.",
               "oa_retroceso": "MA05 OA 22"
             },
-            "31.4": {
+            "18.84": {
               "codigo_error": "ERR-MA07-11-02",
-              "dificultad": "Calcula el perímetro (2 × 3,14 × 5) en lugar del área.",
+              "dificultad": "Calcula el perímetro (2 × 3,14 × 3) en lugar del área.",
               "oa_retroceso": "MA05 OA 22"
             },
-            "15,7": {
+            "9,42": {
               "codigo_error": "ERR-MA07-11-01",
               "dificultad": "Multiplica π × r sin elevar el radio al cuadrado.",
               "oa_retroceso": "MA06 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! r² = 5 × 5 = 25, y 3,14 × 25 = 78,5 cm².",
-          "retroalimentacion_incorrecta": "Recuerda que A = π × r² = 3,14 × (5 × 5) = 3,14 × 25 = 78,5 cm²."
+          "retroalimentacion_correcta": "¡Excelente! r² = 3 × 3 = 9, y 3,14 × 9 = 28,26 cm².",
+          "retroalimentacion_incorrecta": "Recuerda que A = π × r² = 3,14 × (3 × 3) = 3,14 × 9 = 28,26 cm²."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -35152,35 +35215,40 @@
           "id": "P-MA07-16-A",
           "oa": "MA07 OA 16",
           "variante": "A",
-          "enunciado": "Calcula la media aritmética (promedio) de las siguientes notas: 4, 5, 6 y 5.",
+          "enunciado": "Una tabla de frecuencias registra las horas de estudio diario de una muestra de 20 estudiantes: 1 hora (frecuencia 4), 2 horas (frecuencia 8), 3 horas (frecuencia 6) y 4 horas (frecuencia 2). ¿Cuál es la frecuencia relativa porcentual de quienes estudian 2 horas?",
           "respuestas_validas": [
-            "5",
-            "5,0",
-            "5.0"
+            "40%",
+            "40",
+            "40 %"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Suma las 4 notas y luego divide el resultado por la cantidad total de notas (4).",
-          "error_tipico_asociado": "ERR_DAT_07_16_01",
+          "respuesta_modelo": "40%",
+          "pista": "Divide la frecuencia absoluta de 2 horas (8) entre el total de estudiantes (20) y exprésalo como porcentaje.",
+          "error_tipico_asociado": "ERR_DAT_07_16_03",
           "errores_por_respuesta": {
-            "20": {
-              "codigo_error": "ERR_DAT_07_16_01",
-              "dificultad": "Suma las notas pero olvida dividir por 4.",
-              "oa_retroceso": "MA05 OA 23"
+            "8": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Responde la frecuencia absoluta en lugar de calcular la frecuencia relativa porcentual.",
+              "oa_retroceso": "MA06 OA 24"
             },
-            "6,6": {
-              "codigo_error": "ERR_DAT_07_16_01",
-              "dificultad": "Divide por 3 valores únicos en vez de 4 datos.",
-              "oa_retroceso": "MA05 OA 23"
+            "8%": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Agrega el símbolo de porcentaje a la frecuencia absoluta sin dividir por el total de 20 estudiantes.",
+              "oa_retroceso": "MA06 OA 04"
+            },
+            "25%": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Divide 100% entre las 4 categorías asumiendo frecuencias iguales.",
+              "oa_retroceso": "MA06 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 4 + 5 + 6 + 5 = 20, y 20 ÷ 4 = 5. La media aritmética es 5.",
-          "retroalimentacion_incorrecta": "Recuerda sumar los 4 datos (4 + 5 + 6 + 5 = 20) y dividir el total entre 4: 20 ÷ 4 = 5."
+          "retroalimentacion_correcta": "¡Muy bien! 8 de 20 estudiantes equivale a 8/20 = 0,4 = 40%, que es la frecuencia relativa porcentual de 2 horas.",
+          "retroalimentacion_incorrecta": "La frecuencia relativa porcentual se calcula dividiendo la frecuencia absoluta (8) por el total (20) y multiplicando por 100: (8 ÷ 20) × 100 = 40%."
         },
         {
           "id": "P-MA07-16-B",
           "oa": "MA07 OA 16",
           "variante": "B",
-          "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 7, 5, 11.",
+          "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 11, 5, 7.",
           "respuestas_validas": [
             "7"
           ],
@@ -35188,6 +35256,11 @@
           "pista": "Primero ordena los 5 números de menor a mayor y luego identifica el que queda exactamente en el medio.",
           "error_tipico_asociado": "ERR_DAT_07_16_02",
           "errores_por_respuesta": {
+            "11": {
+              "codigo_error": "ERR_DAT_07_16_02",
+              "dificultad": "Toma el dato que aparece en la posición central sin ordenar primero el conjunto.",
+              "oa_retroceso": "MA05 OA 23"
+            },
             "5": {
               "codigo_error": "ERR_DAT_07_16_02",
               "dificultad": "Ordena incorrectamente o elige una posición desplazada.",
@@ -35195,12 +35268,12 @@
             },
             "9": {
               "codigo_error": "ERR_DAT_07_16_02",
-              "dificultad": "Confunde la mediana con uno de los valores mayores sin ordenar.",
+              "dificultad": "Elige uno de los valores mayores sin ubicar el centro ordenado.",
               "oa_retroceso": "MA05 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al ordenar los datos (3, 5, 7, 9, 11), el valor central es 7.",
-          "retroalimentacion_incorrecta": "Ordena primero de menor a mayor: 3, 5, 7, 9, 11. El dato que queda exactamente al centro es 7."
+          "retroalimentacion_correcta": "¡Excelente! Al ordenar los datos de menor a mayor (3, 5, 7, 9, 11), el valor central es 7.",
+          "retroalimentacion_incorrecta": "Antes de buscar el valor del medio debes ordenar los datos de menor a mayor: 3, 5, 7, 9, 11. La mediana es 7."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -35420,7 +35493,7 @@
           "id": "P-MA07-17-B",
           "oa": "MA07 OA 17",
           "variante": "B",
-          "enunciado": "En el mismo conjunto de edades (12, 13, 13, 14, 48), la media es 20 y la mediana es 13. ¿Cuál de estas dos medidas representa mejor la edad típica del grupo: media o mediana?",
+          "enunciado": "En un taller las edades de 5 participantes son 12, 13, 13, 14 y 48 años, por lo que la media es 20 y la mediana es 13. ¿Cuál de estas dos medidas representa mejor la edad típica del grupo: media o mediana?",
           "respuestas_validas": [
             "mediana",
             "Mediana",
@@ -36064,63 +36137,63 @@
         {
           "id": "P-MA08-01-A",
           "variante": "A",
-          "enunciado": "Calcula: (-6) × (-4) =",
+          "enunciado": "Resuelve la multiplicación de números enteros: (-8) × (-7) = ___",
           "respuestas_validas": [
-            "24",
-            "+24"
+            "56",
+            "+56"
           ],
-          "respuesta_modelo": "24",
-          "pista": "Multiplica primero los valores absolutos (6 × 4) y recuerda que el producto de dos números con igual signo es positivo.",
+          "respuesta_modelo": "56",
+          "pista": "Multiplica 8 × 7 y aplica la regla de signos: negativo por negativo da positivo.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "-24": {
+            "-56": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Asignó signo negativo pensando que 'menos y menos da menos' como en la suma.",
+              "dificultad": "Aplicó incorrectamente la regla de signos (conservó el negativo al multiplicar dos negativos).",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-10": {
+            "-15": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó (-6) + (-4) en lugar de multiplicar.",
+              "dificultad": "Sumó los números negativos (-8 + -7) en lugar de multiplicarlos.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "10": {
+            "15": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó los valores absolutos en vez de multiplicar.",
+              "dificultad": "Sumó 8 + 7 en lugar de multiplicar.",
               "oa_retroceso": "MA06 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El producto de dos enteros negativos es positivo: (-6) × (-4) = 24.",
-          "retroalimentacion_incorrecta": "Recuerda la regla de los signos en la multiplicación: dos factores con igual signo dan resultado positivo, por eso (-6) × (-4) = +24."
+          "retroalimentacion_correcta": "¡Excelente! 8 × 7 = 56 y, al multiplicar dos números negativos, el resultado es positivo: 56.",
+          "retroalimentacion_incorrecta": "Recuerda que (-8) × (-7) es producto de dos negativos, por lo que da positivo: +56."
         },
         {
           "id": "P-MA08-01-B",
           "variante": "B",
-          "enunciado": "Calcula: (-36) ÷ 9 =",
+          "enunciado": "Resuelve la división de números enteros: (-72) ÷ 9 = ___",
           "respuestas_validas": [
-            "-4"
+            "-8"
           ],
-          "respuesta_modelo": "-4",
-          "pista": "Divide 36 entre 9 y analiza el signo: al dividir dos números con distinto signo, el cociente es negativo.",
+          "respuesta_modelo": "-8",
+          "pista": "Divide 72 ÷ 9 y aplica la regla de signos: negativo dividido por positivo da negativo.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "4": {
+            "8": {
               "codigo_error": "ERR-MA08-01-B",
-              "dificultad": "Dividió los valores absolutos pero omitió el signo negativo del cociente.",
+              "dificultad": "Calculó 72 ÷ 9 = 8 pero omitió el signo negativo del cociente.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-27": {
+            "-63": {
               "codigo_error": "ERR-MA08-01-A",
-              "dificultad": "Sumó -36 + 9 en lugar de dividir.",
+              "dificultad": "Sumó -72 + 9 en lugar de dividir.",
               "oa_retroceso": "MA07 OA 01"
             },
-            "-3": {
+            "-7": {
               "codigo_error": "ERR-MA08-01-B",
-              "dificultad": "Error de tabla en 36 ÷ 9.",
+              "dificultad": "Error en la tabla del 9 al dividir 72 ÷ 9.",
               "oa_retroceso": "MA05 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al dividir un entero negativo por uno positivo, el cociente es negativo: (-36) ÷ 9 = -4.",
-          "retroalimentacion_incorrecta": "Primero divide 36 ÷ 9 = 4. Como los signos son distintos (- y +), el resultado es negativo: -4."
+          "retroalimentacion_correcta": "¡Muy bien! 72 ÷ 9 = 8 y, como los signos son distintos, el cociente es -8.",
+          "retroalimentacion_incorrecta": "Al dividir un número negativo (-72) por uno positivo (9), el resultado es negativo: -8."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -36343,33 +36416,36 @@
           "id": "P-MA08-02-B",
           "oa": "MA08 OA 02",
           "variante": "B",
-          "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
+          "enunciado": "La temperatura de una cámara de frío varió -4,5 °C de manera constante durante 1,5 horas. ¿Cuál fue la variación de temperatura por hora? (escribe el resultado con signo, por ejemplo: -2)",
           "respuestas_validas": [
-            "6",
-            "6 vasos"
+            "-3",
+            "-3 °C",
+            "-3°C",
+            "-3,0",
+            "-3.0"
           ],
-          "respuesta_modelo": "6",
-          "pista": "Plantea la división 1,5 ÷ 0,25. Puedes amplificar ambos números por 100 para dividir 150 ÷ 25.",
-          "error_tipico_asociado": "ERR-MA08-02-02",
+          "respuesta_modelo": "-3",
+          "pista": "Divide -4,5 entre 1,5. Amplifica ambos números por 10 (-45 ÷ 15) y aplica la regla de los signos (negativo ÷ positivo = negativo).",
+          "error_tipico_asociado": "ERR-MA08-02-01",
           "errores_por_respuesta": {
-            "0,6": {
+            "3": {
+              "codigo_error": "ERR-MA08-02-01",
+              "dificultad": "Divide correctamente las magnitudes (4,5 ÷ 1,5 = 3) pero omite el signo negativo",
+              "oa_retroceso": "MA08 OA 01"
+            },
+            "-0,3": {
               "codigo_error": "ERR-MA08-02-02",
-              "dificultad": "Ubica mal la coma decimal al dividir 1,5 ÷ 0,25",
+              "dificultad": "Ubica mal la coma decimal al dividir -4,5 ÷ 1,5",
               "oa_retroceso": "MA07 OA 03"
             },
-            "60": {
+            "-30": {
               "codigo_error": "ERR-MA08-02-02",
               "dificultad": "Amplifica dividendo y divisor por potencias de 10 diferentes",
               "oa_retroceso": "MA07 OA 03"
-            },
-            "4": {
-              "codigo_error": "ERR-MA08-02-02",
-              "dificultad": "Considera solo 1 litro en lugar de 1,5 litros",
-              "oa_retroceso": "MA07 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al amplificar ambos por 100 obtienes 150 ÷ 25 = 6 vasos completos.",
-          "retroalimentacion_incorrecta": "Para dividir 1,5 ÷ 0,25 multiplica ambos números por 100 para eliminar las comas: 150 ÷ 25 = 6 vasos."
+          "retroalimentacion_correcta": "¡Muy bien! Negativo dividido por positivo es negativo, y 4,5 ÷ 1,5 = 45 ÷ 15 = 3, por lo que la variación fue de -3 °C por hora.",
+          "retroalimentacion_incorrecta": "Aplica la regla de los signos (negativo ÷ positivo = negativo) y amplifica por 10 para dividir sin comas: -45 ÷ 15 = -3 °C por hora."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -37683,29 +37759,29 @@
           "id": "P-MA08-08-A",
           "oa": "MA08 OA 08",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 2(x + 4) = 26. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "5",
-            "x=5",
-            "x = 5"
+            "9",
+            "x=9",
+            "x = 9"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Resta 5 en ambos lados de la ecuación para despejar 3x, y luego divide por 3.",
+          "respuesta_modelo": "9",
+          "pista": "Aplica la propiedad distributiva (2x + 8 = 26) o divide ambos lados por 2 (x + 4 = 13), y luego despeja x.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "25": {
-              "codigo_error": "ERR-MA08-08-01",
+            "11": {
+              "codigo_error": "ERR-MA08-08-02",
               "dificultad": "error_procedimiento",
-              "oa_retroceso": "MA07 OA 09"
+              "oa_retroceso": "MA08 OA 06"
             },
-            "15": {
+            "17": {
               "codigo_error": "ERR-MA08-08-01",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA07 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 3x = 20 - 5 = 15, por lo que x = 5.",
-          "retroalimentacion_incorrecta": "Resta 5 en ambos lados para obtener 3x = 15, y luego divide por 3 para hallar x = 5."
+          "retroalimentacion_correcta": "¡Muy bien! Al distribuir queda 2x + 8 = 26, luego 2x = 18 y por lo tanto x = 9.",
+          "retroalimentacion_incorrecta": "Aplica la propiedad distributiva: 2(x + 4) = 2x + 8 = 26. Resta 8 en ambos lados (2x = 18) y divide por 2 para hallar x = 9."
         },
         {
           "id": "P-MA08-08-B",
@@ -38143,32 +38219,32 @@
           "id": "P-MA08-10-B",
           "oa": "MA08 OA 10",
           "variante": "B",
-          "enunciado": "Una función afín tiene la tabla: (0 → 4), (1 → 7), (2 → 10), (3 → 13). ¿Cuál es la expresión algebraica de f(x)?",
+          "enunciado": "Una función afín tiene la tabla: (0 → 2), (1 → 6), (2 → 10), (3 → 14). ¿Cuál es la expresión algebraica de f(x)?",
           "respuestas_validas": [
-            "3x + 4",
-            "3x+4",
-            "f(x) = 3x + 4",
-            "f(x)=3x+4",
-            "y = 3x + 4",
-            "y=3x+4"
+            "4x + 2",
+            "4x+2",
+            "f(x) = 4x + 2",
+            "f(x)=4x+2",
+            "y = 4x + 2",
+            "y=4x+2"
           ],
-          "respuesta_modelo": "3x + 4",
+          "respuesta_modelo": "4x + 2",
           "pista": "El cambio constante cuando x aumenta en 1 es la pendiente m, y el valor cuando x = 0 es la constante c.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "4x + 3": {
+            "2x + 4": {
               "codigo_error": "ERR-MA08-10-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA08 OA 07"
             },
-            "3x": {
+            "4x": {
               "codigo_error": "ERR-MA08-10-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA08 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Como aumenta de 3 en 3 (m = 3) y parte en 4 cuando x = 0 (c = 4), la función es f(x) = 3x + 4.",
-          "retroalimentacion_incorrecta": "Identifica los dos parámetros: la pendiente m = 7 - 4 = 3 y el valor inicial cuando x = 0 es c = 4. Así resulta 3x + 4."
+          "retroalimentacion_correcta": "¡Excelente! Como aumenta de 4 en 4 (m = 4) y parte en 2 cuando x = 0 (c = 2), la función es f(x) = 4x + 2.",
+          "retroalimentacion_incorrecta": "Identifica los dos parámetros: la pendiente m = 6 - 2 = 4 y el valor inicial cuando x = 0 es c = 2. Así resulta 4x + 2."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -38333,64 +38409,66 @@
         {
           "id": "P-MA08-11-A",
           "variante": "A",
-          "enunciado": "Un prisma recto tiene como base un triángulo rectángulo de base 6 cm y altura 4 cm. Si la altura del prisma es 10 cm, ¿cuál es su volumen en cm³?",
+          "enunciado": "Un prisma recto tiene como base un triángulo rectángulo de base 8 cm y altura 5 cm. Si la altura del prisma es 12 cm, ¿cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "120",
-            "120 cm3",
-            "120 cm³"
+            "240",
+            "240 cm3",
+            "240 cm³"
           ],
-          "respuesta_modelo": "120 cm³",
-          "pista": "Primero calcula el área del triángulo basal: (6 × 4) ÷ 2 = 12 cm². Luego multiplica por la altura del prisma (10 cm).",
+          "respuesta_modelo": "240 cm³",
+          "pista": "Primero calcula el área del triángulo basal: (8 × 5) ÷ 2 = 20 cm². Luego multiplica por la altura del prisma (12 cm).",
           "error_tipico_asociado": "ERR-MA08-11-01",
           "errores_por_respuesta": {
-            "240": {
+            "480": {
               "codigo_error": "ERR-MA08-11-01",
-              "dificultad": "Multiplica 6 × 4 × 10 como si fuera un paralelepípedo, olvidando dividir por 2 el área del triángulo basal.",
+              "dificultad": "Multiplica 8 × 5 × 12 como si fuera un paralelepípedo, olvidando dividir por 2 el área del triángulo basal.",
               "oa_retroceso": "MA07 OA 13"
             },
-            "12": {
+            "20": {
               "codigo_error": "ERR-MA08-11-01",
               "dificultad": "Calcula solo el área de la base y olvida multiplicar por la altura del prisma.",
               "oa_retroceso": "MA06 OA 19"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Área basal = (6 × 4) ÷ 2 = 12 cm², y Volumen = 12 × 10 = 120 cm³.",
-          "retroalimentacion_incorrecta": "En todo prisma recto V = Área_base × altura. La base triangular mide (6 × 4) ÷ 2 = 12 cm², así que V = 12 × 10 = 120 cm³."
+          "retroalimentacion_correcta": "¡Excelente! Área basal = (8 × 5) ÷ 2 = 20 cm², y Volumen = 20 × 12 = 240 cm³.",
+          "retroalimentacion_incorrecta": "En todo prisma recto V = Área_base × altura. La base triangular mide (8 × 5) ÷ 2 = 20 cm², así que V = 20 × 12 = 240 cm³."
         },
         {
           "id": "P-MA08-11-B",
           "variante": "B",
-          "enunciado": "Un tarro cilíndrico tiene un radio basal de 2 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen aproximado en cm³?",
+          "enunciado": "Un tarro cilíndrico tiene un radio basal de 5 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen aproximado en cm³?",
           "respuestas_validas": [
-            "125,6",
-            "125.6",
-            "125,6 cm3",
-            "125.6 cm3",
-            "125,6 cm³",
-            "125.6 cm³"
+            "785",
+            "785 cm3",
+            "785 cm³"
           ],
-          "respuesta_modelo": "125,6 cm³",
-          "pista": "Usa V = π × r² × h. Primero calcula el área de la base (3,14 × 2 × 2 = 12,56 cm²) y multiplica por 10.",
+          "respuesta_modelo": "785 cm³",
+          "pista": "Usa V = π × r² × h. Primero calcula el área de la base (3,14 × 5 × 5 = 78,5 cm²) y luego multiplica por la altura (10 cm).",
           "error_tipico_asociado": "ERR-MA08-11-02",
           "errores_por_respuesta": {
-            "62,8": {
+            "157": {
               "codigo_error": "ERR-MA08-11-02",
               "dificultad": "Calcula π × r × h sin elevar el radio al cuadrado.",
               "oa_retroceso": "MA07 OA 11"
             },
-            "62.8": {
+            "314": {
               "codigo_error": "ERR-MA08-11-02",
-              "dificultad": "Calcula π × r × h sin elevar el radio al cuadrado.",
-              "oa_retroceso": "MA07 OA 11"
-            },
-            "150,72": {
-              "codigo_error": "ERR-MA08-11-02",
-              "dificultad": "Calcula el área de superficie total del cilindro en lugar del volumen.",
+              "dificultad": "Calcula el área lateral (2 × π × r × h) en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
+            },
+            "78,5": {
+              "codigo_error": "ERR-MA08-11-02",
+              "dificultad": "Calcula solo el área de la base circular y olvida multiplicar por la altura.",
+              "oa_retroceso": "MA07 OA 11"
+            },
+            "78.5": {
+              "codigo_error": "ERR-MA08-11-02",
+              "dificultad": "Calcula solo el área de la base circular y olvida multiplicar por la altura.",
+              "oa_retroceso": "MA07 OA 11"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Área basal = 3,14 × 2² = 12,56 cm², y al multiplicar por la altura 10 cm obtenemos V = 125,6 cm³.",
-          "retroalimentacion_incorrecta": "El volumen del cilindro es V = π × r² × h = 3,14 × 4 × 10 = 125,6 cm³."
+          "retroalimentacion_correcta": "¡Muy bien! Área basal = 3,14 × 5² = 78,5 cm², y al multiplicar por la altura 10 cm obtenemos V = 785 cm³.",
+          "retroalimentacion_incorrecta": "El volumen del cilindro es V = π × r² × h = 3,14 × 25 × 10 = 785 cm³."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -39384,10 +39462,10 @@
         "MA07 OA 16",
         "MA07 OA 17"
       ],
-      "oa_retroceso_principal": "MA06 OA 24",
+      "oa_retroceso_principal": "MA07 OA 16",
       "oa_retroceso_alternativos": [
-        "MA08 OA 15",
-        "MA07 OA 16"
+        "MA06 OA 24",
+        "MA08 OA 15"
       ],
       "habilidades_fundamentales_ingreso": [],
       "oa_avance": [],
@@ -39537,6 +39615,7 @@
         "datos_estadistica_y_probabilidad"
       ],
       "oa_previos_indispensables": [
+        "MA07 OA 16",
         "MA06 OA 24",
         "MA08 OA 15"
       ],

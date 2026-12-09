@@ -151,29 +151,30 @@
         {
           "id": "P-MA01-16-B",
           "variante": "B",
-          "enunciado": "Para medir cuánto tarda un compañero en cruzar la sala, Diego contó 9 pasos al mismo ritmo y luego midió cuánto tardó en escribir su nombre, contando 15 pasos al mismo ritmo. ¿Cuántos pasos más duró escribir su nombre?",
+          "enunciado": "Para medir cuánto tarda cada actividad, Diego contó 5 pasos al mismo ritmo al cruzar la sala y 9 pasos al mismo ritmo al escribir su nombre. ¿Qué actividad duró MENOS tiempo: cruzar la sala o escribir su nombre?",
           "respuestas_validas": [
-            "6",
-            "6 pasos",
-            "seis"
+            "cruzar la sala",
+            "cruzar",
+            "la sala",
+            "sala"
           ],
-          "respuesta_modelo": "6",
-          "pista": "Cuenta desde 9 hasta 15 o calcula la diferencia: 15 - 9.",
-          "error_tipico_asociado": "ERR-MA01-16-02",
+          "respuesta_modelo": "cruzar la sala",
+          "pista": "Compara los números 5 y 9: la actividad con menos pasos al mismo ritmo duró menos tiempo.",
+          "error_tipico_asociado": "ERR-MA01-16-01",
           "errores_por_respuesta": {
-            "24": {
+            "escribir su nombre": {
               "codigo_error": "ERR-MA01-16-01",
-              "dificultad": "Suma ambas duraciones en lugar de comparar la diferencia.",
-              "oa_retroceso": "MA01 OA 09"
+              "dificultad": "Invierte la relación entre menor cantidad de unidades y menor duración.",
+              "oa_retroceso": "MA01 OA 04"
             },
-            "5": {
-              "codigo_error": "ERR-MA01-16-02",
-              "dificultad": "Error de conteo en la comparación de duraciones.",
-              "oa_retroceso": "MA01 OA 01"
+            "nombre": {
+              "codigo_error": "ERR-MA01-16-01",
+              "dificultad": "Invierte la relación entre menor cantidad de unidades y menor duración.",
+              "oa_retroceso": "MA01 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Escribir su nombre duró 6 pasos más que cruzar la sala (15 - 9 = 6).",
-          "retroalimentacion_incorrecta": "Para saber cuánto más duró, compara 15 y 9 restando 15 - 9 = 6."
+          "retroalimentacion_correcta": "¡Excelente! Como 5 pasos es menor que 9 pasos al mismo ritmo, cruzar la sala duró menos tiempo.",
+          "retroalimentacion_incorrecta": "Fíjate en la cantidad de pasos: 5 es menor que 9, por eso cruzar la sala tomó menos tiempo."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -1869,66 +1870,66 @@
         {
           "id": "P-MA03-21-A",
           "variante": "A",
-          "enunciado": "Un cuadrado tiene lados de 6 cm. ¿Cuál es su perímetro en centímetros?",
+          "enunciado": "Un cuadrado tiene lados de 3 cm. ¿Cuál es su perímetro en centímetros?",
           "respuestas_validas": [
-            "24",
-            "24 cm",
-            "24cm"
+            "12",
+            "12 cm",
+            "12cm"
           ],
-          "respuesta_modelo": "24",
-          "pista": "Un cuadrado tiene 4 lados de igual medida. Suma los 4 lados: 6 + 6 + 6 + 6 (o calcula 4 × 6).",
+          "respuesta_modelo": "12",
+          "pista": "Un cuadrado tiene 4 lados de igual medida. Suma los 4 lados: 3 + 3 + 3 + 3 (o calcula 4 × 3).",
           "error_tipico_asociado": "ERR-MA03-21-02",
           "errores_por_respuesta": {
-            "36": {
+            "9": {
               "codigo_error": "ERR-MA03-21-02",
-              "dificultad": "Calcula 6 × 6 (área) en lugar de sumar los 4 lados.",
+              "dificultad": "Calcula 3 × 3 (área) o suma solo tres lados en lugar de los cuatro.",
               "oa_retroceso": "MA02 OA 19"
             },
-            "12": {
+            "6": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo dos lados (6 + 6) en vez de los cuatro.",
+              "dificultad": "Suma solo dos lados (3 + 3) en vez de los cuatro.",
               "oa_retroceso": "MA02 OA 15"
             },
-            "18": {
+            "7": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo tres lados del cuadrado.",
+              "dificultad": "Suma la medida del lado con la cantidad de lados (3 + 4).",
               "oa_retroceso": "MA02 OA 15"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Un cuadrado tiene 4 lados de 6 cm, así que su perímetro es 6 + 6 + 6 + 6 = 24 cm.",
-          "retroalimentacion_incorrecta": "El perímetro es la suma de los 4 lados del cuadrado: 6 + 6 + 6 + 6 = 24 cm."
+          "retroalimentacion_correcta": "¡Muy bien! Un cuadrado tiene 4 lados de 3 cm, así que su perímetro es 3 + 3 + 3 + 3 = 12 cm.",
+          "retroalimentacion_incorrecta": "El perímetro es la suma de los 4 lados del cuadrado: 3 + 3 + 3 + 3 = 12 cm."
         },
         {
           "id": "P-MA03-21-B",
           "variante": "B",
-          "enunciado": "Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su perímetro en centímetros?",
+          "enunciado": "Un rectángulo mide 5 cm de largo y 2 cm de ancho. ¿Cuál es su perímetro en centímetros?",
           "respuestas_validas": [
-            "26",
-            "26 cm",
-            "26cm"
+            "14",
+            "14 cm",
+            "14cm"
           ],
-          "respuesta_modelo": "26",
-          "pista": "Recuerda que el rectángulo tiene 4 lados: dos lados de 8 cm y dos lados de 5 cm. Suma los cuatro lados.",
+          "respuesta_modelo": "14",
+          "pista": "Recuerda que el rectángulo tiene 4 lados: dos lados de 5 cm y dos lados de 2 cm. Suma los cuatro lados.",
           "error_tipico_asociado": "ERR-MA03-21-01",
           "errores_por_respuesta": {
-            "13": {
+            "7": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma únicamente un largo y un ancho (8 + 5) omitiendo los otros dos lados.",
+              "dificultad": "Suma únicamente un largo y un ancho (5 + 2) omitiendo los otros dos lados.",
               "oa_retroceso": "MA02 OA 15"
             },
-            "40": {
+            "10": {
               "codigo_error": "ERR-MA03-21-02",
-              "dificultad": "Multiplica 8 × 5 (área) en lugar de sumar los cuatro lados.",
+              "dificultad": "Multiplica 5 × 2 (área) en lugar de sumar los cuatro lados.",
               "oa_retroceso": "MA02 OA 19"
             },
-            "21": {
+            "12": {
               "codigo_error": "ERR-MA03-21-01",
-              "dificultad": "Suma solo tres lados (8 + 8 + 5).",
+              "dificultad": "Suma solo tres lados (5 + 5 + 2).",
               "oa_retroceso": "MA02 OA 15"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El rectángulo tiene dos lados de 8 cm y dos de 5 cm: 8 + 5 + 8 + 5 = 26 cm.",
-          "retroalimentacion_incorrecta": "No olvides los 4 lados del rectángulo: 8 + 8 + 5 + 5 = 26 cm."
+          "retroalimentacion_correcta": "¡Excelente! El rectángulo tiene dos lados de 5 cm y dos de 2 cm: 5 + 2 + 5 + 2 = 14 cm.",
+          "retroalimentacion_incorrecta": "No olvides los 4 lados del rectángulo: 5 + 5 + 2 + 2 = 14 cm."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -3083,29 +3084,29 @@
         {
           "id": "P-MA04-23-A",
           "variante": "A",
-          "enunciado": "Un rectángulo mide 6 cm de largo y 4 cm de ancho. ¿Cuál es su área en cm²?",
+          "enunciado": "Un rectángulo mide 5 cm de largo y 3 cm de ancho. ¿Cuál es su área en cm²?",
           "respuestas_validas": [
-            "24",
-            "24 cm2",
-            "24 cm²"
+            "15",
+            "15 cm2",
+            "15 cm²"
           ],
-          "respuesta_modelo": "24 cm²",
+          "respuesta_modelo": "15 cm²",
           "pista": "El área de un rectángulo cuenta cuántos cuadraditos de 1 cm² caben adentro: multiplica largo × ancho.",
           "error_tipico_asociado": "ERR-MA04-23-01",
           "errores_por_respuesta": {
-            "20": {
+            "16": {
               "codigo_error": "ERR-MA04-23-01",
-              "dificultad": "Calcula el perímetro (6+4+6+4) en lugar del área.",
+              "dificultad": "Calcula el perímetro (5 + 3 + 5 + 3) en lugar del área.",
               "oa_retroceso": "MA03 OA 21"
             },
-            "10": {
+            "8": {
               "codigo_error": "ERR-MA04-23-02",
-              "dificultad": "Suma largo + ancho en lugar de multiplicar.",
+              "dificultad": "Suma largo + ancho (5 + 3) en lugar de multiplicar.",
               "oa_retroceso": "MA03 OA 08"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! El área del rectángulo es largo × ancho = 6 cm × 4 cm = 24 cm².",
-          "retroalimentacion_incorrecta": "Para el área multiplicamos largo por ancho: 6 × 4 = 24 cm² (no sumamos los lados)."
+          "retroalimentacion_correcta": "¡Muy bien! El área del rectángulo es largo × ancho = 5 cm × 3 cm = 15 cm².",
+          "retroalimentacion_incorrecta": "Para el área multiplicamos largo por ancho: 5 × 3 = 15 cm² (no sumamos los lados)."
         },
         {
           "id": "P-MA04-23-B",
@@ -5017,66 +5018,66 @@
         {
           "id": "P-MA06-19-A",
           "variante": "A",
-          "enunciado": "Una pecera con forma de paralelepípedo mide 10 cm de largo, 4 cm de ancho y 5 cm de alto. ¿Cuál es su volumen en cm³?",
+          "enunciado": "Una pecera con forma de paralelepípedo mide 5 cm de largo, 4 cm de ancho y 3 cm de alto. ¿Cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "200",
-            "200 cm3",
-            "200 cm³"
+            "60",
+            "60 cm3",
+            "60 cm³"
           ],
-          "respuesta_modelo": "200 cm³",
-          "pista": "Multiplica las tres dimensiones: largo × ancho × alto (10 × 4 × 5).",
+          "respuesta_modelo": "60 cm³",
+          "pista": "Multiplica las tres dimensiones: largo × ancho × alto (5 × 4 × 3).",
           "error_tipico_asociado": "ERR-MA06-19-02",
           "errores_por_respuesta": {
-            "19": {
+            "12": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Suma las dimensiones (10 + 4 + 5) en lugar de multiplicarlas.",
+              "dificultad": "Suma las dimensiones (5 + 4 + 3) en lugar de multiplicarlas.",
               "oa_retroceso": "MA04 OA 24"
             },
-            "220": {
+            "94": {
               "codigo_error": "ERR-MA06-19-02",
               "dificultad": "Calcula el área de superficie total en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
             },
-            "40": {
+            "20": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Calcula solo el área de la base (10 × 4) y olvida multiplicar por la altura.",
+              "dificultad": "Calcula solo el área de la base (5 × 4) y olvida multiplicar por la altura.",
               "oa_retroceso": "MA04 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! El volumen es 10 cm × 4 cm × 5 cm = 200 cm³.",
-          "retroalimentacion_incorrecta": "Para el volumen de un paralelepípedo multiplicamos largo × ancho × alto: 10 × 4 × 5 = 200 cm³."
+          "retroalimentacion_correcta": "¡Excelente! El volumen es 5 cm × 4 cm × 3 cm = 60 cm³.",
+          "retroalimentacion_incorrecta": "Para el volumen de un paralelepípedo multiplicamos largo × ancho × alto: 5 × 4 × 3 = 60 cm³."
         },
         {
           "id": "P-MA06-19-B",
           "variante": "B",
-          "enunciado": "Un cubo de madera tiene aristas de 5 cm. ¿Cuál es su volumen en cm³?",
+          "enunciado": "Un cubo de madera tiene aristas de 4 cm. ¿Cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "125",
-            "125 cm3",
-            "125 cm³"
+            "64",
+            "64 cm3",
+            "64 cm³"
           ],
-          "respuesta_modelo": "125 cm³",
-          "pista": "Multiplica arista × arista × arista: 5 × 5 × 5.",
+          "respuesta_modelo": "64 cm³",
+          "pista": "Multiplica arista × arista × arista: 4 × 4 × 4.",
           "error_tipico_asociado": "ERR-MA06-19-01",
           "errores_por_respuesta": {
-            "15": {
+            "12": {
               "codigo_error": "ERR-MA06-19-01",
-              "dificultad": "Multiplica 5 × 3 en vez de 5 × 5 × 5.",
+              "dificultad": "Multiplica 4 × 3 en vez de 4 × 4 × 4.",
               "oa_retroceso": "MA04 OA 24"
             },
-            "150": {
+            "96": {
               "codigo_error": "ERR-MA06-19-02",
-              "dificultad": "Calcula el área de superficie (6 × 25) en lugar del volumen.",
+              "dificultad": "Calcula el área de superficie (6 × 16) en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
             },
-            "25": {
+            "16": {
               "codigo_error": "ERR-MA06-19-01",
-              "dificultad": "Calcula solo el área de una cara (5 × 5) sin multiplicar por la altura.",
+              "dificultad": "Calcula solo el área de una cara (4 × 4) sin multiplicar por la altura.",
               "oa_retroceso": "MA04 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 5 × 5 = 25 (una capa) y 25 × 5 = 125 cm³.",
-          "retroalimentacion_incorrecta": "El volumen del cubo es 5 × 5 × 5 = 125 cm³ (no 5 × 3)."
+          "retroalimentacion_correcta": "¡Muy bien! 4 × 4 = 16 (una capa) y 16 × 4 = 64 cm³.",
+          "retroalimentacion_incorrecta": "El volumen del cubo es 4 × 4 × 4 = 64 cm³ (no 4 × 3)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -5237,30 +5238,30 @@
         {
           "id": "P-MA06-20-B",
           "variante": "B",
-          "enunciado": "Un ángulo es un poco MÁS ABIERTO que un ángulo recto (90°). En el transportador el rayo coincide con la marca donde aparecen 70° y 110°. ¿Cuál es la medida correcta del ángulo?",
+          "enunciado": "Para construir un ángulo de 115° con transportador, el primer rayo se ubica en la marca de 20° (en vez de 0°). ¿En qué marca de la misma escala debe ubicarse el segundo rayo?",
           "respuestas_validas": [
-            "110",
-            "110°",
-            "110º",
-            "110 grados"
+            "135",
+            "135°",
+            "135º",
+            "135 grados"
           ],
-          "respuesta_modelo": "110°",
-          "pista": "Si es más abierto que 90°, su medida tiene que ser mayor que 90°.",
+          "respuesta_modelo": "135°",
+          "pista": "Como el primer rayo parte en 20° y el ángulo debe medir 115°, suma 20° + 115° en la misma escala.",
           "error_tipico_asociado": "ERR-MA06-20-02",
           "errores_por_respuesta": {
-            "70": {
+            "115": {
               "codigo_error": "ERR-MA06-20-02",
-              "dificultad": "Elige la escala equivocada contradiciendo la estimación (>90°).",
+              "dificultad": "Ubica el segundo rayo en 115° asumiendo que el primero estaba en 0°.",
               "oa_retroceso": "MA04 OA 19"
             },
-            "70°": {
+            "95": {
               "codigo_error": "ERR-MA06-20-02",
-              "dificultad": "Elige la escala equivocada contradiciendo la estimación (>90°).",
+              "dificultad": "Resta 115° - 20° en lugar de sumar el desplazamiento inicial.",
               "oa_retroceso": "MA04 OA 19"
             }
           },
-          "retroalimentacion_correcta": "¡Exacto! Como es mayor que 90°, la lectura correcta del transportador es 110°.",
-          "retroalimentacion_incorrecta": "Tu estimación indica que es mayor que 90°, por lo tanto corresponde leer 110° y no 70°."
+          "retroalimentacion_correcta": "¡Exacto! Partiendo desde 20°, al avanzar 115° el segundo rayo llega a 20° + 115° = 135°.",
+          "retroalimentacion_incorrecta": "Como el ángulo no parte en 0° sino en 20°, sumamos 20° + 115° = 135° para ubicar el segundo rayo."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -5829,37 +5830,37 @@
         {
           "id": "P-MA07-11-B",
           "variante": "B",
-          "enunciado": "Un plato circular tiene un radio de 5 cm. Usando π ≈ 3,14, ¿cuál es su área aproximada en cm²?",
+          "enunciado": "Un plato circular tiene un radio de 3 cm. Usando π ≈ 3,14, ¿cuál es su área aproximada en cm²?",
           "respuestas_validas": [
-            "78,5",
-            "78.5",
-            "78,5 cm2",
-            "78.5 cm2",
-            "78,5 cm²",
-            "78.5 cm²"
+            "28,26",
+            "28.26",
+            "28,26 cm2",
+            "28.26 cm2",
+            "28,26 cm²",
+            "28.26 cm²"
           ],
-          "respuesta_modelo": "78,5 cm²",
-          "pista": "El área del círculo es A = π × r × r. Primero calcula 5 × 5 = 25 y luego multiplica 3,14 × 25.",
+          "respuesta_modelo": "28,26 cm²",
+          "pista": "El área del círculo es A = π × r × r. Primero calcula 3 × 3 = 9 y luego multiplica 3,14 × 9.",
           "error_tipico_asociado": "ERR-MA07-11-01",
           "errores_por_respuesta": {
-            "31,4": {
+            "18,84": {
               "codigo_error": "ERR-MA07-11-02",
-              "dificultad": "Calcula el perímetro (2 × 3,14 × 5) o multiplica r × 2 en lugar de r².",
+              "dificultad": "Calcula el perímetro (2 × 3,14 × 3) en lugar del área.",
               "oa_retroceso": "MA05 OA 22"
             },
-            "31.4": {
+            "18.84": {
               "codigo_error": "ERR-MA07-11-02",
-              "dificultad": "Calcula el perímetro (2 × 3,14 × 5) en lugar del área.",
+              "dificultad": "Calcula el perímetro (2 × 3,14 × 3) en lugar del área.",
               "oa_retroceso": "MA05 OA 22"
             },
-            "15,7": {
+            "9,42": {
               "codigo_error": "ERR-MA07-11-01",
               "dificultad": "Multiplica π × r sin elevar el radio al cuadrado.",
               "oa_retroceso": "MA06 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! r² = 5 × 5 = 25, y 3,14 × 25 = 78,5 cm².",
-          "retroalimentacion_incorrecta": "Recuerda que A = π × r² = 3,14 × (5 × 5) = 3,14 × 25 = 78,5 cm²."
+          "retroalimentacion_correcta": "¡Excelente! r² = 3 × 3 = 9, y 3,14 × 9 = 28,26 cm².",
+          "retroalimentacion_incorrecta": "Recuerda que A = π × r² = 3,14 × (3 × 3) = 3,14 × 9 = 28,26 cm²."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -6193,64 +6194,66 @@
         {
           "id": "P-MA08-11-A",
           "variante": "A",
-          "enunciado": "Un prisma recto tiene como base un triángulo rectángulo de base 6 cm y altura 4 cm. Si la altura del prisma es 10 cm, ¿cuál es su volumen en cm³?",
+          "enunciado": "Un prisma recto tiene como base un triángulo rectángulo de base 8 cm y altura 5 cm. Si la altura del prisma es 12 cm, ¿cuál es su volumen en cm³?",
           "respuestas_validas": [
-            "120",
-            "120 cm3",
-            "120 cm³"
+            "240",
+            "240 cm3",
+            "240 cm³"
           ],
-          "respuesta_modelo": "120 cm³",
-          "pista": "Primero calcula el área del triángulo basal: (6 × 4) ÷ 2 = 12 cm². Luego multiplica por la altura del prisma (10 cm).",
+          "respuesta_modelo": "240 cm³",
+          "pista": "Primero calcula el área del triángulo basal: (8 × 5) ÷ 2 = 20 cm². Luego multiplica por la altura del prisma (12 cm).",
           "error_tipico_asociado": "ERR-MA08-11-01",
           "errores_por_respuesta": {
-            "240": {
+            "480": {
               "codigo_error": "ERR-MA08-11-01",
-              "dificultad": "Multiplica 6 × 4 × 10 como si fuera un paralelepípedo, olvidando dividir por 2 el área del triángulo basal.",
+              "dificultad": "Multiplica 8 × 5 × 12 como si fuera un paralelepípedo, olvidando dividir por 2 el área del triángulo basal.",
               "oa_retroceso": "MA07 OA 13"
             },
-            "12": {
+            "20": {
               "codigo_error": "ERR-MA08-11-01",
               "dificultad": "Calcula solo el área de la base y olvida multiplicar por la altura del prisma.",
               "oa_retroceso": "MA06 OA 19"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Área basal = (6 × 4) ÷ 2 = 12 cm², y Volumen = 12 × 10 = 120 cm³.",
-          "retroalimentacion_incorrecta": "En todo prisma recto V = Área_base × altura. La base triangular mide (6 × 4) ÷ 2 = 12 cm², así que V = 12 × 10 = 120 cm³."
+          "retroalimentacion_correcta": "¡Excelente! Área basal = (8 × 5) ÷ 2 = 20 cm², y Volumen = 20 × 12 = 240 cm³.",
+          "retroalimentacion_incorrecta": "En todo prisma recto V = Área_base × altura. La base triangular mide (8 × 5) ÷ 2 = 20 cm², así que V = 20 × 12 = 240 cm³."
         },
         {
           "id": "P-MA08-11-B",
           "variante": "B",
-          "enunciado": "Un tarro cilíndrico tiene un radio basal de 2 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen aproximado en cm³?",
+          "enunciado": "Un tarro cilíndrico tiene un radio basal de 5 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen aproximado en cm³?",
           "respuestas_validas": [
-            "125,6",
-            "125.6",
-            "125,6 cm3",
-            "125.6 cm3",
-            "125,6 cm³",
-            "125.6 cm³"
+            "785",
+            "785 cm3",
+            "785 cm³"
           ],
-          "respuesta_modelo": "125,6 cm³",
-          "pista": "Usa V = π × r² × h. Primero calcula el área de la base (3,14 × 2 × 2 = 12,56 cm²) y multiplica por 10.",
+          "respuesta_modelo": "785 cm³",
+          "pista": "Usa V = π × r² × h. Primero calcula el área de la base (3,14 × 5 × 5 = 78,5 cm²) y luego multiplica por la altura (10 cm).",
           "error_tipico_asociado": "ERR-MA08-11-02",
           "errores_por_respuesta": {
-            "62,8": {
+            "157": {
               "codigo_error": "ERR-MA08-11-02",
               "dificultad": "Calcula π × r × h sin elevar el radio al cuadrado.",
               "oa_retroceso": "MA07 OA 11"
             },
-            "62.8": {
+            "314": {
               "codigo_error": "ERR-MA08-11-02",
-              "dificultad": "Calcula π × r × h sin elevar el radio al cuadrado.",
-              "oa_retroceso": "MA07 OA 11"
-            },
-            "150,72": {
-              "codigo_error": "ERR-MA08-11-02",
-              "dificultad": "Calcula el área de superficie total del cilindro en lugar del volumen.",
+              "dificultad": "Calcula el área lateral (2 × π × r × h) en lugar del volumen.",
               "oa_retroceso": "MA06 OA 18"
+            },
+            "78,5": {
+              "codigo_error": "ERR-MA08-11-02",
+              "dificultad": "Calcula solo el área de la base circular y olvida multiplicar por la altura.",
+              "oa_retroceso": "MA07 OA 11"
+            },
+            "78.5": {
+              "codigo_error": "ERR-MA08-11-02",
+              "dificultad": "Calcula solo el área de la base circular y olvida multiplicar por la altura.",
+              "oa_retroceso": "MA07 OA 11"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Área basal = 3,14 × 2² = 12,56 cm², y al multiplicar por la altura 10 cm obtenemos V = 125,6 cm³.",
-          "retroalimentacion_incorrecta": "El volumen del cilindro es V = π × r² × h = 3,14 × 4 × 10 = 125,6 cm³."
+          "retroalimentacion_correcta": "¡Muy bien! Área basal = 3,14 × 5² = 78,5 cm², y al multiplicar por la altura 10 cm obtenemos V = 785 cm³.",
+          "retroalimentacion_incorrecta": "El volumen del cilindro es V = π × r² × h = 3,14 × 25 × 10 = 785 cm³."
         }
       ],
       "ejercicios_reforzamiento": [

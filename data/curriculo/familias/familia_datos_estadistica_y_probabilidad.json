@@ -1545,33 +1545,33 @@
           "id": "P-MA03-25-A",
           "oa": "MA03 OA 25",
           "variante": "A",
-          "enunciado": "En un gráfico de barras sobre libros prestados, la escala del eje vertical va de 5 en 5 (0, 5, 10, 15, 20, 25). La barra de Cuentos sube 4 marcas desde el 0. ¿Cuántos libros de Cuentos se prestaron?",
+          "enunciado": "En un gráfico de barras sobre libros prestados, la escala del eje vertical va de 5 en 5. La barra de Cuentos sube 6 marcas desde el 0 y la barra de Cómics sube 4 marcas. ¿Cuántos libros más de Cuentos que de Cómics se prestaron?",
           "respuestas_validas": [
-            "20",
-            "20 libros"
+            "10",
+            "10 libros"
           ],
-          "respuesta_modelo": "20",
-          "pista": "Cada marca vale 5 libros. Cuenta de 5 en 5 cuatro veces (4 × 5).",
+          "respuesta_modelo": "10",
+          "pista": "Cada marca vale 5 libros: Cuentos tiene 6 × 5 = 30 y Cómics tiene 4 × 5 = 20. Luego resta ambos valores.",
           "error_tipico_asociado": "ERR_DAT_03_25_01",
           "errores_por_respuesta": {
-            "4": {
+            "2": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Cuenta la cantidad de marcas sin aplicar la escala de 5 en 5.",
+              "dificultad": "Resta la cantidad de marcas (6 - 4) sin aplicar la escala de 5 en 5.",
               "oa_retroceso": "MA02 OA 22"
             },
-            "9": {
+            "50": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Suma 4 + 5 en vez de multiplicar 4 × 5.",
-              "oa_retroceso": "MA03 OA 08"
+              "dificultad": "Suma las cantidades de ambas barras (30 + 20) en vez de calcular la diferencia.",
+              "oa_retroceso": "MA03 OA 23"
             },
-            "15": {
+            "30": {
               "codigo_error": "ERR_DAT_03_25_01",
-              "dificultad": "Cuenta el 0 como la primera marca al avanzar de 5 en 5.",
+              "dificultad": "Responde solo la cantidad de Cuentos sin restar los libros de Cómics.",
               "oa_retroceso": "MA02 OA 22"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al avanzar 4 marcas de 5 en 5 se llega a 20 libros (4 × 5 = 20).",
-          "retroalimentacion_incorrecta": "Como cada marca representa 5 libros, 4 marcas equivalen a 5, 10, 15, 20 libros."
+          "retroalimentacion_correcta": "¡Muy bien! Cuentos tiene 6 × 5 = 30 libros y Cómics tiene 4 × 5 = 20 libros; la diferencia es 30 - 20 = 10 libros más.",
+          "retroalimentacion_incorrecta": "Recuerda aplicar la escala de 5 en 5 a cada barra: Cuentos son 30 libros y Cómics son 20 libros, por lo que se prestaron 30 - 20 = 10 libros más."
         },
         {
           "id": "P-MA03-25-B",
@@ -1785,7 +1785,7 @@
           "id": "P-MA03-26-B",
           "oa": "MA03 OA 26",
           "variante": "B",
-          "enunciado": "En el mismo diagrama de puntos (sobre 0 hay 2 puntos, sobre 1 hay 5 puntos, sobre 2 hay 3 puntos y sobre 3 hay 1 punto), ¿cuántos amigos tienen 2 o más hermanos?",
+          "enunciado": "En un diagrama de puntos sobre la cantidad de hermanos de un grupo de amigos (sobre el 0 hay 2 puntos, sobre el 1 hay 5 puntos, sobre el 2 hay 3 puntos y sobre el 3 hay 1 punto), ¿cuántos amigos tienen 2 o más hermanos?",
           "respuestas_validas": [
             "4",
             "4 amigos"
@@ -1963,28 +1963,34 @@
           "id": "P-MA04-25-A",
           "oa": "MA04 OA 25",
           "variante": "A",
-          "enunciado": "En una encuesta a 20 estudiantes del 4.º A, 12 prefieren Fútbol y 8 Básquetbol. En una muestra aleatoria de 20 estudiantes del colegio, 10 prefieren Fútbol y 10 Básquetbol. ¿Cuántos votos más obtuvo Fútbol en el 4.º A que en la muestra del colegio?",
+          "enunciado": "En una encuesta a 40 estudiantes de 4.º básico, 26 prefieren Fútbol y el resto prefiere Básquetbol. En una muestra aleatoria de 40 estudiantes del colegio, 19 prefieren Fútbol y 21 Básquetbol. ¿Cuántos estudiantes más prefieren Básquetbol en la muestra del colegio que en 4.º básico?",
           "respuestas_validas": [
-            "2",
-            "2 votos"
+            "7",
+            "7 estudiantes",
+            "7 votos"
           ],
-          "respuesta_modelo": "2",
-          "pista": "Compara los votos de Fútbol en ambos grupos: 12 y 10.",
+          "respuesta_modelo": "7",
+          "pista": "Primero calcula cuántos prefieren Básquetbol en 4.º básico (40 - 26) y luego compáralo con los 21 de la muestra del colegio.",
           "error_tipico_asociado": "ERR_DAT_04_25_01",
           "errores_por_respuesta": {
-            "4": {
+            "14": {
               "codigo_error": "ERR_DAT_04_25_01",
-              "dificultad": "Calcula la diferencia interna del 4.º A (12 - 8) en vez de comparar ambos grupos.",
+              "dificultad": "Calcula solo cuántos prefieren Básquetbol en 4.º básico sin comparar con la muestra del colegio.",
               "oa_retroceso": "MA03 OA 23"
             },
-            "22": {
+            "5": {
               "codigo_error": "ERR_DAT_04_25_01",
-              "dificultad": "Suma los votos de Fútbol de ambos grupos en vez de restarlos.",
+              "dificultad": "Resta 26 - 21 comparando Fútbol de un grupo con Básquetbol del otro.",
+              "oa_retroceso": "MA03 OA 23"
+            },
+            "35": {
+              "codigo_error": "ERR_DAT_04_25_01",
+              "dificultad": "Suma los votos de Básquetbol de ambos grupos (14 + 21) en vez de restarlos.",
               "oa_retroceso": "MA03 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! En el 4.º A Fútbol tuvo 12 votos y en la muestra del colegio 10; la diferencia es 12 - 10 = 2 votos.",
-          "retroalimentacion_incorrecta": "Debes comparar Fútbol en los dos grupos: 12 votos en el 4.º A menos 10 votos en la muestra = 2 votos más."
+          "retroalimentacion_correcta": "¡Muy bien! En 4.º básico 40 - 26 = 14 prefieren Básquetbol y en la muestra del colegio son 21; la diferencia es 21 - 14 = 7 estudiantes más.",
+          "retroalimentacion_incorrecta": "Primero obtén Básquetbol en 4.º básico (40 - 26 = 14) y luego réstalo a los 21 de la muestra del colegio: 21 - 14 = 7."
         },
         {
           "id": "P-MA04-25-B",
@@ -2385,28 +2391,33 @@
           "id": "P-MA04-27-B",
           "oa": "MA04 OA 27",
           "variante": "B",
-          "enunciado": "En un gráfico de barras sobre mascotas atendidas en una veterinaria (escala de 10 en 10): Perros = 40, Gatos = 35, Aves = 15. ¿Cuántas mascotas en total se atendieron entre Gatos y Aves?",
+          "enunciado": "En un gráfico de barras sobre mascotas atendidas en una veterinaria, el eje vertical va de 10 en 10. La barra de Perros llega a 40, la barra de Gatos queda justo a la mitad entre 30 y 40, y la barra de Aves queda justo a la mitad entre 10 y 20. ¿Cuántas mascotas en total se atendieron entre Gatos y Aves?",
           "respuestas_validas": [
             "50",
             "50 mascotas"
           ],
           "respuesta_modelo": "50",
-          "pista": "Suma los valores de las barras de Gatos (35) y Aves (15).",
+          "pista": "La mitad entre 30 y 40 es 35, y la mitad entre 10 y 20 es 15. Luego suma ambos valores.",
           "error_tipico_asociado": "ERR_DAT_04_27_02",
           "errores_por_respuesta": {
+            "40": {
+              "codigo_error": "ERR_DAT_04_27_01",
+              "dificultad": "Lee los extremos inferiores de cada intervalo (30 + 10) ignorando los puntos medios.",
+              "oa_retroceso": "MA03 OA 25"
+            },
             "90": {
               "codigo_error": "ERR_DAT_04_27_02",
-              "dificultad": "Suma todas las categorías incluyendo Perros.",
+              "dificultad": "Suma todas las categorías incluyendo Perros (40 + 35 + 15).",
               "oa_retroceso": "MA03 OA 25"
             },
             "20": {
               "codigo_error": "ERR_DAT_04_27_02",
-              "dificultad": "Resta Gatos y Aves en lugar de sumarlos.",
+              "dificultad": "Resta Gatos y Aves (35 - 15) en lugar de sumarlos.",
               "oa_retroceso": "MA03 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 35 Gatos + 15 Aves = 50 mascotas atendidas entre ambas categorías.",
-          "retroalimentacion_incorrecta": "Lee solo las barras pedidas (Gatos = 35 y Aves = 15) y súmalas: 35 + 15 = 50."
+          "retroalimentacion_correcta": "¡Excelente! Gatos corresponde a 35 y Aves a 15, por lo que 35 + 15 = 50 mascotas atendidas entre ambas categorías.",
+          "retroalimentacion_incorrecta": "En una escala de 10 en 10, la mitad entre 30 y 40 es 35 y la mitad entre 10 y 20 es 15. Al sumarlas: 35 + 15 = 50."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -3382,7 +3393,7 @@
           "id": "P-MA05-27-B",
           "oa": "MA05 OA 27",
           "variante": "B",
-          "enunciado": "En el mismo diagrama de tallo y hojas (Tallo 1: 4, 7 | Tallo 2: 0, 3, 5 | Tallo 3: 1; clave 2 | 3 = 23), ¿cuál es el dato mayor del conjunto?",
+          "enunciado": "En un diagrama de tallo y hojas de edades (clave: 2 | 3 = 23): Tallo 1 tiene hojas 4, 7; Tallo 2 tiene hojas 0, 3, 5; Tallo 3 tiene hoja 1. ¿Cuál es el dato mayor del conjunto?",
           "respuestas_validas": [
             "31"
           ],
@@ -4388,35 +4399,40 @@
           "id": "P-MA07-16-A",
           "oa": "MA07 OA 16",
           "variante": "A",
-          "enunciado": "Calcula la media aritmética (promedio) de las siguientes notas: 4, 5, 6 y 5.",
+          "enunciado": "Una tabla de frecuencias registra las horas de estudio diario de una muestra de 20 estudiantes: 1 hora (frecuencia 4), 2 horas (frecuencia 8), 3 horas (frecuencia 6) y 4 horas (frecuencia 2). ¿Cuál es la frecuencia relativa porcentual de quienes estudian 2 horas?",
           "respuestas_validas": [
-            "5",
-            "5,0",
-            "5.0"
+            "40%",
+            "40",
+            "40 %"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Suma las 4 notas y luego divide el resultado por la cantidad total de notas (4).",
-          "error_tipico_asociado": "ERR_DAT_07_16_01",
+          "respuesta_modelo": "40%",
+          "pista": "Divide la frecuencia absoluta de 2 horas (8) entre el total de estudiantes (20) y exprésalo como porcentaje.",
+          "error_tipico_asociado": "ERR_DAT_07_16_03",
           "errores_por_respuesta": {
-            "20": {
-              "codigo_error": "ERR_DAT_07_16_01",
-              "dificultad": "Suma las notas pero olvida dividir por 4.",
-              "oa_retroceso": "MA05 OA 23"
+            "8": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Responde la frecuencia absoluta en lugar de calcular la frecuencia relativa porcentual.",
+              "oa_retroceso": "MA06 OA 24"
             },
-            "6,6": {
-              "codigo_error": "ERR_DAT_07_16_01",
-              "dificultad": "Divide por 3 valores únicos en vez de 4 datos.",
-              "oa_retroceso": "MA05 OA 23"
+            "8%": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Agrega el símbolo de porcentaje a la frecuencia absoluta sin dividir por el total de 20 estudiantes.",
+              "oa_retroceso": "MA06 OA 04"
+            },
+            "25%": {
+              "codigo_error": "ERR_DAT_07_16_03",
+              "dificultad": "Divide 100% entre las 4 categorías asumiendo frecuencias iguales.",
+              "oa_retroceso": "MA06 OA 24"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 4 + 5 + 6 + 5 = 20, y 20 ÷ 4 = 5. La media aritmética es 5.",
-          "retroalimentacion_incorrecta": "Recuerda sumar los 4 datos (4 + 5 + 6 + 5 = 20) y dividir el total entre 4: 20 ÷ 4 = 5."
+          "retroalimentacion_correcta": "¡Muy bien! 8 de 20 estudiantes equivale a 8/20 = 0,4 = 40%, que es la frecuencia relativa porcentual de 2 horas.",
+          "retroalimentacion_incorrecta": "La frecuencia relativa porcentual se calcula dividiendo la frecuencia absoluta (8) por el total (20) y multiplicando por 100: (8 ÷ 20) × 100 = 40%."
         },
         {
           "id": "P-MA07-16-B",
           "oa": "MA07 OA 16",
           "variante": "B",
-          "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 7, 5, 11.",
+          "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 11, 5, 7.",
           "respuestas_validas": [
             "7"
           ],
@@ -4424,6 +4440,11 @@
           "pista": "Primero ordena los 5 números de menor a mayor y luego identifica el que queda exactamente en el medio.",
           "error_tipico_asociado": "ERR_DAT_07_16_02",
           "errores_por_respuesta": {
+            "11": {
+              "codigo_error": "ERR_DAT_07_16_02",
+              "dificultad": "Toma el dato que aparece en la posición central sin ordenar primero el conjunto.",
+              "oa_retroceso": "MA05 OA 23"
+            },
             "5": {
               "codigo_error": "ERR_DAT_07_16_02",
               "dificultad": "Ordena incorrectamente o elige una posición desplazada.",
@@ -4431,12 +4452,12 @@
             },
             "9": {
               "codigo_error": "ERR_DAT_07_16_02",
-              "dificultad": "Confunde la mediana con uno de los valores mayores sin ordenar.",
+              "dificultad": "Elige uno de los valores mayores sin ubicar el centro ordenado.",
               "oa_retroceso": "MA05 OA 23"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Al ordenar los datos (3, 5, 7, 9, 11), el valor central es 7.",
-          "retroalimentacion_incorrecta": "Ordena primero de menor a mayor: 3, 5, 7, 9, 11. El dato que queda exactamente al centro es 7."
+          "retroalimentacion_correcta": "¡Excelente! Al ordenar los datos de menor a mayor (3, 5, 7, 9, 11), el valor central es 7.",
+          "retroalimentacion_incorrecta": "Antes de buscar el valor del medio debes ordenar los datos de menor a mayor: 3, 5, 7, 9, 11. La mediana es 7."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4635,7 +4656,7 @@
           "id": "P-MA07-17-B",
           "oa": "MA07 OA 17",
           "variante": "B",
-          "enunciado": "En el mismo conjunto de edades (12, 13, 13, 14, 48), la media es 20 y la mediana es 13. ¿Cuál de estas dos medidas representa mejor la edad típica del grupo: media o mediana?",
+          "enunciado": "En un taller las edades de 5 participantes son 12, 13, 13, 14 y 48 años, por lo que la media es 20 y la mediana es 13. ¿Cuál de estas dos medidas representa mejor la edad típica del grupo: media o mediana?",
           "respuestas_validas": [
             "mediana",
             "Mediana",
@@ -5340,10 +5361,10 @@
         "MA07 OA 16",
         "MA07 OA 17"
       ],
-      "oa_retroceso_principal": "MA06 OA 24",
+      "oa_retroceso_principal": "MA07 OA 16",
       "oa_retroceso_alternativos": [
-        "MA08 OA 15",
-        "MA07 OA 16"
+        "MA06 OA 24",
+        "MA08 OA 15"
       ],
       "habilidades_fundamentales_ingreso": [],
       "oa_avance": [],

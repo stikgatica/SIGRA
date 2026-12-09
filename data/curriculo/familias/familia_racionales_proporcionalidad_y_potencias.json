@@ -1557,7 +1557,7 @@
           "id": "P-MA05-08-A",
           "oa": "MA05 OA 08",
           "variante": "A",
-          "enunciado": "Convierte la fracción impropia 7/4 a número mixto (ejemplo: 1 3/4):",
+          "enunciado": "Convierte la fracción impropia 7/4 a número mixto (ejemplo: 2 1/5):",
           "respuestas_validas": [
             "1 3/4",
             "1 y 3/4"
@@ -1989,7 +1989,7 @@
           "id": "P-MA05-10-A",
           "oa": "MA05 OA 10",
           "variante": "A",
-          "enunciado": "¿Qué número decimal corresponde a la fracción 1/2? (ejemplo: 0,5)",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 1/2? (usa coma decimal, por ejemplo: 0,4)",
           "respuestas_validas": [
             "0.5",
             "0,5"
@@ -2021,7 +2021,7 @@
           "id": "P-MA05-10-B",
           "oa": "MA05 OA 10",
           "variante": "B",
-          "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (ejemplo: 0,75)",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (usa coma decimal, por ejemplo: 0,45)",
           "respuestas_validas": [
             "0.75",
             "0,75"
@@ -2203,7 +2203,7 @@
           "id": "P-MA05-11-A",
           "oa": "MA05 OA 11",
           "variante": "A",
-          "enunciado": "Entre 0,2 y 0,185, ¿cuál número decimal es mayor?",
+          "enunciado": "Al comparar los decimales 0,2 y 0,185 hasta la milésima, ¿cuál de los dos es mayor?",
           "respuestas_validas": [
             "0,2",
             "0.2",
@@ -2644,35 +2644,35 @@
           "id": "P-MA05-13-B",
           "oa": "MA05 OA 13",
           "variante": "B",
-          "enunciado": "Una botella tiene 2,5 litros de jugo. Si se sirven 0,75 litros y luego 0,625 litros, ¿cuántos litros quedan en la botella?",
+          "enunciado": "Una botella tiene 2,5 litros de jugo y se sirven 0,625 litros. ¿Cuántos litros quedan en la botella?",
           "respuestas_validas": [
-            "1,125",
-            "1.125",
-            "1,125 L",
-            "1.125 L"
+            "1,875",
+            "1.875",
+            "1,875 L",
+            "1.875 L"
           ],
-          "respuesta_modelo": "1,125",
-          "pista": "Primero suma lo servido: 0,750 + 0,625 = 1,375. Luego réstalo a 2,500.",
-          "error_tipico_asociado": "ERR-MA05-13-01",
+          "respuesta_modelo": "1,875",
+          "pista": "Escribe 2,5 con tres cifras decimales (2,500), alinea las comas y resta 0,625.",
+          "error_tipico_asociado": "ERR-MA05-13-02",
           "errores_por_respuesta": {
-            "1,375": {
+            "3,125": {
               "codigo_error": "ERR-MA05-13-01",
-              "dificultad": "Calcula solo el total servido y olvida restarlo a los 2,5 litros",
+              "dificultad": "Suma las cantidades en lugar de restar lo servido",
               "oa_retroceso": "MA05 OA 06"
             },
-            "1,225": {
+            "1,975": {
               "codigo_error": "ERR-MA05-13-02",
-              "dificultad": "Error de canje al restar 2,500 - 1,375",
+              "dificultad": "Error de canje al restar 2,500 - 0,625",
               "oa_retroceso": "MA05 OA 12"
             },
-            "3,875": {
-              "codigo_error": "ERR-MA05-13-01",
-              "dificultad": "Suma todas las cantidades en lugar de restar lo servido",
-              "oa_retroceso": "MA05 OA 06"
+            "2,125": {
+              "codigo_error": "ERR-MA05-13-02",
+              "dificultad": "Resta 0,625 sin completar con ceros ni realizar el canje en los décimos",
+              "oa_retroceso": "MA05 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Se sirvieron 1,375 L y quedaron 2,500 - 1,375 = 1,125 litros.",
-          "retroalimentacion_incorrecta": "Este problema tiene dos pasos: 1) Suma lo servido (0,750 + 0,625 = 1,375 L). 2) Resta al total inicial (2,500 - 1,375 = 1,125 L)."
+          "retroalimentacion_correcta": "¡Excelente! Al escribir 2,5 como 2,500 y restar 0,625 quedan 1,875 litros de jugo.",
+          "retroalimentacion_incorrecta": "Completa con ceros para alinear hasta la milésima y resta con canje: 2,500 - 0,625 = 1,875 litros."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -2815,7 +2815,7 @@
           "id": "P-MA06-03-A",
           "oa": "MA06 OA 03",
           "variante": "A",
-          "enunciado": "En un grupo hay 4 niñas y 8 niños. Escribe la razón simplificada entre niñas y niños (ejemplo: 1:2):",
+          "enunciado": "En un grupo hay 4 niñas y 8 niños. Escribe la razón simplificada entre niñas y niños (ejemplo: 2:5):",
           "respuestas_validas": [
             "1:2",
             "1/2"
@@ -2847,7 +2847,7 @@
           "id": "P-MA06-03-B",
           "oa": "MA06 OA 03",
           "variante": "B",
-          "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 2:3):",
+          "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 3:4):",
           "respuestas_validas": [
             "2:3",
             "2/3"
@@ -3422,64 +3422,69 @@
           "id": "P-MA06-06-A",
           "oa": "MA06 OA 06",
           "variante": "A",
-          "enunciado": "Calcula: 1 1/2 + 1/4 = (escribe como número mixto o fracción impropia, ej. 1 3/4 o 7/4):",
+          "enunciado": "Calcula: 1 2/3 + 5/6 = (escribe como número mixto o fracción impropia, por ejemplo: 2 1/4 o 9/4):",
           "respuestas_validas": [
-            "1 3/4",
-            "7/4"
+            "2 1/2",
+            "2 y 1/2",
+            "5/2",
+            "2 3/6",
+            "15/6"
           ],
-          "respuesta_modelo": "1 3/4 (o 7/4)",
-          "pista": "Transforma 1/2 a cuartos (2/4) para que ambas fracciones tengan el mismo denominador, y luego suma.",
+          "respuesta_modelo": "2 1/2 (o 5/2)",
+          "pista": "Transforma 2/3 a sextos (4/6), suma 1 4/6 + 5/6 y agrupa 6/6 como 1 entero adicional.",
           "error_tipico_asociado": "ERR-MA06-06-02",
           "errores_por_respuesta": {
-            "1 2/6": {
+            "1 7/9": {
               "codigo_error": "ERR-MA06-06-02",
               "dificultad": "Suma numeradores y denominadores de las fracciones sin igualar denominador",
               "oa_retroceso": "MA05 OA 09"
             },
-            "5/4": {
-              "codigo_error": "ERR-MA06-06-02",
-              "dificultad": "No amplifica 1/2 a 2/4 al operar o convierte mal 1 1/2",
-              "oa_retroceso": "MA06 OA 05"
-            },
-            "1 2/4": {
+            "1 7/6": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Cambia el denominador de 1/2 a 4 sin amplificar el numerador",
+              "dificultad": "Cambia el denominador de 2/3 a 6 sin amplificar el numerador a 4",
               "oa_retroceso": "MA05 OA 09"
+            },
+            "1 9/6": {
+              "codigo_error": "ERR-MA06-06-02",
+              "dificultad": "Deja una fracción impropia dentro del número mixto sin agrupar el entero adicional",
+              "oa_retroceso": "MA06 OA 05"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! 1 1/2 = 1 2/4, y al sumar 1/4 obtienes 1 3/4 (o 7/4).",
-          "retroalimentacion_incorrecta": "Iguala las fracciones a cuartos: 1/2 = 2/4. Entonces 1 2/4 + 1/4 = 1 3/4 (equivalente a 7/4)."
+          "retroalimentacion_correcta": "¡Excelente! 1 2/3 = 1 4/6; al sumar 5/6 obtienes 1 9/6 = 2 3/6 = 2 1/2 (o 5/2).",
+          "retroalimentacion_incorrecta": "Iguala a sextos: 1 2/3 = 1 4/6. Suma 1 4/6 + 5/6 = 1 9/6 y convierte 9/6 en 1 3/6 para obtener 2 3/6 = 2 1/2 (o 5/2)."
         },
         {
           "id": "P-MA06-06-B",
           "oa": "MA06 OA 06",
           "variante": "B",
-          "enunciado": "Calcula: 5/4 - 1/2 = (escribe como a/b):",
+          "enunciado": "Calcula: 7/4 - 2/3 = (escribe como número mixto o fracción impropia, por ejemplo: 1 1/5 o 6/5):",
           "respuestas_validas": [
-            "3/4"
+            "13/12",
+            "1 1/12",
+            "1 y 1/12"
           ],
-          "respuesta_modelo": "3/4",
-          "pista": "Amplifica 1/2 para escribirlo con denominador 4 (2/4) y luego resta los numeradores.",
+          "respuesta_modelo": "13/12 (o 1 1/12)",
+          "pista": "Busca el mínimo común múltiplo de 4 y 3 (que es 12), amplifica ambas fracciones a doceavos y luego resta.",
           "error_tipico_asociado": "ERR-MA06-06-01",
           "errores_por_respuesta": {
-            "4/2": {
+            "5/1": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Resta numeradores (5-1) y denominadores (4-2) por separado",
+              "dificultad": "Resta numeradores (7-2) y denominadores (4-3) por separado",
               "oa_retroceso": "MA05 OA 09"
             },
-            "2": {
+            "5": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Obtiene 4/2 por restar términos horizontalmente y simplifica a 2",
+              "dificultad": "Resta términos horizontalmente (7-2)/(4-3) = 5/1 = 5",
               "oa_retroceso": "MA05 OA 09"
             },
-            "4/4": {
+            "5/12": {
               "codigo_error": "ERR-MA06-06-01",
-              "dificultad": "Iguala denominador a 4 sin amplificar 1/2 a 2/4",
+              "dificultad": "Iguala el denominador a 12 pero resta los numeradores originales (7-2) sin amplificar",
               "oa_retroceso": "MA05 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Como 1/2 = 2/4, entonces 5/4 - 2/4 = 3/4.",
-          "retroalimentacion_incorrecta": "Antes de restar debes igualar denominadores: 1/2 = 2/4. Luego resta 5/4 - 2/4 = 3/4."
+          "retroalimentacion_correcta": "¡Muy bien! Con denominador común 12, 7/4 = 21/12 y 2/3 = 8/12, entonces 21/12 - 8/12 = 13/12 (o 1 1/12).",
+          "retroalimentacion_incorrecta": "Primero amplifica ambas fracciones a denominador 12: 7/4 = 21/12 y 2/3 = 8/12. Luego resta: 21/12 - 8/12 = 13/12 (o 1 1/12)."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4246,55 +4251,64 @@
           "id": "P-MA07-03-A",
           "oa": "MA07 OA 03",
           "variante": "A",
-          "enunciado": "Calcula: (2/3) × (3/4) = (escribe como a/b):",
+          "enunciado": "En un huerto, 4/5 del terreno tiene verduras y 2/3 de esa parte corresponde a lechugas. ¿Qué fracción del terreno total tiene lechugas? (escribe como a/b):",
           "respuestas_validas": [
-            "1/2",
-            "6/12"
+            "8/15"
           ],
-          "respuesta_modelo": "1/2 (o 6/12)",
-          "pista": "Multiplica los numeradores entre sí (2 × 3) y los denominadores entre sí (3 × 4). Luego, si puedes, simplifica.",
+          "respuesta_modelo": "8/15",
+          "pista": "Para hallar una fracción de otra fracción, multiplica (2/3) × (4/5): numerador por numerador y denominador por denominador.",
           "error_tipico_asociado": "ERR-MA07-03-02",
           "errores_por_respuesta": {
-            "8/9": {
+            "6/8": {
               "codigo_error": "ERR-MA07-03-02",
-              "dificultad": "Multiplica cruzado en lugar de numerador por numerador y denominador por denominador",
+              "dificultad": "Suma numeradores y denominadores en lugar de multiplicar las fracciones",
               "oa_retroceso": "MA07 OA 02"
             },
-            "5/7": {
+            "10/12": {
               "codigo_error": "ERR-MA07-03-02",
-              "dificultad": "Suma los términos en lugar de multiplicarlos",
+              "dificultad": "Multiplica cruzado (2×5)/(3×4) en vez de multiplicar en línea",
+              "oa_retroceso": "MA07 OA 02"
+            },
+            "5/6": {
+              "codigo_error": "ERR-MA07-03-02",
+              "dificultad": "Multiplica cruzado y simplifica 10/12 a 5/6",
               "oa_retroceso": "MA07 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! (2×3)/(3×4) = 6/12, que simplificado es 1/2.",
-          "retroalimentacion_incorrecta": "En la multiplicación de fracciones se multiplica en línea: (2×3)/(3×4) = 6/12 = 1/2."
+          "retroalimentacion_correcta": "¡Excelente! Multiplicando en línea: (2 × 4) / (3 × 5) = 8/15 del terreno total.",
+          "retroalimentacion_incorrecta": "Calcula los 2/3 de 4/5 multiplicando numeradores entre sí y denominadores entre sí: (2 × 4) / (3 × 5) = 8/15."
         },
         {
           "id": "P-MA07-03-B",
           "oa": "MA07 OA 03",
           "variante": "B",
-          "enunciado": "Calcula: (1/2) ÷ (1/4) =",
+          "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
           "respuestas_validas": [
-            "2",
-            "4/2"
+            "6",
+            "6 vasos"
           ],
-          "respuesta_modelo": "2",
-          "pista": "Piensa cuántos cuartos caben en la mitad de un entero, o multiplica 1/2 por la fracción invertida de 1/4.",
+          "respuesta_modelo": "6",
+          "pista": "Plantea la división 1,5 ÷ 0,25. Amplifica ambos números por 100 para dividir 150 ÷ 25.",
           "error_tipico_asociado": "ERR-MA07-03-01",
           "errores_por_respuesta": {
-            "1/8": {
+            "0,6": {
               "codigo_error": "ERR-MA07-03-01",
-              "dificultad": "Multiplica las fracciones sin invertir el divisor 1/4",
-              "oa_retroceso": "MA07 OA 02"
+              "dificultad": "Ubica mal la coma decimal al dividir 1,5 ÷ 0,25",
+              "oa_retroceso": "MA06 OA 07"
             },
-            "1/2": {
+            "60": {
               "codigo_error": "ERR-MA07-03-01",
-              "dificultad": "Invierte la primera fracción en vez de la segunda",
-              "oa_retroceso": "MA07 OA 02"
+              "dificultad": "Amplifica dividendo y divisor por potencias de 10 diferentes",
+              "oa_retroceso": "MA06 OA 07"
+            },
+            "4": {
+              "codigo_error": "ERR-MA07-03-01",
+              "dificultad": "Calcula cuántos vasos de 0,25 L caben en 1 litro en vez de en 1,5 litros",
+              "oa_retroceso": "MA06 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! (1/2) ÷ (1/4) = (1/2) × (4/1) = 4/2 = 2.",
-          "retroalimentacion_incorrecta": "Para dividir fracciones multiplica la primera por el inverso de la segunda: (1/2) × (4/1) = 4/2 = 2."
+          "retroalimentacion_correcta": "¡Muy bien! Al amplificar ambos términos por 100 obtienes 150 ÷ 25 = 6 vasos completos.",
+          "retroalimentacion_incorrecta": "Para dividir 1,5 ÷ 0,25 multiplica ambos números por 100 para eliminar las comas: 150 ÷ 25 = 6 vasos."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -4925,33 +4939,36 @@
           "id": "P-MA08-02-B",
           "oa": "MA08 OA 02",
           "variante": "B",
-          "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
+          "enunciado": "La temperatura de una cámara de frío varió -4,5 °C de manera constante durante 1,5 horas. ¿Cuál fue la variación de temperatura por hora? (escribe el resultado con signo, por ejemplo: -2)",
           "respuestas_validas": [
-            "6",
-            "6 vasos"
+            "-3",
+            "-3 °C",
+            "-3°C",
+            "-3,0",
+            "-3.0"
           ],
-          "respuesta_modelo": "6",
-          "pista": "Plantea la división 1,5 ÷ 0,25. Puedes amplificar ambos números por 100 para dividir 150 ÷ 25.",
-          "error_tipico_asociado": "ERR-MA08-02-02",
+          "respuesta_modelo": "-3",
+          "pista": "Divide -4,5 entre 1,5. Amplifica ambos números por 10 (-45 ÷ 15) y aplica la regla de los signos (negativo ÷ positivo = negativo).",
+          "error_tipico_asociado": "ERR-MA08-02-01",
           "errores_por_respuesta": {
-            "0,6": {
+            "3": {
+              "codigo_error": "ERR-MA08-02-01",
+              "dificultad": "Divide correctamente las magnitudes (4,5 ÷ 1,5 = 3) pero omite el signo negativo",
+              "oa_retroceso": "MA08 OA 01"
+            },
+            "-0,3": {
               "codigo_error": "ERR-MA08-02-02",
-              "dificultad": "Ubica mal la coma decimal al dividir 1,5 ÷ 0,25",
+              "dificultad": "Ubica mal la coma decimal al dividir -4,5 ÷ 1,5",
               "oa_retroceso": "MA07 OA 03"
             },
-            "60": {
+            "-30": {
               "codigo_error": "ERR-MA08-02-02",
               "dificultad": "Amplifica dividendo y divisor por potencias de 10 diferentes",
               "oa_retroceso": "MA07 OA 03"
-            },
-            "4": {
-              "codigo_error": "ERR-MA08-02-02",
-              "dificultad": "Considera solo 1 litro en lugar de 1,5 litros",
-              "oa_retroceso": "MA07 OA 03"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Al amplificar ambos por 100 obtienes 150 ÷ 25 = 6 vasos completos.",
-          "retroalimentacion_incorrecta": "Para dividir 1,5 ÷ 0,25 multiplica ambos números por 100 para eliminar las comas: 150 ÷ 25 = 6 vasos."
+          "retroalimentacion_correcta": "¡Muy bien! Negativo dividido por positivo es negativo, y 4,5 ÷ 1,5 = 45 ÷ 15 = 3, por lo que la variación fue de -3 °C por hora.",
+          "retroalimentacion_incorrecta": "Aplica la regla de los signos (negativo ÷ positivo = negativo) y amplifica por 10 para dividir sin comas: -45 ÷ 15 = -3 °C por hora."
         }
       ],
       "ejercicios_reforzamiento": [

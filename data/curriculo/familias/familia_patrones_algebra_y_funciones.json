@@ -324,28 +324,28 @@
           "id": "P-MA01-12-B",
           "oa": "MA01 OA 12",
           "variante": "B",
-          "enunciado": "¿Qué número falta para que la igualdad represente una balanza en equilibrio? 5 + 3 = 4 + ___",
+          "enunciado": "¿Qué número falta para que la balanza quede en equilibrio? 6 + ___ = 10",
           "respuestas_validas": [
             "4",
             "cuatro"
           ],
           "respuesta_modelo": "4",
-          "pista": "Primero suma 5 + 3 = 8. Luego busca qué número sumado con 4 también da 8.",
+          "pista": "Cuenta cuánto le falta a 6 para llegar a 10.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "8": {
+            "16": {
               "codigo_error": "ERR-MA01-12-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 06"
             },
-            "12": {
-              "codigo_error": "ERR-MA01-12-01",
-              "dificultad": "dificultad_conceptual",
-              "oa_retroceso": "MA01 OA 06"
+            "3": {
+              "codigo_error": "ERR-MA01-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA01 OA 04"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 5 + 3 = 8 y 4 + 4 = 8, por eso ambos lados son iguales.",
-          "retroalimentacion_incorrecta": "El signo '=' indica que ambos lados valen lo mismo. Como 5 + 3 = 8, al otro lado necesitamos 4 + 4 = 8."
+          "retroalimentacion_correcta": "¡Muy bien! 6 + 4 = 10, así ambos lados de la balanza quedan en equilibrio.",
+          "retroalimentacion_incorrecta": "Para llegar de 6 a 10 faltan 4, porque 6 + 4 = 10."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -709,29 +709,29 @@
         {
           "id": "P-MA02-13-B",
           "variante": "B",
-          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 4 = 10 + ___",
+          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 6 = 10 + ___",
           "respuestas_validas": [
-            "3",
-            "tres"
+            "5",
+            "cinco"
           ],
-          "respuesta_modelo": "3",
-          "pista": "Calcula cuánto vale 9 + 4; el lado derecho también debe sumar esa misma cantidad.",
+          "respuesta_modelo": "5",
+          "pista": "Calcula cuánto vale 9 + 6; el lado derecho también debe sumar esa misma cantidad.",
           "error_tipico_asociado": "dificultad_conceptual",
           "oa": "MA02 OA 13",
           "errores_por_respuesta": {
-            "13": {
+            "15": {
               "codigo_error": "ERR-MA02-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 12"
             },
-            "23": {
+            "25": {
               "codigo_error": "ERR-MA02-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA01 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 9 + 4 = 13 y 10 + 3 = 13, así la balanza queda en equilibrio.",
-          "retroalimentacion_incorrecta": "Recuerda que ambos lados deben sumar lo mismo: 9 + 4 = 13, entonces al lado derecho 10 + 3 = 13."
+          "retroalimentacion_correcta": "¡Muy bien! 9 + 6 = 15 y 10 + 5 = 15, así la balanza queda en equilibrio.",
+          "retroalimentacion_incorrecta": "Recuerda que ambos lados deben sumar lo mismo: 9 + 6 = 15, entonces al lado derecho 10 + 5 = 15."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -905,28 +905,28 @@
           "id": "P-MA03-12-B",
           "oa": "MA03 OA 12",
           "variante": "B",
-          "enunciado": "Observa el patrón numérico: 84, 77, 70, 63, ___. ¿Qué número continúa la secuencia?",
+          "enunciado": "Observa el patrón numérico: 75, 68, 61, 54, ___. ¿Qué número continúa la secuencia?",
           "respuestas_validas": [
-            "56",
-            "cincuenta y seis"
+            "47",
+            "cuarenta y siete"
           ],
-          "respuesta_modelo": "56",
-          "pista": "Calcula cuánto disminuye de 84 a 77 y de 77 a 70; luego resta ese mismo valor a 63.",
+          "respuesta_modelo": "47",
+          "pista": "Calcula cuánto disminuye de 75 a 68 y de 68 a 61; luego resta ese mismo valor a 54.",
           "error_tipico_asociado": "error_calculo",
           "errores_por_respuesta": {
-            "57": {
+            "48": {
               "codigo_error": "ERR-MA03-12-02",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA03 OA 06"
             },
-            "53": {
+            "44": {
               "codigo_error": "ERR-MA03-12-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA02 OA 12"
             }
           },
-          "retroalimentacion_correcta": "¡Exacto! El patrón resta 7 en cada paso, por lo que 63 - 7 = 56.",
-          "retroalimentacion_incorrecta": "Fíjate en la regla: 84 - 7 = 77, 77 - 7 = 70, 70 - 7 = 63. Entonces 63 - 7 = 56."
+          "retroalimentacion_correcta": "¡Exacto! El patrón resta 7 en cada paso, por lo que 54 - 7 = 47.",
+          "retroalimentacion_incorrecta": "Fíjate en la regla: 75 - 7 = 68, 68 - 7 = 61, 61 - 7 = 54. Entonces 54 - 7 = 47."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -1066,54 +1066,56 @@
         {
           "id": "P-MA03-13-A",
           "variante": "A",
-          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 14 = 32",
+          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 5 = 12",
           "respuestas_validas": [
-            "18"
+            "7",
+            "siete"
           ],
-          "respuesta_modelo": "18",
-          "pista": "Piensa: ¿qué número sumado con 14 da 32? Puedes usar la operación inversa: 32 - 14.",
+          "respuesta_modelo": "7",
+          "pista": "Piensa: ¿qué número sumado con 5 da 12? Puedes usar la operación inversa: 12 - 5.",
           "error_tipico_asociado": "error_procedimiento",
           "oa": "MA03 OA 13",
           "errores_por_respuesta": {
-            "46": {
+            "17": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 07"
             },
-            "22": {
+            "6": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA02 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Usando la operación inversa: 32 - 14 = 18, y comprobamos que 18 + 14 = 32.",
-          "retroalimentacion_incorrecta": "Como △ + 14 = 32, debes restar 14 a 32 (no sumarlo). 32 - 14 = 18."
+          "retroalimentacion_correcta": "¡Excelente! Usando la operación inversa: 12 - 5 = 7, y comprobamos que 7 + 5 = 12.",
+          "retroalimentacion_incorrecta": "Como △ + 5 = 12, debes restar 5 a 12 (no sumarlo). 12 - 5 = 7."
         },
         {
           "id": "P-MA03-13-B",
           "variante": "B",
-          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 50 - □ = 27",
+          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 10 - □ = 4",
           "respuestas_validas": [
-            "23"
+            "6",
+            "seis"
           ],
-          "respuesta_modelo": "23",
-          "pista": "Si tenías 50 y después de quitar □ te quedaron 27, ¿cuánto quitaste? Calcula 50 - 27 y luego comprueba.",
+          "respuesta_modelo": "6",
+          "pista": "Si tenías 10 y después de quitar □ te quedaron 4, ¿cuánto quitaste? Calcula 10 - 4 y luego comprueba.",
           "error_tipico_asociado": "dificultad_conceptual",
           "oa": "MA03 OA 13",
           "errores_por_respuesta": {
-            "77": {
+            "14": {
               "codigo_error": "ERR-MA03-13-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA03 OA 07"
             },
-            "33": {
+            "5": {
               "codigo_error": "ERR-MA03-13-01",
               "dificultad": "error_calculo",
               "oa_retroceso": "MA02 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 50 - 23 = 27, por lo tanto □ = 23.",
-          "retroalimentacion_incorrecta": "Si a 50 le quitas □ y quedan 27, □ debe ser menor que 50. Calcula 50 - 27 = 23 y comprueba."
+          "retroalimentacion_correcta": "¡Muy bien! 10 - 6 = 4, por lo tanto □ = 6.",
+          "retroalimentacion_incorrecta": "Si a 10 le quitas □ y quedan 4, □ debe ser menor que 10. Calcula 10 - 4 = 6 y comprueba."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -1452,55 +1454,56 @@
           "id": "P-MA04-14-A",
           "oa": "MA04 OA 14",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación aplicando la operación inversa: □ - 18 = 26. ¿Qué número representa □?",
+          "enunciado": "Resuelve la ecuación encontrando el valor del símbolo: □ + 8 = 17. ¿Qué número representa □?",
           "respuestas_validas": [
-            "44",
-            "cuarenta y cuatro"
+            "9",
+            "nueve"
           ],
-          "respuesta_modelo": "44",
-          "pista": "Si a un número le restas 18 y obtienes 26, suma 26 + 18 para encontrarlo.",
+          "respuesta_modelo": "9",
+          "pista": "Piensa qué número sumado con 8 da 17. Aplica la operación inversa: 17 - 8.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "8": {
+            "25": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 13"
             },
-            "34": {
+            "8": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_calculo",
-              "oa_retroceso": "MA04 OA 03"
+              "oa_retroceso": "MA03 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Correcto! 26 + 18 = 44, y comprobamos que 44 - 18 = 26.",
-          "retroalimentacion_incorrecta": "Como se está restando 18 a □, usa la operación inversa (sumar): 26 + 18 = 44."
+          "retroalimentacion_correcta": "¡Correcto! 17 - 8 = 9, y comprobamos que 9 + 8 = 17.",
+          "retroalimentacion_incorrecta": "Como se está sumando 8 a □, usa la operación inversa (restar): 17 - 8 = 9."
         },
         {
           "id": "P-MA04-14-B",
           "oa": "MA04 OA 14",
           "variante": "B",
-          "enunciado": "En la inecuación △ + 9 < 20, ¿cuál es el mayor número natural que puede tomar △?",
+          "enunciado": "Resuelve la ecuación aplicando la operación inversa: △ - 6 = 10. ¿Qué número representa △?",
           "respuestas_validas": [
-            "10",
-            "diez"
+            "16",
+            "dieciséis",
+            "dieciseis"
           ],
-          "respuesta_modelo": "10",
-          "pista": "Primero calcula 20 - 9 = 11. Recuerda que △ + 9 debe ser estrictamente menor que 20, no igual.",
-          "error_tipico_asociado": "dificultad_conceptual",
+          "respuesta_modelo": "16",
+          "pista": "Si a un número le restas 6 y obtienes 10, suma 10 + 6 para encontrarlo.",
+          "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "11": {
-              "codigo_error": "ERR-MA04-14-01",
-              "dificultad": "dificultad_conceptual",
-              "oa_retroceso": "MA02 OA 13"
-            },
-            "19": {
+            "4": {
               "codigo_error": "ERR-MA04-14-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA03 OA 13"
+            },
+            "15": {
+              "codigo_error": "ERR-MA04-14-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA03 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Como △ < 11, el mayor número natural que cumple la desigualdad es 10 (10 + 9 = 19 < 20).",
-          "retroalimentacion_incorrecta": "Si △ fuera 11, daría 11 + 9 = 20, que no es menor que 20. El mayor número natural posible es 10."
+          "retroalimentacion_correcta": "¡Excelente! 10 + 6 = 16, y comprobamos que 16 - 6 = 10.",
+          "retroalimentacion_incorrecta": "Como se está restando 6 a △, usa la operación inversa (sumar): 10 + 6 = 16."
         }
       ],
       "ejercicios_reforzamiento": [
@@ -2442,29 +2445,34 @@
           "id": "P-MA06-11-A",
           "oa": "MA06 OA 11",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: x + 9 = 17. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 4x = 28. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "8",
-            "x=8",
-            "x = 8"
+            "7",
+            "x=7",
+            "x = 7"
           ],
-          "respuesta_modelo": "8",
-          "pista": "Para dejar sola la x, resta 9 en ambos lados de la igualdad: 17 - 9.",
+          "respuesta_modelo": "7",
+          "pista": "Como 4 está multiplicando a x, divide ambos lados por 4: 28 ÷ 4.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "26": {
+            "24": {
               "codigo_error": "ERR-MA06-11-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA05 OA 15"
             },
-            "7": {
+            "32": {
               "codigo_error": "ERR-MA06-11-02",
-              "dificultad": "error_calculo",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 15"
+            },
+            "112": {
+              "codigo_error": "ERR-MA06-11-01",
+              "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 02"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Restando 9 en ambos lados obtienes x = 17 - 9 = 8.",
-          "retroalimentacion_incorrecta": "Para mantener el equilibrio debes restar 9 en ambos lados: 17 - 9 = 8."
+          "retroalimentacion_correcta": "¡Muy bien! Dividiendo ambos lados por 4 obtienes x = 28 ÷ 4 = 7, y comprobamos que 4 × 7 = 28.",
+          "retroalimentacion_incorrecta": "Para despejar x en 4x = 28 debes usar la operación inversa de multiplicar, que es dividir por 4: 28 ÷ 4 = 7."
         },
         {
           "id": "P-MA06-11-B",
@@ -3254,29 +3262,34 @@
           "id": "P-MA07-09-A",
           "oa": "MA07 OA 09",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 4x - 7 = 25. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "5",
-            "x=5",
-            "x = 5"
+            "8",
+            "x=8",
+            "x = 8"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Primero resta 5 a ambos lados de la ecuación para despejar 3x; luego divide por 3.",
+          "respuesta_modelo": "8",
+          "pista": "Primero suma 7 a ambos lados de la ecuación para despejar 4x; luego divide por 4.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "25": {
+            "18": {
               "codigo_error": "ERR-MA07-09-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 11"
             },
-            "15": {
+            "32": {
+              "codigo_error": "ERR-MA07-09-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 11"
+            },
+            "4.5": {
               "codigo_error": "ERR-MA07-09-02",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA06 OA 11"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! Restas 5 en ambos lados (3x = 15) y luego divides por 3 para obtener x = 5.",
-          "retroalimentacion_incorrecta": "Primero resta 5 a 20 (queda 3x = 15) y luego divide 15 entre 3 para obtener x = 5."
+          "retroalimentacion_correcta": "¡Muy bien! Sumas 7 en ambos lados (4x = 32) y luego divides por 4 para obtener x = 8.",
+          "retroalimentacion_incorrecta": "Primero suma 7 a 25 (queda 4x = 32) y luego divide 32 entre 4 para obtener x = 8."
         },
         {
           "id": "P-MA07-09-B",
@@ -3864,29 +3877,29 @@
           "id": "P-MA08-08-A",
           "oa": "MA08 OA 08",
           "variante": "A",
-          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "enunciado": "Resuelve la ecuación: 2(x + 4) = 26. ¿Cuál es el valor de x?",
           "respuestas_validas": [
-            "5",
-            "x=5",
-            "x = 5"
+            "9",
+            "x=9",
+            "x = 9"
           ],
-          "respuesta_modelo": "5",
-          "pista": "Resta 5 en ambos lados de la ecuación para despejar 3x, y luego divide por 3.",
+          "respuesta_modelo": "9",
+          "pista": "Aplica la propiedad distributiva (2x + 8 = 26) o divide ambos lados por 2 (x + 4 = 13), y luego despeja x.",
           "error_tipico_asociado": "error_procedimiento",
           "errores_por_respuesta": {
-            "25": {
-              "codigo_error": "ERR-MA08-08-01",
+            "11": {
+              "codigo_error": "ERR-MA08-08-02",
               "dificultad": "error_procedimiento",
-              "oa_retroceso": "MA07 OA 09"
+              "oa_retroceso": "MA08 OA 06"
             },
-            "15": {
+            "17": {
               "codigo_error": "ERR-MA08-08-01",
               "dificultad": "error_procedimiento",
               "oa_retroceso": "MA07 OA 09"
             }
           },
-          "retroalimentacion_correcta": "¡Muy bien! 3x = 20 - 5 = 15, por lo que x = 5.",
-          "retroalimentacion_incorrecta": "Resta 5 en ambos lados para obtener 3x = 15, y luego divide por 3 para hallar x = 5."
+          "retroalimentacion_correcta": "¡Muy bien! Al distribuir queda 2x + 8 = 26, luego 2x = 18 y por lo tanto x = 9.",
+          "retroalimentacion_incorrecta": "Aplica la propiedad distributiva: 2(x + 4) = 2x + 8 = 26. Resta 8 en ambos lados (2x = 18) y divide por 2 para hallar x = 9."
         },
         {
           "id": "P-MA08-08-B",
@@ -4289,32 +4302,32 @@
           "id": "P-MA08-10-B",
           "oa": "MA08 OA 10",
           "variante": "B",
-          "enunciado": "Una función afín tiene la tabla: (0 → 4), (1 → 7), (2 → 10), (3 → 13). ¿Cuál es la expresión algebraica de f(x)?",
+          "enunciado": "Una función afín tiene la tabla: (0 → 2), (1 → 6), (2 → 10), (3 → 14). ¿Cuál es la expresión algebraica de f(x)?",
           "respuestas_validas": [
-            "3x + 4",
-            "3x+4",
-            "f(x) = 3x + 4",
-            "f(x)=3x+4",
-            "y = 3x + 4",
-            "y=3x+4"
+            "4x + 2",
+            "4x+2",
+            "f(x) = 4x + 2",
+            "f(x)=4x+2",
+            "y = 4x + 2",
+            "y=4x+2"
           ],
-          "respuesta_modelo": "3x + 4",
+          "respuesta_modelo": "4x + 2",
           "pista": "El cambio constante cuando x aumenta en 1 es la pendiente m, y el valor cuando x = 0 es la constante c.",
           "error_tipico_asociado": "dificultad_conceptual",
           "errores_por_respuesta": {
-            "4x + 3": {
+            "2x + 4": {
               "codigo_error": "ERR-MA08-10-01",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA08 OA 07"
             },
-            "3x": {
+            "4x": {
               "codigo_error": "ERR-MA08-10-02",
               "dificultad": "dificultad_conceptual",
               "oa_retroceso": "MA08 OA 07"
             }
           },
-          "retroalimentacion_correcta": "¡Excelente! Como aumenta de 3 en 3 (m = 3) y parte en 4 cuando x = 0 (c = 4), la función es f(x) = 3x + 4.",
-          "retroalimentacion_incorrecta": "Identifica los dos parámetros: la pendiente m = 7 - 4 = 3 y el valor inicial cuando x = 0 es c = 4. Así resulta 3x + 4."
+          "retroalimentacion_correcta": "¡Excelente! Como aumenta de 4 en 4 (m = 4) y parte en 2 cuando x = 0 (c = 2), la función es f(x) = 4x + 2.",
+          "retroalimentacion_incorrecta": "Identifica los dos parámetros: la pendiente m = 6 - 2 = 4 y el valor inicial cuando x = 0 es c = 2. Así resulta 4x + 2."
         }
       ],
       "ejercicios_reforzamiento": [
