@@ -1748,7 +1748,7 @@
       "curso": 3,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -2954,7 +2954,7 @@
       "curso": 4,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -3748,7 +3748,7 @@
       "curso": 5,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -3937,7 +3937,7 @@
       "curso": 5,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],

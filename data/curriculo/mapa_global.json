@@ -28,9 +28,9 @@
       ],
       "total_oas": 48,
       "oas_por_subcampo": {
-        "sistema_numeracion_natural": 16,
+        "sistema_numeracion_natural": 17,
         "calculo_y_estructura_aditiva": 15,
-        "calculo_y_estructura_multiplicativa": 17
+        "calculo_y_estructura_multiplicativa": 16
       },
       "oas_fundacionales": [
         "MA01 OA 01",
@@ -189,9 +189,9 @@
       ],
       "total_oas": 25,
       "oas_por_subcampo": {
-        "ubicacion_y_plano_cartesiano": 9,
-        "figuras_2d_3d_y_relaciones": 13,
-        "simetria_congruencia_e_isometrias": 3
+        "ubicacion_y_plano_cartesiano": 6,
+        "figuras_2d_3d_y_relaciones": 11,
+        "simetria_congruencia_e_isometrias": 8
       },
       "oas_fundacionales": [
         "MA01 OA 13",
@@ -238,8 +238,8 @@
       "total_oas": 32,
       "oas_por_subcampo": {
         "tiempo_longitud_y_masa": 14,
-        "angulos_y_poligonos": 12,
-        "perimetro_area_y_volumen": 6
+        "angulos_y_poligonos": 8,
+        "perimetro_area_y_volumen": 10
       },
       "oas_fundacionales": [
         "MA01 OA 16",
@@ -292,9 +292,9 @@
       ],
       "total_oas": 28,
       "oas_por_subcampo": {
-        "recoleccion_y_representacion_datos": 10,
-        "medidas_estadisticas_y_analisis": 6,
-        "aleatoriedad_probabilidad_y_combinatoria": 12
+        "recoleccion_y_representacion_datos": 11,
+        "medidas_estadisticas_y_analisis": 7,
+        "aleatoriedad_probabilidad_y_combinatoria": 10
       },
       "oas_fundacionales": [
         "MA01 OA 19"
@@ -9025,7 +9025,7 @@
       "curso": 3,
       "eje_mineduc": "Números y Operaciones",
       "familia_principal": "sentido_numerico_y_operaciones",
-      "subcampo": "calculo_y_estructura_multiplicativa",
+      "subcampo": "sistema_numeracion_natural",
       "familias_aprendizaje": [
         "sentido_numerico_y_operaciones"
       ],
@@ -12387,7 +12387,7 @@
       "curso": 3,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -13247,7 +13247,7 @@
       "curso": 3,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -18283,7 +18283,7 @@
       "curso": 4,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -19372,7 +19372,7 @@
       "curso": 4,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -24178,7 +24178,7 @@
       "curso": 5,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -24829,7 +24829,7 @@
       "curso": 5,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -25037,7 +25037,7 @@
       "curso": 5,
       "eje_mineduc": "Medición",
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -26141,7 +26141,7 @@
       "curso": 5,
       "eje_mineduc": "Datos y Probabilidades",
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "recoleccion_y_representacion_datos",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],
@@ -30946,7 +30946,7 @@
       "curso": 6,
       "eje_mineduc": "Datos y Probabilidades",
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "medidas_estadisticas_y_analisis",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],
@@ -38691,7 +38691,7 @@
       "curso": 8,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -38913,7 +38913,7 @@
       "curso": 8,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],

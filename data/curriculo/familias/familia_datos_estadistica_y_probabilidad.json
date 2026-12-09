@@ -3239,7 +3239,7 @@
       "curso": 5,
       "eje_mineduc": "Datos y Probabilidades",
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "recoleccion_y_representacion_datos",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],
@@ -3433,7 +3433,7 @@
       "curso": 6,
       "eje_mineduc": "Datos y Probabilidades",
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "medidas_estadisticas_y_analisis",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],

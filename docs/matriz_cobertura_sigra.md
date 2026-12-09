@@ -47,21 +47,21 @@ Documento generado automáticamente por `scripts/auditar_mapa_sigra.py` a partir
 
 | Familia Diagnóstica | Subcampo (`id`) | Cursos cubiertos | OA | Preguntas diagnósticas |
 |---|---|---|---:|---:|
-| Sentido Numérico y Operaciones (Naturales y Enteros) | `sistema_numeracion_natural` | 1.º–5.º | 16 | 32 |
+| Sentido Numérico y Operaciones (Naturales y Enteros) | `sistema_numeracion_natural` | 1.º–5.º | 17 | 34 |
 | Sentido Numérico y Operaciones (Naturales y Enteros) | `calculo_y_estructura_aditiva` | 1.º–7.º | 15 | 30 |
-| Sentido Numérico y Operaciones (Naturales y Enteros) | `calculo_y_estructura_multiplicativa` | 2.º–8.º | 17 | 34 |
+| Sentido Numérico y Operaciones (Naturales y Enteros) | `calculo_y_estructura_multiplicativa` | 2.º–8.º | 16 | 32 |
 | Racionales, Proporcionalidad y Potencias | `fracciones_y_decimales` | 3.º–6.º | 9 | 18 |
 | Racionales, Proporcionalidad y Potencias | `operatoria_racional` | 4.º–8.º | 11 | 22 |
 | Racionales, Proporcionalidad y Potencias | `razones_porcentajes_y_potencias` | 6.º–8.º | 7 | 14 |
 | Patrones, Álgebra y Funciones | `patrones_y_generalizacion` | 1.º–6.º | 6 | 12 |
 | Patrones, Álgebra y Funciones | `ecuaciones_e_inecuaciones` | 1.º–8.º | 13 | 26 |
 | Patrones, Álgebra y Funciones | `relaciones_y_funciones` | 7.º–8.º | 3 | 6 |
-| Espacio, Formas y Transformaciones | `ubicacion_y_plano_cartesiano` | 1.º–8.º | 9 | 18 |
-| Espacio, Formas y Transformaciones | `figuras_2d_3d_y_relaciones` | 1.º–8.º | 13 | 26 |
-| Espacio, Formas y Transformaciones | `simetria_congruencia_e_isometrias` | 4.º–7.º | 3 | 6 |
+| Espacio, Formas y Transformaciones | `ubicacion_y_plano_cartesiano` | 1.º–7.º | 6 | 12 |
+| Espacio, Formas y Transformaciones | `figuras_2d_3d_y_relaciones` | 1.º–8.º | 11 | 22 |
+| Espacio, Formas y Transformaciones | `simetria_congruencia_e_isometrias` | 3.º–8.º | 8 | 16 |
 | Magnitudes y Geometría Métrica | `tiempo_longitud_y_masa` | 1.º–5.º | 14 | 28 |
-| Magnitudes y Geometría Métrica | `angulos_y_poligonos` | 3.º–7.º | 12 | 24 |
-| Magnitudes y Geometría Métrica | `perimetro_area_y_volumen` | 4.º–8.º | 6 | 12 |
-| Datos, Estadística y Probabilidad | `recoleccion_y_representacion_datos` | 1.º–6.º | 10 | 20 |
-| Datos, Estadística y Probabilidad | `medidas_estadisticas_y_analisis` | 5.º–8.º | 6 | 12 |
-| Datos, Estadística y Probabilidad | `aleatoriedad_probabilidad_y_combinatoria` | 2.º–8.º | 12 | 24 |
+| Magnitudes y Geometría Métrica | `angulos_y_poligonos` | 3.º–7.º | 8 | 16 |
+| Magnitudes y Geometría Métrica | `perimetro_area_y_volumen` | 3.º–8.º | 10 | 20 |
+| Datos, Estadística y Probabilidad | `recoleccion_y_representacion_datos` | 1.º–6.º | 11 | 22 |
+| Datos, Estadística y Probabilidad | `medidas_estadisticas_y_analisis` | 5.º–8.º | 7 | 14 |
+| Datos, Estadística y Probabilidad | `aleatoriedad_probabilidad_y_combinatoria` | 2.º–8.º | 10 | 20 |

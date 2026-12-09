@@ -459,7 +459,7 @@
     },
     "MA03 OA 01": {
       "familia_principal": "sentido_numerico_y_operaciones",
-      "subcampo": "calculo_y_estructura_multiplicativa",
+      "subcampo": "sistema_numeracion_natural",
       "familias_aprendizaje": [
         "sentido_numerico_y_operaciones"
       ],
@@ -604,7 +604,7 @@
     },
     "MA03 OA 17": {
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -641,7 +641,7 @@
     },
     "MA03 OA 21": {
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -850,7 +850,7 @@
     },
     "MA04 OA 18": {
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -896,7 +896,7 @@
     },
     "MA04 OA 23": {
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -1097,7 +1097,7 @@
     },
     "MA05 OA 18": {
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -1124,7 +1124,7 @@
     },
     "MA05 OA 21": {
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -1133,7 +1133,7 @@
     },
     "MA05 OA 22": {
       "familia_principal": "magnitudes_y_geometria_metrica",
-      "subcampo": "angulos_y_poligonos",
+      "subcampo": "perimetro_area_y_volumen",
       "familias_aprendizaje": [
         "magnitudes_y_geometria_metrica"
       ],
@@ -1178,7 +1178,7 @@
     },
     "MA05 OA 27": {
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "recoleccion_y_representacion_datos",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],
@@ -1384,7 +1384,7 @@
     },
     "MA06 OA 22": {
       "familia_principal": "datos_estadistica_y_probabilidad",
-      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "subcampo": "medidas_estadisticas_y_analisis",
       "familias_aprendizaje": [
         "datos_estadistica_y_probabilidad"
       ],
@@ -1702,7 +1702,7 @@
     },
     "MA08 OA 13": {
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -1711,7 +1711,7 @@
     },
     "MA08 OA 14": {
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],

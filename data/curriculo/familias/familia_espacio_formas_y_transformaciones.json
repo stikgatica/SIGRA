@@ -1773,7 +1773,7 @@
       "curso": 3,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -2533,7 +2533,7 @@
       "curso": 4,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "figuras_2d_3d_y_relaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -3139,7 +3139,7 @@
       "curso": 5,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -4625,7 +4625,7 @@
       "curso": 8,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
@@ -4829,7 +4829,7 @@
       "curso": 8,
       "eje_mineduc": "Geometría",
       "familia_principal": "espacio_formas_y_transformaciones",
-      "subcampo": "ubicacion_y_plano_cartesiano",
+      "subcampo": "simetria_congruencia_e_isometrias",
       "familias_aprendizaje": [
         "espacio_formas_y_transformaciones"
       ],
