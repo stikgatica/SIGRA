@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class InicioDiagnosticoEntrada(BaseModel):
@@ -17,13 +17,31 @@ class InicioDiagnosticoEntrada(BaseModel):
         strict=True,
         description="Curso que inicia el año escolar (1.º a 8.º básico).",
     )
-    max_preguntas: int = Field(
-        default=10,
+    max_preguntas: int | None = Field(
+        default=None,
         ge=2,
-        le=14,
+        le=24,
         strict=True,
-        description="Límite máximo de preguntas para evitar sesiones extensas o ciclos.",
+        description="Límite máximo de preguntas para evitar sesiones extensas o ciclos (por defecto 10, o 16 en modalidad completa).",
     )
+    modalidad: Literal["breve", "completa"] | None = Field(
+        default=None,
+        description="Modalidad opcional: 'breve' (10 preguntas por defecto) o 'completa' (16 preguntas por defecto).",
+    )
+    max_descensos_por_rama: int | None = Field(
+        default=None,
+        ge=1,
+        le=5,
+        strict=True,
+        description="Límite opcional de descensos consecutivos por rama de entrada (1 a 5).",
+    )
+
+    @model_validator(mode="after")
+    def resolver_max_preguntas(self) -> "InicioDiagnosticoEntrada":
+        """Asigna el presupuesto por defecto según modalidad cuando no se envía `max_preguntas`."""
+        if self.max_preguntas is None:
+            self.max_preguntas = 16 if self.modalidad == "completa" else 10
+        return self
 
 
 class RespuestaDiagnosticoEntrada(BaseModel):

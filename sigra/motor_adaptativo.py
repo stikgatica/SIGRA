@@ -76,6 +76,20 @@ class EstadoOA:
     habilidades_fundamentales_ingreso: list[str] = field(default_factory=list)
 
 
+def _calcular_max_descensos_por_rama(
+    max_preguntas: int,
+    max_descensos_por_rama: int | None,
+) -> int:
+    """Calcula el límite de descensos por rama de entrada para equilibrar familias."""
+    if max_descensos_por_rama is not None:
+        return max(1, int(max_descensos_por_rama))
+    if max_preguntas <= 10:
+        return 1
+    if max_preguntas >= 20:
+        return 3
+    return 2
+
+
 @dataclass
 class SesionDiagnostica:
     """Estado en memoria de una sesión diagnóstica y de reforzamiento adaptativo."""
@@ -84,6 +98,11 @@ class SesionDiagnostica:
     curso_estudiante: int
     max_preguntas: int
     cola_oas: list[str]
+    modalidad: str = "breve"
+    max_descensos_por_rama: int = 1
+    rama_por_oa: dict[str, str] = field(default_factory=dict)
+    descensos_por_rama: dict[str, int] = field(default_factory=dict)
+    descensos_detectados: list[dict] = field(default_factory=list)
     pila_retorno: list[str] = field(default_factory=list)
     retornos_por_oa: dict[str, int] = field(default_factory=dict)
     oa_actual: str | None = None
@@ -110,17 +129,23 @@ class MotorDiagnosticoAdaptativo:
         curso: int,
         max_preguntas: int = 10,
         oas_iniciales: list[str] | None = None,
+        max_descensos_por_rama: int | None = None,
     ) -> dict:
         """Inicia una sesión para `curso` (1..8) manteniendo separado el nivel del contenido."""
         trace_id = nuevo_trace_id()
         sesion_id = uuid.uuid4().hex[:10]
         oas_entrada = list(oas_iniciales) if oas_iniciales else obtener_oas_de_entrada(curso)
+        modalidad = "breve" if max_preguntas <= 10 else "completa"
+        limite_descensos = _calcular_max_descensos_por_rama(max_preguntas, max_descensos_por_rama)
 
         sesion = SesionDiagnostica(
             sesion_id=sesion_id,
             curso_estudiante=curso,
             max_preguntas=max_preguntas,
             cola_oas=oas_entrada,
+            modalidad=modalidad,
+            max_descensos_por_rama=limite_descensos,
+            rama_por_oa={oa_cod: oa_cod for oa_cod in oas_entrada},
             trace_id=trace_id,
         )
         self._avanzar_siguiente_pregunta(sesion)
@@ -130,6 +155,8 @@ class MotorDiagnosticoAdaptativo:
             "diagnostico_iniciado",
             curso=curso,
             max_preguntas=max_preguntas,
+            modalidad=modalidad,
+            max_descensos_por_rama=limite_descensos,
             oa_inicial=sesion.oa_actual,
         )
         return self._estado_publico(sesion)
@@ -200,6 +227,17 @@ class MotorDiagnosticoAdaptativo:
                             oa=alternativo,
                             es_prerrequisito_reforzado=True,
                         )
+                    rama_raiz = sesion.rama_por_oa.get(oa, oa)
+                    sesion.rama_por_oa[alternativo] = rama_raiz
+                    sesion.descensos_detectados.append(
+                        {
+                            "desde_oa": oa,
+                            "desde_curso": obtener_oa(oa)["curso"],
+                            "hacia_oa": alternativo,
+                            "hacia_curso": obtener_oa(alternativo)["curso"],
+                            "motivo": "Error en verificación de retorno; exploración de prerrequisito alternativo.",
+                        }
+                    )
                     sesion.cola_oas.insert(0, alternativo)
                 else:
                     registro_oa.estado = "requiere_apoyo"
@@ -260,23 +298,48 @@ class MotorDiagnosticoAdaptativo:
                         obtener_habilidades_fundamentales_ingreso(oa)
                     )
 
-                pendientes_nuevos, sin_prerrequisito_evaluable = (
-                    self._seleccionar_prerrequisitos_evaluables(oa, info_error, sesion)
-                )
-                if sin_prerrequisito_evaluable:
-                    registro_oa.estado = "evidencia_insuficiente"
-                elif pendientes_nuevos:
-                    # Bajamos primero por el prerrequisito más prioritario (error o principal),
-                    # dejando los alternativos disponibles si el retorno posterior vuelve a fallar.
-                    siguiente_prev = pendientes_nuevos[0]
-                    if oa not in sesion.pila_retorno and sesion.retornos_por_oa.get(oa, 0) < 2:
-                        sesion.pila_retorno.append(oa)
-                    if siguiente_prev not in sesion.estados_oa:
-                        sesion.estados_oa[siguiente_prev] = EstadoOA(
-                            oa=siguiente_prev,
-                            es_prerrequisito_reforzado=True,
+                rama_raiz = sesion.rama_por_oa.get(oa, oa)
+                descensos_en_rama = sesion.descensos_por_rama.get(rama_raiz, 0)
+
+                # Respetamos el límite de descensos por rama para equilibrar la evaluación
+                # entre las distintas familias de entrada del curso.
+                if (
+                    descensos_en_rama < sesion.max_descensos_por_rama
+                    and len(sesion.evidencias) < sesion.max_preguntas
+                ):
+                    pendientes_nuevos, sin_prerrequisito_evaluable = (
+                        self._seleccionar_prerrequisitos_evaluables(oa, info_error, sesion)
+                    )
+                    if sin_prerrequisito_evaluable:
+                        registro_oa.estado = "evidencia_insuficiente"
+                    elif pendientes_nuevos:
+                        # Bajamos primero por el prerrequisito más prioritario (error o principal),
+                        # dejando los alternativos disponibles si el retorno posterior vuelve a fallar.
+                        siguiente_prev = pendientes_nuevos[0]
+                        sesion.descensos_por_rama[rama_raiz] = descensos_en_rama + 1
+                        sesion.rama_por_oa[siguiente_prev] = rama_raiz
+                        motivo_descenso = (
+                            f"Error reiterado (0/2): {dificultad_matematica}"
+                            if dificultad_matematica
+                            else "Error reiterado (0/2); descenso al prerrequisito prioritario."
                         )
-                    sesion.cola_oas.insert(0, siguiente_prev)
+                        sesion.descensos_detectados.append(
+                            {
+                                "desde_oa": oa,
+                                "desde_curso": obtener_oa(oa)["curso"],
+                                "hacia_oa": siguiente_prev,
+                                "hacia_curso": obtener_oa(siguiente_prev)["curso"],
+                                "motivo": motivo_descenso,
+                            }
+                        )
+                        if oa not in sesion.pila_retorno and sesion.retornos_por_oa.get(oa, 0) < 2:
+                            sesion.pila_retorno.append(oa)
+                        if siguiente_prev not in sesion.estados_oa:
+                            sesion.estados_oa[siguiente_prev] = EstadoOA(
+                                oa=siguiente_prev,
+                                es_prerrequisito_reforzado=True,
+                            )
+                        sesion.cola_oas.insert(0, siguiente_prev)
             else:
                 registro_oa.estado = "en_desarrollo_requiere_verificacion"
 
@@ -747,11 +810,14 @@ class MotorDiagnosticoAdaptativo:
         return {
             "sesion_id": sesion.sesion_id,
             "curso_evaluado": sesion.curso_estudiante,
+            "modalidad": sesion.modalidad,
             "finalizada": sesion.finalizada,
             "estado_diagnostico": estado_global,
             "motivo_cierre": sesion.motivo_cierre or "en_curso",
             "preguntas_respondidas": len(sesion.evidencias),
             "max_preguntas": sesion.max_preguntas,
+            "max_descensos_por_rama": sesion.max_descensos_por_rama,
+            "descensos_detectados": list(sesion.descensos_detectados),
             "ruta_recorrida": list(sesion.orden_ruta),
             "oas_evaluados": oas_evaluados,
             "evidencias": list(sesion.evidencias),
@@ -773,10 +839,13 @@ class MotorDiagnosticoAdaptativo:
         return {
             "sesion_id": sesion.sesion_id,
             "curso_evaluado": sesion.curso_estudiante,
+            "modalidad": sesion.modalidad,
             "nivel_contenido_actual": nivel_contenido,
             "finalizada": sesion.finalizada,
             "preguntas_respondidas": len(sesion.evidencias),
             "max_preguntas": sesion.max_preguntas,
+            "max_descensos_por_rama": sesion.max_descensos_por_rama,
+            "descensos_detectados": list(sesion.descensos_detectados),
             "ruta_recorrida": list(sesion.orden_ruta),
             "pregunta_actual": self._pregunta_publica(sesion),
             "resultado": self.construir_resultado(sesion.sesion_id) if sesion.finalizada else None,

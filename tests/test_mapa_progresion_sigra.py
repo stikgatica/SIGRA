@@ -19,9 +19,10 @@ from sigra.mapa_curricular import (
     obtener_habilidades_fundamentales_ingreso,
     obtener_retroceso_principal,
     obtener_retrocesos_alternativos,
+    obtener_subcampo,
     verificar_grafo_sin_ciclos,
 )
-from sigra.motor_adaptativo import MotorDiagnosticoAdaptativo
+from sigra.motor_adaptativo import MotorDiagnosticoAdaptativo, motor_diagnostico_por_defecto
 
 _PATRON_TERCERO = re.compile(r"\b" + "re" + "am" + r"\b", re.IGNORECASE)
 
@@ -218,3 +219,153 @@ def test_privacidad_rechaza_campos_personales_422_e_interfaz_muestra_secciones_s
     assert "Nivel alcanzado" in html
     assert "Familia" in html
     assert not _PATRON_TERCERO.search(html)
+
+
+def test_subcampos_perimetro_area_y_volumen_corregidos():
+    """Verifica que los 9 OA de perímetro, área y volumen pertenecen al subcampo correcto."""
+    oas_esperados = [
+        "MA05 OA 22",
+        "MA03 OA 21",
+        "MA04 OA 23",
+        "MA05 OA 21",
+        "MA06 OA 18",
+        "MA06 OA 19",
+        "MA07 OA 11",
+        "MA07 OA 13",
+        "MA08 OA 11",
+    ]
+    for codigo in oas_esperados:
+        assert codigo in MAPA_CURRICULAR
+        assert obtener_subcampo(codigo) == "perimetro_area_y_volumen"
+        assert MAPA_CURRICULAR[codigo]["subcampo"] == "perimetro_area_y_volumen"
+
+
+def test_modalidad_breve_6to_con_errores_reiterados_baja_y_evalua_al_menos_dos_familias(
+    cliente_api,
+):
+    """En 6.º básico modalidad breve (10 preguntas), fallar reiteradamente activa descenso
+    al prerrequisito, pero `max_descensos_por_rama` permite evaluar >= 2 familias distintas."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": 6, "max_preguntas": 10})
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+    assert estado["modalidad"] == "breve"
+    assert estado["max_preguntas"] == 10
+    assert estado["max_descensos_por_rama"] == 1
+
+    while not estado["finalizada"]:
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        estado = r_resp.json()
+
+    res = estado["resultado"]
+    assert res["modalidad"] == "breve"
+    assert res["max_preguntas"] == 10
+    assert res["max_descensos_por_rama"] == 1
+    assert len(res["descensos_detectados"]) >= 1
+    assert len(res["familias_evaluadas"]) >= 2
+    assert len(res["nivel_por_familia"]) >= 2
+
+
+@pytest.mark.parametrize(
+    ("payload", "modalidad_esp", "max_preg_esp", "max_desc_esp"),
+    [
+        ({"curso": 6, "modalidad": "breve"}, "breve", 10, 1),
+        ({"curso": 6, "modalidad": "completa"}, "completa", 16, 2),
+        ({"curso": 6, "max_preguntas": 10}, "breve", 10, 1),
+        ({"curso": 6, "max_preguntas": 16}, "completa", 16, 2),
+        ({"curso": 6, "max_preguntas": 20}, "completa", 20, 3),
+    ],
+)
+def test_modalidades_10_16_20_y_campos_de_descenso_en_api(
+    cliente_api, payload, modalidad_esp, max_preg_esp, max_desc_esp
+):
+    """Verifica las modalidades breve/completa y presupuestos 10, 16 y 20 en POST /diagnosticos/iniciar."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json=payload)
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+
+    assert estado["modalidad"] == modalidad_esp
+    assert estado["max_preguntas"] == max_preg_esp
+    assert estado["max_descensos_por_rama"] == max_desc_esp
+    assert estado["descensos_detectados"] == []
+
+    # Dos errores en el primer OA disparan un descenso registrado en `descensos_detectados`
+    for _ in range(2):
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        estado = r_resp.json()
+
+    assert len(estado["descensos_detectados"]) >= 1
+    primer_desc = estado["descensos_detectados"][0]
+    assert {"desde_oa", "desde_curso", "hacia_oa", "hacia_curso", "motivo"} <= set(
+        primer_desc.keys()
+    )
+
+
+def test_explicacion_rag_post_diagnostico_con_brecha_en_ma05_oa_04(cliente_api):
+    """Verifica que POST /diagnosticos/{id}/explicacion tiene respaldo RAG para MA05 OA 04 (6.º básico)."""
+    est = motor_diagnostico_por_defecto.iniciar_sesion(
+        curso=6, max_preguntas=4, oas_iniciales=["MA05 OA 04"]
+    )
+    sid = est["sesion_id"]
+
+    # Falla MA05 OA 04 (0/2) -> baja a su prerrequisito principal MA04 OA 06
+    for _ in range(2):
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        est = r_resp.json()
+
+    # Domina MA04 OA 06 (2/2) -> finaliza con brecha focalizada en MA05 OA 04
+    while not est["finalizada"]:
+        pid = est["pregunta_actual"]["pregunta_id"]
+        resp_ok = INDICE_PREGUNTAS[pid]["respuestas_validas"][0]
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": resp_ok})
+        assert r_resp.status_code == 200
+        est = r_resp.json()
+
+    assert est["resultado"]["punto_partida_sugerido"]["oa"] == "MA05 OA 04"
+
+    r_exp = cliente_api.post(f"/diagnosticos/{sid}/explicacion")
+    assert r_exp.status_code == 200
+    exp = r_exp.json()
+    assert exp["sin_respaldo"] is False
+    assert len(exp["fuentes"]) >= 1
+
+
+@pytest.mark.parametrize("curso", [1, 2, 3, 4, 5, 6, 7, 8])
+def test_explicacion_rag_post_diagnostico_con_respaldo_en_los_8_cursos(cliente_api, curso):
+    """Verifica que POST /diagnosticos/{id}/explicacion entrega respaldo RAG en todos los cursos 1.º a 8.º."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": curso, "max_preguntas": 6})
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+
+    while not estado["finalizada"]:
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        estado = r_resp.json()
+
+    assert estado["resultado"]["punto_partida_sugerido"] is not None
+
+    r_exp = cliente_api.post(f"/diagnosticos/{sid}/explicacion")
+    assert r_exp.status_code == 200
+    exp = r_exp.json()
+    assert exp["sin_respaldo"] is False
+    assert len(exp["fuentes"]) >= 1
+
+
+def test_interfaz_contiene_selector_modalidades_10_16_20_e_indicador_descensos(cliente_interfaz):
+    """Verifica que interfaz/index.html incluye selector 10/16/20 y badges de descenso."""
+    r_ui = cliente_interfaz.get("/")
+    assert r_ui.status_code == 200
+    html = r_ui.text
+
+    assert 'id="modalidad-diagnostico"' in html
+    assert 'value="10"' in html
+    assert 'value="16"' in html
+    assert 'value="20"' in html
+    assert "badge-descenso" in html
+    assert "bloque-descensos" in html
+    assert "Descenso a" in html

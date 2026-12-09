@@ -151,6 +151,7 @@ def iniciar_diagnostico(datos: InicioDiagnosticoEntrada):
     return motor_diagnostico_por_defecto.iniciar_sesion(
         curso=datos.curso,
         max_preguntas=datos.max_preguntas,
+        max_descensos_por_rama=datos.max_descensos_por_rama,
     )
 
 

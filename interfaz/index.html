@@ -105,6 +105,30 @@
       border-radius: 8px;
       margin: 0.8rem 0;
     }
+    .bloque-descensos {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .bloque-descensos ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .badge-descenso {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
     .respuesta-rag { white-space: pre-wrap; margin-top: 0.75rem; background: #f9fafb; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
     .campo-grupo { margin-bottom: 0.9rem; }
     .aviso-privacidad {
@@ -176,6 +200,14 @@
             <option value="8">8.º básico</option>
           </select>
         </div>
+        <div>
+          <label for="modalidad-diagnostico">Modalidad de evaluación</label>
+          <select id="modalidad-diagnostico">
+            <option value="10" selected>Diagnóstico breve (10 preguntas — panorama rápido por familias)</option>
+            <option value="16">Diagnóstico completo (16 preguntas — equilibrio y mayor profundidad)</option>
+            <option value="20">Diagnóstico extendido (20 preguntas — descenso profundo multi-curso)</option>
+          </select>
+        </div>
         <button id="btn-iniciar" type="button">Iniciar diagnóstico adaptativo</button>
       </div>
       <div id="vista-previa-ruta" class="meta" style="margin-top:0.8rem;"></div>
@@ -222,6 +254,7 @@
     const inputNombreEstudiante = document.getElementById("nombre-estudiante");
     const errorNombre = document.getElementById("error-nombre");
     const selCurso = document.getElementById("curso");
+    const selModalidad = document.getElementById("modalidad-diagnostico");
     const vistaPrevia = document.getElementById("vista-previa-ruta");
     const panelInicio = document.getElementById("panel-inicio");
     const panelEvaluacion = document.getElementById("panel-evaluacion");
@@ -277,6 +310,47 @@
 
     selCurso.addEventListener("change", actualizarVistaPreviaCurso);
 
+    function etiquetaModalidad(res) {
+      const maxP = Number(res.max_preguntas || 10);
+      if (maxP >= 20) {
+        return `Diagnóstico extendido (máx. ${maxP} preguntas)`;
+      }
+      if (res.modalidad === "completa" || maxP > 10) {
+        return `Diagnóstico completo (máx. ${maxP} preguntas)`;
+      }
+      return `Diagnóstico breve (máx. ${maxP} preguntas)`;
+    }
+
+    function construirBloqueDescensosHtml(res) {
+      const descensos = res.descensos_detectados || [];
+      if (!descensos.length) {
+        return "";
+      }
+      const cursosAnteriores = [...new Set(
+        descensos
+          .map(d => Number(d.hacia_curso))
+          .filter(c => Number.isFinite(c) && c < Number(res.curso_evaluado))
+      )].sort((a, b) => a - b);
+
+      const badges = cursosAnteriores
+        .map(c => `<span class="badge-descenso">Descenso a ${escaparHtml(c)}.º básico</span>`)
+        .join("");
+
+      const items = descensos.map(d => `
+        <li>
+          <strong>${escaparHtml(d.desde_oa)}</strong> (${escaparHtml(d.desde_curso)}.º básico)
+          → <strong>${escaparHtml(d.hacia_oa)}</strong> (${escaparHtml(d.hacia_curso)}.º básico)
+          — ${escaparHtml(d.motivo)}
+        </li>`).join("");
+
+      return `
+        <div class="bloque-descensos">
+          <div>${badges || '<span class="badge-descenso">Descenso a prerrequisito</span>'}</div>
+          <strong>Descensos a aprendizajes previos detectados (${escaparHtml(descensos.length)}):</strong>
+          <ul>${items}</ul>
+        </div>`;
+    }
+
     function mostrarPregunta(estado) {
       const p = estado.pregunta_actual;
       progreso.textContent = `Respondidas: ${estado.preguntas_respondidas} / máx. ${estado.max_preguntas}`;
@@ -286,7 +360,10 @@
       const familiaTxt = p.familia_nombre
         ? ` | Familia: ${p.familia_nombre}${p.subcampo ? ` (${p.subcampo})` : ""}`
         : "";
-      metaOa.textContent = `${p.oa} (${p.curso_oa}.º básico — ${p.eje_mineduc || p.eje})${familiaTxt} | Variante ${p.variante}${badgeVal} — Habilidad: ${p.habilidad}`;
+      const avisoDescenso = p.curso_oa < p.curso_estudiante
+        ? ` | [Descenso a ${p.curso_oa}.º básico]`
+        : "";
+      metaOa.textContent = `${p.oa} (${p.curso_oa}.º básico — ${p.eje_mineduc || p.eje})${familiaTxt}${avisoDescenso} | Variante ${p.variante}${badgeVal} — Habilidad: ${p.habilidad}`;
       textoEnunciado.textContent = p.enunciado;
       inputRespuesta.value = "";
       inputRespuesta.focus();
@@ -370,14 +447,21 @@
            <table><thead><tr><th>Contenido (OA)</th><th>Familia y Subcampo</th><th>Estado</th><th>Dificultad detectada</th><th>Habilidades</th><th>Validación</th></tr></thead><tbody>${filasContenido}</tbody></table>`
         : "";
 
+      const descensosHtml = construirBloqueDescensosHtml(res);
+      const modalidadTxt = etiquetaModalidad(res);
+      const familiasEvaluadasTxt = (res.familias_evaluadas || []).join(", ") || "—";
+
       resumenResultado.innerHTML = `
         <div class="encabezado-informe">
           <p style="margin:0;"><strong>Estudiante:</strong> ${escaparHtml(nombreEstudianteLocal)} <span class="meta">(uso solo local)</span> |
              <strong>Fecha:</strong> ${escaparHtml(fechaUltimoInforme)}</p>
+          <p style="margin:0.35rem 0 0;"><strong>Modalidad:</strong> ${escaparHtml(modalidadTxt)} |
+             <strong>Familias evaluadas:</strong> ${escaparHtml(familiasEvaluadasTxt)}</p>
         </div>
         <p><strong>Curso diagnosticado:</strong> ${escaparHtml(res.curso_evaluado)}.º básico |
            <strong>Estado:</strong> <code>${escaparHtml(res.estado_diagnostico)}</code> |
            <strong>Ruta recorrida:</strong> ${escaparHtml(res.ruta_recorrida.join(" → "))}</p>
+        ${descensosHtml}
         ${puntoHtml}
         ${seccionFamiliaHtml}
         ${seccionContenidoHtml}
@@ -482,6 +566,9 @@
       const notaOrientadora = res.nota_orientadora
         ? escaparHtml(res.nota_orientadora)
         : "Este informe tiene carácter orientador y pedagógico; no constituye calificación oficial.";
+      const descensosLocalHtml = construirBloqueDescensosHtml(res);
+      const modalidadSegura = escaparHtml(etiquetaModalidad(res));
+      const familiasSeguras = escaparHtml((res.familias_evaluadas || []).join(", ") || "—");
 
       return `<!DOCTYPE html>
 <html lang="es">
@@ -495,6 +582,9 @@
     h2 { font-size: 1.15rem; margin-top: 1.4rem; }
     .encabezado { background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
     .punto-partida { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
+    .bloque-descensos { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; }
+    .bloque-descensos ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
+    .badge-descenso { display: inline-block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; margin-right: 0.35rem; margin-bottom: 0.25rem; }
     .respuesta-rag { white-space: pre-wrap; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
     .aviso { background: #fef3c7; color: #92400e; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1.2rem; font-size: 0.92rem; }
     .meta { color: #6b7280; font-size: 0.88rem; }
@@ -508,9 +598,11 @@
   <p class="meta">Mapa de Progresión Curricular SIGRA — Informe generado 100 % de forma local en el navegador. El nombre del estudiante no fue enviado a la API ni a internet.</p>
   <div class="encabezado">
     <p style="margin:0 0 0.35rem;"><strong>Estudiante:</strong> ${nombreSeguro} | <strong>Fecha:</strong> ${fechaSegura}</p>
-    <p style="margin:0;"><strong>Curso diagnosticado:</strong> ${cursoSeguro}.º básico | <strong>Estado:</strong> <code>${estadoSeguro}</code></p>
-    <p style="margin:0.35rem 0 0;"><strong>Ruta recorrida:</strong> ${rutaSegura}</p>
+    <p style="margin:0 0 0.35rem;"><strong>Curso diagnosticado:</strong> ${cursoSeguro}.º básico | <strong>Modalidad:</strong> ${modalidadSegura} | <strong>Estado:</strong> <code>${estadoSeguro}</code></p>
+    <p style="margin:0 0 0.35rem;"><strong>Familias evaluadas:</strong> ${familiasSeguras}</p>
+    <p style="margin:0;"><strong>Ruta recorrida:</strong> ${rutaSegura}</p>
   </div>
+  ${descensosLocalHtml}
   ${puntoHtml}
   ${seccionFamiliaLocalHtml}
   ${seccionContenidoLocalHtml}
@@ -573,10 +665,12 @@
       nombreEstudianteLocal = nombre;
 
       const curso = Number(selCurso.value);
+      const maxPreguntas = Number(selModalidad.value || 10);
+      const modalidad = maxPreguntas <= 10 ? "breve" : "completa";
       const r = await fetch("/api/diagnosticos/iniciar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ curso, max_preguntas: 10 })
+        body: JSON.stringify({ curso, max_preguntas: maxPreguntas, modalidad })
       });
       const d = await r.json();
       if (!r.ok) {
