@@ -1,0 +1,28 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Secretos y configuracion local (NUNCA subir a Git)
+.env
+.env.*
+!.env.example
+.secrets/
+*.key
+*.pem
+
+# Indices vectoriales generados y logs privados
+vectorstore/
+chroma_db/
+logs/
+*.jsonl
+*.log
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.tmp

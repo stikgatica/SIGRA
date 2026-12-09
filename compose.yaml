@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sigra2-api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SIGRA_MODO: "${SIGRA_MODO:-simulado}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash-lite}"
+      GEMINI_EMBEDDING_MODEL: "${GEMINI_EMBEDDING_MODEL:-models/gemini-embedding-001}"
+      SIGRA_CORPUS_DIR: "/app/data/corpus"
+      SIGRA_INDICE_DIR: "/app/vectorstore"
+      SIGRA_LOG_PATH: "/app/logs/sigra_eventos.jsonl"
+    volumes:
+      - sigra_vectorstore:/app/vectorstore
+      - sigra_logs:/app/logs
+    networks:
+      - red_sigra
+    restart: unless-stopped
+
+  interfaz:
+    build:
+      context: .
+      dockerfile: interfaz/Dockerfile
+    container_name: sigra2-interfaz
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      API_URL: "http://api:8000"
+      SIGRA_PROXY_TIMEOUT: "30"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - red_sigra
+    restart: unless-stopped
+
+volumes:
+  sigra_vectorstore:
+  sigra_logs:
+
+networks:
+  red_sigra:
+    driver: bridge
