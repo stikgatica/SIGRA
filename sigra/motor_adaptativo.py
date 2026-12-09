@@ -167,7 +167,12 @@ class MotorDiagnosticoAdaptativo:
             raise KeyError(f"No existe una sesión diagnóstica con id '{sesion_id}'.")
         return self._sesiones[sesion_id]
 
-    def registrar_respuesta(self, sesion_id: str, respuesta_estudiante: str) -> dict:
+    def registrar_respuesta(
+        self,
+        sesion_id: str,
+        respuesta_estudiante: str,
+        desarrollo_escrito: str | None = None,
+    ) -> dict:
         """Evalúa la respuesta, clasifica distractor/error y decide confirmar, retroceder o avanzar."""
         sesion = self.obtener_sesion(sesion_id)
         if sesion.finalizada or sesion.pregunta_actual is None or sesion.oa_actual is None:
@@ -180,6 +185,10 @@ class MotorDiagnosticoAdaptativo:
         info_error = verificacion["diagnostico_error"]
 
         dificultad_matematica = info_error.get("dificultad_matematica") if info_error else None
+        desarrollo_limpio = (
+            desarrollo_escrito.strip() if isinstance(desarrollo_escrito, str) else None
+        )
+        desarrollo_limpio = desarrollo_limpio or None
 
         sesion.preguntas_usadas.add(pregunta["id"])
         sesion.evidencias.append(
@@ -196,6 +205,7 @@ class MotorDiagnosticoAdaptativo:
                 "tipo_error": info_error["tipo_error"] if info_error else None,
                 "dificultad_matematica": dificultad_matematica,
                 "oa_retroceso_sugerido": info_error.get("oa_retroceso") if info_error else None,
+                "desarrollo_escrito": desarrollo_limpio,
             }
         )
 

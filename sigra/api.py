@@ -1,6 +1,6 @@
 """API FastAPI de SIGRA 2.0: diagnóstico adaptativo (1.º-8.º) + apoyo RAG posterior."""
 
-from fastapi import FastAPI, Query, Request
+from fastapi import Body, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -9,6 +9,7 @@ from sigra.banco_preguntas import BANCO_PREGUNTAS
 from sigra.esquemas import (
     ConsultaEntrada,
     ErrorRespuesta,
+    ExplicacionDiagnosticoEntrada,
     InicioDiagnosticoEntrada,
     RespuestaConsulta,
     RespuestaDiagnosticoEntrada,
@@ -162,6 +163,7 @@ def responder_diagnostico(sesion_id: str, datos: RespuestaDiagnosticoEntrada):
         return motor_diagnostico_por_defecto.registrar_respuesta(
             sesion_id=sesion_id,
             respuesta_estudiante=datos.respuesta,
+            desarrollo_escrito=datos.desarrollo_escrito,
         )
     except KeyError as exc:
         return JSONResponse(
@@ -187,10 +189,41 @@ def resultado_diagnostico(sesion_id: str):
         )
 
 
-@app.post("/diagnosticos/{sesion_id}/explicacion", response_model=RespuestaConsulta)
-def explicacion_post_diagnostico(sesion_id: str):
-    """Genera una explicación pedagógica posterior con RAG/Gemini para el punto de partida sugerido.
+def _obtener_desarrollo_escrito_sesion(
+    evidencias: list[dict],
+    oa_objetivo: str,
+) -> str | None:
+    """Busca el último desarrollo escrito guardado en el OA objetivo o en el último error."""
+    for ev in reversed(evidencias):
+        desarrollo = (ev.get("desarrollo_escrito") or "").strip()
+        if ev.get("oa") == oa_objetivo and desarrollo:
+            return desarrollo
+    for ev in reversed(evidencias):
+        desarrollo = (ev.get("desarrollo_escrito") or "").strip()
+        if not ev.get("es_correcta") and desarrollo:
+            return desarrollo
+    return None
 
+
+def _obtener_dificultad_detectada(
+    nivel_por_contenido: list[dict],
+    oa_objetivo: str,
+) -> str | None:
+    """Obtiene la dificultad matemática registrada para el OA objetivo si está disponible."""
+    for item in nivel_por_contenido:
+        if item.get("codigo") == oa_objetivo and item.get("dificultad_detectada"):
+            return str(item["dificultad_detectada"])
+    return None
+
+
+@app.post("/diagnosticos/{sesion_id}/explicacion", response_model=RespuestaConsulta)
+def explicacion_post_diagnostico(
+    sesion_id: str,
+    entrada: ExplicacionDiagnosticoEntrada | None = Body(default=None),
+):
+    """Genera un mini-plan pedagógico posterior con RAG/Gemini para el punto de partida sugerido.
+
+    Acepta opcionalmente desarrollo escrito y/o imagen PNG de pizarra en base64.
     Importante: este endpoint NO altera la decisión diagnóstica ni el nivel calculado por reglas.
     """
     try:
@@ -211,13 +244,29 @@ def explicacion_post_diagnostico(sesion_id: str):
             ).model_dump(),
         )
 
-    pregunta_apoyo = f"Explica paso a paso cómo reforzar {punto['oa']}: {punto['habilidad']}"
+    oa_objetivo = punto["oa"]
+    desarrollo_escrito = entrada.desarrollo_escrito if entrada is not None else None
+    if not desarrollo_escrito:
+        desarrollo_escrito = _obtener_desarrollo_escrito_sesion(
+            resultado.get("evidencias", []),
+            oa_objetivo,
+        )
+    imagen_pizarra_base64 = entrada.imagen_pizarra_base64 if entrada is not None else None
+    dificultad_detectada = _obtener_dificultad_detectada(
+        resultado.get("nivel_por_contenido", []),
+        oa_objetivo,
+    )
+
+    pregunta_apoyo = f"Explica paso a paso cómo reforzar {oa_objetivo}: {punto['habilidad']}"
     respuesta_rag = motor_por_defecto.consultar(
         pregunta=pregunta_apoyo,
         curso=resultado["curso_evaluado"],
         k=3,
-        formato="explicacion",
-        oa=punto["oa"],
+        formato="mini_plan",
+        oa=oa_objetivo,
+        desarrollo_escrito=desarrollo_escrito,
+        imagen_pizarra_base64=imagen_pizarra_base64,
+        dificultad_detectada=dificultad_detectada,
     )
     return RespuestaConsulta(**respuesta_rag)
 

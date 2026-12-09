@@ -1,8 +1,13 @@
 """Esquemas Pydantic v2 para diagnóstico adaptativo y apoyo RAG en SIGRA 2.0."""
 
+import base64
+import binascii
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+PREFIJO_PNG_DATA_URL = "data:image/png;base64,"
+FIRMA_MAGICA_PNG = b"\x89PNG\r\n\x1a\n"
 
 
 class InicioDiagnosticoEntrada(BaseModel):
@@ -56,6 +61,82 @@ class RespuestaDiagnosticoEntrada(BaseModel):
         strict=True,
         description="Respuesta matemática breve entregada por el estudiante.",
     )
+    desarrollo_escrito: str | None = Field(
+        default=None,
+        max_length=600,
+        description="Pasos o explicación opcional escrita por el estudiante.",
+    )
+
+    @field_validator("desarrollo_escrito", mode="before")
+    @classmethod
+    def normalizar_desarrollo_escrito(cls, valor: object) -> object:
+        """Limpia espacios en blanco y normaliza cadenas vacías a None."""
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("El desarrollo escrito debe ser una cadena de texto.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+
+class ExplicacionDiagnosticoEntrada(BaseModel):
+    """Contrato opcional para solicitar el mini-plan pedagógico con desarrollo y pizarra."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    desarrollo_escrito: str | None = Field(
+        default=None,
+        max_length=1200,
+        description="Desarrollo escrito opcional del estudiante para contextualizar la guía.",
+    )
+    imagen_pizarra_base64: str | None = Field(
+        default=None,
+        max_length=450000,
+        description="Imagen PNG de la pizarra en formato data URL base64.",
+    )
+
+    @field_validator("desarrollo_escrito", mode="before")
+    @classmethod
+    def normalizar_desarrollo_explicacion(cls, valor: object) -> object:
+        """Limpia espacios en blanco y normaliza cadenas vacías a None."""
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("El desarrollo escrito debe ser una cadena de texto.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+    @field_validator("imagen_pizarra_base64", mode="before")
+    @classmethod
+    def normalizar_imagen_pizarra(cls, valor: object) -> object:
+        """Limpia espacios y normaliza cadenas vacías de la imagen a None."""
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("La imagen de la pizarra debe enviarse como texto base64.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+    @field_validator("imagen_pizarra_base64", mode="after")
+    @classmethod
+    def validar_png_base64(cls, valor: str | None) -> str | None:
+        """Verifica que la imagen adjunta sea un data URL PNG válido en base64."""
+        if valor is None:
+            return None
+        if not valor.startswith(PREFIJO_PNG_DATA_URL):
+            raise ValueError(
+                "La imagen de la pizarra debe comenzar con 'data:image/png;base64,'."
+            )
+        datos_b64 = valor[len(PREFIJO_PNG_DATA_URL) :]
+        if not datos_b64:
+            raise ValueError("La imagen PNG en base64 no puede estar vacía.")
+        try:
+            contenido_binario = base64.b64decode(datos_b64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("La imagen de la pizarra no contiene base64 válido.") from exc
+        if not contenido_binario.startswith(FIRMA_MAGICA_PNG):
+            raise ValueError("La imagen adjunta no corresponde a un archivo PNG válido.")
+        return valor
 
 
 class ConsultaEntrada(BaseModel):
@@ -98,8 +179,10 @@ class RespuestaConsulta(BaseModel):
     curso: int
     nivel_explicacion: str
     modo: Literal["real", "simulado"]
-    formato: Literal["explicacion", "pista"]
+    formato: Literal["explicacion", "pista", "mini_plan"]
     sin_respaldo: bool
+    tiene_pizarra: bool = False
+    analisis_visual_aplicado: bool = False
     trace_id: str
     latencia_ms: int
     uso: dict | None = None
