@@ -1,0 +1,25 @@
+# Matriz de Riesgos, Seguridad y Alucinaciones — SIGRA 2.0 (Bloque 43)
+
+## 1. Taxonomía de fallos en respuestas RAG
+En SIGRA 2.0 se distinguen cuatro problemas diferentes para no confundir sus causas ni sus soluciones:
+
+1. **Alucinación (invención del modelo):** el modelo afirma hechos, fórmulas o citas que no están presentes en los fragmentos recuperados (por ejemplo, citar `[9]` cuando solo se entregaron 2 fragmentos, o inventar una regla matemática ajena al contexto).
+2. **Recuperación incorrecta:** el buscador devuelve un fragmento del corpus que no corresponde a la pregunta (por ejemplo, recuperar `perimetro_y_area.md` ante una pregunta sobre promedios). Aunque el modelo sea fiel al texto, responderá algo irrelevante.
+3. **Negativa excesiva:** el sistema se abstiene o bloquea una pregunta matemática legítima que sí estaba cubierta por el corpus (por ejemplo, por reglas de seguridad demasiado agresivas).
+4. **Error de formato:** el contenido es razonable, pero omite las citas `[1]`, `[2]` exigidas por el contrato o rompe la estructura JSON esperada.
+
+## 2. Matriz de riesgos propios de SIGRA 2.0
+
+| ID | Riesgo | Probabilidad | Impacto | Mitigación implementada | Evidencia ejecutable (`pytest`) | Estado | Riesgo residual y limitaciones |
+|---|---|---|---|---|---|---|---|
+| **R01** | **Prompt injection directa en la pregunta** (intentar sobrescribir el prompt del sistema o pedir claves) | Media | Alto | `detectar_inyeccion(pregunta)` en `sigra/seguridad.py` bloquea patrones conocidos antes de recuperar o invocar al LLM. | `tests/test_seguridad_b43.py::test_inyeccion_directa_en_pregunta_bloqueada` | Mitigado (parcial) | Un ataque parafraseado o codificado sin coincidir con las expresiones regulares puede eludir el filtro; el prompt del sistema refuerza la regla como segunda capa, sin garantía del 100 %. |
+| **R02** | **Prompt injection indirecta en documentos recuperados** | Baja | Alto | `filtrar_fragmentos_sospechosos()` descarta fragmentos con instrucciones sospechosas antes de construir el contexto. | `tests/test_seguridad_b43.py::test_inyeccion_indirecta_en_fragmento_es_filtrada` | Mitigado (parcial) | Depende de patrones conocidos; el corpus demostrativo es curado manualmente, pero cualquier documento nuevo debe revisarse antes de incorporarse. |
+| **R03** | **Alucinación o ausencia de respaldo / citas inventadas** | Media | Alto | En modo real, `verificar_citas()` exige al menos una cita `[n]` válida dentro del rango recuperado; si falta o es inexistente, sustituye por abstención explícita. | `test_alucinacion_sin_citas_produce_abstencion` y `test_e08_deteccion_de_defecto_en_citas_inventadas` | Mitigado (parcial) | **Limitación clave:** verificar que exista `[1]` no demuestra que todas las afirmaciones sin cifras ni citas del texto sean fieles al documento; se requiere revisión humana. |
+| **R04** | **Fuga de credenciales o secretos en respuestas, errores o Git** | Baja | Crítico | `.gitignore` y `.dockerignore` excluyen `.env`; `sanitizar_salida()` oculta patrones `AIza...`, `sk-...` y llaves privadas; los errores `500` nunca exponen trazas. | `test_fuga_de_clave_ficticia_en_salida_es_sanitizada` + escaneo en `scripts/verificar_sigra.py` | Mitigado | El usuario sigue siendo responsable de no pegar claves reales en commits o capturas de pantalla. |
+| **R05** | **Almacenamiento de texto de estudiantes o datos personales en logs** | Media | Alto | `sigra/trazas.py` bloquea explícitamente las claves `pregunta`, `respuesta`, `texto`, `prompt`, `api_key`, `token` y registra únicamente `trace_id`, `pregunta_len` y conteos. | `test_logs_jsonl_no_guardan_pregunta_ni_secretos` | Verificado | Si un desarrollador agregara una clave con otro nombre no listado en `CLAVES_PROHIBIDAS`, podría filtrarse; requiere disciplina de revisión de código. |
+| **R06** | **Cambio silencioso a modo simulado cuando falla el modo real** | Media | Medio | Si `SIGRA_MODO=real` y falta `GEMINI_API_KEY` o falla Gemini/Chroma, se lanza `MotorNoDisponibleError` → HTTP `503`. | `test_modo_real_sin_clave_responde_503` y `test_e07_borde_modo_real_sin_credencial_no_simula` | Verificado | Requiere que el operador o estudiante lea el código `503` y configure `.env` o elija explícitamente `SIGRA_MODO=simulado`. |
+| **R07** | **Negativa excesiva o recuperación incorrecta por vocabulario limitado** | Media | Medio | Se prueba explícitamente que preguntas legítimas de los 6 temas no sean bloqueadas y recuperen su documento correspondiente. | `test_no_hay_negativa_excesiva_en_preguntas_legitimas` y `test_recuperacion_simulada_encuentra_cada_tema` | Monitoreado | En modo simulado la búsqueda es léxica (sin embeddings); sinónimos no presentes en el texto pueden no recuperarse. En modo real depende de embeddings de Gemini. |
+
+## 3. Declaración honesta sobre pruebas de seguridad
+- Todas las pruebas de ataque e inyección se ejecutaron **localmente con dobles y claves ficticias** (`AIzaSyFakeTestKey...`), sin atacar ningún servicio externo real.
+- Ningún filtro automático de SIGRA 2.0 promete detectar el 100 % de las alucinaciones ni de los intentos de manipulación de prompts.
