@@ -1,0 +1,90 @@
+"""Pruebas parciales del corpus, recuperación y motor SIGRA 2.0 (Bloque 39)."""
+
+import pytest
+
+from sigra.motor import MotorNoDisponibleError, MotorSIGRA
+from sigra.rag import cargar_documentos_corpus, preparar_chunks, recuperar_simulado
+
+
+def test_corpus_contiene_documentos_temas_y_niveles_con_firma():
+    docs = cargar_documentos_corpus(incluir_niveles=True)
+    assert len(docs) == 14  # 6 temas base + 8 guías por nivel (1.º a 8.º)
+    for doc in docs:
+        assert doc["fuente"].endswith(".md")
+        assert len(doc["firma"]) == 64  # SHA-256 hexadecimal
+        assert len(doc["contenido"]) > 100
+
+    chunks = preparar_chunks(incluir_niveles=True)
+    assert len(chunks) >= 30
+
+
+@pytest.mark.parametrize(
+    ("pregunta", "archivo_esperado"),
+    [
+        ("¿Cómo hago una suma con reserva y una resta con canje?", "operaciones_basicas.md"),
+        ("¿Cuál es el perímetro y área de un rectángulo?", "perimetro_y_area.md"),
+        ("¿Cómo amplifico fracciones equivalentes?", "fracciones_equivalentes.md"),
+        ("¿Cómo se calcula el promedio de tres notas?", "promedio_aritmetico.md"),
+        ("¿Cómo calculo el 20 % de porcentaje de un número?", "razones_y_porcentajes.md"),
+        ("¿Cómo despejo la incógnita en una ecuación lineal?", "ecuaciones_primer_grado.md"),
+    ],
+)
+def test_recuperacion_simulada_encuentra_cada_tema(pregunta, archivo_esperado):
+    fragmentos = recuperar_simulado(pregunta, k=2)
+    assert fragmentos, f"No se recuperaron fragmentos para: {pregunta}"
+    fuentes = [f["fuente"] for f in fragmentos]
+    assert archivo_esperado in fuentes
+
+
+def test_curso_influye_realmente_en_nivel_y_guia():
+    motor = MotorSIGRA()
+    r_inicial = motor.consultar("¿Cómo calculo el perímetro de un rectángulo?", curso=2, modo_forzado="simulado")
+    r_intermedio = motor.consultar("¿Cómo calculo el perímetro de un rectángulo?", curso=5, modo_forzado="simulado")
+    r_avanzado = motor.consultar("¿Cómo calculo el perímetro de un rectángulo?", curso=8, modo_forzado="simulado")
+
+    assert r_inicial["nivel_explicacion"] == "inicial (1.º a 4.º básico)"
+    assert r_intermedio["nivel_explicacion"] == "intermedio (5.º a 6.º básico)"
+    assert r_avanzado["nivel_explicacion"] == "avanzado (7.º a 8.º básico)"
+    assert r_inicial["respuesta"] != r_avanzado["respuesta"]
+    assert "pasos cortos" in r_inicial["respuesta"]
+    assert "formalmente" in r_avanzado["respuesta"]
+
+
+def test_formato_pista_y_explicacion_son_distintos():
+    motor = MotorSIGRA()
+    r_exp = motor.consultar("¿Cómo obtengo fracciones equivalentes?", curso=5, formato="explicacion", modo_forzado="simulado")
+    r_pista = motor.consultar("¿Cómo obtengo fracciones equivalentes?", curso=5, formato="pista", modo_forzado="simulado")
+    assert "Explicación basada en el corpus:" in r_exp["respuesta"]
+    assert "Pista:" in r_pista["respuesta"]
+
+
+def test_modo_real_con_doble_local_verifica_citas_y_uso():
+    def doble_recuperador(_pregunta, _k):
+        return [{"fuente": "fracciones_equivalentes.md", "contenido": "2/3 y 4/6 son equivalentes."}]
+
+    prompts_recibidos = []
+
+    def doble_llm(prompt_sistema, prompt_usuario):
+        prompts_recibidos.append((prompt_sistema, prompt_usuario))
+        return "Multiplica numerador y denominador por el mismo número [1].", {"input_tokens": 40, "output_tokens": 12}
+
+    motor = MotorSIGRA(recuperador_custom=doble_recuperador, invocador_llm_custom=doble_llm)
+    res = motor.consultar("¿Qué es una fracción equivalente?", curso=6, modo_forzado="real")
+
+    assert res["modo"] == "real"
+    assert res["sin_respaldo"] is False
+    assert res["fuentes"] == ["fracciones_equivalentes.md"]
+    assert res["uso"] == {"input_tokens": 40, "output_tokens": 12}
+    assert "6.º básico" in prompts_recibidos[0][0]
+
+
+def test_modo_real_sin_clave_lanza_error_explicito(monkeypatch):
+    monkeypatch.setenv("SIGRA_MODO", "real")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+
+    motor = MotorSIGRA()
+    with pytest.raises(MotorNoDisponibleError) as exc_info:
+        motor.consultar("¿Qué es el promedio?", curso=6)
+
+    assert "GEMINI_API_KEY" in str(exc_info.value)
