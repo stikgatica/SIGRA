@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGRA 2.0 — Evaluación Diagnóstica Adaptativa de Matemática</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .contenedor { max-width: 880px; margin: 2rem auto; padding: 0 1rem; }
+    .tarjeta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.55rem; color: var(--primary); }
+    h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+    .subtitulo { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .insignia {
+      display: inline-block;
+      margin-top: 0.6rem;
+      margin-right: 0.4rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .ok { background: var(--ok-bg); color: var(--ok-text); }
+    .warn { background: var(--warn-bg); color: var(--warn-text); }
+    .err { background: var(--err-bg); color: var(--err-text); }
+    .fila { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: end; }
+    label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    select, input[type="text"] {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    input[type="text"] { width: 100%; max-width: 360px; }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .btn-secundario { background: #374151; }
+    .btn-secundario:hover { background: #1f2937; }
+    .oculto { display: none; }
+    .enunciado {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0.9rem 0;
+      padding: 0.9rem 1rem;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+    }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f9fafb; }
+    .aviso {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+    }
+    .punto-partida {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .respuesta-rag { white-space: pre-wrap; margin-top: 0.75rem; background: #f9fafb; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+    .campo-grupo { margin-bottom: 0.9rem; }
+    .aviso-privacidad {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 0.45rem;
+    }
+    .error-campo {
+      color: var(--err-text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+    .encabezado-informe {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .acciones-informe {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    @media print {
+      body { background: #fff; }
+      .contenedor { margin: 0; max-width: 100%; padding: 0; }
+      .tarjeta { border: none; box-shadow: none; padding: 0.4rem 0; }
+      button, .no-imprimir, #estado-api, #panel-inicio, #panel-evaluacion { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="tarjeta">
+      <h1>SIGRA 2.0</h1>
+      <p class="subtitulo">Sistema Inteligente de Generación de Rutas de Aprendizaje — Evaluación diagnóstica adaptativa de Matemática (1.º a 8.º básico).</p>
+      <div id="estado-api" class="insignia warn">Comprobando estado de la API...</div>
+    </header>
+
+    <section id="panel-inicio" class="tarjeta">
+      <h2>1. Selecciona el curso de inicio de año</h2>
+      <p class="meta">El diagnóstico evalúa aprendizajes clave de entrada del curso seleccionado. No registra datos personales en la API ni genera calificación oficial.</p>
+      <div class="campo-grupo">
+        <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a internet)</label>
+        <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
+        <div class="aviso-privacidad">
+          Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe descargable o impreso y jamás se transmite al servidor ni a internet.
+        </div>
+        <div id="error-nombre" class="error-campo oculto"></div>
+      </div>
+      <div class="fila">
+        <div>
+          <label for="curso">Curso a diagnosticar</label>
+          <select id="curso">
+            <option value="1">1.º básico</option>
+            <option value="2">2.º básico</option>
+            <option value="3">3.º básico</option>
+            <option value="4">4.º básico</option>
+            <option value="5">5.º básico</option>
+            <option value="6" selected>6.º básico</option>
+            <option value="7">7.º básico</option>
+            <option value="8">8.º básico</option>
+          </select>
+        </div>
+        <button id="btn-iniciar" type="button">Iniciar diagnóstico adaptativo</button>
+      </div>
+      <div id="vista-previa-ruta" class="meta" style="margin-top:0.8rem;"></div>
+    </section>
+
+    <section id="panel-evaluacion" class="tarjeta oculto">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h2 id="titulo-pregunta">Pregunta diagnóstica</h2>
+        <span id="progreso" class="insignia ok"></span>
+      </div>
+      <div id="meta-oa" class="meta"></div>
+      <div id="texto-enunciado" class="enunciado"></div>
+
+      <form id="form-respuesta" class="fila">
+        <div style="flex:1;">
+          <label for="input-respuesta">Tu respuesta matemática</label>
+          <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
+        </div>
+        <button id="btn-responder" type="submit">Enviar respuesta</button>
+      </form>
+      <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
+    </section>
+
+    <section id="panel-resultado" class="tarjeta oculto">
+      <h2>Informe Diagnóstico y Ruta Sugerida</h2>
+      <div id="resumen-resultado"></div>
+      <div id="bloque-rag" style="margin-top:1rem;"></div>
+      <div id="acciones-informe" class="acciones-informe no-imprimir">
+        <button id="btn-descargar-informe" type="button">Descargar informe local (.html)</button>
+        <button id="btn-imprimir-pdf" type="button" class="btn-secundario">Imprimir / Guardar PDF</button>
+        <button id="btn-nuevo" type="button" class="btn-secundario">Iniciar otro diagnóstico</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let sesionId = null;
+    let nombreEstudianteLocal = "";
+    let ultimoResultado = null;
+    let ultimaExplicacionRag = null;
+    let fechaUltimoInforme = "";
+
+    const estadoApi = document.getElementById("estado-api");
+    const inputNombreEstudiante = document.getElementById("nombre-estudiante");
+    const errorNombre = document.getElementById("error-nombre");
+    const selCurso = document.getElementById("curso");
+    const vistaPrevia = document.getElementById("vista-previa-ruta");
+    const panelInicio = document.getElementById("panel-inicio");
+    const panelEvaluacion = document.getElementById("panel-evaluacion");
+    const panelResultado = document.getElementById("panel-resultado");
+    const progreso = document.getElementById("progreso");
+    const metaOa = document.getElementById("meta-oa");
+    const textoEnunciado = document.getElementById("texto-enunciado");
+    const inputRespuesta = document.getElementById("input-respuesta");
+    const feedbackUltimo = document.getElementById("feedback-ultimo");
+    const resumenResultado = document.getElementById("resumen-resultado");
+    const bloqueRag = document.getElementById("bloque-rag");
+
+    function escaparHtml(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function cargarSaludYMapa() {
+      try {
+        const r = await fetch("/api/salud");
+        const d = await r.json();
+        if (r.ok) {
+          estadoApi.className = "insignia ok";
+          estadoApi.textContent = `API activa | ${d.total_oas} OA (1.º–8.º) | ${d.total_familias_sigra} Familias SIGRA | ${d.total_preguntas} preguntas | Apoyo RAG: ${d.modo_rag}`;
+        } else {
+          estadoApi.className = "insignia err";
+          estadoApi.textContent = d.mensaje || "API no disponible";
+        }
+      } catch {
+        estadoApi.className = "insignia err";
+        estadoApi.textContent = "Sin conexión con la API";
+      }
+      actualizarVistaPreviaCurso();
+    }
+
+    async function actualizarVistaPreviaCurso() {
+      const curso = Number(selCurso.value);
+      try {
+        const r = await fetch(`/api/mapa-curricular?curso=${curso}`);
+        const d = await r.json();
+        if (r.ok) {
+          const nombreMapa = d.nombre_mapa || "Mapa de Progresión Curricular SIGRA";
+          vistaPrevia.textContent = `${nombreMapa} — OA de entrada para ${curso}.º básico: ${d.oas_entrada.join(", ")} (${d.nodos.length} OA conectados en el mapa de prerrequisitos sin ciclos).`;
+        }
+      } catch {
+        vistaPrevia.textContent = "";
+      }
+    }
+
+    selCurso.addEventListener("change", actualizarVistaPreviaCurso);
+
+    function mostrarPregunta(estado) {
+      const p = estado.pregunta_actual;
+      progreso.textContent = `Respondidas: ${estado.preguntas_respondidas} / máx. ${estado.max_preguntas}`;
+      const badgeVal = p.estado_validacion === "pendiente_revision_docente"
+        ? " [Pendiente revisión docente]"
+        : " [Mapa de Progresión Curricular SIGRA]";
+      const familiaTxt = p.familia_nombre
+        ? ` | Familia: ${p.familia_nombre}${p.subcampo ? ` (${p.subcampo})` : ""}`
+        : "";
+      metaOa.textContent = `${p.oa} (${p.curso_oa}.º básico — ${p.eje_mineduc || p.eje})${familiaTxt} | Variante ${p.variante}${badgeVal} — Habilidad: ${p.habilidad}`;
+      textoEnunciado.textContent = p.enunciado;
+      inputRespuesta.value = "";
+      inputRespuesta.focus();
+    }
+
+    function mostrarResultado(res) {
+      ultimoResultado = res;
+      ultimaExplicacionRag = null;
+      fechaUltimoInforme = new Date().toLocaleString("es-CL", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      panelEvaluacion.classList.add("oculto");
+      panelResultado.classList.remove("oculto");
+      bloqueRag.innerHTML = "";
+
+      const filasOas = res.oas_evaluados.map(o => `
+        <tr>
+          <td><strong>${escaparHtml(o.oa)}</strong> (${escaparHtml(o.curso_oa)}.º)</td>
+          <td>${escaparHtml(o.habilidad)}</td>
+          <td>${escaparHtml(o.aciertos)} / ${escaparHtml(o.aciertos + o.errores)}</td>
+          <td><code>${escaparHtml(o.estado)}</code></td>
+          <td><small>${escaparHtml(o.estado_validacion)}</small></td>
+        </tr>`).join("");
+
+      const filasEv = res.evidencias.map(e => `
+        <tr>
+          <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
+          <td>${escaparHtml(e.enunciado)}</td>
+          <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
+          <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
+          <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+        </tr>`).join("");
+
+      const familiasLista = res.nivel_por_familia || res.nivel_por_campo || [];
+      const filasFamilia = familiasLista.map(f => `
+        <tr>
+          <td><strong>${escaparHtml(f.familia_nombre || f.campo_matematico)}</strong></td>
+          <td><small>${escaparHtml((f.subcampos_evaluados || []).join(", ") || "—")}</small></td>
+          <td>${escaparHtml(f.nivel_alcanzado_etiqueta)}</td>
+          <td><code>${escaparHtml(f.estado)}</code></td>
+          <td>${escaparHtml((f.oas_consolidados || []).join(", ") || "—")}</td>
+          <td>${escaparHtml((f.oas_con_brecha || []).join(", ") || "—")}</td>
+        </tr>`).join("");
+
+      const filasContenido = (res.nivel_por_contenido || []).map(c => {
+        const ingresoTxt = (c.habilidades_fundamentales_ingreso || []).length
+          ? `<br /><small><strong>Ingreso:</strong> ${escaparHtml(c.habilidades_fundamentales_ingreso.join(" · "))}</small>`
+          : "";
+        return `
+        <tr>
+          <td><strong>${escaparHtml(c.codigo)}</strong> (${escaparHtml(c.curso_contenido)}.º)<br /><small>${escaparHtml(c.eje_mineduc || "")}</small></td>
+          <td>${escaparHtml(c.familia_nombre || c.familia_principal || "—")}<br /><small>${escaparHtml(c.subcampo || "—")}</small></td>
+          <td><code>${escaparHtml(c.estado)}</code></td>
+          <td>${escaparHtml(c.dificultad_detectada || "Sin dificultad registrada")}${ingresoTxt}</td>
+          <td><small><strong>Transversales:</strong> ${escaparHtml((c.habilidades_transversales || []).join(", ") || "—")}<br />${escaparHtml((c.subhabilidades_evaluables || []).join(" · ") || "—")}</small></td>
+          <td><small>${escaparHtml(c.estado_validacion)}</small></td>
+        </tr>`;
+      }).join("");
+
+      const puntoHtml = res.punto_partida_sugerido
+        ? `<div class="punto-partida">
+            <strong>Punto de partida sugerido para reforzamiento:</strong>
+            ${escaparHtml(res.punto_partida_sugerido.oa)} (${escaparHtml(res.punto_partida_sugerido.curso_oa)}.º básico) — ${escaparHtml(res.punto_partida_sugerido.habilidad)}<br />
+            <small>${escaparHtml(res.punto_partida_sugerido.motivo)}</small>
+          </div>`
+        : `<div class="punto-partida"><strong>Estado:</strong> ${escaparHtml(res.estado_diagnostico)} (sin brecha base pendiente de reforzamiento inmediato).</div>`;
+
+      const seccionFamiliaHtml = filasFamilia
+        ? `<h3>Nivel alcanzado por familia diagnóstica y subcampo</h3>
+           <p class="meta">Mapa de Progresión Curricular SIGRA — Familias evaluadas: ${escaparHtml((res.familias_evaluadas || []).join(", ") || "—")}</p>
+           <table><thead><tr><th>Familia diagnóstica</th><th>Subcampos evaluados</th><th>Nivel alcanzado</th><th>Estado</th><th>OA consolidados</th><th>OA con brecha</th></tr></thead><tbody>${filasFamilia}</tbody></table>`
+        : "";
+
+      const seccionContenidoHtml = filasContenido
+        ? `<h3>Detalle por contenido y habilidad</h3>
+           <table><thead><tr><th>Contenido (OA)</th><th>Familia y Subcampo</th><th>Estado</th><th>Dificultad detectada</th><th>Habilidades</th><th>Validación</th></tr></thead><tbody>${filasContenido}</tbody></table>`
+        : "";
+
+      resumenResultado.innerHTML = `
+        <div class="encabezado-informe">
+          <p style="margin:0;"><strong>Estudiante:</strong> ${escaparHtml(nombreEstudianteLocal)} <span class="meta">(uso solo local)</span> |
+             <strong>Fecha:</strong> ${escaparHtml(fechaUltimoInforme)}</p>
+        </div>
+        <p><strong>Curso diagnosticado:</strong> ${escaparHtml(res.curso_evaluado)}.º básico |
+           <strong>Estado:</strong> <code>${escaparHtml(res.estado_diagnostico)}</code> |
+           <strong>Ruta recorrida:</strong> ${escaparHtml(res.ruta_recorrida.join(" → "))}</p>
+        ${puntoHtml}
+        ${seccionFamiliaHtml}
+        ${seccionContenidoHtml}
+        <h3>OA evaluados</h3>
+        <table><thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead><tbody>${filasOas}</tbody></table>
+        <h3>Respuestas y evidencias</h3>
+        <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th></tr></thead><tbody>${filasEv}</tbody></table>
+        <div class="aviso">${escaparHtml(res.nota_orientadora)}</div>
+      `;
+
+      if (res.punto_partida_sugerido) {
+        bloqueRag.innerHTML = `<button id="btn-rag" type="button">Ver explicación pedagógica de apoyo (RAG con fuentes)</button><div id="salida-rag"></div>`;
+        document.getElementById("btn-rag").addEventListener("click", cargarExplicacionRag);
+      }
+    }
+
+    function generarHtmlInformeLocal() {
+      const res = ultimoResultado;
+      const nombreSeguro = escaparHtml(nombreEstudianteLocal);
+      const fechaSegura = escaparHtml(fechaUltimoInforme);
+      const cursoSeguro = escaparHtml(res.curso_evaluado);
+      const estadoSeguro = escaparHtml(res.estado_diagnostico);
+      const rutaSegura = escaparHtml(res.ruta_recorrida.join(" → "));
+
+      const filasOas = res.oas_evaluados.map(o => `
+        <tr>
+          <td><strong>${escaparHtml(o.oa)}</strong> (${escaparHtml(o.curso_oa)}.º)</td>
+          <td>${escaparHtml(o.habilidad)}</td>
+          <td>${escaparHtml(o.aciertos)} / ${escaparHtml(o.aciertos + o.errores)}</td>
+          <td><code>${escaparHtml(o.estado)}</code></td>
+          <td>${escaparHtml(o.estado_validacion)}</td>
+        </tr>`).join("");
+
+      const filasEv = res.evidencias.map(e => `
+        <tr>
+          <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
+          <td>${escaparHtml(e.enunciado)}</td>
+          <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
+          <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
+          <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+        </tr>`).join("");
+
+      const familiasLista = res.nivel_por_familia || res.nivel_por_campo || [];
+      const filasFamilia = familiasLista.map(f => `
+        <tr>
+          <td><strong>${escaparHtml(f.familia_nombre || f.campo_matematico)}</strong></td>
+          <td>${escaparHtml((f.subcampos_evaluados || []).join(", ") || "—")}</td>
+          <td>${escaparHtml(f.nivel_alcanzado_etiqueta)}</td>
+          <td><code>${escaparHtml(f.estado)}</code></td>
+          <td>${escaparHtml((f.oas_consolidados || []).join(", ") || "—")}</td>
+          <td>${escaparHtml((f.oas_con_brecha || []).join(", ") || "—")}</td>
+        </tr>`).join("");
+
+      const filasContenido = (res.nivel_por_contenido || []).map(c => {
+        const ingresoTxt = (c.habilidades_fundamentales_ingreso || []).length
+          ? `<br /><small><strong>Ingreso:</strong> ${escaparHtml(c.habilidades_fundamentales_ingreso.join(" · "))}</small>`
+          : "";
+        return `
+        <tr>
+          <td><strong>${escaparHtml(c.codigo)}</strong> (${escaparHtml(c.curso_contenido)}.º)<br /><small>${escaparHtml(c.eje_mineduc || "")}</small></td>
+          <td>${escaparHtml(c.familia_nombre || c.familia_principal || "—")}<br /><small>${escaparHtml(c.subcampo || "—")}</small></td>
+          <td><code>${escaparHtml(c.estado)}</code></td>
+          <td>${escaparHtml(c.dificultad_detectada || "Sin dificultad registrada")}${ingresoTxt}</td>
+          <td><small><strong>Transversales:</strong> ${escaparHtml((c.habilidades_transversales || []).join(", ") || "—")}<br />${escaparHtml((c.subhabilidades_evaluables || []).join(" · ") || "—")}</small></td>
+          <td>${escaparHtml(c.estado_validacion)}</td>
+        </tr>`;
+      }).join("");
+
+      const seccionFamiliaLocalHtml = filasFamilia
+        ? `<h2>Nivel alcanzado por familia diagnóstica y subcampo</h2>
+  <p class="meta">Mapa de Progresión Curricular SIGRA — Familias evaluadas: ${escaparHtml((res.familias_evaluadas || []).join(", ") || "—")}</p>
+  <table>
+    <thead><tr><th>Familia diagnóstica</th><th>Subcampos evaluados</th><th>Nivel alcanzado</th><th>Estado</th><th>OA consolidados</th><th>OA con brecha</th></tr></thead>
+    <tbody>${filasFamilia}</tbody>
+  </table>`
+        : "";
+
+      const seccionContenidoLocalHtml = filasContenido
+        ? `<h2>Detalle por contenido y habilidad</h2>
+  <table>
+    <thead><tr><th>Contenido (OA)</th><th>Familia y Subcampo</th><th>Estado</th><th>Dificultad detectada</th><th>Habilidades</th><th>Validación</th></tr></thead>
+    <tbody>${filasContenido}</tbody>
+  </table>`
+        : "";
+
+      const puntoHtml = res.punto_partida_sugerido
+        ? `<div class="punto-partida">
+            <strong>Punto de partida sugerido para reforzamiento:</strong>
+            ${escaparHtml(res.punto_partida_sugerido.oa)} (${escaparHtml(res.punto_partida_sugerido.curso_oa)}.º básico) — ${escaparHtml(res.punto_partida_sugerido.habilidad)}<br />
+            <small>${escaparHtml(res.punto_partida_sugerido.motivo)}</small>
+          </div>`
+        : `<div class="punto-partida"><strong>Estado:</strong> ${estadoSeguro} (sin brecha base pendiente de reforzamiento inmediato).</div>`;
+
+      const ragHtml = ultimaExplicacionRag
+        ? `<section>
+            <h2>Explicación pedagógica de apoyo (RAG con fuentes)</h2>
+            <div class="respuesta-rag">${escaparHtml(ultimaExplicacionRag.respuesta)}</div>
+            <p class="meta">Modo RAG: <strong>${escaparHtml(ultimaExplicacionRag.modo)}</strong> | Fuentes: ${escaparHtml((ultimaExplicacionRag.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(ultimaExplicacionRag.trace_id)}</code></p>
+          </section>`
+        : "";
+
+      const notaOrientadora = res.nota_orientadora
+        ? escaparHtml(res.nota_orientadora)
+        : "Este informe tiene carácter orientador y pedagógico; no constituye calificación oficial.";
+
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Diagnóstico SIGRA 2.0 — ${nombreSeguro}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1f2937; background: #fff; margin: 2rem auto; max-width: 860px; padding: 0 1rem; line-height: 1.5; }
+    h1 { color: #1d4ed8; margin: 0 0 0.3rem; font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.4rem; }
+    .encabezado { background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
+    .punto-partida { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
+    .respuesta-rag { white-space: pre-wrap; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
+    .aviso { background: #fef3c7; color: #92400e; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1.2rem; font-size: 0.92rem; }
+    .meta { color: #6b7280; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>SIGRA 2.0 — Informe Diagnóstico Adaptativo de Matemática</h1>
+  <p class="meta">Mapa de Progresión Curricular SIGRA — Informe generado 100 % de forma local en el navegador. El nombre del estudiante no fue enviado a la API ni a internet.</p>
+  <div class="encabezado">
+    <p style="margin:0 0 0.35rem;"><strong>Estudiante:</strong> ${nombreSeguro} | <strong>Fecha:</strong> ${fechaSegura}</p>
+    <p style="margin:0;"><strong>Curso diagnosticado:</strong> ${cursoSeguro}.º básico | <strong>Estado:</strong> <code>${estadoSeguro}</code></p>
+    <p style="margin:0.35rem 0 0;"><strong>Ruta recorrida:</strong> ${rutaSegura}</p>
+  </div>
+  ${puntoHtml}
+  ${seccionFamiliaLocalHtml}
+  ${seccionContenidoLocalHtml}
+  <h2>OA evaluados</h2>
+  <table>
+    <thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead>
+    <tbody>${filasOas}</tbody>
+  </table>
+  <h2>Respuestas y evidencias</h2>
+  <table>
+    <thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th></tr></thead>
+    <tbody>${filasEv}</tbody>
+  </table>
+  ${ragHtml}
+  <div class="aviso">
+    <strong>Nota importante:</strong> ${notaOrientadora} Este informe diagnóstico tiene fines exclusivamente pedagógicos y no constituye calificación oficial.
+  </div>
+</body>
+</html>`;
+    }
+
+    async function cargarExplicacionRag() {
+      const salida = document.getElementById("salida-rag");
+      salida.innerHTML = "<p class='meta'>Consultando explicación pedagógica respaldada por fuentes...</p>";
+      try {
+        const r = await fetch(`/api/diagnosticos/${sesionId}/explicacion`, { method: "POST" });
+        const d = await r.json();
+        if (!r.ok) {
+          salida.innerHTML = `<div class="aviso"><strong>Apoyo RAG no disponible (${escaparHtml(d.codigo || r.status)}):</strong> ${escaparHtml(d.mensaje)}</div>`;
+          return;
+        }
+        ultimaExplicacionRag = d;
+        salida.innerHTML = `
+          <div class="respuesta-rag"></div>
+          <p class="meta">Modo RAG: <strong>${escaparHtml(d.modo)}</strong> | Fuentes: ${escaparHtml((d.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(d.trace_id)}</code></p>
+        `;
+        salida.querySelector(".respuesta-rag").textContent = d.respuesta;
+      } catch {
+        salida.innerHTML = "<div class='aviso'>Error de red al solicitar la explicación de apoyo.</div>";
+      }
+    }
+
+    inputNombreEstudiante.addEventListener("input", () => {
+      if (inputNombreEstudiante.value.trim()) {
+        errorNombre.textContent = "";
+        errorNombre.classList.add("oculto");
+      }
+    });
+
+    document.getElementById("btn-iniciar").addEventListener("click", async () => {
+      const nombre = inputNombreEstudiante.value.trim();
+      if (!nombre) {
+        errorNombre.textContent = "Ingresa el nombre del estudiante antes de iniciar el diagnóstico (uso solo local).";
+        errorNombre.classList.remove("oculto");
+        inputNombreEstudiante.focus();
+        return;
+      }
+      errorNombre.textContent = "";
+      errorNombre.classList.add("oculto");
+      nombreEstudianteLocal = nombre;
+
+      const curso = Number(selCurso.value);
+      const r = await fetch("/api/diagnosticos/iniciar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ curso, max_preguntas: 10 })
+      });
+      const d = await r.json();
+      if (!r.ok) {
+        alert(d.mensaje || "No se pudo iniciar el diagnóstico.");
+        return;
+      }
+      sesionId = d.sesion_id;
+      feedbackUltimo.textContent = "";
+      panelInicio.classList.add("oculto");
+      panelResultado.classList.add("oculto");
+      panelEvaluacion.classList.remove("oculto");
+      mostrarPregunta(d);
+    });
+
+    document.getElementById("form-respuesta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const respuesta = inputRespuesta.value.trim();
+      if (!respuesta || !sesionId) return;
+      const r = await fetch(`/api/diagnosticos/${sesionId}/responder`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ respuesta })
+      });
+      const d = await r.json();
+      if (!r.ok) {
+        alert(d.mensaje || "Error al registrar la respuesta.");
+        return;
+      }
+      const u = d.ultima_evaluacion;
+      feedbackUltimo.textContent = u
+        ? `Última pregunta (${u.oa}): ${u.es_correcta ? "Acierto" : "Error"} (esperada: ${u.respuesta_esperada}).`
+        : "";
+      if (d.finalizada) {
+        mostrarResultado(d.resultado);
+      } else {
+        mostrarPregunta(d);
+      }
+    });
+
+    document.getElementById("btn-descargar-informe").addEventListener("click", () => {
+      if (!ultimoResultado) return;
+      const contenido = generarHtmlInformeLocal();
+      const blob = new Blob([contenido], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const nombreArchivoSeguro = nombreEstudianteLocal
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "") || "estudiante";
+      const fechaArchivo = new Date().toISOString().slice(0, 10);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `informe_sigra_${ultimoResultado.curso_evaluado}basico_${nombreArchivoSeguro}_${fechaArchivo}.html`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("btn-imprimir-pdf").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btn-nuevo").addEventListener("click", () => {
+      sesionId = null;
+      nombreEstudianteLocal = "";
+      ultimoResultado = null;
+      ultimaExplicacionRag = null;
+      fechaUltimoInforme = "";
+      inputNombreEstudiante.value = "";
+      errorNombre.textContent = "";
+      errorNombre.classList.add("oculto");
+      resumenResultado.innerHTML = "";
+      bloqueRag.innerHTML = "";
+      panelResultado.classList.add("oculto");
+      panelInicio.classList.remove("oculto");
+    });
+
+    cargarSaludYMapa();
+  </script>
+</body>
+</html>
