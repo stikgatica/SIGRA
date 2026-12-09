@@ -22,9 +22,15 @@ from sigra.mapa_curricular import (
     obtener_subcampo,
     verificar_grafo_sin_ciclos,
 )
+from sigra.motor import MotorSIGRA, construir_mensaje_humano_multimodal
 from sigra.motor_adaptativo import MotorDiagnosticoAdaptativo, motor_diagnostico_por_defecto
+from sigra.trazas import obtener_logger
 
 _PATRON_TERCERO = re.compile(r"\b" + "re" + "am" + r"\b", re.IGNORECASE)
+_PNG_1X1_DATA_URL = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+)
 
 
 def test_mapa_y_api_exponen_182_oa_6_familias_364_preguntas_sin_terminos_residuales(cliente_api):
@@ -369,3 +375,218 @@ def test_interfaz_contiene_selector_modalidades_10_16_20_e_indicador_descensos(c
     assert "badge-descenso" in html
     assert "bloque-descensos" in html
     assert "Descenso a" in html
+
+
+def test_desarrollo_escrito_en_responder_no_altera_correccion_y_se_guarda_en_evidencias(
+    cliente_api,
+):
+    """Enviar `desarrollo_escrito` en POST /diagnosticos/{id}/responder conserva la
+    corrección determinista y registra el desarrollo en las evidencias de la sesión."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": 6, "max_preguntas": 4})
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+
+    # Pregunta 1: respuesta correcta + desarrollo escrito
+    p1 = estado["pregunta_actual"]
+    resp_ok = INDICE_PREGUNTAS[p1["pregunta_id"]]["respuestas_validas"][0]
+    desarrollo_1 = "Ordené los datos del problema y calculé el resultado paso a paso."
+    r_1 = cliente_api.post(
+        f"/diagnosticos/{sid}/responder",
+        json={"respuesta": resp_ok, "desarrollo_escrito": desarrollo_1},
+    )
+    assert r_1.status_code == 200
+    est_1 = r_1.json()
+    assert est_1["ultima_evaluacion"]["es_correcta"] is True
+
+    # Pregunta 2: respuesta incorrecta + desarrollo escrito
+    desarrollo_2 = "Sumé los denominadores directamente sin buscar común denominador."
+    r_2 = cliente_api.post(
+        f"/diagnosticos/{sid}/responder",
+        json={"respuesta": "999999", "desarrollo_escrito": desarrollo_2},
+    )
+    assert r_2.status_code == 200
+    est_2 = r_2.json()
+    assert est_2["ultima_evaluacion"]["es_correcta"] is False
+
+    # Verificar que ambos desarrollos quedaron guardados en las evidencias de la sesión
+    r_res = cliente_api.get(f"/diagnosticos/{sid}/resultado")
+    assert r_res.status_code == 200
+    evidencias = r_res.json()["evidencias"]
+    assert len(evidencias) >= 2
+    assert evidencias[0]["es_correcta"] is True
+    assert evidencias[0]["desarrollo_escrito"] == desarrollo_1
+    assert evidencias[1]["es_correcta"] is False
+    assert evidencias[1]["desarrollo_escrito"] == desarrollo_2
+
+
+def test_explicacion_mini_plan_sin_cuerpo_y_con_desarrollo_y_pizarra_png(cliente_api):
+    """POST /diagnosticos/{id}/explicacion funciona sin cuerpo (retrocompatible) y con
+    {desarrollo_escrito, imagen_pizarra_base64}, devolviendo el mini-plan en 3 bloques."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": 6, "max_preguntas": 4})
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+
+    while not estado["finalizada"]:
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        estado = r_resp.json()
+
+    assert estado["resultado"]["punto_partida_sugerido"] is not None
+
+    # 1) Llamada sin cuerpo (retrocompatible)
+    r_sin = cliente_api.post(f"/diagnosticos/{sid}/explicacion")
+    assert r_sin.status_code == 200
+    exp_sin = r_sin.json()
+    assert exp_sin["formato"] == "mini_plan"
+    assert exp_sin["tiene_pizarra"] is False
+    assert exp_sin["sin_respaldo"] is False
+    assert len(exp_sin["fuentes"]) >= 1
+    assert "1. Análisis de tu desarrollo" in exp_sin["respuesta"]
+    assert "2. Explicación paso a paso" in exp_sin["respuesta"]
+    assert "3. Estrategia de práctica" in exp_sin["respuesta"]
+
+    # 2) Llamada con desarrollo escrito e imagen PNG 1x1 válida en base64
+    r_con = cliente_api.post(
+        f"/diagnosticos/{sid}/explicacion",
+        json={
+            "desarrollo_escrito": "Intenté multiplicar numerador y denominador por 2.",
+            "imagen_pizarra_base64": _PNG_1X1_DATA_URL,
+        },
+    )
+    assert r_con.status_code == 200
+    exp_con = r_con.json()
+    assert exp_con["formato"] == "mini_plan"
+    assert exp_con["tiene_pizarra"] is True
+    assert exp_con["sin_respaldo"] is False
+    assert len(exp_con["fuentes"]) >= 1
+    assert "1. Análisis de tu desarrollo" in exp_con["respuesta"]
+    assert "2. Explicación paso a paso" in exp_con["respuesta"]
+    assert "3. Estrategia de práctica" in exp_con["respuesta"]
+
+
+@pytest.mark.parametrize(
+    "payload_invalido",
+    [
+        {"imagen_pizarra_base64": "no-es-png-ni-data-url"},
+        {"imagen_pizarra_base64": "data:image/png;base64,aG9sYQ=="},
+        {"imagen_pizarra_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRg=="},
+        {"imagen_pizarra_base64": "data:image/png;base64,%%%invalido%%%"},
+        {"desarrollo_escrito": "Paso 1", "nombre": "Ana"},
+    ],
+)
+def test_explicacion_rechaza_422_png_invalido_o_campos_extra(cliente_api, payload_invalido):
+    """POST /diagnosticos/{id}/explicacion rechaza con HTTP 422 imágenes PNG inválidas
+    o campos extra prohibidos como `nombre`."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": 5, "max_preguntas": 4})
+    assert r_ini.status_code == 200
+    sid = r_ini.json()["sesion_id"]
+
+    r_exp = cliente_api.post(f"/diagnosticos/{sid}/explicacion", json=payload_invalido)
+    assert r_exp.status_code == 422
+    assert r_exp.json()["codigo"] == "entrada_invalida"
+
+
+def test_motor_multimodal_real_construye_bloques_y_no_registra_imagen_ni_desarrollo_en_logs(
+    tmp_path,
+):
+    """Verifica construir_mensaje_humano_multimodal, MotorSIGRA.consultar en modo real con
+    invocador de 3 argumentos, analisis_visual_aplicado==True y trazas limpias."""
+    # 1) Construcción directa del mensaje humano multimodal y texto simple
+    assert construir_mensaje_humano_multimodal("Solo texto", None) == "Solo texto"
+    bloques = construir_mensaje_humano_multimodal("Texto con pizarra", _PNG_1X1_DATA_URL)
+    assert isinstance(bloques, list)
+    assert len(bloques) == 2
+    assert bloques[0] == {"type": "text", "text": "Texto con pizarra"}
+    assert bloques[1] == {"type": "image_url", "image_url": {"url": _PNG_1X1_DATA_URL}}
+
+    # 2) Invocación de MotorSIGRA en modo real con invocador de 3 argumentos
+    captura: dict = {}
+    desarrollo_sensible = "DESARROLLO_UNICO_PRIVADO_789_PASO_A_PASO"
+
+    def recuperador_falso(_pregunta: str, _k: int) -> list[dict]:
+        return [
+            {
+                "contenido": "Para sumar fracciones con distinto denominador, busca el mínimo común múltiplo.",
+                "fuente": "fracciones_guia.md",
+            }
+        ]
+
+    def invocador_multimodal(
+        prompt_sistema: str,
+        prompt_usuario: str,
+        imagen_pizarra_base64: str | None,
+    ) -> tuple[str, dict]:
+        captura["prompt_sistema"] = prompt_sistema
+        captura["prompt_usuario"] = prompt_usuario
+        captura["imagen_pizarra_base64"] = imagen_pizarra_base64
+        captura["mensaje_humano"] = construir_mensaje_humano_multimodal(
+            prompt_usuario, imagen_pizarra_base64
+        )
+        return (
+            "1. Análisis de tu desarrollo: Se observa un error al operar denominadores [1].\n"
+            "2. Explicación paso a paso: Iguala denominadores usando el MCM [1].\n"
+            "3. Estrategia de práctica: Resuelve 3 ejercicios similares [1].",
+            {"input_tokens": 120, "output_tokens": 60},
+        )
+
+    archivo_log = tmp_path / "trazas_multimodal.jsonl"
+    logger = obtener_logger(ruta_archivo=archivo_log)
+    try:
+        motor = MotorSIGRA(
+            recuperador_custom=recuperador_falso,
+            invocador_llm_custom=invocador_multimodal,
+        )
+        res = motor.consultar(
+            pregunta="Explica paso a paso cómo sumar fracciones con distinto denominador",
+            curso=6,
+            k=2,
+            formato="mini_plan",
+            modo_forzado="real",
+            oa="MA06 OA 05",
+            desarrollo_escrito=desarrollo_sensible,
+            imagen_pizarra_base64=_PNG_1X1_DATA_URL,
+            dificultad_detectada="Suma de denominadores sin equivalencia",
+        )
+    finally:
+        for handler in list(logger.handlers):
+            if getattr(handler, "baseFilename", None) == str(archivo_log):
+                handler.close()
+                logger.removeHandler(handler)
+
+    assert res["modo"] == "real"
+    assert res["formato"] == "mini_plan"
+    assert res["tiene_pizarra"] is True
+    assert res["analisis_visual_aplicado"] is True
+    assert res["sin_respaldo"] is False
+    assert res["fuentes"] == ["fracciones_guia.md"]
+
+    assert captura["imagen_pizarra_base64"] == _PNG_1X1_DATA_URL
+    assert isinstance(captura["mensaje_humano"], list)
+    assert captura["mensaje_humano"][0]["type"] == "text"
+    assert captura["mensaje_humano"][1]["type"] == "image_url"
+    assert captura["mensaje_humano"][1]["image_url"]["url"] == _PNG_1X1_DATA_URL
+
+    # 3) Verificar que el log JSONL NO contiene la imagen base64 ni el texto del desarrollo
+    contenido_log = archivo_log.read_text(encoding="utf-8")
+    assert "consulta_completada" in contenido_log
+    assert '"tiene_pizarra": true' in contenido_log
+    assert '"tiene_desarrollo": true' in contenido_log
+    assert _PNG_1X1_DATA_URL not in contenido_log
+    assert "iVBORw0KGgo" not in contenido_log
+    assert desarrollo_sensible not in contenido_log
+
+
+def test_interfaz_contiene_pizarra_desarrollo_y_sin_frase_no_escribas_tu_nombre(cliente_interfaz):
+    """Verifica que GET / incluye la pizarra interactiva y el desarrollo escrito, sin la frase obsoleta."""
+    r_ui = cliente_interfaz.get("/")
+    assert r_ui.status_code == 200
+    html = r_ui.text
+
+    assert "pizarra-desarrollo" in html
+    assert "btn-pizarra-lapiz" in html
+    assert "btn-pizarra-borrador" in html
+    assert "btn-pizarra-limpiar" in html
+    assert "desarrollo-escrito" in html
+    assert "no escribas tu nombre" not in html.lower()

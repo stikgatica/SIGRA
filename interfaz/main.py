@@ -87,6 +87,12 @@ def proxy_resultado(sesion_id: str):
 
 
 @app.post("/api/diagnosticos/{sesion_id}/explicacion")
-def proxy_explicacion(sesion_id: str):
-    codigo, datos = _reenviar_json(f"/diagnosticos/{sesion_id}/explicacion", metodo="POST", cuerpo=b"{}")
+async def proxy_explicacion(sesion_id: str, request: Request):
+    # Reenvía opcionalmente desarrollo_escrito e imagen_pizarra_base64 anónimos.
+    cuerpo = await request.body()
+    codigo, datos = _reenviar_json(
+        f"/diagnosticos/{sesion_id}/explicacion",
+        metodo="POST",
+        cuerpo=cuerpo if cuerpo else b"{}",
+    )
     return JSONResponse(status_code=codigo, content=datos)

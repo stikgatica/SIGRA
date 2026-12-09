@@ -54,7 +54,7 @@
     .err { background: var(--err-bg); color: var(--err-text); }
     .fila { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: end; }
     label { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem; }
-    select, input[type="text"] {
+    select, input[type="text"], textarea {
       padding: 0.65rem 0.8rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -62,6 +62,11 @@
       background: #fff;
     }
     input[type="text"] { width: 100%; max-width: 360px; }
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+    }
     button {
       background: var(--primary);
       color: #fff;
@@ -129,7 +134,67 @@
       margin-right: 0.35rem;
       margin-bottom: 0.25rem;
     }
-    .respuesta-rag { white-space: pre-wrap; margin-top: 0.75rem; background: #f9fafb; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+    .respuesta-rag { white-space: pre-line; margin-top: 0.75rem; background: #f9fafb; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+    .bloque-desarrollo {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .bloque-desarrollo h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .controles-pizarra {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.6rem 0;
+    }
+    .btn-pizarra {
+      background: #e5e7eb;
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+    .btn-pizarra:hover { background: #d1d5db; }
+    .btn-pizarra.activo {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .marco-pizarra {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+    }
+    #pizarra-desarrollo {
+      display: block;
+      width: 100%;
+      height: 220px;
+      background: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .desarrollo-celda-texto {
+      white-space: pre-line;
+      font-size: 0.86rem;
+      margin-bottom: 0.35rem;
+    }
+    .img-pizarra-informe {
+      display: block;
+      max-width: 240px;
+      max-height: 120px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      margin-top: 0.25rem;
+    }
     .campo-grupo { margin-bottom: 0.9rem; }
     .aviso-privacidad {
       background: #eff6ff;
@@ -221,11 +286,30 @@
       <div id="meta-oa" class="meta"></div>
       <div id="texto-enunciado" class="enunciado"></div>
 
-      <form id="form-respuesta" class="fila">
-        <div style="flex:1;">
+      <form id="form-respuesta">
+        <div class="campo-grupo">
           <label for="input-respuesta">Tu respuesta matemática</label>
           <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
         </div>
+
+        <!-- Sección opcional de desarrollo con pizarra táctil/mouse y cuadro de texto -->
+        <div class="bloque-desarrollo">
+          <h3>Tu desarrollo (opcional)</h3>
+          <p class="meta" style="margin:0 0 0.5rem;">Usa la pizarra o el cuadro de texto para anotar o dibujar cómo resolviste el ejercicio.</p>
+
+          <div class="controles-pizarra">
+            <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
+            <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
+            <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
+          </div>
+          <div class="marco-pizarra">
+            <canvas id="pizarra-desarrollo" width="680" height="220" aria-label="Pizarra de desarrollo matemático"></canvas>
+          </div>
+
+          <label for="desarrollo-escrito">Desarrollo escrito (opcional)</label>
+          <textarea id="desarrollo-escrito" rows="2" placeholder="Ej: Dividí 600 entre 6 y luego 18 entre 6..."></textarea>
+        </div>
+
         <button id="btn-responder" type="submit">Enviar respuesta</button>
       </form>
       <div id="feedback-ultimo" class="meta" style="margin-top:0.75rem;"></div>
@@ -249,6 +333,15 @@
     let ultimoResultado = null;
     let ultimaExplicacionRag = null;
     let fechaUltimoInforme = "";
+    let preguntaActual = null;
+
+    // Almacenamiento solo en memoria local del navegador para desarrollos (texto e imagen PNG)
+    let desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
+
+    // Estado de la pizarra de dibujo (<canvas>)
+    let pizarraTieneTrazos = false;
+    let pizarraDibujando = false;
+    let pizarraModo = "lapiz";
 
     const estadoApi = document.getElementById("estado-api");
     const inputNombreEstudiante = document.getElementById("nombre-estudiante");
@@ -263,9 +356,24 @@
     const metaOa = document.getElementById("meta-oa");
     const textoEnunciado = document.getElementById("texto-enunciado");
     const inputRespuesta = document.getElementById("input-respuesta");
+    const textareaDesarrollo = document.getElementById("desarrollo-escrito");
+    const pizarraCanvas = document.getElementById("pizarra-desarrollo");
+    const pizarraCtx = pizarraCanvas.getContext("2d");
+    const btnPizarraLapiz = document.getElementById("btn-pizarra-lapiz");
+    const btnPizarraBorrador = document.getElementById("btn-pizarra-borrador");
+    const btnPizarraLimpiar = document.getElementById("btn-pizarra-limpiar");
     const feedbackUltimo = document.getElementById("feedback-ultimo");
     const resumenResultado = document.getElementById("resumen-resultado");
     const bloqueRag = document.getElementById("bloque-rag");
+
+    function crearAlmacenDesarrollosVacio() {
+      return {
+        porPreguntaId: {},
+        porOa: {},
+        porClave: {},
+        historial: []
+      };
+    }
 
     function escaparHtml(texto) {
       return String(texto ?? "")
@@ -274,6 +382,209 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // --- Lógica de la pizarra de desarrollo (mouse y pantalla táctil) ---
+    function rellenarFondoBlancoPizarra() {
+      pizarraCtx.save();
+      pizarraCtx.fillStyle = "#ffffff";
+      pizarraCtx.fillRect(0, 0, pizarraCanvas.width, pizarraCanvas.height);
+      pizarraCtx.restore();
+    }
+
+    function limpiarPizarra() {
+      rellenarFondoBlancoPizarra();
+      pizarraTieneTrazos = false;
+      pizarraDibujando = false;
+    }
+
+    function limpiarPizarraYDesarrollo() {
+      limpiarPizarra();
+      textareaDesarrollo.value = "";
+    }
+
+    function seleccionarModoPizarra(modo) {
+      pizarraModo = modo === "borrador" ? "borrador" : "lapiz";
+      btnPizarraLapiz.classList.toggle("activo", pizarraModo === "lapiz");
+      btnPizarraBorrador.classList.toggle("activo", pizarraModo === "borrador");
+    }
+
+    function obtenerCoordenadasPizarra(evento) {
+      const rect = pizarraCanvas.getBoundingClientRect();
+      const escalaX = rect.width ? pizarraCanvas.width / rect.width : 1;
+      const escalaY = rect.height ? pizarraCanvas.height / rect.height : 1;
+      return {
+        x: (evento.clientX - rect.left) * escalaX,
+        y: (evento.clientY - rect.top) * escalaY
+      };
+    }
+
+    function configurarTrazoActual() {
+      pizarraCtx.lineCap = "round";
+      pizarraCtx.lineJoin = "round";
+      if (pizarraModo === "borrador") {
+        pizarraCtx.strokeStyle = "#ffffff";
+        pizarraCtx.lineWidth = 16;
+      } else {
+        pizarraCtx.strokeStyle = "#1f2937";
+        pizarraCtx.lineWidth = 2.6;
+      }
+    }
+
+    pizarraCanvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault();
+      try { pizarraCanvas.setPointerCapture(e.pointerId); } catch {}
+      pizarraDibujando = true;
+      const punto = obtenerCoordenadasPizarra(e);
+      configurarTrazoActual();
+      pizarraCtx.beginPath();
+      pizarraCtx.moveTo(punto.x, punto.y);
+      pizarraCtx.lineTo(punto.x + 0.1, punto.y + 0.1);
+      pizarraCtx.stroke();
+      if (pizarraModo === "lapiz") {
+        pizarraTieneTrazos = true;
+      }
+    });
+
+    pizarraCanvas.addEventListener("pointermove", (e) => {
+      if (!pizarraDibujando) return;
+      e.preventDefault();
+      const punto = obtenerCoordenadasPizarra(e);
+      configurarTrazoActual();
+      pizarraCtx.lineTo(punto.x, punto.y);
+      pizarraCtx.stroke();
+      if (pizarraModo === "lapiz") {
+        pizarraTieneTrazos = true;
+      }
+    });
+
+    function finalizarTrazoPizarra(e) {
+      if (!pizarraDibujando) return;
+      pizarraDibujando = false;
+      pizarraCtx.closePath();
+      if (e && e.pointerId !== undefined) {
+        try { pizarraCanvas.releasePointerCapture(e.pointerId); } catch {}
+      }
+    }
+
+    pizarraCanvas.addEventListener("pointerup", finalizarTrazoPizarra);
+    pizarraCanvas.addEventListener("pointercancel", finalizarTrazoPizarra);
+
+    btnPizarraLapiz.addEventListener("click", () => seleccionarModoPizarra("lapiz"));
+    btnPizarraBorrador.addEventListener("click", () => seleccionarModoPizarra("borrador"));
+    btnPizarraLimpiar.addEventListener("click", limpiarPizarra);
+
+    // Inicializamos la pizarra con fondo blanco limpio
+    limpiarPizarra();
+
+    // --- Gestión local de desarrollos por pregunta y por OA ---
+    function guardarDesarrolloLocal(preguntaInfo, evaluacionInfo, desarrolloEscrito, imagenBase64) {
+      const preguntaId = evaluacionInfo?.pregunta_id || preguntaInfo?.pregunta_id || preguntaInfo?.id || null;
+      const oa = evaluacionInfo?.oa || preguntaInfo?.oa || "";
+      const variante = evaluacionInfo?.variante || preguntaInfo?.variante || "";
+      const registro = {
+        pregunta_id: preguntaId,
+        oa,
+        variante,
+        es_correcta: typeof evaluacionInfo?.es_correcta === "boolean" ? evaluacionInfo.es_correcta : null,
+        desarrollo_escrito: desarrolloEscrito || "",
+        imagen_pizarra_base64: imagenBase64 || ""
+      };
+
+      desarrollosLocalesPorPregunta.historial.push(registro);
+
+      if (preguntaId) {
+        desarrollosLocalesPorPregunta.porPreguntaId[String(preguntaId)] = registro;
+      }
+      if (oa && variante) {
+        desarrollosLocalesPorPregunta.porClave[`${oa}__${variante}`] = registro;
+      }
+      if (oa) {
+        if (!desarrollosLocalesPorPregunta.porOa[oa]) {
+          desarrollosLocalesPorPregunta.porOa[oa] = [];
+        }
+        desarrollosLocalesPorPregunta.porOa[oa].push(registro);
+      }
+    }
+
+    function buscarDesarrolloParaEvidencia(evidencia, indice) {
+      const pid = evidencia.pregunta_id || evidencia.id;
+      if (pid && desarrollosLocalesPorPregunta.porPreguntaId[String(pid)]) {
+        return desarrollosLocalesPorPregunta.porPreguntaId[String(pid)];
+      }
+      if (evidencia.oa && evidencia.variante) {
+        const clave = `${evidencia.oa}__${evidencia.variante}`;
+        if (desarrollosLocalesPorPregunta.porClave[clave]) {
+          return desarrollosLocalesPorPregunta.porClave[clave];
+        }
+      }
+      const porIndice = desarrollosLocalesPorPregunta.historial[indice];
+      if (porIndice && (!evidencia.oa || porIndice.oa === evidencia.oa)) {
+        return porIndice;
+      }
+      return null;
+    }
+
+    function construirCeldaDesarrolloHtml(evidencia, indice) {
+      const reg = buscarDesarrolloParaEvidencia(evidencia, indice);
+      const texto = reg?.desarrollo_escrito || evidencia.desarrollo_escrito || "";
+      const imagen = reg?.imagen_pizarra_base64 || "";
+      const esImagenValida = typeof imagen === "string" && imagen.startsWith("data:image/png;base64,");
+
+      if (!texto && !esImagenValida) {
+        return "<span class=\"meta\">—</span>";
+      }
+
+      const bloqueTexto = texto
+        ? `<div class="desarrollo-celda-texto">${escaparHtml(texto)}</div>`
+        : "";
+      const bloqueImagen = esImagenValida
+        ? `<img src="${imagen}" alt="Desarrollo en pizarra del estudiante" class="img-pizarra-informe" />`
+        : "";
+
+      return `${bloqueTexto}${bloqueImagen}`;
+    }
+
+    function obtenerDesarrolloParaExplicacion() {
+      const tieneContenido = (reg) => Boolean(reg && (reg.desarrollo_escrito || reg.imagen_pizarra_base64));
+      const oaObjetivo = ultimoResultado?.punto_partida_sugerido?.oa || "";
+      let elegido = null;
+
+      // 1. Prioriza el último registro con desarrollo del OA sugerido como punto de partida
+      if (oaObjetivo && desarrollosLocalesPorPregunta.porOa[oaObjetivo]) {
+        const listaOa = desarrollosLocalesPorPregunta.porOa[oaObjetivo];
+        for (let i = listaOa.length - 1; i >= 0; i--) {
+          if (tieneContenido(listaOa[i])) {
+            elegido = listaOa[i];
+            break;
+          }
+        }
+      }
+
+      // 2. Si no hubo desarrollo en ese OA, busca el último OA con error que sí tenga desarrollo
+      if (!elegido) {
+        const historial = desarrollosLocalesPorPregunta.historial;
+        for (let i = historial.length - 1; i >= 0; i--) {
+          if (historial[i].es_correcta === false && tieneContenido(historial[i])) {
+            elegido = historial[i];
+            break;
+          }
+        }
+      }
+
+      if (!elegido) {
+        return {};
+      }
+
+      const payload = {};
+      if (elegido.desarrollo_escrito) {
+        payload.desarrollo_escrito = elegido.desarrollo_escrito;
+      }
+      if (elegido.imagen_pizarra_base64) {
+        payload.imagen_pizarra_base64 = elegido.imagen_pizarra_base64;
+      }
+      return payload;
     }
 
     async function cargarSaludYMapa() {
@@ -353,6 +664,7 @@
 
     function mostrarPregunta(estado) {
       const p = estado.pregunta_actual;
+      preguntaActual = p;
       progreso.textContent = `Respondidas: ${estado.preguntas_respondidas} / máx. ${estado.max_preguntas}`;
       const badgeVal = p.estado_validacion === "pendiente_revision_docente"
         ? " [Pendiente revisión docente]"
@@ -366,6 +678,8 @@
       metaOa.textContent = `${p.oa} (${p.curso_oa}.º básico — ${p.eje_mineduc || p.eje})${familiaTxt}${avisoDescenso} | Variante ${p.variante}${badgeVal} — Habilidad: ${p.habilidad}`;
       textoEnunciado.textContent = p.enunciado;
       inputRespuesta.value = "";
+      limpiarPizarraYDesarrollo();
+      seleccionarModoPizarra("lapiz");
       inputRespuesta.focus();
     }
 
@@ -393,13 +707,14 @@
           <td><small>${escaparHtml(o.estado_validacion)}</small></td>
         </tr>`).join("");
 
-      const filasEv = res.evidencias.map(e => `
+      const filasEv = res.evidencias.map((e, idx) => `
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
           <td>${escaparHtml(e.enunciado)}</td>
           <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
           <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
           <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+          <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
 
       const familiasLista = res.nivel_por_familia || res.nivel_por_campo || [];
@@ -468,7 +783,7 @@
         <h3>OA evaluados</h3>
         <table><thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead><tbody>${filasOas}</tbody></table>
         <h3>Respuestas y evidencias</h3>
-        <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th></tr></thead><tbody>${filasEv}</tbody></table>
+        <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead><tbody>${filasEv}</tbody></table>
         <div class="aviso">${escaparHtml(res.nota_orientadora)}</div>
       `;
 
@@ -495,13 +810,14 @@
           <td>${escaparHtml(o.estado_validacion)}</td>
         </tr>`).join("");
 
-      const filasEv = res.evidencias.map(e => `
+      const filasEv = res.evidencias.map((e, idx) => `
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
           <td>${escaparHtml(e.enunciado)}</td>
           <td><code>${escaparHtml(e.respuesta_recibida)}</code></td>
           <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
           <td>${e.es_correcta ? "Acierto" : "Error"}</td>
+          <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
 
       const familiasLista = res.nivel_por_familia || res.nivel_por_campo || [];
@@ -585,7 +901,9 @@
     .bloque-descensos { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; }
     .bloque-descensos ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
     .badge-descenso { display: inline-block; background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; margin-right: 0.35rem; margin-bottom: 0.25rem; }
-    .respuesta-rag { white-space: pre-wrap; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
+    .respuesta-rag { white-space: pre-line; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
+    .desarrollo-celda-texto { white-space: pre-line; font-size: 0.86rem; margin-bottom: 0.35rem; }
+    .img-pizarra-informe { display: block; max-width: 240px; max-height: 120px; border: 1px solid #d1d5db; border-radius: 6px; background: #ffffff; margin-top: 0.25rem; }
     .aviso { background: #fef3c7; color: #92400e; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1.2rem; font-size: 0.92rem; }
     .meta { color: #6b7280; font-size: 0.88rem; }
     table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.9rem; }
@@ -613,7 +931,7 @@
   </table>
   <h2>Respuestas y evidencias</h2>
   <table>
-    <thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th></tr></thead>
+    <thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead>
     <tbody>${filasEv}</tbody>
   </table>
   ${ragHtml}
@@ -628,7 +946,13 @@
       const salida = document.getElementById("salida-rag");
       salida.innerHTML = "<p class='meta'>Consultando explicación pedagógica respaldada por fuentes...</p>";
       try {
-        const r = await fetch(`/api/diagnosticos/${sesionId}/explicacion`, { method: "POST" });
+        // Envía de forma anónima el desarrollo escrito y/o dibujo en pizarra del OA prioritario (si existen)
+        const cuerpoAnonimo = obtenerDesarrolloParaExplicacion();
+        const r = await fetch(`/api/diagnosticos/${sesionId}/explicacion`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cuerpoAnonimo)
+        });
         const d = await r.json();
         if (!r.ok) {
           salida.innerHTML = `<div class="aviso"><strong>Apoyo RAG no disponible (${escaparHtml(d.codigo || r.status)}):</strong> ${escaparHtml(d.mensaje)}</div>`;
@@ -678,6 +1002,9 @@
         return;
       }
       sesionId = d.sesion_id;
+      preguntaActual = null;
+      desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
+      limpiarPizarraYDesarrollo();
       feedbackUltimo.textContent = "";
       panelInicio.classList.add("oculto");
       panelResultado.classList.add("oculto");
@@ -689,21 +1016,38 @@
       e.preventDefault();
       const respuesta = inputRespuesta.value.trim();
       if (!respuesta || !sesionId) return;
+
+      const desarrollo = textareaDesarrollo.value.trim();
+      const imagenPizarra = pizarraTieneTrazos ? pizarraCanvas.toDataURL("image/png") : "";
+      const preguntaRespondida = preguntaActual;
+
+      // Nunca se envía el nombre del estudiante al backend
+      const payloadRespuesta = {
+        respuesta,
+        ...(desarrollo ? { desarrollo_escrito: desarrollo } : {})
+      };
+
       const r = await fetch(`/api/diagnosticos/${sesionId}/responder`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ respuesta })
+        body: JSON.stringify(payloadRespuesta)
       });
       const d = await r.json();
       if (!r.ok) {
         alert(d.mensaje || "Error al registrar la respuesta.");
         return;
       }
+
       const u = d.ultima_evaluacion;
+      // Guarda desarrollo escrito y dibujo PNG en memoria local para el informe docente y el mini-plan
+      guardarDesarrolloLocal(preguntaRespondida, u, desarrollo, imagenPizarra);
+      limpiarPizarraYDesarrollo();
+
       feedbackUltimo.textContent = u
         ? `Última pregunta (${u.oa}): ${u.es_correcta ? "Acierto" : "Error"} (esperada: ${u.respuesta_esperada}).`
         : "";
       if (d.finalizada) {
+        preguntaActual = null;
         mostrarResultado(d.resultado);
       } else {
         mostrarPregunta(d);
@@ -741,6 +1085,9 @@
       ultimoResultado = null;
       ultimaExplicacionRag = null;
       fechaUltimoInforme = "";
+      preguntaActual = null;
+      desarrollosLocalesPorPregunta = crearAlmacenDesarrollosVacio();
+      limpiarPizarraYDesarrollo();
       inputNombreEstudiante.value = "";
       errorNombre.textContent = "";
       errorNombre.classList.add("oculto");
