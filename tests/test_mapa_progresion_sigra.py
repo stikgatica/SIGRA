@@ -257,7 +257,7 @@ def test_modalidad_breve_6to_con_errores_reiterados_baja_y_evalua_al_menos_dos_f
     sid = estado["sesion_id"]
     assert estado["modalidad"] == "breve"
     assert estado["max_preguntas"] == 10
-    assert estado["max_descensos_por_rama"] == 1
+    assert estado["max_descensos_por_rama"] == 2
 
     while not estado["finalizada"]:
         r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
@@ -267,7 +267,7 @@ def test_modalidad_breve_6to_con_errores_reiterados_baja_y_evalua_al_menos_dos_f
     res = estado["resultado"]
     assert res["modalidad"] == "breve"
     assert res["max_preguntas"] == 10
-    assert res["max_descensos_por_rama"] == 1
+    assert res["max_descensos_por_rama"] == 2
     assert len(res["descensos_detectados"]) >= 1
     assert len(res["familias_evaluadas"]) >= 2
     assert len(res["nivel_por_familia"]) >= 2
@@ -276,11 +276,11 @@ def test_modalidad_breve_6to_con_errores_reiterados_baja_y_evalua_al_menos_dos_f
 @pytest.mark.parametrize(
     ("payload", "modalidad_esp", "max_preg_esp", "max_desc_esp"),
     [
-        ({"curso": 6, "modalidad": "breve"}, "breve", 10, 1),
-        ({"curso": 6, "modalidad": "completa"}, "completa", 16, 2),
-        ({"curso": 6, "max_preguntas": 10}, "breve", 10, 1),
-        ({"curso": 6, "max_preguntas": 16}, "completa", 16, 2),
-        ({"curso": 6, "max_preguntas": 20}, "completa", 20, 3),
+        ({"curso": 6, "modalidad": "breve"}, "breve", 10, 2),
+        ({"curso": 6, "modalidad": "completa"}, "completa", 16, 3),
+        ({"curso": 6, "max_preguntas": 10}, "breve", 10, 2),
+        ({"curso": 6, "max_preguntas": 16}, "completa", 16, 3),
+        ({"curso": 6, "max_preguntas": 20}, "completa", 20, 4),
     ],
 )
 def test_modalidades_10_16_20_y_campos_de_descenso_en_api(
@@ -590,3 +590,105 @@ def test_interfaz_contiene_pizarra_desarrollo_y_sin_frase_no_escribas_tu_nombre(
     assert "btn-pizarra-limpiar" in html
     assert "desarrollo-escrito" in html
     assert "no escribas tu nombre" not in html.lower()
+
+
+def test_progresion_coherente_ecuaciones_ma04_oa_14_y_ma03_oa_13():
+    """Verifica progresión coherente en `patrones_algebra_y_funciones`:
+    - MA04 OA 14 no contiene 'inecuación' ni '<' en sus variantes diagnósticas.
+    - MA03 OA 13 no duplica 14 y 32 de MA05 OA 15 y usa enunciados distintos de menor ámbito."""
+    pregs_ma04_14 = [p for p in BANCO_PREGUNTAS if p["oa"] == "MA04 OA 14"]
+    pregs_ma03_13 = [p for p in BANCO_PREGUNTAS if p["oa"] == "MA03 OA 13"]
+    pregs_ma05_15 = [p for p in BANCO_PREGUNTAS if p["oa"] == "MA05 OA 15"]
+
+    assert len(pregs_ma04_14) >= 2
+    assert len(pregs_ma03_13) >= 2
+    assert len(pregs_ma05_15) >= 2
+
+    for p in pregs_ma04_14:
+        enunciado_lower = p["enunciado"].lower()
+        assert "inecuación" not in enunciado_lower
+        assert "inecuacion" not in enunciado_lower
+        assert "<" not in p["enunciado"]
+
+    enunciados_ma05_15 = {p["enunciado"] for p in pregs_ma05_15}
+    max_num_ma05_15 = max(
+        int(n) for p in pregs_ma05_15 for n in re.findall(r"\d+", p["enunciado"])
+    )
+    for p in pregs_ma03_13:
+        assert p["enunciado"] not in enunciados_ma05_15
+        numeros = [int(n) for n in re.findall(r"\d+", p["enunciado"])]
+        assert numeros, f"MA03 OA 13 ({p['id']}) debe contener ámbito numérico"
+        assert not (14 in numeros and 32 in numeros)
+        assert max(numeros) < max_num_ma05_15
+
+
+def test_descenso_agil_en_prerrequisitos_y_confirmacion_2_de_2_al_acertar(cliente_api):
+    """En 6.º básico (max_preguntas=10), fallar 0/2 en MA05 OA 04 y luego fallar solo 1 pregunta
+    (variante A) en MA04 OA 06 hace bajar de inmediato a MA03 OA 09; al acertar la variante A
+    de MA03 OA 09, el motor sí presenta su variante B antes de marcarlo consolidado."""
+    r_ini = cliente_api.post("/diagnosticos/iniciar", json={"curso": 6, "max_preguntas": 10})
+    assert r_ini.status_code == 200
+    estado = r_ini.json()
+    sid = estado["sesion_id"]
+    assert estado["pregunta_actual"]["oa"] == "MA05 OA 04"
+
+    # 1. Fallar 0/2 en el OA de ingreso MA05 OA 04 -> desciende a MA04 OA 06 (variante A)
+    for _ in range(2):
+        r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+        assert r_resp.status_code == 200
+        estado = r_resp.json()
+    assert estado["finalizada"] is False
+    assert estado["pregunta_actual"]["oa"] == "MA04 OA 06"
+    assert estado["pregunta_actual"]["variante"] == "A"
+
+    # 2. Fallar solo 1 pregunta (variante A) en el prerrequisito MA04 OA 06 -> descenso ágil a MA03 OA 09
+    r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": "999999"})
+    assert r_resp.status_code == 200
+    estado = r_resp.json()
+    assert estado["finalizada"] is False
+    assert estado["pregunta_actual"]["oa"] == "MA03 OA 09"
+    assert estado["pregunta_actual"]["variante"] == "A"
+
+    # 3. Acertar variante A de MA03 OA 09 -> debe presentar variante B antes de consolidar
+    pid_a = estado["pregunta_actual"]["pregunta_id"]
+    resp_a = INDICE_PREGUNTAS[pid_a]["respuestas_validas"][0]
+    r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": resp_a})
+    assert r_resp.status_code == 200
+    estado = r_resp.json()
+    assert estado["finalizada"] is False
+    assert estado["pregunta_actual"]["oa"] == "MA03 OA 09"
+    assert estado["pregunta_actual"]["variante"] == "B"
+
+    # 4. Acertar variante B de MA03 OA 09 -> consolida (2/2) y avanza fuera de MA03 OA 09
+    pid_b = estado["pregunta_actual"]["pregunta_id"]
+    resp_b = INDICE_PREGUNTAS[pid_b]["respuestas_validas"][0]
+    r_resp = cliente_api.post(f"/diagnosticos/{sid}/responder", json={"respuesta": resp_b})
+    assert r_resp.status_code == 200
+    estado = r_resp.json()
+    assert estado["finalizada"] is False
+    assert estado["pregunta_actual"]["oa"] != "MA03 OA 09"
+
+
+def test_ausencia_de_spoilers_en_ejemplos_de_formato_ma05_y_ma06():
+    """Verifica que los ejemplos de formato en MA05 OA 08 (A), MA05 OA 10 (A/B) y
+    MA06 OA 03 (A/B) no contienen ni revelan la respuesta correcta de la pregunta."""
+    ids_objetivo = [
+        "P-MA05-08-A",
+        "P-MA05-10-A",
+        "P-MA05-10-B",
+        "P-MA06-03-A",
+        "P-MA06-03-B",
+    ]
+    for pid in ids_objetivo:
+        assert pid in INDICE_PREGUNTAS
+        pregunta = INDICE_PREGUNTAS[pid]
+        enunciado = pregunta["enunciado"]
+        # Extraer el paréntesis de ejemplo/formato del enunciado
+        coincidencias = re.findall(r"\([^)]*ejemplo[^)]*\)", enunciado, flags=re.IGNORECASE)
+        assert coincidencias, f"{pid} debe mantener su guía de formato con ejemplo"
+        bloque_ejemplo = " ".join(coincidencias).lower()
+        assert pregunta["respuesta_modelo"].lower() not in bloque_ejemplo
+        for resp_valida in pregunta["respuestas_validas"]:
+            assert resp_valida.lower() not in bloque_ejemplo
+            assert resp_valida.lower() not in enunciado.lower()
+

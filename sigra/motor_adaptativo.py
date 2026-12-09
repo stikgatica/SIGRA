@@ -3,10 +3,17 @@
 Implementa el ciclo pedagógico de SIGRA 2.0 sobre el Mapa de Progresión Curricular SIGRA:
 - Mantiene el `curso_evaluado` del estudiante SEPARADO del `nivel_contenido_actual`
   del OA que está reforzando temporalmente.
-- Ante un error aislado (1 intento): clasifica el distractor o error típico, entrega
-  pista orientadora y presenta una variante equivalente del mismo OA sin bajar de nivel.
-- Ante dificultad persistente (0/2): guarda el OA original en `pila_retorno` y
-  retrocede hacia el OA previo prioritario (distractor/error -> principal -> alternativos -> BFS).
+- Ante un error aislado (1 intento) en un OA de entrada: clasifica el distractor o
+  error típico, entrega pista orientadora y presenta una variante equivalente del mismo
+  OA sin bajar de nivel.
+- Ante dificultad persistente (0/2) en un OA de entrada: guarda el OA original en
+  `pila_retorno` y retrocede hacia el OA previo prioritario (distractor/error ->
+  principal -> alternativos -> BFS).
+- Descenso ágil en prerrequisitos: cuando el estudiante ya descendió a un OA
+  prerrequisito y falla su primera pregunta (variante A), si existen prerrequisitos
+  evaluables y no se supera `max_descensos_por_rama`, cierra ese escalón como
+  `requiere_apoyo` y baja de inmediato al siguiente nivel inferior; si acierta la
+  variante A, siempre pide la variante B para confirmar dominio (2/2).
 - Si el estudiante domina el prerrequisito (2/2): retorna al OA objetivo para verificar
   la recuperación. Si vuelve a fallar al retornar, explora un OA no visitado de
   `oa_retroceso_alternativos` antes de cerrar como `requiere_apoyo`.
@@ -84,10 +91,10 @@ def _calcular_max_descensos_por_rama(
     if max_descensos_por_rama is not None:
         return max(1, int(max_descensos_por_rama))
     if max_preguntas <= 10:
-        return 1
+        return 2
     if max_preguntas >= 20:
-        return 3
-    return 2
+        return 4
+    return 3
 
 
 @dataclass
@@ -98,8 +105,9 @@ class SesionDiagnostica:
     curso_estudiante: int
     max_preguntas: int
     cola_oas: list[str]
+    oas_entrada: set[str] = field(default_factory=set)
     modalidad: str = "breve"
-    max_descensos_por_rama: int = 1
+    max_descensos_por_rama: int = 2
     rama_por_oa: dict[str, str] = field(default_factory=dict)
     descensos_por_rama: dict[str, int] = field(default_factory=dict)
     descensos_detectados: list[dict] = field(default_factory=list)
@@ -142,7 +150,8 @@ class MotorDiagnosticoAdaptativo:
             sesion_id=sesion_id,
             curso_estudiante=curso,
             max_preguntas=max_preguntas,
-            cola_oas=oas_entrada,
+            cola_oas=list(oas_entrada),
+            oas_entrada=set(oas_entrada),
             modalidad=modalidad,
             max_descensos_por_rama=limite_descensos,
             rama_por_oa={oa_cod: oa_cod for oa_cod in oas_entrada},
@@ -265,7 +274,11 @@ class MotorDiagnosticoAdaptativo:
 
         total_intentos = registro_oa.aciertos + registro_oa.errores
 
-        # Paso 1: con un solo intento no se concluye dominio ni brecha; se pide variante equivalente.
+        # Paso 1: primer intento en el OA.
+        # - En OA de entrada: nunca desciende con 1 error; siempre presenta variante B.
+        # - En OA prerrequisito: si acierta variante A, siempre presenta variante B (2/2 para
+        #   consolidar). Si falla variante A y hay un prerrequisito inferior evaluable dentro
+        #   del límite de la rama, aplica descenso ágil de inmediato.
         if total_intentos == 1:
             if len(sesion.evidencias) >= sesion.max_preguntas:
                 registro_oa.estado = "evidencia_insuficiente"
@@ -276,6 +289,32 @@ class MotorDiagnosticoAdaptativo:
                 sesion.motivo_cierre = "limite_preguntas_alcanzado"
                 self._consolidar_estados_pendientes_al_cierre(sesion)
             else:
+                es_prerrequisito = oa not in sesion.oas_entrada
+                if es_prerrequisito and not es_correcta:
+                    rama_raiz = sesion.rama_por_oa.get(oa, oa)
+                    descensos_en_rama = sesion.descensos_por_rama.get(rama_raiz, 0)
+                    if descensos_en_rama < sesion.max_descensos_por_rama:
+                        pendientes_nuevos, _ = self._seleccionar_prerrequisitos_evaluables(
+                            oa, info_error, sesion
+                        )
+                        if pendientes_nuevos:
+                            registro_oa.estado = "requiere_apoyo"
+                            self._registrar_descenso(
+                                sesion=sesion,
+                                oa_origen=oa,
+                                oa_destino=pendientes_nuevos[0],
+                                rama_raiz=rama_raiz,
+                                dificultad_matematica=dificultad_matematica,
+                                es_agil=True,
+                            )
+                            sesion.oas_cerrados.add(oa)
+                            sesion.oa_actual = None
+                            sesion.pregunta_actual = None
+                            self._avanzar_siguiente_pregunta(sesion)
+                            return self._construir_respuesta_turno(
+                                sesion, pregunta, oa, es_correcta, info_error
+                            )
+
                 variante = obtener_siguiente_pregunta_para_oa(oa, sesion.preguntas_usadas, self._banco)
                 if variante is not None:
                     sesion.pregunta_actual = variante
@@ -325,31 +364,14 @@ class MotorDiagnosticoAdaptativo:
                     elif pendientes_nuevos:
                         # Bajamos primero por el prerrequisito más prioritario (error o principal),
                         # dejando los alternativos disponibles si el retorno posterior vuelve a fallar.
-                        siguiente_prev = pendientes_nuevos[0]
-                        sesion.descensos_por_rama[rama_raiz] = descensos_en_rama + 1
-                        sesion.rama_por_oa[siguiente_prev] = rama_raiz
-                        motivo_descenso = (
-                            f"Error reiterado (0/2): {dificultad_matematica}"
-                            if dificultad_matematica
-                            else "Error reiterado (0/2); descenso al prerrequisito prioritario."
+                        self._registrar_descenso(
+                            sesion=sesion,
+                            oa_origen=oa,
+                            oa_destino=pendientes_nuevos[0],
+                            rama_raiz=rama_raiz,
+                            dificultad_matematica=dificultad_matematica,
+                            es_agil=False,
                         )
-                        sesion.descensos_detectados.append(
-                            {
-                                "desde_oa": oa,
-                                "desde_curso": obtener_oa(oa)["curso"],
-                                "hacia_oa": siguiente_prev,
-                                "hacia_curso": obtener_oa(siguiente_prev)["curso"],
-                                "motivo": motivo_descenso,
-                            }
-                        )
-                        if oa not in sesion.pila_retorno and sesion.retornos_por_oa.get(oa, 0) < 2:
-                            sesion.pila_retorno.append(oa)
-                        if siguiente_prev not in sesion.estados_oa:
-                            sesion.estados_oa[siguiente_prev] = EstadoOA(
-                                oa=siguiente_prev,
-                                es_prerrequisito_reforzado=True,
-                            )
-                        sesion.cola_oas.insert(0, siguiente_prev)
             else:
                 registro_oa.estado = "en_desarrollo_requiere_verificacion"
 
@@ -359,6 +381,49 @@ class MotorDiagnosticoAdaptativo:
             self._avanzar_siguiente_pregunta(sesion)
 
         return self._construir_respuesta_turno(sesion, pregunta, oa, es_correcta, info_error)
+
+    def _registrar_descenso(
+        self,
+        sesion: SesionDiagnostica,
+        oa_origen: str,
+        oa_destino: str,
+        rama_raiz: str,
+        dificultad_matematica: str | None,
+        es_agil: bool,
+    ) -> None:
+        """Registra un descenso hacia `oa_destino`, actualiza contadores de rama y pila de retorno."""
+        descensos_en_rama = sesion.descensos_por_rama.get(rama_raiz, 0)
+        sesion.descensos_por_rama[rama_raiz] = descensos_en_rama + 1
+        sesion.rama_por_oa[oa_destino] = rama_raiz
+        if es_agil:
+            motivo_descenso = (
+                f"Descenso ágil en prerrequisito (0/1): {dificultad_matematica}"
+                if dificultad_matematica
+                else "Descenso ágil en prerrequisito (0/1); retroceso al siguiente nivel inferior."
+            )
+        else:
+            motivo_descenso = (
+                f"Error reiterado (0/2): {dificultad_matematica}"
+                if dificultad_matematica
+                else "Error reiterado (0/2); descenso al prerrequisito prioritario."
+            )
+        sesion.descensos_detectados.append(
+            {
+                "desde_oa": oa_origen,
+                "desde_curso": obtener_oa(oa_origen)["curso"],
+                "hacia_oa": oa_destino,
+                "hacia_curso": obtener_oa(oa_destino)["curso"],
+                "motivo": motivo_descenso,
+            }
+        )
+        if oa_origen not in sesion.pila_retorno and sesion.retornos_por_oa.get(oa_origen, 0) < 2:
+            sesion.pila_retorno.append(oa_origen)
+        if oa_destino not in sesion.estados_oa:
+            sesion.estados_oa[oa_destino] = EstadoOA(
+                oa=oa_destino,
+                es_prerrequisito_reforzado=True,
+            )
+        sesion.cola_oas.insert(0, oa_destino)
 
     def _oas_disponibles_en_banco(self) -> set[str]:
         """Devuelve el conjunto de OA que poseen al menos una pregunta en el banco activo."""
