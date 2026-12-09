@@ -1,0 +1,635 @@
+{
+  "curso": 8,
+  "estado_validacion_relaciones": "pendiente_revision_docente",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl) — relaciones de prerrequisito propuestas para revisión docente",
+  "oas": [
+    {
+      "codigo": "MA08 OA 01",
+      "curso": 8,
+      "eje": "Números",
+      "descripcion_oficial": "Mostrar que comprenden la multiplicación y la división de números enteros: representándolas de manera concreta, pictórica y simbólica; aplicando procedimientos usados en la multiplicación y la división de números naturales; aplicando la regla de los signos de la operación; resolviendo problemas rutinarios y no rutinarios.",
+      "estado_validacion": "pendiente_revision_docente",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "origen_material_pedagogico": "Elaboración pedagógica SIGRA 2.0 (material didáctico no atribuible al MINEDUC)",
+      "oa_previos_indispensables": [
+        "MA07 OA 01",
+        "MA04 OA 05"
+      ],
+      "oa_posteriores": [
+        "MA08 OA 02"
+      ],
+      "justificacion_prerrequisitos": "Relación propuesta para revisión docente: requiere comprensión de números enteros, valor absoluto y adición/sustracción en Z (MA07 OA 01), junto con fluidez en el algoritmo de multiplicación de números naturales (MA04 OA 05).",
+      "tema_corpus": "niveles/nivel_8_basico.md",
+      "habilidades_cognitivas": [
+        "Resolver problemas",
+        "Representar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Números enteros (Z)",
+        "Valor absoluto",
+        "Regla de los signos para multiplicación y división",
+        "Inverso aditivo",
+        "División exacta de enteros"
+      ],
+      "indicadores_logro": [
+        "Representan la multiplicación de números enteros positivos y negativos en la recta numérica o mediante modelos de ganancias y pérdidas.",
+        "Aplican correctamente la regla de los signos al multiplicar y dividir números enteros.",
+        "Resuelven problemas cotidianos de variación de temperatura, altitud o finanzas usando multiplicación y división de enteros."
+      ],
+      "estrategias_didacticas": [
+        "Concreto: uso de fichas bicolores (positivas y negativas) para modelar grupos repetidos de deudas o ganancias.",
+        "Pictórico: desplazamientos reiterados en la recta numérica hacia la derecha o la izquierda y patrones de productos decrecientes para justificar (-) × (-) = (+).",
+        "Simbólico: separación explícita en dos pasos: primero calcular el producto o cociente de valores absolutos y luego determinar el signo del resultado."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Aplicar la regla de la suma de enteros a la multiplicación (por ejemplo, responder (-6) × (-4) = -24 por asociar dos negativos con un resultado negativo).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA07 OA 01",
+          "intervencion_sugerida": "Construir una tabla de patrones con 3 × (-4), 2 × (-4), 1 × (-4), 0 × (-4), (-1) × (-4) para evidenciar la regularidad del cambio de signo."
+        },
+        {
+          "descripcion": "Omitir el signo negativo en el cociente cuando dividendo y divisor tienen distinto signo.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA07 OA 01",
+          "intervencion_sugerida": "Verificar la división mediante su multiplicación inversa: si (-36) ÷ 9 = x, entonces 9 × x debe ser -36."
+        },
+        {
+          "descripcion": "Cometer errores en las tablas de multiplicar o en el cálculo numérico de los valores absolutos.",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA04 OA 05",
+          "intervencion_sugerida": "Separar el cálculo de la magnitud (valores absolutos) del análisis de signos y reforzar fluidez multiplicativa básica."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-01-A",
+          "oa": "MA08 OA 01",
+          "variante": "A",
+          "enunciado": "Calcula: (-6) × (-4) =",
+          "respuestas_validas": [
+            "24",
+            "+24"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Multiplica primero los valores absolutos (6 × 4) y recuerda que el producto de dos números con igual signo es positivo.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA08-01-B",
+          "oa": "MA08 OA 01",
+          "variante": "B",
+          "enunciado": "Calcula: (-36) ÷ 9 =",
+          "respuestas_validas": [
+            "-4"
+          ],
+          "respuesta_modelo": "-4",
+          "pista": "Divide 36 entre 9 y analiza el signo: al dividir dos números con distinto signo, el cociente es negativo.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-01-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "Un submarino desciende 5 metros cada minuto durante 7 minutos. Representa el cambio total de profundidad con un número entero (incluye signo):",
+          "pasos_guia": [
+            "Identifica el signo de un descenso de 5 metros por minuto: -5.",
+            "Multiplica la variación por la cantidad de minutos: (-5) × 7.",
+            "Aplica la regla de los signos: negativo por positivo resulta negativo."
+          ],
+          "respuestas_validas": [
+            "-35",
+            "-35 m",
+            "-35 metros"
+          ],
+          "respuesta_modelo": "-35",
+          "retroalimentacion_correcta": "Correcto. (-5) × 7 = -35, lo que indica un descenso total de 35 metros.",
+          "retroalimentacion_error": "Revisa el signo del descenso (-5) y multiplica 5 × 7 manteniendo el signo negativo porque los factores tienen distinto signo."
+        },
+        {
+          "id": "R-MA08-01-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Calcula el resultado de: [(-8) × 3] ÷ (-6) =",
+          "pasos_guia": [
+            "Resuelve primero el paréntesis: (-8) × 3 = -24.",
+            "Divide el resultado por -6: (-24) ÷ (-6).",
+            "Como ambos números son negativos, el cociente es positivo."
+          ],
+          "respuestas_validas": [
+            "4",
+            "+4"
+          ],
+          "respuesta_modelo": "4",
+          "retroalimentacion_correcta": "Excelente. (-8) × 3 = -24 y luego (-24) ÷ (-6) = 4.",
+          "retroalimentacion_error": "Recuerda operar primero dentro del corchete y verificar el signo en cada paso: negativo por positivo da negativo, y negativo dividido por negativo da positivo."
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 02",
+      "curso": 8,
+      "eje": "Números",
+      "descripcion_oficial": "Utilizar las operaciones de multiplicación y división con los números racionales en el contexto de la resolución de problemas: representándolos en la recta numérica; involucrando diferentes conjuntos numéricos (fracciones, decimales y números enteros).",
+      "estado_validacion": "pendiente_revision_docente",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "origen_material_pedagogico": "Elaboración pedagógica SIGRA 2.0 (material didáctico no atribuible al MINEDUC)",
+      "oa_previos_indispensables": [
+        "MA07 OA 03",
+        "MA08 OA 01"
+      ],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "Relación propuesta para revisión docente: integra la multiplicación y división de fracciones y decimales positivos (MA07 OA 03) con la regla de los signos en enteros (MA08 OA 01) para operar en el conjunto Q.",
+      "tema_corpus": "niveles/nivel_8_basico.md",
+      "habilidades_cognitivas": [
+        "Resolver problemas",
+        "Representar",
+        "Modelar"
+      ],
+      "conceptos_clave": [
+        "Números racionales (Q)",
+        "Fracciones positivas y negativas",
+        "Decimales finitos y conversión fracción-decimal",
+        "Inverso multiplicativo (recíproco)",
+        "Simplificación antes de multiplicar"
+      ],
+      "indicadores_logro": [
+        "Multiplican y dividen fracciones y decimales positivos y negativos aplicando la regla de los signos.",
+        "Transforman decimales finitos a fracciones o viceversa según conveniencia para resolver problemas.",
+        "Interpretan el resultado de multiplicaciones y divisiones racionales en contextos de medida, reparto y variaciones."
+      ],
+      "estrategias_didacticas": [
+        "Concreto: uso de cintas de medida o recipientes graduados para visualizar cuántas veces cabe una fracción o decimal en otro.",
+        "Pictórico: modelos de área rectangular para fracciones y recta numérica para ubicar resultados racionales negativos.",
+        "Simbólico: simplificación cruzada antes de multiplicar fracciones y amplificación por potencias de 10 para dividir decimales."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Dividir fracciones multiplicando en línea recta sin usar el inverso multiplicativo del divisor.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA07 OA 03",
+          "intervencion_sugerida": "Reforzar que dividir por una fracción equivale a multiplicar por su recíproco y verificar con ejemplos intuitivos como 1 ÷ (1/2) = 2."
+        },
+        {
+          "descripcion": "Ubicar mal la coma decimal al dividir números decimales (por ejemplo, obtener 0,6 en lugar de 6 al dividir 1,5 ÷ 0,25).",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA07 OA 03",
+          "intervencion_sugerida": "Amplificar dividendo y divisor por la misma potencia de 10 hasta obtener un divisor entero (150 ÷ 25 = 6) y estimar el orden de magnitud."
+        },
+        {
+          "descripcion": "Perder el signo negativo al operar fracciones o decimales con signos distintos.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA08 OA 01",
+          "intervencion_sugerida": "Determinar y anotar el signo del resultado final antes de ejecutar el cálculo fraccionario o decimal."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-02-A",
+          "oa": "MA08 OA 02",
+          "variante": "A",
+          "enunciado": "Calcula: (-2/3) × (3/5) = (escribe el resultado como fracción con signo, por ejemplo -a/b):",
+          "respuestas_validas": [
+            "-2/5",
+            "-6/15",
+            "-0,4",
+            "-0.4"
+          ],
+          "respuesta_modelo": "-2/5",
+          "pista": "Multiplica numerador por numerador y denominador por denominador, simplifica y aplica la regla de los signos.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA08-02-B",
+          "oa": "MA08 OA 02",
+          "variante": "B",
+          "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
+          "respuestas_validas": [
+            "6",
+            "6 vasos"
+          ],
+          "respuesta_modelo": "6",
+          "pista": "Plantea la división 1,5 ÷ 0,25. Puedes amplificar ambos números por 100 para dividir 150 ÷ 25.",
+          "error_tipico_asociado": "error_calculo"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-02-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "Calcula: (3/4) ÷ (-1/2) = (escribe como fracción con signo o decimal):",
+          "pasos_guia": [
+            "Determina el signo final: positivo dividido por negativo resulta negativo.",
+            "Multiplica la primera fracción por el inverso multiplicativo de la segunda: (3/4) × (-2/1).",
+            "Multiplica y simplifica el resultado: -6/4 = -3/2."
+          ],
+          "respuestas_validas": [
+            "-3/2",
+            "-6/4",
+            "-1,5",
+            "-1.5"
+          ],
+          "respuesta_modelo": "-3/2",
+          "retroalimentacion_correcta": "Correcto. (3/4) × (-2/1) = -6/4, que simplificado es -3/2 (o -1,5).",
+          "retroalimentacion_error": "Recuerda que para dividir fracciones debes invertir la segunda fracción y luego multiplicar, respetando la regla de los signos."
+        },
+        {
+          "id": "R-MA08-02-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Un ciclista recorre 3/4 de kilómetro en cada vuelta. Si realiza 6 vueltas, ¿cuántos kilómetros recorrió en total? (escribe como decimal o fracción):",
+          "pasos_guia": [
+            "Expresa el entero 6 como fracción: 6/1.",
+            "Multiplica (3/4) × (6/1) = 18/4.",
+            "Simplifica 18/4 = 9/2, lo que equivale a 4,5 km."
+          ],
+          "respuestas_validas": [
+            "4,5",
+            "4.5",
+            "9/2",
+            "18/4",
+            "4,5 km",
+            "4.5 km"
+          ],
+          "respuesta_modelo": "4,5 (o 9/2)",
+          "retroalimentacion_correcta": "Muy bien. En 6 vueltas recorre (3/4) × 6 = 9/2 = 4,5 kilómetros.",
+          "retroalimentacion_error": "Multiplica el numerador 3 por 6 y mantén el denominador 4; luego simplifica o divide 18 entre 4."
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 04",
+      "curso": 8,
+      "eje": "Números",
+      "descripcion_oficial": "Mostrar que comprenden las raíces cuadradas de números naturales: estimándolas de manera intuitiva; representándolas de manera concreta, pictórica y simbólica; aplicándolas en situaciones geométricas y en la vida diaria.",
+      "estado_validacion": "pendiente_revision_docente",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "origen_material_pedagogico": "Elaboración pedagógica SIGRA 2.0 (material didáctico no atribuible al MINEDUC)",
+      "oa_previos_indispensables": [
+        "MA04 OA 05"
+      ],
+      "oa_posteriores": [
+        "MA08 OA 12"
+      ],
+      "justificacion_prerrequisitos": "Relación propuesta para revisión docente: comprender cuadrados perfectos y estimar raíces cuadradas requiere dominio sólido de la multiplicación de naturales (MA04 OA 05) y habilita el cálculo de longitudes en el teorema de Pitágoras (MA08 OA 12).",
+      "tema_corpus": "niveles/nivel_8_basico.md",
+      "habilidades_cognitivas": [
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Cuadrado perfecto",
+        "Raíz cuadrada de un número natural",
+        "Relación área-lado de un cuadrado",
+        "Estimación y acotamiento entre naturales consecutivos",
+        "Ubicación aproximada en la recta numérica"
+      ],
+      "indicadores_logro": [
+        "Identifican la raíz cuadrada de un cuadrado perfecto como el lado de un cuadrado de área dada.",
+        "Estiman raíces cuadradas no exactas acotándolas entre dos números naturales consecutivos.",
+        "Aplican el concepto de raíz cuadrada en problemas geométricos y cotidianos."
+      ],
+      "estrategias_didacticas": [
+        "Concreto: formación de cuadrados con fichas o bloques unitarios para distinguir números que forman cuadrados exactos de los que no.",
+        "Pictórico: cuadrículas de área conocida para relacionar visualmente área = lado² y ubicación de raíces estimadas en la recta numérica.",
+        "Simbólico: tabla de cuadrados perfectos del 1² al 15² como referencia para cálculo exacto y acotamiento de raíces no exactas."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Dividir el radicando por 2 en lugar de buscar el número que multiplicado por sí mismo produce el radicando (por ejemplo, responder √81 = 40,5 o √16 = 8).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA04 OA 05",
+          "intervencion_sugerida": "Contrastar la operación inversa de la suma repetida (mitad) con la operación inversa de elevar al cuadrado usando áreas de cuadrados en cuadrícula."
+        },
+        {
+          "descripcion": "Elegir cotas incorrectas al estimar una raíz no exacta por no comparar con los cuadrados perfectos inmediatamente menor y mayor.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA04 OA 05",
+          "intervencion_sugerida": "Listar los cuadrados cercanos (por ejemplo 6²=36, 7²=49, 8²=64) y verificar explícitamente la desigualdad 49 < 50 < 64."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-04-A",
+          "oa": "MA08 OA 04",
+          "variante": "A",
+          "enunciado": "Un terreno cuadrado tiene un área de 81 m². ¿Cuánto mide cada lado del terreno en metros?",
+          "respuestas_validas": [
+            "9",
+            "9 m",
+            "9 metros"
+          ],
+          "respuesta_modelo": "9",
+          "pista": "Busca un número natural que, multiplicado por sí mismo, dé como resultado 81.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA08-04-B",
+          "oa": "MA08 OA 04",
+          "variante": "B",
+          "enunciado": "¿Entre qué dos números naturales consecutivos se encuentra √50? (escribe en formato a y b, por ejemplo: 3 y 4):",
+          "respuestas_validas": [
+            "7 y 8",
+            "7-8",
+            "7, 8",
+            "entre 7 y 8"
+          ],
+          "respuesta_modelo": "7 y 8",
+          "pista": "Compara 50 con los cuadrados perfectos más cercanos: 7² = 49 y 8² = 64.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-04-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "Calcula el valor exacto de √144 =",
+          "pasos_guia": [
+            "Recuerda que √144 es el número positivo que multiplicado por sí mismo da 144.",
+            "Prueba valores cercanos a 10: 10 × 10 = 100, 11 × 11 = 121, 12 × 12 = 144.",
+            "Concluye que √144 = 12."
+          ],
+          "respuestas_validas": [
+            "12"
+          ],
+          "respuesta_modelo": "12",
+          "retroalimentacion_correcta": "Correcto. Como 12 × 12 = 144, entonces √144 = 12.",
+          "retroalimentacion_error": "No dividas 144 por 2; busca qué número multiplicado por sí mismo resulta 144."
+        },
+        {
+          "id": "R-MA08-04-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Si el área de un tablero cuadrado de ajedrez es de 625 cm², ¿cuál es la longitud de uno de sus lados en centímetros?",
+          "pasos_guia": [
+            "El lado de un cuadrado es la raíz cuadrada de su área: lado = √625.",
+            "Observa que 20² = 400 y 30² = 900, por lo que el lado está entre 20 y 30.",
+            "Como 625 termina en 5, prueba 25 × 25 = 625."
+          ],
+          "respuestas_validas": [
+            "25",
+            "25 cm",
+            "25 centímetros"
+          ],
+          "respuesta_modelo": "25",
+          "retroalimentacion_correcta": "Excelente. Cada lado mide 25 cm porque 25 × 25 = 625.",
+          "retroalimentacion_error": "Acota primero entre decenas (20² = 400 y 30² = 900) y prueba un número terminado en 5."
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 08",
+      "curso": 8,
+      "eje": "Álgebra y Funciones",
+      "descripcion_oficial": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d.",
+      "estado_validacion": "pendiente_revision_docente",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "origen_material_pedagogico": "Elaboración pedagógica SIGRA 2.0 (material didáctico no atribuible al MINEDUC)",
+      "oa_previos_indispensables": [
+        "MA07 OA 09"
+      ],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "Relación propuesta para revisión docente: extiende la modelación y resolución de ecuaciones e inecuaciones lineales simples de 7.º básico (MA07 OA 09) hacia ecuaciones con incógnita en ambos miembros y coeficientes racionales o enteros.",
+      "tema_corpus": "niveles/nivel_8_basico.md",
+      "habilidades_cognitivas": [
+        "Modelar",
+        "Resolver problemas",
+        "Representar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Ecuación lineal de primer grado",
+        "Incógnita y coeficiente",
+        "Principio de equivalencia (balanza)",
+        "Términos semejantes",
+        "Verificación de la solución"
+      ],
+      "indicadores_logro": [
+        "Traducen enunciados verbales cotidianos a ecuaciones lineales de la forma ax + b = c o ax + b = cx + d.",
+        "Resuelven ecuaciones lineales aplicando operaciones inversas en ambos lados de la igualdad.",
+        "Verifican la pertinencia de la solución obtenida sustituyendo en la ecuación original y en el contexto del problema."
+      ],
+      "estrategias_didacticas": [
+        "Concreto: uso de balanza física o material manipulativo (bolsas para incógnitas y fichas para constantes) para mantener el equilibrio al operar.",
+        "Pictórico: diagramas de barras y balanzas dibujadas para agrupar incógnitas a un lado y constantes al otro.",
+        "Simbólico: registro explícito de la operación aplicada a ambos miembros y comprobación obligatoria por sustitución."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Trasponer un término de un lado al otro de la igualdad sin cambiar su operación inversa (por ejemplo, pasar +5 sumando en lugar de restando).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA07 OA 09",
+          "intervencion_sugerida": "Volver al modelo de balanza: escribir explícitamente la operación aplicada a ambos miembros (restar 5 a la izquierda y a la derecha)."
+        },
+        {
+          "descripcion": "Sumar coeficientes de términos no semejantes (por ejemplo, reducir 3x + 5 a 8x).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA07 OA 09",
+          "intervencion_sugerida": "Diferenciar visualmente con colores las cantidades desconocidas (x) de las unidades fijas antes de agrupar."
+        },
+        {
+          "descripcion": "Dividir por el coeficiente de x antes de despejar el término constante sin dividir toda la ecuación.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA07 OA 09",
+          "intervencion_sugerida": "Establecer la secuencia estándar: primero agrupar términos con x en un miembro y constantes en el otro, y al final dividir por el coeficiente."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-08-A",
+          "oa": "MA08 OA 08",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "5",
+            "x=5",
+            "x = 5"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Resta 5 en ambos lados de la ecuación para despejar 3x, y luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA08-08-B",
+          "oa": "MA08 OA 08",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: 5x - 6 = 2x + 12. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "6",
+            "x=6",
+            "x = 6"
+          ],
+          "respuesta_modelo": "6",
+          "pista": "Resta 2x en ambos lados y suma 6 en ambos lados para agrupar las x a la izquierda y los números a la derecha.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-08-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "Un pasaje cuesta $x. Si compras 4 pasajes y pagas un total de $3 200, ¿cuánto cuesta cada pasaje? (escribe solo el número):",
+          "pasos_guia": [
+            "Modela la situación con la ecuación 4x = 3200.",
+            "Divide ambos lados de la ecuación por 4.",
+            "Verifica: 4 × 800 = 3200."
+          ],
+          "respuestas_validas": [
+            "800",
+            "$800",
+            "x=800",
+            "x = 800"
+          ],
+          "respuesta_modelo": "800",
+          "retroalimentacion_correcta": "Correcto. Al resolver 4x = 3200 se obtiene x = 800 pesos por pasaje.",
+          "retroalimentacion_error": "Plantea la igualdad 4x = 3200 y divide el total por la cantidad de pasajes."
+        },
+        {
+          "id": "R-MA08-08-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "El triple de un número aumentado en 7 es igual al doble del mismo número aumentado en 19. ¿Cuál es el número?",
+          "pasos_guia": [
+            "Traduce el enunciado a la ecuación: 3x + 7 = 2x + 19.",
+            "Resta 2x en ambos lados: x + 7 = 19.",
+            "Resta 7 en ambos lados: x = 12. Comprueba: 3(12) + 7 = 43 y 2(12) + 19 = 43."
+          ],
+          "respuestas_validas": [
+            "12",
+            "x=12",
+            "x = 12"
+          ],
+          "respuesta_modelo": "12",
+          "retroalimentacion_correcta": "Muy bien. El número es 12, ya que 3(12) + 7 = 43 y 2(12) + 19 = 43.",
+          "retroalimentacion_error": "Escribe primero la ecuación 3x + 7 = 2x + 19, agrupa los términos con x en un lado y los números en el otro."
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 12",
+      "curso": 8,
+      "eje": "Geometría",
+      "descripcion_oficial": "Explicar, de manera concreta, pictórica y simbólica, la validez del teorema de Pitágoras y aplicar a la resolución de problemas geométricos y de la vida cotidiana, de manera manual y/o con software educativo.",
+      "estado_validacion": "pendiente_revision_docente",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "origen_material_pedagogico": "Elaboración pedagógica SIGRA 2.0 (material didáctico no atribuible al MINEDUC)",
+      "oa_previos_indispensables": [
+        "MA08 OA 04",
+        "MA04 OA 23"
+      ],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "Relación propuesta para revisión docente: la demostración visual por áreas y el despeje de longitudes en el teorema de Pitágoras requieren dominio de áreas de cuadrados y rectángulos (MA04 OA 23) y cálculo/estimación de raíces cuadradas (MA08 OA 04).",
+      "tema_corpus": "niveles/nivel_8_basico.md",
+      "habilidades_cognitivas": [
+        "Resolver problemas",
+        "Argumentar y comunicar",
+        "Modelar",
+        "Representar"
+      ],
+      "conceptos_clave": [
+        "Triángulo rectángulo",
+        "Catetos e hipotenusa",
+        "Teorema de Pitágoras (a² + b² = c²)",
+        "Tríos pitagóricos (3-4-5, 5-12-13, 6-8-10)",
+        "Recíproco del teorema de Pitágoras"
+      ],
+      "indicadores_logro": [
+        "Identifican los catetos y la hipotenusa en triángulos rectángulos en distintas orientaciones.",
+        "Explican la validez del teorema de Pitágoras mediante la equivalencia de áreas de los cuadrados construidos sobre sus lados.",
+        "Calculan medidas desconocidas (hipotenusa o cateto) en problemas geométricos y cotidianos."
+      ],
+      "estrategias_didacticas": [
+        "Concreto: construcción con cartulina o papel milimetrado de cuadrados de lados 3, 4 y 5 unidades para verificar que 9 + 16 = 25.",
+        "Pictórico: diagramas de triángulos rectángulos rotados con identificación explícita del ángulo de 90° y del lado opuesto (hipotenusa).",
+        "Simbólico: uso ordenado de a² + b² = c², despejando c = √(a² + b²) o a = √(c² - b²) según corresponda."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Sumar directamente las longitudes de los catetos sin elevar al cuadrado (a + b = c) o olvidar extraer la raíz cuadrada al final.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA08 OA 04",
+          "intervencion_sugerida": "Recordar que la igualdad es entre áreas de cuadrados (a² + b² = c²), por lo que al final debe extraerse la raíz cuadrada para obtener la longitud del lado."
+        },
+        {
+          "descripcion": "Sumar los cuadrados en lugar de restarlos cuando la medida desconocida es un cateto.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA08 OA 04",
+          "intervencion_sugerida": "Marcar siempre primero el ángulo recto y la hipotenusa c (el lado mayor); si se busca un cateto, su cuadrado es c² - b²."
+        },
+        {
+          "descripcion": "Confundir el área de los cuadrados construidos sobre los lados con el perímetro del triángulo.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA04 OA 23",
+          "intervencion_sugerida": "Retomar el cálculo del área de un cuadrado (lado × lado) sobre papel cuadriculado antes de simbolizar a²."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-12-A",
+          "oa": "MA08 OA 12",
+          "variante": "A",
+          "enunciado": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide su hipotenusa en centímetros?",
+          "respuestas_validas": [
+            "10",
+            "10 cm",
+            "10 centímetros"
+          ],
+          "respuesta_modelo": "10",
+          "pista": "Aplica a² + b² = c²: suma 6² + 8² y luego calcula la raíz cuadrada del resultado.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA08-12-B",
+          "oa": "MA08 OA 12",
+          "variante": "B",
+          "enunciado": "Una escalera de 13 m se apoya contra un muro vertical con su base a 5 m del muro. ¿A qué altura del muro llega la escalera en metros?",
+          "respuestas_validas": [
+            "12",
+            "12 m",
+            "12 metros"
+          ],
+          "respuesta_modelo": "12",
+          "pista": "La escalera es la hipotenusa (13 m) y la distancia al muro es un cateto (5 m). Calcula √(13² - 5²).",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-12-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "En un triángulo rectángulo, los catetos miden 3 cm y 4 cm. ¿Cuánto mide la hipotenusa en centímetros?",
+          "pasos_guia": [
+            "Eleva al cuadrado cada cateto: 3² = 9 y 4² = 16.",
+            "Suma ambas áreas: 9 + 16 = 25.",
+            "Calcula la raíz cuadrada para hallar la hipotenusa: √25 = 5 cm."
+          ],
+          "respuestas_validas": [
+            "5",
+            "5 cm",
+            "5 centímetros"
+          ],
+          "respuesta_modelo": "5",
+          "retroalimentacion_correcta": "Correcto. 3² + 4² = 9 + 16 = 25, y √25 = 5 cm.",
+          "retroalimentacion_error": "Recuerda elevar cada cateto al cuadrado, sumar los resultados y extraer la raíz cuadrada final."
+        },
+        {
+          "id": "R-MA08-12-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Un terreno rectangular mide 9 m de ancho y 12 m de largo. ¿Cuánto mide la diagonal que une dos esquinas opuestas en metros?",
+          "pasos_guia": [
+            "La diagonal divide el rectángulo en dos triángulos rectángulos cuyos catetos miden 9 m y 12 m.",
+            "Calcula 9² + 12² = 81 + 144 = 225.",
+            "Extrae la raíz cuadrada: √225 = 15 m."
+          ],
+          "respuestas_validas": [
+            "15",
+            "15 m",
+            "15 metros"
+          ],
+          "respuesta_modelo": "15",
+          "retroalimentacion_correcta": "Excelente. La diagonal mide 15 m porque 9² + 12² = 225 y √225 = 15.",
+          "retroalimentacion_error": "Identifica que el ancho y el largo son los catetos del triángulo rectángulo; suma sus cuadrados y calcula la raíz cuadrada."
+        }
+      ]
+    }
+  ]
+}

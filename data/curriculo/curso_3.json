@@ -1,0 +1,669 @@
+{
+  "curso": 3,
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA03 OA 06",
+      "curso": 3,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden la adición y la sustracción de números del 0 al 1 000: usando estrategias personales con y sin material concreto; creando y resolviendo problemas de adición y sustracción que involucren operaciones combinadas, en forma concreta, pictórica y simbólica, de manera manual y/o por medio de software educativo; aplicando los algoritmos con y sin reserva, progresivamente, en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.",
+      "fuente_oficial": "Bases Curriculares Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Valor posicional hasta 1 000 (unidades, decenas y centenas)",
+        "Adición sin reserva y con reserva (canje de 10 unidades por 1 decena y de 10 decenas por 1 centena)",
+        "Sustracción sin canje y con canje (desagrupación de decenas y centenas, incluyendo ceros intermedios)",
+        "Estrategias de descomposición aditiva y algoritmo estándar",
+        "Resolución de problemas aditivos de cambio, combinación y comparación en el ámbito del 0 al 1 000"
+      ],
+      "habilidades_necesarias": [
+        "Descomponer y componer números según su valor posicional (U, D, C)",
+        "Alinear dígitos por posición antes de sumar o restar",
+        "Aplicar el canje (reserva o desagrupación) entre posiciones contiguas",
+        "Modelar situaciones cotidianas mediante adiciones o sustracciones",
+        "Comprobar resultados usando la operación inversa"
+      ],
+      "oa_previos_indispensables": [
+        "MA02 OA 09"
+      ],
+      "oa_previos_complementarios": [
+        "MA01 OA 09"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA03 OA 13",
+        "MA03 OA 21"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 15",
+        "MA05 OA 23",
+        "MA07 OA 01"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA02 OA 09 establece la adición y sustracción hasta 100 sin reserva ni canje, base indispensable para extender el algoritmo al ámbito del 1 000 con reserva y canje en MA03 OA 06. Su dominio permite luego resolver ecuaciones aditivas (MA05 OA 15), calcular promedios sumando conjuntos de datos (MA05 OA 23) y operar con números enteros en 7.º básico (MA07 OA 01).",
+      "indicadores_de_logro": [
+        "Suma números de hasta tres dígitos con reserva en unidades y decenas usando descomposición o algoritmo estándar.",
+        "Resta números de hasta tres dígitos con canje, explicando qué ocurre al desagrupar una decena o una centena.",
+        "Resuelve problemas cotidianos del 0 al 1 000 eligiendo adecuadamente entre adición y sustracción.",
+        "Verifica una sustracción mediante la adición inversa o estima el resultado para evaluar su razonabilidad."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Olvidar sumar la reserva (el 1 canjeado) en la columna de las decenas o centenas.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 09"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Restar siempre el dígito menor al mayor en cada columna sin importar si está arriba o abajo (por ejemplo, en 432 - 157 hacer 7 - 2 = 5).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 09"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "No descontar 1 a la decena o centena que prestó en un canje de sustracción.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 09"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Alinear incorrectamente números con distinta cantidad de cifras (por ejemplo, sumar decenas con centenas).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 09"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Tratar la reserva y el canje como trucos mecánicos sin comprender que 10 unidades equivalen a 1 decena y 10 decenas a 1 centena.",
+        "Bloqueo ante sustracciones con cero en las decenas del minuendo (como 504 - 238) por no visualizar la doble desagrupación.",
+        "Confundir palabras clave en problemas verbales (asociar siempre 'más' con sumar aunque el problema pida una diferencia)."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-06-A",
+          "variante": "A",
+          "enunciado": "Calcula (con reserva): 247 + 138 =",
+          "respuestas_validas": [
+            "385"
+          ],
+          "respuesta_modelo": "385",
+          "pista": "Suma primero las unidades (7 + 8 = 15). Deja el 5 en las unidades y suma la decena reservada en la columna de las decenas.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA03-06-B",
+          "variante": "B",
+          "enunciado": "Calcula (con canje): 432 - 157 =",
+          "respuestas_validas": [
+            "275"
+          ],
+          "respuesta_modelo": "275",
+          "pista": "Como a 2 unidades no puedes quitarle 7, canjea 1 decena por 10 unidades (quedan 12 unidades y 2 decenas). Luego repite el canje con las centenas si hace falta.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-06-INI",
+          "dificultad": "inicial",
+          "enunciado": "En la biblioteca de la escuela había 326 libros y llegaron 145 libros nuevos. ¿Cuántos libros hay ahora en total?",
+          "respuestas_validas": [
+            "471",
+            "471 libros"
+          ],
+          "respuesta_modelo": "471",
+          "pista": "Alinea centenas, decenas y unidades para sumar 326 + 145. Recuerda anotar la reserva al sumar 6 + 5.",
+          "explicacion_paso_a_paso": "1) Unidades: 6 + 5 = 11 (escribo 1 y reservo 1 decena). 2) Decenas: 2 + 4 + 1 de reserva = 7. 3) Centenas: 3 + 1 = 4. Resultado: 471 libros."
+        },
+        {
+          "id": "R-MA03-06-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Una panadería preparó 504 marraquetas en la mañana y vendió 238. ¿Cuántas marraquetas quedaron sin vender?",
+          "respuestas_validas": [
+            "266",
+            "266 marraquetas"
+          ],
+          "respuesta_modelo": "266",
+          "pista": "En 504 - 238 hay un 0 en las decenas. Canjea 1 centena (de 5 quedan 4) en 10 decenas, y luego canjea 1 de esas decenas en 10 unidades (quedan 9 decenas y 14 unidades).",
+          "explicacion_paso_a_paso": "1) Desagrupamos 504 en 4 centenas, 9 decenas y 14 unidades. 2) Unidades: 14 - 8 = 6. 3) Decenas: 9 - 3 = 6. 4) Centenas: 4 - 2 = 2. Resultado: 266 marraquetas (comprobación: 266 + 238 = 504)."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar_si": "Responde correctamente ambas variantes (adición con reserva y sustracción con canje) o corrige tras la pista demostrando dominio del canje posicional.",
+        "reforzar_si": "Comete un error de cálculo o de reserva aislado en una variante, pero comprende el valor posicional y la alineación de columnas.",
+        "retroceder_si": "Falla ambas variantes o no logra operar sin reserva/canje ni alinear decenas y unidades; derivar al OA previo indispensable.",
+        "oa_retroceso_sugerido": [
+          "MA02 OA 09"
+        ]
+      }
+    },
+    {
+      "codigo": "MA03 OA 08",
+      "curso": 3,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden las tablas de multiplicar hasta 10 de manera progresiva: usando representaciones concretas y pictóricas; expresando una multiplicación como una adición de sumandos iguales; usando la distributividad como estrategia para construir las tablas hasta el 10; aplicando los resultados de las tablas de multiplicación hasta 10x10, sin realizar cálculos; resolviendo problemas que involucren las tablas aprendidas hasta el 10.",
+      "fuente_oficial": "Bases Curriculares Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Multiplicación como suma iterada de grupos con igual cantidad de elementos",
+        "Representación en arreglos rectangulares (filas por columnas)",
+        "Tablas de multiplicar progresivas hasta 10 × 10",
+        "Propiedad conmutativa (el orden de los factores no cambia el producto) y distributividad como estrategia de cálculo",
+        "Resolución de problemas multiplicativos de grupos iguales y arreglos"
+      ],
+      "habilidades_necesarias": [
+        "Traducir situaciones de grupos iguales a una expresión multiplicativa",
+        "Relacionar una multiplicación con su adición iterada equivalente",
+        "Usar tablas conocidas (2, 5, 10) para deducir tablas más complejas (6, 7, 8, 9)",
+        "Aplicar la propiedad conmutativa para simplificar el cálculo",
+        "Resolver problemas verbales identificando cantidad de grupos y elementos por grupo"
+      ],
+      "oa_previos_indispensables": [
+        "MA02 OA 11",
+        "MA02 OA 09"
+      ],
+      "oa_previos_complementarios": [
+        "MA01 OA 01"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA03 OA 06",
+        "MA03 OA 21"
+      ],
+      "oa_posteriores": [
+        "MA04 OA 05",
+        "MA04 OA 06",
+        "MA04 OA 23"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA02 OA 11 introduce la multiplicación con las tablas del 2, 5 y 10 y MA02 OA 09 asegura la suma repetida; ambos son indispensables para construir todas las tablas hasta 10 × 10 en MA03 OA 08. Sin estas tablas consolidadas no es posible avanzar a la multiplicación de números de 3 dígitos por 1 dígito (MA04 OA 05), la división exacta (MA04 OA 06) ni el cálculo de áreas de rectángulos (MA04 OA 23).",
+      "indicadores_de_logro": [
+        "Representa una multiplicación como suma de sumandos iguales y mediante arreglos de filas y columnas.",
+        "Calcula productos de las tablas hasta 10 × 10 utilizando memoria comprensiva o descomposición distributiva.",
+        "Resuelve problemas cotidianos que involucran grupos de igual tamaño identificando correctamente los factores.",
+        "Aplica la propiedad conmutativa reconociendo que, por ejemplo, 7 × 6 tiene el mismo producto que 6 × 7."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Sumar los factores en lugar de multiplicarlos (por ejemplo, responder 7 + 6 = 13 ante 7 × 6).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 11"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Confundir productos cercanos en las tablas del 6, 7, 8 y 9 (por ejemplo, decir 7 × 6 = 48 o 8 × 4 = 36).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 11"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Perder la cuenta al usar suma iterada por omitir o repetir un sumando.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 11"
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Confundir el efecto del 0 y del 1 en la multiplicación (pensar que 7 × 0 = 7).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 11"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Memorizar tablas de forma puramente mecánica sin comprender que multiplicar representa grupos iguales o arreglos rectangulares.",
+        "No reconocer la propiedad distributiva como herramienta para reconstruir un producto olvidado (por ejemplo, 7 × 6 = 5 × 6 + 2 × 6).",
+        "Dificultad para distinguir cuándo un problema verbal requiere suma (cantidades distintas que se juntan) y cuándo requiere multiplicación (grupos iguales)."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-08-A",
+          "variante": "A",
+          "enunciado": "Calcula: 7 × 6 =",
+          "respuestas_validas": [
+            "42"
+          ],
+          "respuesta_modelo": "42",
+          "pista": "Si no recuerdas 7 × 6 de memoria, sepáralo en dos multiplicaciones fáciles: (5 × 6) + (2 × 6).",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA03-08-B",
+          "variante": "B",
+          "enunciado": "Si hay 8 cajas con 4 lápices cada una, ¿cuántos lápices hay en total?",
+          "respuestas_validas": [
+            "32",
+            "32 lápices",
+            "32 lapices"
+          ],
+          "respuesta_modelo": "32",
+          "pista": "Hay 8 grupos iguales de 4 lápices. Calcula 8 × 4 (también puedes hacer el doble de 4 × 4).",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-08-INI",
+          "dificultad": "inicial",
+          "enunciado": "En una sala hay 5 filas con 6 sillas en cada fila. ¿Cuántas sillas hay en total?",
+          "respuestas_validas": [
+            "30",
+            "30 sillas"
+          ],
+          "respuesta_modelo": "30",
+          "pista": "Puedes contar de 5 en 5 seis veces o sumar 6 + 6 + 6 + 6 + 6.",
+          "explicacion_paso_a_paso": "1) Identificamos 5 filas con 6 sillas cada una: 5 × 6. 2) Como 5 × 6 es igual a 6 × 5, contamos de 5 en 5 seis veces: 5, 10, 15, 20, 25, 30. Resultado: 30 sillas."
+        },
+        {
+          "id": "R-MA03-08-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Un álbum tiene 9 páginas y en cada página caben 7 láminas. ¿Cuántas láminas caben en el álbum completo?",
+          "respuestas_validas": [
+            "63",
+            "63 láminas",
+            "63 laminas"
+          ],
+          "respuesta_modelo": "63",
+          "pista": "Para calcular 9 × 7, calcula primero 10 × 7 y luego resta un grupo de 7.",
+          "explicacion_paso_a_paso": "1) Planteamos la multiplicación: 9 × 7. 2) Usamos la estrategia del 10: 10 × 7 = 70. 3) Restamos un grupo de 7 porque son 9 páginas y no 10: 70 - 7 = 63. Resultado: 63 láminas."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar_si": "Resuelve correctamente ambas variantes (cálculo directo y problema de grupos iguales) sin confundir multiplicación con adición.",
+        "reforzar_si": "Comprende la idea de grupos iguales pero duda en tablas del 6 al 9; reforzar con descomposición distributiva y arreglos.",
+        "retroceder_si": "Suma los factores en lugar de multiplicar o falla al construir sumas iteradas básicas; derivar a MA02 OA 11 o MA02 OA 09.",
+        "oa_retroceso_sugerido": [
+          "MA02 OA 11",
+          "MA02 OA 09"
+        ]
+      }
+    },
+    {
+      "codigo": "MA03 OA 11",
+      "curso": 3,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden las fracciones de uso común: 1/4, 1/3, 1/2, 2/3, 3/4: explicando que una fracción representa la parte de un todo, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo; describiendo situaciones en las cuales se puede usar fracciones; comparando fracciones de un mismo todo, de igual denominador.",
+      "fuente_oficial": "Bases Curriculares Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Concepto de fracción como parte de un todo dividido en partes iguales",
+        "Fracciones de uso común: 1/2, 1/3, 2/3, 1/4 y 3/4",
+        "Significado del numerador (partes consideradas) y del denominador (total de partes iguales del entero)",
+        "Representación concreta, pictórica (barras, círculos, cuadrículas) y simbólica (a/b)",
+        "Comparación de fracciones de un mismo entero con igual denominador"
+      ],
+      "habilidades_necesarias": [
+        "Verificar que las partes de una figura sean de igual tamaño antes de nombrar una fracción",
+        "Leer y escribir simbólicamente fracciones de uso común",
+        "Identificar qué indica el numerador y qué indica el denominador en una representación",
+        "Comparar dos fracciones con igual denominador referidas al mismo entero"
+      ],
+      "oa_previos_indispensables": [],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA03 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA04 OA 08"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA03 OA 11 es el punto de entrada oficial al estudio sistemático de las fracciones en Educación Básica (por ello no exige OA previos indispensables de cursos anteriores). Su comprensión concreta y pictórica es indispensable para ampliar el repertorio de fracciones, comparar con distinto denominador y ubicar en la recta numérica en 4.º básico (MA04 OA 08).",
+      "indicadores_de_logro": [
+        "Identifica y representa concreta, pictórica y simbólicamente las fracciones 1/2, 1/3, 2/3, 1/4 y 3/4.",
+        "Explica con sus palabras que el denominador indica en cuántas partes iguales se divide el entero y el numerador cuántas partes se toman.",
+        "Reconoce que una figura dividida en partes desiguales no representa directamente la fracción indicada por el conteo de trozos.",
+        "Compara fracciones de igual denominador referidas al mismo todo (por ejemplo, 3/4 es mayor que 1/4)."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Invertir numerador y denominador al escribir la fracción (escribir 4/1 en vez de 1/4).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Escribir en el denominador solo las partes no pintadas en lugar del total de partes iguales (por ejemplo, escribir 1/3 cuando hay 1 pintada y 3 sin pintar, en lugar de 1/4).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Contar partes sin verificar que todas tengan el mismo tamaño.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Pensar que una fracción es un par de números naturales independientes y no una cantidad única.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": null
+        }
+      ],
+      "dificultades_conceptuales": [
+        "No concebir el 'todo' o entero como referencia obligatoria: comparar 1/2 de una galleta pequeña con 1/2 de una torta grande como si fueran iguales.",
+        "Confundir la relación parte-parte (pintadas vs. no pintadas) con la relación parte-todo (pintadas sobre el total de partes).",
+        "Creer que un denominador mayor siempre significa una parte más grande (obstáculo que suele aparecer al empezar a comparar fracciones unitarias)."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-11-A",
+          "variante": "A",
+          "enunciado": "Un chocolate se divide en 4 partes iguales y comes 1 parte. ¿Qué fracción comiste? (escribe como a/b)",
+          "respuestas_validas": [
+            "1/4"
+          ],
+          "respuesta_modelo": "1/4",
+          "pista": "Arriba (numerador) escribe cuántas partes comiste y abajo (denominador) el total de partes iguales en que se dividió el chocolate.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA03-11-B",
+          "variante": "B",
+          "enunciado": "Entre 1/4 y 3/4 de un mismo entero, ¿cuál fracción es mayor? (escribe como a/b)",
+          "respuestas_validas": [
+            "3/4"
+          ],
+          "respuesta_modelo": "3/4",
+          "pista": "Imagina dos barras iguales divididas en 4 partes iguales. ¿En cuál tienes más trozos pintados: en 1 de 4 o en 3 de 4?",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-11-INI",
+          "dificultad": "inicial",
+          "enunciado": "Una pizza se corta en 3 trozos iguales y Matías come 2 trozos. ¿Qué fracción de la pizza comió Matías? (escribe como a/b)",
+          "respuestas_validas": [
+            "2/3"
+          ],
+          "respuesta_modelo": "2/3",
+          "pista": "El total de trozos iguales va abajo (denominador) y los trozos que comió Matías van arriba (numerador).",
+          "explicacion_paso_a_paso": "1) El entero (la pizza) se dividió en 3 partes iguales -> denominador = 3. 2) Matías comió 2 de esas partes -> numerador = 2. 3) La fracción es 2/3."
+        },
+        {
+          "id": "R-MA03-11-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Dos cintas del mismo largo están divididas en 3 partes iguales. Sofía pintó 1/3 de su cinta y Tomás pintó 2/3 de la suya. ¿Qué fracción representa la parte menor? (escribe como a/b)",
+          "respuestas_validas": [
+            "1/3"
+          ],
+          "respuesta_modelo": "1/3",
+          "pista": "Ambas cintas tienen el mismo largo y están divididas en 3 partes iguales. Compara cuántas partes pintó cada uno.",
+          "explicacion_paso_a_paso": "1) Como las dos fracciones tienen el mismo denominador (3) y provienen de cintas iguales, cada parte mide lo mismo. 2) 1 parte es menos que 2 partes, por lo tanto 1/3 < 2/3. La fracción menor es 1/3."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar_si": "Identifica correctamente la relación parte-todo en escritura a/b y compara fracciones de igual denominador del mismo entero.",
+        "reforzar_si": "Invierte numerador y denominador o usa relación parte-parte; reforzar con dobleces de papel y barras fraccionarias.",
+        "retroceder_si": "No existen OA previos indispensables en este eje; si falla ambas variantes, reiniciar desde trabajo concreto-pictórico guiado de mitades, tercios y cuartos dentro del mismo OA.",
+        "oa_retroceso_sugerido": []
+      }
+    },
+    {
+      "codigo": "MA03 OA 13",
+      "curso": 3,
+      "eje": "Patrones y Álgebra",
+      "descripcion_oficial": "Resolver ecuaciones de un paso que involucren adiciones y sustracciones y un símbolo geométrico que represente un número desconocido, en forma pictórica y simbólica del 0 al 100.",
+      "fuente_oficial": "Bases Curriculares Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Significado relacional del signo igual (=) como equilibrio entre dos expresiones",
+        "Símbolos geométricos (△, □, ○) como representación de un número desconocido",
+        "Ecuaciones aditivas de un paso del 0 al 100 (x + a = b, a + x = b, x - a = b, a - x = b)",
+        "Relación inversa entre adición y sustracción (familia de operaciones)",
+        "Comprobación de la solución reemplazando el símbolo por el valor encontrado"
+      ],
+      "habilidades_necesarias": [
+        "Interpretar la igualdad como una balanza en equilibrio",
+        "Identificar qué operación permite encontrar el número desconocido",
+        "Usar la relación inversa entre suma y resta para despejar el valor oculto",
+        "Comprobar el resultado sustituyendo el número en la ecuación original"
+      ],
+      "oa_previos_indispensables": [
+        "MA02 OA 13",
+        "MA02 OA 09"
+      ],
+      "oa_previos_complementarios": [
+        "MA01 OA 06"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA03 OA 06"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 15"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA02 OA 13 construye la noción de igualdad y desigualdad con balanzas y MA02 OA 09 asegura el cálculo de sumas y restas hasta 100; ambos son indispensables para resolver ecuaciones de un paso con símbolo geométrico en MA03 OA 13. Este pensamiento algebraico temprano prepara directamente la resolución de ecuaciones de un paso con incógnita literal en 5.º básico (MA05 OA 15).",
+      "indicadores_de_logro": [
+        "Representa ecuaciones de un paso usando una balanza en equilibrio o diagramas parte-todo.",
+        "Encuentra el valor de un símbolo geométrico desconocido en ecuaciones con adición o sustracción hasta 100.",
+        "Comprueba la solución reemplazando el símbolo por el número hallado para verificar que ambos lados valen lo mismo.",
+        "Modela un problema sencillo mediante una ecuación con un símbolo geométrico."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Sumar siempre los dos números visibles aunque la ecuación requiera restar (por ejemplo, en △ + 14 = 32 responder 32 + 14 = 46).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 13"
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Interpretar el signo igual (=) como 'viene el resultado' en vez de equilibrio entre dos lados.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 13"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Confundir el procedimiento cuando el símbolo está restando (en 50 - □ = 27 sumar 50 + 27 en lugar de restar 50 - 27).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 13"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "No comprobar el valor hallado en la ecuación original.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 13"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Visión operacional del signo igual en lugar de visión relacional (equivalencia).",
+        "Creer que un símbolo geométrico (△, □) siempre vale lo mismo en todos los ejercicios.",
+        "Dificultad para identificar cuál número representa el 'todo' y cuáles representan las 'partes' en una sustracción con incógnita."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-13-A",
+          "variante": "A",
+          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 14 = 32",
+          "respuestas_validas": [
+            "18"
+          ],
+          "respuesta_modelo": "18",
+          "pista": "Piensa: ¿qué número sumado con 14 da 32? Puedes usar la operación inversa: 32 - 14.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA03-13-B",
+          "variante": "B",
+          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 50 - □ = 27",
+          "respuestas_validas": [
+            "23"
+          ],
+          "respuesta_modelo": "23",
+          "pista": "Si tenías 50 y después de quitar □ te quedaron 27, ¿cuánto quitaste? Calcula 50 - 27 y luego comprueba.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-13-INI",
+          "dificultad": "inicial",
+          "enunciado": "Una balanza está en equilibrio: en un lado hay ○ + 9 y en el otro lado hay 25. ¿Qué número representa ○?",
+          "respuestas_validas": [
+            "16"
+          ],
+          "respuesta_modelo": "16",
+          "pista": "Si quitas 9 en ambos lados de la balanza, el equilibrio se mantiene. Calcula 25 - 9.",
+          "explicacion_paso_a_paso": "1) Planteamos la igualdad: ○ + 9 = 25. 2) Usamos la resta inversa: 25 - 9 = 16. 3) Comprobamos: 16 + 9 = 25. El equilibrio se cumple, por lo tanto ○ = 16."
+        },
+        {
+          "id": "R-MA03-13-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Tenías 64 láminas, regalaste △ láminas y te quedaron 38. En la ecuación 64 - △ = 38, ¿qué número representa △?",
+          "respuestas_validas": [
+            "26",
+            "26 láminas",
+            "26 laminas"
+          ],
+          "respuesta_modelo": "26",
+          "pista": "El total es 64 y las dos partes son 38 y △. Para hallar la parte que falta, resta 64 - 38.",
+          "explicacion_paso_a_paso": "1) En 64 - △ = 38, el todo es 64 y una parte es 38. 2) Restamos: 64 - 38 = 26. 3) Comprobamos reemplazando △ por 26: 64 - 26 = 38. Correcto, △ = 26."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar_si": "Resuelve correctamente ecuaciones con adición y con sustracción y verifica la igualdad reemplazando el símbolo.",
+        "reforzar_si": "Acierta la ecuación con suma pero confunde el despeje cuando el símbolo resta; reforzar con esquema parte-todo y balanza.",
+        "retroceder_si": "No comprende el signo igual como equilibrio o falla cálculos básicos hasta 100; derivar a MA02 OA 13 o MA02 OA 09.",
+        "oa_retroceso_sugerido": [
+          "MA02 OA 13",
+          "MA02 OA 09"
+        ]
+      }
+    },
+    {
+      "codigo": "MA03 OA 21",
+      "curso": 3,
+      "eje": "Medición",
+      "descripcion_oficial": "Demostrar que comprenden el perímetro de una figura regular e irregular: midiendo y registrando el perímetro de figuras del entorno en el contexto de la resolución de problemas; determinando el perímetro de un cuadrado y de un rectángulo.",
+      "fuente_oficial": "Bases Curriculares Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Concepto de perímetro como la medida total del contorno de una figura 2D",
+        "Medición de longitudes en centímetros (cm) y metros (m)",
+        "Cálculo de perímetro de figuras regulares (como el cuadrado) e irregulares sumando todos sus lados",
+        "Propiedades de los lados de cuadrados (4 lados iguales) y rectángulos (lados opuestos iguales)",
+        "Resolución de problemas del entorno relacionados con cercas, marcos, bordes y cintas"
+      ],
+      "habilidades_necesarias": [
+        "Identificar todos los lados que forman el contorno de una figura 2D",
+        "Medir longitudes con regla o cinta métrica usando unidades estandarizadas (cm, m)",
+        "Deducir la medida de lados opuestos en un rectángulo y de los 4 lados en un cuadrado",
+        "Sumar las longitudes de todos los lados sin omitir ni repetir ninguno"
+      ],
+      "oa_previos_indispensables": [
+        "MA02 OA 15",
+        "MA02 OA 19"
+      ],
+      "oa_previos_complementarios": [
+        "MA02 OA 09"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA03 OA 06",
+        "MA03 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA04 OA 23"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA02 OA 15 permite reconocer figuras 2D y sus lados (triángulos, cuadrados, rectángulos) y MA02 OA 19 desarrolla la medición de longitudes en centímetros y metros; ambos son indispensables para comprender y calcular el perímetro en MA03 OA 21. Consolidar la noción de contorno (perímetro) es imprescindible antes de introducir el área en 4.º básico (MA04 OA 23) y evitar la confusión entre contorno y superficie.",
+      "indicadores_de_logro": [
+        "Explica que el perímetro es la suma de las longitudes de todos los lados del contorno de una figura.",
+        "Calcula el perímetro de polígonos regulares e irregulares sumando las medidas de todos sus lados.",
+        "Determina el perímetro de cuadrados y rectángulos aun cuando solo se indiquen las medidas de un lado (en el cuadrado) o del largo y ancho (en el rectángulo).",
+        "Resuelve problemas del entorno (cercar un patio, rodear un marco) expresando el resultado con su unidad de medida."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Sumar solo los dos lados etiquetados en un rectángulo (por ejemplo, hacer 8 + 5 = 13 en vez de 8 + 5 + 8 + 5 = 26).",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 15"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Multiplicar largo por ancho (calculando área) en lugar de sumar el contorno.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 15"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Omitir un lado o contar un mismo lado dos veces en una figura irregular.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 15"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Olvidar la unidad de medida (cm o m) o mezclar medidas en unidades distintas sin convertir.",
+          "estrategia_superacion": "Modelar el paso crítico con representación concreta/pictórica y verificar con un contraejemplo.",
+          "oa_previo_sugerido": "MA02 OA 15"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Confundir el perímetro (longitud del borde o contorno) con el espacio interior de la figura (superficie o área).",
+        "No trasladar las propiedades geométricas del cuadrado y el rectángulo al cálculo (creer que si un lado no tiene número escrito, no se suma).",
+        "Pensar que figuras con formas diferentes no pueden tener el mismo perímetro."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-21-A",
+          "variante": "A",
+          "enunciado": "Un cuadrado tiene lados de 6 cm. ¿Cuál es su perímetro en centímetros?",
+          "respuestas_validas": [
+            "24",
+            "24 cm",
+            "24cm"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Un cuadrado tiene 4 lados de igual medida. Suma los 4 lados: 6 + 6 + 6 + 6 (o calcula 4 × 6).",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA03-21-B",
+          "variante": "B",
+          "enunciado": "Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su perímetro en centímetros?",
+          "respuestas_validas": [
+            "26",
+            "26 cm",
+            "26cm"
+          ],
+          "respuesta_modelo": "26",
+          "pista": "Recuerda que el rectángulo tiene 4 lados: dos lados de 8 cm y dos lados de 5 cm. Suma los cuatro lados.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-21-INI",
+          "dificultad": "inicial",
+          "enunciado": "Un banderín triangular tiene lados que miden 5 cm, 7 cm y 4 cm. ¿Cuál es su perímetro en centímetros?",
+          "respuestas_validas": [
+            "16",
+            "16 cm",
+            "16cm"
+          ],
+          "respuesta_modelo": "16",
+          "pista": "Para encontrar el perímetro, recorre todo el borde del triángulo sumando sus 3 lados.",
+          "explicacion_paso_a_paso": "1) Identificamos los tres lados del contorno: 5 cm, 7 cm y 4 cm. 2) Sumamos: 5 + 7 = 12, y 12 + 4 = 16. Resultado: 16 cm."
+        },
+        {
+          "id": "R-MA03-21-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Un huerto escolar rectangular mide 12 m de largo y 7 m de ancho. ¿Cuántos metros de reja se necesitan para cercar todo su contorno?",
+          "respuestas_validas": [
+            "38",
+            "38 m",
+            "38m",
+            "38 metros"
+          ],
+          "respuesta_modelo": "38",
+          "pista": "Cercar todo el contorno significa calcular el perímetro del rectángulo: dos lados de 12 m y dos lados de 7 m.",
+          "explicacion_paso_a_paso": "1) Anotamos los 4 lados del rectángulo: 12 m, 7 m, 12 m y 7 m. 2) Sumamos los largos: 12 + 12 = 24 m. 3) Sumamos los anchos: 7 + 7 = 14 m. 4) Total: 24 + 14 = 38 m de reja."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar_si": "Calcula correctamente el perímetro de cuadrados y rectángulos sumando los 4 lados sin confundirlo con área.",
+        "reforzar_si": "Olvida sumar los lados opuestos no etiquetados en el rectángulo; reforzar dibujando y rotulando cada lado antes de sumar.",
+        "retroceder_si": "No identifica las figuras 2D y sus lados o no maneja longitudes en cm y m; derivar a MA02 OA 15 o MA02 OA 19.",
+        "oa_retroceso_sugerido": [
+          "MA02 OA 15",
+          "MA02 OA 19"
+        ]
+      }
+    }
+  ]
+}

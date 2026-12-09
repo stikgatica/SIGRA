@@ -1,0 +1,666 @@
+{
+  "curso": 4,
+  "nivel": "4.º básico",
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 4.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "nota_autoria": "Las descripciones oficiales corresponden a las Bases Curriculares de Matemática del MINEDUC Chile. Las preguntas diagnósticas, pistas, clasificación de errores, ejercicios de reforzamiento y orientaciones metodológicas son elaboración pedagógica propia de SIGRA 2.0.",
+  "oas": [
+    {
+      "codigo": "MA04 OA 05",
+      "curso": 4,
+      "eje": "Números y Operaciones",
+      "titulo_corto": "Multiplicación de números de tres dígitos por un dígito",
+      "descripcion_oficial": "Demostrar que comprenden la multiplicación de números de tres dígitos por números de un dígito: usando estrategias con o sin material concreto; utilizando las tablas de multiplicación; estimando productos; usando la propiedad distributiva de la multiplicación respecto de la suma; aplicando el algoritmo de la multiplicación; resolviendo problemas rutinarios.",
+      "habilidad": "Multiplicar números de hasta tres dígitos por un número de un dígito aplicando descomposición aditiva, propiedad distributiva y algoritmo estándar.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA03 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA07 OA 03",
+        "MA08 OA 01",
+        "MA08 OA 04"
+      ],
+      "justificacion_prerrequisitos": "El cálculo por descomposición (centenas, decenas y unidades) y el algoritmo de multiplicación por un dígito dependen directamente del dominio de las tablas de multiplicar hasta 10 (MA03 OA 08).",
+      "habilidades_base": [
+        "Resolver problemas",
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "indicadores_evaluacion": [
+        "Descompone números de tres dígitos según valor posicional para multiplicar por un dígito usando la propiedad distributiva.",
+        "Estima productos redondeando el factor de tres dígitos a la centena o decena más cercana.",
+        "Aplica correctamente el algoritmo de la multiplicación de tres dígitos por un dígito con y sin reserva.",
+        "Resuelve problemas rutinarios cotidianos que involucran multiplicación de tres dígitos por un dígito."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Olvida sumar la reserva al producto de la posición siguiente (decenas o centenas).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Anotar visiblemente la reserva arriba de la columna correspondiente y verificar el resultado descomponiendo el número en centenas, decenas y unidades."
+        },
+        {
+          "descripcion": "Multiplica por un valor incorrecto debido a confusión en las tablas de multiplicar (por ejemplo, 4 × 5 o 3 × 7).",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Reforzar las tablas de multiplicar con arreglos rectangulares y sumas iteradas antes de retomar el algoritmo."
+        },
+        {
+          "descripcion": "Suma la reserva al dígito antes de multiplicar (en vez de multiplicar primero y sumar la reserva después).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Mostrar con bloques multibase o descomposición aditiva que la reserva corresponde a decenas o centenas ya formadas que se agregan al resultado parcial."
+        },
+        {
+          "descripcion": "Omite multiplicar una de las cifras del factor de tres dígitos o copia mal un dígito del enunciado.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 05",
+          "estrategia_remediacion": "Usar una tabla de valor posicional (C, D, U) y revisar marcando cada dígito multiplicado."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-05-A",
+          "oa": "MA04 OA 05",
+          "variante": "A",
+          "enunciado": "Calcula: 124 × 3 =",
+          "respuestas_validas": [
+            "372"
+          ],
+          "respuesta_modelo": "372",
+          "pista": "Descompón 124 en 100 + 20 + 4, multiplica cada parte por 3 y luego suma los tres resultados.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA04-05-B",
+          "oa": "MA04 OA 05",
+          "variante": "B",
+          "enunciado": "Calcula: 215 × 4 =",
+          "respuestas_validas": [
+            "860"
+          ],
+          "respuesta_modelo": "860",
+          "pista": "Multiplica primero las unidades (5 × 4 = 20), anota el 0 y guarda 2 decenas de reserva para sumarlas después de calcular 1 × 4.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-05-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula sin reserva: 132 × 2 =",
+          "pista": "Multiplica de derecha a izquierda: primero 2 × 2, luego 3 × 2 y finalmente 1 × 2.",
+          "respuestas_validas": [
+            "264"
+          ],
+          "respuesta_modelo": "264",
+          "explicacion_paso_a_paso": "Descomponiendo 132 = 100 + 30 + 2: 100 × 2 = 200, 30 × 2 = 60 y 2 × 2 = 4. Sumamos 200 + 60 + 4 = 264."
+        },
+        {
+          "id": "R-MA04-05-2",
+          "dificultad": "intermedio",
+          "enunciado": "Un colegio compra 3 cajas con 145 lápices cada una. ¿Cuántos lápices compró en total?",
+          "pista": "Multiplica 145 × 3. Recuerda sumar la reserva de las unidades en las decenas y la de las decenas en las centenas.",
+          "respuestas_validas": [
+            "435",
+            "435 lapices",
+            "435 lápices"
+          ],
+          "respuesta_modelo": "435",
+          "explicacion_paso_a_paso": "Calculamos 145 × 3 = (100 × 3) + (40 × 3) + (5 × 3) = 300 + 120 + 15 = 435 lápices."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: representar el número de tres dígitos con bloques multibase (placas, barras y cubos) repetidos según el factor de un dígito y realizar canjes. Pictórico: dibujar tabla de valor posicional o modelo de área por descomposición. Simbólico: aplicar propiedad distributiva y algoritmo abreviado.",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    },
+    {
+      "codigo": "MA04 OA 06",
+      "curso": 4,
+      "eje": "Números y Operaciones",
+      "titulo_corto": "División con dividendos de dos dígitos y divisores de un dígito",
+      "descripcion_oficial": "Demostrar que comprenden la división con dividendos de dos dígitos y divisores de un dígito: usando estrategias para dividir, con o sin material concreto; utilizando la relación que existe entre la división y la multiplicación; estimando el cociente; aplicando la estrategia por descomposición del dividendo; aplicando el algoritmo de la división.",
+      "habilidad": "Dividir dividendos de dos dígitos por divisores de un dígito usando reparto equitativo, descomposición del dividendo, relación inversa con la multiplicación y algoritmo.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA03 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 23"
+      ],
+      "justificacion_prerrequisitos": "La división se apoya en la relación inversa con la multiplicación: encontrar un cociente exige identificar qué múltiplo del divisor se aproxima o iguala al dividendo (MA03 OA 08).",
+      "habilidades_base": [
+        "Resolver problemas",
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "indicadores_evaluacion": [
+        "Representa divisiones de dos dígitos por un dígito mediante reparto equitativo y agrupación con material concreto o dibujos.",
+        "Descompone el dividendo en sumandos convenientes múltiplos del divisor para hallar el cociente.",
+        "Comprueba el resultado de una división usando la multiplicación inversa (cociente × divisor + resto = dividendo).",
+        "Aplica el algoritmo de la división en ejercicios y problemas rutinarios."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confunde el dividendo con el divisor o intenta dividir de derecha a izquierda (unidades antes que decenas).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Practicar el reparto concreto empezando siempre por las decenas (barras de 10) antes de repartir las unidades sueltas."
+        },
+        {
+          "descripcion": "No reconoce la tabla de multiplicar asociada al divisor y elige un cociente demasiado grande o pequeño.",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Escribir a un costado los múltiplos del divisor y verificar el cociente multiplicando al final."
+        },
+        {
+          "descripcion": "Olvida canjear las decenas sobrantes en unidades al aplicar el algoritmo cuando la decena no es múltiplo exacto del divisor.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Usar descomposición aditiva conveniente (por ejemplo, 75 = 50 + 25 para dividir entre 5) antes de pasar al algoritmo formal."
+        },
+        {
+          "descripcion": "Resta mal al calcular el resto parcial o se salta el dígito de las unidades al bajar cifras.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 06",
+          "estrategia_remediacion": "Alinear prolijamente cada columna y comprobar siempre multiplicando cociente × divisor."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-06-A",
+          "oa": "MA04 OA 06",
+          "variante": "A",
+          "enunciado": "Calcula la división exacta: 84 ÷ 4 =",
+          "respuestas_validas": [
+            "21"
+          ],
+          "respuesta_modelo": "21",
+          "pista": "Descompón 84 en 80 + 4. Divide 80 ÷ 4 y luego 4 ÷ 4, y suma ambos resultados.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA04-06-B",
+          "oa": "MA04 OA 06",
+          "variante": "B",
+          "enunciado": "Calcula la división exacta: 96 ÷ 3 =",
+          "respuestas_validas": [
+            "32"
+          ],
+          "respuesta_modelo": "32",
+          "pista": "Piensa en cuántas veces cabe el 3 en 9 decenas y cuántas veces cabe en 6 unidades.",
+          "error_tipico_asociado": "error_calculo"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-06-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula: 68 ÷ 2 =",
+          "pista": "Separa 68 en 60 + 8 y calcula la mitad de cada parte.",
+          "respuestas_validas": [
+            "34"
+          ],
+          "respuesta_modelo": "34",
+          "explicacion_paso_a_paso": "Descomponemos 68 = 60 + 8. Luego 60 ÷ 2 = 30 y 8 ÷ 2 = 4. Sumamos 30 + 4 = 34. Comprobación: 34 × 2 = 68."
+        },
+        {
+          "id": "R-MA04-06-2",
+          "dificultad": "intermedio",
+          "enunciado": "Se reparten 75 bolitas en partes iguales en 5 bolsas. ¿Cuántas bolitas quedan en cada bolsa?",
+          "pista": "Descompón 75 en dos números fáciles de dividir por 5, como 50 + 25.",
+          "respuestas_validas": [
+            "15",
+            "15 bolitas"
+          ],
+          "respuesta_modelo": "15",
+          "explicacion_paso_a_paso": "Descomponemos 75 = 50 + 25. Calculamos 50 ÷ 5 = 10 y 25 ÷ 5 = 5. Sumamos 10 + 5 = 15 bolitas en cada bolsa. Comprobación: 15 × 5 = 75."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: repartir barras de decenas y cubos de unidades en grupos iguales, realizando canjes de 1 decena por 10 unidades cuando sobra una barra. Pictórico: esquemas de reparto en cajas y diagramas de descomposición. Simbólico: algoritmo de la división y comprobación mediante multiplicación.",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    },
+    {
+      "codigo": "MA04 OA 08",
+      "curso": 4,
+      "eje": "Números y Operaciones",
+      "titulo_corto": "Comprensión, representación y comparación de fracciones",
+      "descripcion_oficial": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2: explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica; describiendo situaciones en las cuales se puede usar fracciones; mostrando que una fracción puede tener representaciones diferentes; comparando y ordenando fracciones (por ejemplo: 1/100, 1/8, 1/5, 1/4, 1/2) con material concreto y pictórico.",
+      "habilidad": "Comprender, representar de distintas maneras y comparar fracciones con denominadores 2, 3, 4, 5, 6, 8, 10, 12 y 100 como parte de un todo, de un grupo y en la recta numérica.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA03 OA 11"
+      ],
+      "oa_posteriores": [
+        "MA04 OA 09",
+        "MA04 OA 10",
+        "MA05 OA 07"
+      ],
+      "justificacion_prerrequisitos": "Amplía la noción inicial de fracciones de uso común (1/2, 1/3, 1/4, 2/3, 3/4) construida en 3.º básico (MA03 OA 11) hacia nuevos denominadores, conjuntos discretos y la recta numérica.",
+      "habilidades_base": [
+        "Representar",
+        "Argumentar y comunicar",
+        "Resolver problemas",
+        "Modelar"
+      ],
+      "indicadores_evaluacion": [
+        "Identifica numerador y denominador en representaciones de área, conjuntos de objetos y recta numérica.",
+        "Representa una misma fracción de distintas maneras concretas y pictóricas.",
+        "Compara y ordena fracciones con igual denominador o con igual numerador (como fracciones unitarias 1/2, 1/4, 1/5, 1/8, 1/100).",
+        "Describe situaciones cotidianas donde se utilizan fracciones con denominadores 2, 3, 4, 5, 6, 8, 10, 12 y 100."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Cree que una fracción con denominador mayor siempre es más grande (por ejemplo, afirma que 1/5 > 1/2 porque 5 > 2).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA03 OA 11",
+          "estrategia_remediacion": "Comparar tiras de fracciones del mismo largo: mientras en más partes iguales se divide el entero, más pequeña es cada parte."
+        },
+        {
+          "descripcion": "Invierte numerador y denominador al escribir la fracción (escribe 8/5 en vez de 5/8) o coloca las partes no pintadas como denominador.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA03 OA 11",
+          "estrategia_remediacion": "Reforzar la lectura: arriba van las partes seleccionadas (numerador) y abajo el total de partes iguales del entero (denominador)."
+        },
+        {
+          "descripcion": "Divide el entero en partes desiguales al dibujar una fracción.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA03 OA 11",
+          "estrategia_remediacion": "Usar papel cuadriculado o plegado de papel para asegurar particiones exactamente iguales."
+        },
+        {
+          "descripcion": "Cuenta mal las divisiones totales en una barra o los saltos en la recta numérica (cuenta marcas en vez de tramos).",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 08",
+          "estrategia_remediacion": "Numerar cada espacio o tramo entre 0 y 1 con el lápiz antes de escribir la fracción."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-08-A",
+          "oa": "MA04 OA 08",
+          "variante": "A",
+          "enunciado": "Una barra se divide en 8 partes iguales y se pintan 5. ¿Qué fracción está pintada? (escribe como a/b)",
+          "respuestas_validas": [
+            "5/8"
+          ],
+          "respuesta_modelo": "5/8",
+          "pista": "El número de arriba (numerador) indica cuántas partes se pintaron, y el de abajo (denominador) cuántas partes iguales tiene toda la barra.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA04-08-B",
+          "oa": "MA04 OA 08",
+          "variante": "B",
+          "enunciado": "Entre 1/2 y 1/5 de un mismo entero, ¿cuál fracción representa una parte mayor? (escribe como a/b)",
+          "respuestas_validas": [
+            "1/2"
+          ],
+          "respuesta_modelo": "1/2",
+          "pista": "Imagina dos chocolates iguales: uno se reparte en 2 partes iguales y el otro en 5 partes iguales. ¿En cuál te toca un trozo más grande?",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-08-1",
+          "dificultad": "inicial",
+          "enunciado": "Una bandeja tiene 10 galletas iguales y comes 3. ¿Qué fracción del total de galletas comiste? (escribe como a/b)",
+          "pista": "Escribe arriba las galletas que comiste y abajo el total de galletas de la bandeja.",
+          "respuestas_validas": [
+            "3/10"
+          ],
+          "respuesta_modelo": "3/10",
+          "explicacion_paso_a_paso": "El grupo completo tiene 10 galletas (denominador = 10) y se comieron 3 (numerador = 3). La fracción es 3/10."
+        },
+        {
+          "id": "R-MA04-08-2",
+          "dificultad": "intermedio",
+          "enunciado": "Si comparas las fracciones 1/8, 1/4 y 1/2 de un mismo entero, ¿cuál de las tres es la menor? (escribe como a/b)",
+          "pista": "Cuando el numerador es 1, la fracción menor es la que tiene el entero dividido en más partes iguales.",
+          "respuestas_validas": [
+            "1/8"
+          ],
+          "respuesta_modelo": "1/8",
+          "explicacion_paso_a_paso": "Al dividir un mismo entero en 8 partes iguales cada trozo es más pequeño que al dividirlo en 4 o en 2 partes. Por eso 1/8 < 1/4 < 1/2, y la menor es 1/8."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: plegado de cintas de papel, regletas o muros de fracciones con los denominadores del OA. Pictórico: diagramas de barras del mismo largo, colecciones de fichas y recta numérica entre 0 y 1. Simbólico: escritura a/b y comparación usando <, > o =.",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    },
+    {
+      "codigo": "MA04 OA 09",
+      "curso": 4,
+      "eje": "Números y Operaciones",
+      "titulo_corto": "Adición y sustracción de fracciones con igual denominador",
+      "descripcion_oficial": "Resolver adiciones y sustracciones de fracciones con igual denominador (denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2) de manera concreta y pictórica en el contexto de la resolución de problemas.",
+      "habilidad": "Sumar y restar fracciones con igual denominador conservando el denominador y operando los numeradores en contextos cotidianos.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA04 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 09"
+      ],
+      "justificacion_prerrequisitos": "Exige comprender el significado del numerador (cantidad de partes) y del denominador (tamaño de cada parte del entero) establecido en MA04 OA 08.",
+      "habilidades_base": [
+        "Resolver problemas",
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "indicadores_evaluacion": [
+        "Representa adiciones y sustracciones de fracciones de igual denominador con material concreto y diagramas.",
+        "Suma y resta los numeradores conservando el mismo denominador.",
+        "Explica por qué el denominador no cambia al sumar o restar partes del mismo tamaño.",
+        "Resuelve problemas cotidianos que involucran suma o resta de fracciones con igual denominador."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Suma o resta también los denominadores (por ejemplo, escribe 3/8 + 2/8 = 5/16 o 5/6 - 2/6 = 3/0).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA04 OA 08",
+          "estrategia_remediacion": "Leer en palabras: '3 octavos más 2 octavos son 5 octavos' (igual que 3 manzanas + 2 manzanas = 5 manzanas) y mostrarlo pintando una sola barra dividida en 8 partes."
+        },
+        {
+          "descripcion": "Confunde la operación indicada y suma cuando debe restar o resta cuando debe sumar.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 09",
+          "estrategia_remediacion": "Encerrar el signo + o - antes de calcular y verificar si el resultado debe ser mayor o menor que la fracción inicial."
+        },
+        {
+          "descripcion": "Comete un error aritmético al sumar o restar los numeradores.",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA04 OA 08",
+          "estrategia_remediacion": "Contar las partes pintadas en el diagrama pictórico para verificar el numerador final."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-09-A",
+          "oa": "MA04 OA 09",
+          "variante": "A",
+          "enunciado": "Calcula: 3/8 + 2/8 = (escribe como a/b)",
+          "respuestas_validas": [
+            "5/8"
+          ],
+          "respuesta_modelo": "5/8",
+          "pista": "Como ambas fracciones tienen el mismo denominador (8), conserva el 8 abajo y suma solo los numeradores (3 + 2).",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA04-09-B",
+          "oa": "MA04 OA 09",
+          "variante": "B",
+          "enunciado": "Calcula: 5/6 - 2/6 = (escribe como a/b, simplificada o sin simplificar)",
+          "respuestas_validas": [
+            "3/6",
+            "1/2"
+          ],
+          "respuesta_modelo": "3/6 (o 1/2)",
+          "pista": "Imagina 5 sextos a los que les quitas 2 sextos. El tamaño de las partes (sextos) sigue siendo el mismo.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula: 2/5 + 1/5 = (escribe como a/b)",
+          "pista": "Conserva el denominador 5 y suma los numeradores 2 y 1.",
+          "respuestas_validas": [
+            "3/5"
+          ],
+          "respuesta_modelo": "3/5",
+          "explicacion_paso_a_paso": "Tenemos 2 quintos y agregamos 1 quinto. Sumamos los numeradores (2 + 1 = 3) y mantenemos el denominador 5, obteniendo 3/5."
+        },
+        {
+          "id": "R-MA04-09-2",
+          "dificultad": "intermedio",
+          "enunciado": "Una pizza está cortada en 12 porciones iguales. Primero se comieron 4/12 y luego 3/12. ¿Qué fracción de la pizza se comió en total? (escribe como a/b)",
+          "pista": "Suma las dos fracciones con denominador 12 para encontrar el total comido.",
+          "respuestas_validas": [
+            "7/12"
+          ],
+          "respuesta_modelo": "7/12",
+          "explicacion_paso_a_paso": "Sumamos 4/12 + 3/12 = (4 + 3)/12 = 7/12. En total se comieron 7/12 de la pizza."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: juntar o retirar piezas de un mismo círculo o barra fraccionaria. Pictórico: pintar con dos colores distintos en la misma figura dividida en partes iguales (suma) o tachar partes pintadas (resta). Simbólico: escribir a/d ± b/d = (a ± b)/d.",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    },
+    {
+      "codigo": "MA04 OA 10",
+      "curso": 4,
+      "eje": "Números y Operaciones",
+      "titulo_corto": "Fracciones propias y números mixtos hasta el 5",
+      "descripcion_oficial": "Identificar, escribir y representar fracciones propias y los números mixtos hasta el 5 de manera concreta, pictórica y simbólica, en el contexto de la resolución de problemas.",
+      "habilidad": "Identificar, escribir y representar fracciones propias y números mixtos hasta el 5 conectando enteros completos y parte fraccionaria.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA04 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 08"
+      ],
+      "justificacion_prerrequisitos": "Extiende la comprensión de fracciones propias como partes de un entero (MA04 OA 08) a cantidades mayores que un entero expresadas como números mixtos hasta el 5.",
+      "habilidades_base": [
+        "Representar",
+        "Resolver problemas",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "indicadores_evaluacion": [
+        "Distingue fracciones propias (menores que 1 entero) de números mixtos (mayores que 1 entero).",
+        "Escribe y lee números mixtos hasta el 5 a partir de representaciones concretas, pictóricas y en la recta numérica.",
+        "Identifica la parte entera y la parte fraccionaria de un número mixto.",
+        "Resuelve problemas cotidianos que involucran números mixtos hasta el 5."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confunde la parte entera con el numerador o escribe el número mixto juntando los dígitos sin espacio (por ejemplo, escribe 11/2 en vez de 1 1/2).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA04 OA 08",
+          "estrategia_remediacion": "Escribir primero el número grande de los enteros completos, dejar un espacio claro y luego escribir la fracción propia."
+        },
+        {
+          "descripcion": "Cuenta todos los trozos pintados y los pone sobre el total de trozos de todas las figuras combinadas (por ejemplo, ante 1 entero y 1/2, escribe 3/4 en vez de 1 1/2).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA04 OA 08",
+          "estrategia_remediacion": "Enfatizar que el denominador siempre corresponde a las partes iguales de UN solo entero, no de todos los enteros sumados."
+        },
+        {
+          "descripcion": "Confunde la cantidad de enteros completos con el numerador o el denominador al leer un número mixto.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 10",
+          "estrategia_remediacion": "Leer en voz alta el número mixto ('dos enteros y tres cuartos') señalando cada componente con un color distinto."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-10-A",
+          "oa": "MA04 OA 10",
+          "variante": "A",
+          "enunciado": "Tienes 1 entero y 1/2 de otro entero. ¿Cómo se escribe ese número mixto? (ejemplo: 2 1/3)",
+          "respuestas_validas": [
+            "1 1/2",
+            "1 y 1/2"
+          ],
+          "respuesta_modelo": "1 1/2",
+          "pista": "Escribe primero la cantidad de enteros completos, deja un espacio y luego escribe la fracción propia.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA04-10-B",
+          "oa": "MA04 OA 10",
+          "variante": "B",
+          "enunciado": "En el número mixto 2 3/4, ¿cuántos enteros completos hay?",
+          "respuestas_validas": [
+            "2"
+          ],
+          "respuesta_modelo": "2",
+          "pista": "En un número mixto, el número que aparece delante de la fracción indica los enteros completos.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-10-1",
+          "dificultad": "inicial",
+          "enunciado": "Hay 3 barritas completas de chocolate y 1/4 de otra barrita igual. Escribe el número mixto que representa el total (ejemplo: 2 1/3).",
+          "pista": "Combina la parte entera (3) con la fracción propia (1/4) separadas por un espacio.",
+          "respuestas_validas": [
+            "3 1/4",
+            "3 y 1/4"
+          ],
+          "respuesta_modelo": "3 1/4",
+          "explicacion_paso_a_paso": "Tenemos 3 enteros completos y 1/4 adicional de otro entero igual. Por lo tanto, el número mixto se escribe 3 1/4."
+        },
+        {
+          "id": "R-MA04-10-2",
+          "dificultad": "intermedio",
+          "enunciado": "Si juntas 2 vasos llenos de jugo y 3/5 de otro vaso igual, ¿qué número mixto representa la cantidad total de jugo? (ejemplo: 1 2/3)",
+          "pista": "Identifica cuántos vasos completos hay y qué fracción del siguiente vaso está llena.",
+          "respuestas_validas": [
+            "2 3/5",
+            "2 y 3/5"
+          ],
+          "respuesta_modelo": "2 3/5",
+          "explicacion_paso_a_paso": "Hay 2 vasos enteros (parte entera = 2) y 3/5 de un tercer vaso (parte fraccionaria = 3/5). El número mixto es 2 3/5."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: agrupar platos o barras fraccionarias formando enteros completos y dejando la fracción sobrante al lado. Pictórico: dibujar enteros pintados completos más una figura parcialmente pintada y ubicar el punto en la recta numérica entre 0 y 5. Simbólico: escribir el número mixto 'E a/b'.",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    },
+    {
+      "codigo": "MA04 OA 23",
+      "curso": 4,
+      "eje": "Medición",
+      "titulo_corto": "Concepto y cálculo de área de rectángulos y cuadrados",
+      "descripcion_oficial": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado: reconociendo que el área de una superficie se mide en unidades cuadradas; seleccionando y justificando la elección de la unidad estandarizada (cm² y m²); determinando y registrando el área en cm² y m² en contextos cercanos; construyendo diferentes rectángulos para un área dada (cm² y m²) para mostrar que distintos rectángulos pueden tener la misma área; usando software geométrico.",
+      "habilidad": "Comprender el área como medida de superficie en unidades cuadradas (cm² y m²) y calcular el área de rectángulos y cuadrados.",
+      "fuente_oficial": "Bases Curriculares Matemática 4.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "origen_elaboracion_pedagogica": "Elaboración pedagógica propia de SIGRA 2.0 (no atribuida al MINEDUC)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "oa_previos_indispensables": [
+        "MA03 OA 21",
+        "MA03 OA 08"
+      ],
+      "oa_posteriores": [
+        "MA06 OA 13",
+        "MA08 OA 12"
+      ],
+      "justificacion_prerrequisitos": "Requiere distinguir el perímetro (MA03 OA 21) de la superficie interior, y dominar la multiplicación en arreglos de filas y columnas (MA03 OA 08) para calcular el área de rectángulos y cuadrados.",
+      "habilidades_base": [
+        "Resolver problemas",
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "indicadores_evaluacion": [
+        "Reconoce que el área mide la superficie interior de una figura y se expresa en unidades cuadradas (cm² o m²).",
+        "Selecciona adecuadamente cm² para superficies pequeñas y m² para superficies grandes.",
+        "Calcula el área de rectángulos (largo × ancho) y cuadrados (lado × lado) mediante cuadriculado y multiplicación.",
+        "Construye diferentes rectángulos que tienen la misma área."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confunde área con perímetro y suma los lados en vez de multiplicar largo por ancho.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA03 OA 21",
+          "estrategia_remediacion": "Contrastar visualmente el borde (cerca o marco = perímetro) con el relleno interior de cuadraditos (baldosas = área)."
+        },
+        {
+          "descripcion": "En un cuadrado, multiplica el lado por 4 (calculando perímetro) o por 2 en lugar de multiplicar lado × lado.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Dibujar el cuadrado sobre cuadrícula (por ejemplo, 5 filas de 5 cuadrados = 25) para ver que ambos factores son el lado."
+        },
+        {
+          "descripcion": "Comete un error en la tabla de multiplicar al calcular largo × ancho.",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA03 OA 08",
+          "estrategia_remediacion": "Verificar el producto agrupando filas en el rectángulo cuadriculado."
+        },
+        {
+          "descripcion": "Expresa el área en unidades lineales (cm o m) en lugar de unidades cuadradas (cm² o m²).",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 23",
+          "estrategia_remediacion": "Recordar que se cuentan cuadrados de 1 cm × 1 cm (cm²) o de 1 m × 1 m (m²)."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-23-A",
+          "oa": "MA04 OA 23",
+          "variante": "A",
+          "enunciado": "Un rectángulo mide 6 cm de largo y 4 cm de ancho. ¿Cuál es su área en cm²?",
+          "respuestas_validas": [
+            "24",
+            "24 cm2",
+            "24 cm²"
+          ],
+          "respuesta_modelo": "24 cm²",
+          "pista": "El área de un rectángulo cuenta cuántos cuadraditos de 1 cm² caben adentro: multiplica largo × ancho.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA04-23-B",
+          "oa": "MA04 OA 23",
+          "variante": "B",
+          "enunciado": "Un cuadrado tiene lados de 5 m. ¿Cuál es su área en m²?",
+          "respuestas_validas": [
+            "25",
+            "25 m2",
+            "25 m²"
+          ],
+          "respuesta_modelo": "25 m²",
+          "pista": "Un cuadrado tiene sus 4 lados iguales: para hallar su área multiplica lado × lado (no lado × 4).",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-23-1",
+          "dificultad": "inicial",
+          "enunciado": "Un rectángulo está cubierto exactamente por 3 filas de 4 cuadraditos de 1 cm² cada uno. ¿Cuál es su área en cm²?",
+          "pista": "Multiplica la cantidad de filas por la cantidad de cuadraditos en cada fila.",
+          "respuestas_validas": [
+            "12",
+            "12 cm2",
+            "12 cm²"
+          ],
+          "respuesta_modelo": "12 cm²",
+          "explicacion_paso_a_paso": "Hay 3 filas con 4 cuadraditos cada una: 3 × 4 = 12 cuadraditos de 1 cm². El área es 12 cm²."
+        },
+        {
+          "id": "R-MA04-23-2",
+          "dificultad": "intermedio",
+          "enunciado": "Una sala rectangular mide 8 m de largo y 6 m de ancho. ¿Cuál es su área en m²?",
+          "pista": "Usa la fórmula del área del rectángulo: largo × ancho, y expresa el resultado en m².",
+          "respuestas_validas": [
+            "48",
+            "48 m2",
+            "48 m²"
+          ],
+          "respuesta_modelo": "48 m²",
+          "explicacion_paso_a_paso": "El área de la sala es largo × ancho = 8 m × 6 m = 48 m²."
+        }
+      ],
+      "sugerencia_metodologica_copisi": "Concreto: cubrir cuadernos o mesas con cuadrados de papel de 1 cm² o baldosas/cuadrados de cartulina de 1 m². Pictórico: dibujar rectángulos y cuadrados en papel cuadriculado y crear distintos rectángulos con igual área (ej. 12 cm² como 3×4, 2×6 y 1×12). Simbólico: formalizar Área = largo × ancho y Área = lado × lado en cm² y m².",
+      "tema_corpus": "niveles/nivel_4_basico.md"
+    }
+  ]
+}

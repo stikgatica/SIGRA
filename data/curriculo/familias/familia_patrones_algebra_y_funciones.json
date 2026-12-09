@@ -1,0 +1,4341 @@
+{
+  "familia_id": "patrones_algebra_y_funciones",
+  "familia_nombre": "Patrones, Álgebra y Funciones",
+  "descripcion_familia": "Identificación de regularidades, lenguaje algebraico, resolución de ecuaciones e inecuaciones y modelamiento mediante funciones.",
+  "subcampos": [
+    "patrones_y_generalizacion",
+    "ecuaciones_e_inecuaciones",
+    "relaciones_y_funciones"
+  ],
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º a 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA01 OA 11",
+      "curso": 1,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Argumentar y comunicar",
+        "Resolver problemas"
+      ],
+      "descripcion_oficial": "Reconocer, describir, crear y continuar patrones repetitivos (sonidos, figuras, ritmos...) y patrones numéricos hasta el 20, crecientes y decrecientes, usando material concreto, pictórico y simbólico, de manera manual y/o por medio de software educativo.",
+      "contenidos": [
+        "Patrones repetitivos concretos y pictóricos",
+        "Unidad o núcleo de repetición",
+        "Patrones numéricos crecientes y decrecientes hasta 20"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar el núcleo que se repite en una secuencia",
+        "Continuar un patrón figural o sonoro",
+        "Completar patrones numéricos crecientes y decrecientes hasta 20"
+      ],
+      "indicadores_aprendizaje": [
+        "Identifica y describe la regla de un patrón repetitivo",
+        "Extiende patrones de figuras, colores o sonidos",
+        "Continúa secuencias numéricas hasta 20 explicando si aumentan o disminuyen"
+      ],
+      "prerrequisitos_directos": [],
+      "prerrequisitos_indirectos": [],
+      "oa_retroceso_principal": null,
+      "oa_retroceso_alternativos": [
+        "MA01 OA 01",
+        "MA01 OA 02"
+      ],
+      "habilidades_fundamentales_ingreso": [
+        "Discriminación perceptiva de atributos básicos (color, forma, tamaño, sonido)",
+        "Seguimiento de secuencias temporales cotidianas simples",
+        "Conteo oral inicial uno a uno hasta 10"
+      ],
+      "oa_avance": [
+        "MA02 OA 12"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA02 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Extiende la creación y continuación de patrones numéricos con elementos faltantes en 2.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA01 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Reconocer regularidades en secuencias apoya la observación de relaciones de equivalencia en 1.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA01 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El conteo de 1 en 1 y de 2 en 2 hacia adelante y atrás sustenta los patrones numéricos hasta 20."
+        },
+        {
+          "oa_destino": "MA01 OA 02",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "El uso de números ordinales fortalece la ubicación de posiciones dentro de una secuencia."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA01-11-01",
+          "descripcion": "No identifica el núcleo o unidad de repetición de un patrón figural y repite el último elemento visto.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": null,
+          "oa_retroceso_alternativo": "MA01 OA 02",
+          "justificacion_retroceso": "El estudiante aún no consolida la noción de secuencia ordenada y repetición cíclica; requiere reforzar orden serial y reconocimiento de regularidades con material concreto."
+        },
+        {
+          "codigo_error": "ERR-MA01-11-02",
+          "descripcion": "Confunde el sentido creciente o decreciente del patrón numérico o aplica un salto distinto al constante.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": null,
+          "oa_retroceso_alternativo": "MA01 OA 01",
+          "justificacion_retroceso": "El error proviene del conteo regresivo o de 2 en 2 hasta 20; conviene reforzar el conteo hacia adelante y atrás en MA01 OA 01."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA01-11-01": {
+          "principal": null,
+          "alternativo": "MA01 OA 02",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA01-11-02": {
+          "principal": null,
+          "alternativo": "MA01 OA 01",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Constituye el punto de partida del pensamiento algebraico temprano: reconocer regularidades y describir reglas simples prepara la generalización numérica de los cursos siguientes.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-11-A",
+          "variante": "A",
+          "enunciado": "Observa el patrón de figuras: estrella, luna, luna, estrella, luna, luna, estrella, ___. ¿Qué figura sigue?",
+          "respuestas_validas": [
+            "luna",
+            "una luna"
+          ],
+          "respuesta_modelo": "luna",
+          "pista": "Separa el patrón en grupos que se repiten: (estrella, luna, luna). Después de estrella siempre viene...",
+          "error_tipico_asociado": "error_procedimiento",
+          "oa": "MA01 OA 11",
+          "errores_por_respuesta": {
+            "estrella": {
+              "codigo_error": "ERR-MA01-11-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 02"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! El núcleo es (estrella, luna, luna), por eso después de estrella sigue luna.",
+          "retroalimentacion_incorrecta": "Observa el grupo que se repite: estrella, luna, luna. Después de estrella siempre viene luna."
+        },
+        {
+          "id": "P-MA01-11-B",
+          "variante": "B",
+          "enunciado": "Observa el patrón numérico decreciente: 18, 16, 14, 12, ___. ¿Qué número sigue?",
+          "respuestas_validas": [
+            "10",
+            "diez"
+          ],
+          "respuesta_modelo": "10",
+          "pista": "Fíjate si los números suben o bajan y de cuánto en cuánto cambian: de 18 a 16 baja 2, de 16 a 14 baja 2...",
+          "error_tipico_asociado": "error_calculo",
+          "oa": "MA01 OA 11",
+          "errores_por_respuesta": {
+            "14": {
+              "codigo_error": "ERR-MA01-11-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA01 OA 01"
+            },
+            "11": {
+              "codigo_error": "ERR-MA01-11-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA01 OA 01"
+            }
+          },
+          "retroalimentacion_correcta": "¡Correcto! La secuencia baja de 2 en 2, así que después de 12 viene 10.",
+          "retroalimentacion_incorrecta": "Fíjate que cada número disminuye en 2: 18 - 2 = 16, 16 - 2 = 14, 14 - 2 = 12, 12 - 2 = 10."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "Continúa el patrón de colores: rojo, azul, rojo, azul, rojo, ___. ¿Qué color viene ahora?",
+          "pista": "Lee los colores con ritmo: rojo-azul, rojo-azul, rojo-...",
+          "respuesta": "azul"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Descubre la regla y completa el número que falta en el patrón creciente: 3, 6, 9, 12, ___.",
+          "pista": "Cuenta cuánto aumenta cada vez desde 3 hasta 6, y desde 6 hasta 9. Luego suma esa misma cantidad a 12.",
+          "respuesta": "15"
+        }
+      ]
+    },
+    {
+      "codigo": "MA01 OA 12",
+      "curso": 1,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Describir y registrar la igualdad y la desigualdad como equilibrio y desequilibrio, usando una balanza en forma concreta, pictórica y simbólica del 0 al 20, usando el símbolo igual (=).",
+      "contenidos": [
+        "Igualdad como equilibrio en una balanza",
+        "Desigualdad como desequilibrio",
+        "Uso del símbolo '=' con cantidades del 0 al 20"
+      ],
+      "subhabilidades_evaluables": [
+        "Determinar si una balanza está en equilibrio o desequilibrio",
+        "Agregar o quitar elementos para equilibrar una balanza",
+        "Registrar igualdades numéricas equivalentes usando '='"
+      ],
+      "indicadores_aprendizaje": [
+        "Describe una igualdad como equilibrio entre dos colecciones",
+        "Representa igualdades del 0 al 20 con material concreto, pictórico y simbólico",
+        "Identifica cuántos elementos faltan para equilibrar una balanza"
+      ],
+      "prerrequisitos_directos": [],
+      "prerrequisitos_indirectos": [],
+      "oa_retroceso_principal": null,
+      "oa_retroceso_alternativos": [
+        "MA01 OA 04",
+        "MA01 OA 06"
+      ],
+      "habilidades_fundamentales_ingreso": [
+        "Comparación perceptiva de colecciones ('más que', 'menos que', 'igual cantidad')",
+        "Correspondencia uno a uno entre objetos concretos",
+        "Conteo cardinal hasta 10"
+      ],
+      "oa_avance": [
+        "MA02 OA 13"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA02 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía la igualdad y desigualdad incorporando formalmente los símbolos '>' y '<' en 2.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA01 OA 11",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Ambos desarrollan relaciones tempranas de estructura en 1.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA01 OA 04",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "Comparar y ordenar números del 0 al 20 es base para decidir si hay equilibrio o desequilibrio."
+        },
+        {
+          "oa_destino": "MA01 OA 06",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "Componer y descomponer aditivamente permite reconocer distintas sumas que mantienen el equilibrio."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA01-12-01",
+          "descripcion": "Interpreta el signo '=' únicamente como 'da como resultado' y no como equilibrio entre dos cantidades.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": null,
+          "oa_retroceso_alternativo": "MA01 OA 06",
+          "justificacion_retroceso": "Requiere trabajar la descomposición aditiva de un mismo número de distintas maneras (MA01 OA 06) con balanza concreta."
+        },
+        {
+          "codigo_error": "ERR-MA01-12-02",
+          "descripcion": "Compara erróneamente las cantidades en ambos platillos de la balanza por conteo o comparación imprecisa.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": null,
+          "oa_retroceso_alternativo": "MA01 OA 04",
+          "justificacion_retroceso": "Conviene reforzar la comparación directa de cantidades del 0 al 20 en MA01 OA 04."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA01-12-01": {
+          "principal": null,
+          "alternativo": "MA01 OA 06",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA01-12-02": {
+          "principal": null,
+          "alternativo": "MA01 OA 04",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Introduce el significado relacional del signo igual como equivalencia, evitando la concepción restringida de 'resultado de una operación' que obstaculiza el álgebra posterior.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-12-A",
+          "oa": "MA01 OA 12",
+          "variante": "A",
+          "enunciado": "En el platillo izquierdo de una balanza hay 9 cubos y en el platillo derecho hay 6 cubos. ¿Cuántos cubos debes agregar al platillo derecho para que la balanza quede en equilibrio?",
+          "respuestas_validas": [
+            "3",
+            "tres",
+            "3 cubos"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Cuenta cuánto le falta a 6 para llegar a 9: 6 + ___ = 9.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "15": {
+              "codigo_error": "ERR-MA01-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 06"
+            },
+            "2": {
+              "codigo_error": "ERR-MA01-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA01 OA 04"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! Al agregar 3 cubos al platillo derecho, ambos lados tienen 9 cubos y quedan en equilibrio.",
+          "retroalimentacion_incorrecta": "Para que haya equilibrio ambos platillos deben tener 9 cubos. Como ya hay 6, faltan 3 cubos (6 + 3 = 9)."
+        },
+        {
+          "id": "P-MA01-12-B",
+          "oa": "MA01 OA 12",
+          "variante": "B",
+          "enunciado": "¿Qué número falta para que la igualdad represente una balanza en equilibrio? 5 + 3 = 4 + ___",
+          "respuestas_validas": [
+            "4",
+            "cuatro"
+          ],
+          "respuesta_modelo": "4",
+          "pista": "Primero suma 5 + 3 = 8. Luego busca qué número sumado con 4 también da 8.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "8": {
+              "codigo_error": "ERR-MA01-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 06"
+            },
+            "12": {
+              "codigo_error": "ERR-MA01-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 06"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 5 + 3 = 8 y 4 + 4 = 8, por eso ambos lados son iguales.",
+          "retroalimentacion_incorrecta": "El signo '=' indica que ambos lados valen lo mismo. Como 5 + 3 = 8, al otro lado necesitamos 4 + 4 = 8."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA01-12-1",
+          "dificultad": "inicial",
+          "enunciado": "Una balanza tiene 7 bolitas en el lado izquierdo y 5 en el derecho. ¿Cuántas bolitas faltan en el lado derecho para equilibrarla?",
+          "respuestas_validas": [
+            "2",
+            "dos"
+          ],
+          "respuesta_modelo": "2",
+          "pista": "Piensa cuánto le falta a 5 para llegar a 7.",
+          "pasos_guia": [
+            "Compara las dos cantidades: 7 y 5.",
+            "Cuenta desde 5 hasta 7: 6, 7 (son 2 bolitas).",
+            "Comprueba la igualdad: 7 = 5 + 2."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA02 OA 12",
+      "curso": 2,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Crear, representar y continuar una variedad de patrones numéricos y completar los elementos faltantes, de manera manual y/o usando software educativo.",
+      "contenidos": [
+        "Patrones numéricos crecientes y decrecientes",
+        "Regla aditiva constante",
+        "Completación de términos faltantes al inicio, medio o final"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar la diferencia constante entre términos consecutivos",
+        "Completar términos faltantes en una secuencia numérica",
+        "Crear patrones numéricos a partir de una regla dada"
+      ],
+      "indicadores_aprendizaje": [
+        "Identifica la regla de formación de un patrón numérico",
+        "Completa números faltantes en secuencias crecientes y decrecientes",
+        "Crea y explica patrones numéricos propios"
+      ],
+      "prerrequisitos_directos": [
+        "MA01 OA 11"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA01 OA 01"
+      ],
+      "oa_retroceso_principal": "MA01 OA 11",
+      "oa_retroceso_alternativos": [
+        "MA02 OA 01",
+        "MA02 OA 09"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA03 OA 12"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA01 OA 11",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Retoma el trabajo con patrones numéricos hasta 20 de 1.º básico ampliando el ámbito numérico."
+        },
+        {
+          "oa_destino": "MA03 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Progresa hacia el registro y análisis de patrones en la tabla del 100 en 3.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA02 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Comprender cambios numéricos constantes fortalece la comparación de expresiones en 2.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA02 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El conteo de 2 en 2, 5 en 5 y 10 en 10 alimenta directamente la generación de patrones."
+        },
+        {
+          "oa_destino": "MA02 OA 09",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La adición y sustracción hasta 100 permite calcular cada término de la secuencia."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA02-12-01",
+          "descripcion": "No deduce la regla aditiva constante al encontrar un término intermedio faltante y suma 1 por defecto.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA01 OA 11",
+          "oa_retroceso_alternativo": "MA02 OA 01",
+          "justificacion_retroceso": "Requiere retomar la identificación de reglas en patrones numéricos simples (MA01 OA 11) y el conteo por saltos (MA02 OA 01)."
+        },
+        {
+          "codigo_error": "ERR-MA02-12-02",
+          "descripcion": "Comete errores de adición o sustracción al aplicar la regla constante en el ámbito hasta 100.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": "MA02 OA 09",
+          "oa_retroceso_alternativo": "MA01 OA 09",
+          "justificacion_retroceso": "El error radica en el cálculo aditivo; corresponde reforzar adición y sustracción sin reserva en MA02 OA 09."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA02-12-01": {
+          "principal": "MA01 OA 11",
+          "alternativo": "MA02 OA 01",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA02-12-02": {
+          "principal": "MA02 OA 09",
+          "alternativo": "MA01 OA 09",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Consolida el paso desde patrones repetitivos hacia patrones numéricos con regla aditiva explícita y términos faltantes en distintas posiciones.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-12-A",
+          "oa": "MA02 OA 12",
+          "variante": "A",
+          "enunciado": "Completa el número que falta en el patrón numérico: 15, 20, 25, ___, 35, 40.",
+          "respuestas_validas": [
+            "30",
+            "treinta"
+          ],
+          "respuesta_modelo": "30",
+          "pista": "Observa de cuánto en cuánto aumenta: de 15 a 20 sube 5, de 20 a 25 sube 5.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "26": {
+              "codigo_error": "ERR-MA02-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 11"
+            },
+            "29": {
+              "codigo_error": "ERR-MA02-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA02 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! El patrón suma 5 cada vez, así que 25 + 5 = 30.",
+          "retroalimentacion_incorrecta": "La regla del patrón es sumar 5 en cada paso. Al sumar 25 + 5 obtienes 30, y luego 30 + 5 = 35."
+        },
+        {
+          "id": "P-MA02-12-B",
+          "oa": "MA02 OA 12",
+          "variante": "B",
+          "enunciado": "Descubre la regla y escribe el número que falta en el patrón decreciente: 42, 39, ___, 33, 30.",
+          "respuestas_validas": [
+            "36",
+            "treinta y seis"
+          ],
+          "respuesta_modelo": "36",
+          "pista": "Mira cuánto disminuye de 42 a 39 y de 33 a 30. Resta esa misma cantidad a 39.",
+          "error_tipico_asociado": "error_calculo",
+          "errores_por_respuesta": {
+            "38": {
+              "codigo_error": "ERR-MA02-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 11"
+            },
+            "37": {
+              "codigo_error": "ERR-MA02-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA02 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! La secuencia resta 3 en cada paso: 39 - 3 = 36 y 36 - 3 = 33.",
+          "retroalimentacion_incorrecta": "El patrón disminuye de 3 en 3 (42 - 3 = 39). Por lo tanto, 39 - 3 = 36."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA02-12-1",
+          "dificultad": "inicial",
+          "enunciado": "Completa el número que falta en el patrón: 14, 18, 22, ___, 30.",
+          "respuestas_validas": [
+            "26"
+          ],
+          "respuesta_modelo": "26",
+          "pista": "Calcula cuánto aumenta de 14 a 18 y suma ese mismo número a 22.",
+          "pasos_guia": [
+            "Observa el cambio entre términos consecutivos: 18 - 14 = 4.",
+            "Verifica con el siguiente par: 22 - 18 = 4.",
+            "Aplica la regla: 22 + 4 = 26, y comprueba que 26 + 4 = 30."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA02 OA 13",
+      "curso": 2,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Demostrar, explicar y registrar la igualdad y la desigualdad en forma concreta y pictórica del 0 al 20, usando el símbolo igual (=) y los símbolos no igual (>, <).",
+      "contenidos": [
+        "Igualdad y desigualdad del 0 al 20",
+        "Símbolos '=', '>' y '<'",
+        "Equivalencia entre expresiones aditivas"
+      ],
+      "subhabilidades_evaluables": [
+        "Comparar expresiones numéricas usando '=', '>' y '<'",
+        "Completar un término faltante para mantener una igualdad",
+        "Explicar el equilibrio o desequilibrio en una balanza"
+      ],
+      "indicadores_aprendizaje": [
+        "Usa correctamente los símbolos '=', '>' y '<' al comparar expresiones hasta 20",
+        "Encuentra el número que equilibra una igualdad aditiva",
+        "Justifica relaciones de igualdad y desigualdad con dibujos o balanza"
+      ],
+      "prerrequisitos_directos": [
+        "MA01 OA 12"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA01 OA 04",
+        "MA01 OA 09"
+      ],
+      "oa_retroceso_principal": "MA01 OA 12",
+      "oa_retroceso_alternativos": [
+        "MA02 OA 03",
+        "MA01 OA 09"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA03 OA 13",
+        "MA04 OA 14"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA01 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Extiende el equilibrio en balanza incorporando los signos '>' y '<'."
+        },
+        {
+          "oa_destino": "MA03 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara el paso a ecuaciones de un paso con un símbolo geométrico desconocido en 3.º básico."
+        },
+        {
+          "oa_destino": "MA04 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Sustenta la lectura y verificación de inecuaciones de un paso en 4.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA02 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Apoya el análisis de relaciones cuantitativas en 2.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA02 OA 03",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "Comparar y ordenar números naturales hasta 100 refuerza el uso de '>' y '<'."
+        },
+        {
+          "oa_destino": "MA02 OA 10",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La familia de operaciones aditivas facilita encontrar términos faltantes en igualdades."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA02-13-01",
+          "descripcion": "Invierte el sentido de los símbolos '<' y '>' al comparar dos cantidades o expresiones.",
+          "dificultad_matematica": "distraccion",
+          "oa_retroceso": "MA01 OA 12",
+          "oa_retroceso_alternativo": "MA02 OA 03",
+          "justificacion_retroceso": "Conviene reforzar la comparación de cantidades (MA02 OA 03) y la lectura visual de desequilibrio en balanza (MA01 OA 12)."
+        },
+        {
+          "codigo_error": "ERR-MA02-13-02",
+          "descripcion": "Escribe el resultado de la suma izquierda en el espacio vacío sin considerar el otro sumando del lado derecho (visión operacional de '=').",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA01 OA 12",
+          "oa_retroceso_alternativo": "MA01 OA 09",
+          "justificacion_retroceso": "Indica una comprensión operacional del signo igual; requiere volver al equilibrio en balanza en MA01 OA 12."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA02-13-01": {
+          "principal": "MA01 OA 12",
+          "alternativo": "MA02 OA 03",
+          "dificultad": "distraccion"
+        },
+        "ERR-MA02-13-02": {
+          "principal": "MA01 OA 12",
+          "alternativo": "MA01 OA 09",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Formaliza la simbolización de igualdad y desigualdad ('=', '>', '<') y consolida el pensamiento relacional necesario para resolver ecuaciones e inecuaciones.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-13-A",
+          "variante": "A",
+          "enunciado": "¿Qué símbolo debes escribir entre las dos expresiones para que sea verdadero: 8 + 6 ___ 15? (Responde con =, > o <).",
+          "respuestas_validas": [
+            "<",
+            "menor que",
+            "es menor que"
+          ],
+          "respuesta_modelo": "<",
+          "pista": "Calcula primero 8 + 6 y compara ese resultado con 15. La punta del símbolo apunta al número menor.",
+          "error_tipico_asociado": "distraccion",
+          "oa": "MA02 OA 13",
+          "errores_por_respuesta": {
+            ">": {
+              "codigo_error": "ERR-MA02-13-01",
+              "dificultad": "distraccion",
+              "oa_retroceso": "MA02 OA 03"
+            },
+            "=": {
+              "codigo_error": "ERR-MA02-13-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 12"
+            }
+          },
+          "retroalimentacion_correcta": "¡Correcto! Como 8 + 6 = 14 y 14 es menor que 15, el símbolo correcto es '<'.",
+          "retroalimentacion_incorrecta": "Calcula primero 8 + 6 = 14. Como 14 es menor que 15, debes escribir '<' (la punta apunta al menor)."
+        },
+        {
+          "id": "P-MA02-13-B",
+          "variante": "B",
+          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 4 = 10 + ___",
+          "respuestas_validas": [
+            "3",
+            "tres"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Calcula cuánto vale 9 + 4; el lado derecho también debe sumar esa misma cantidad.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "oa": "MA02 OA 13",
+          "errores_por_respuesta": {
+            "13": {
+              "codigo_error": "ERR-MA02-13-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 12"
+            },
+            "23": {
+              "codigo_error": "ERR-MA02-13-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA01 OA 12"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 9 + 4 = 13 y 10 + 3 = 13, así la balanza queda en equilibrio.",
+          "retroalimentacion_incorrecta": "Recuerda que ambos lados deben sumar lo mismo: 9 + 4 = 13, entonces al lado derecho 10 + 3 = 13."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "Completa con el símbolo =, > o <: 17 ___ 12.",
+          "respuestas_validas": [
+            ">",
+            "mayor que",
+            "es mayor que"
+          ],
+          "respuesta_modelo": ">",
+          "pista": "La abertura grande mira siempre hacia el número mayor."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "¿Qué número falta para que la igualdad sea verdadera? 6 + 8 = ___ + 5",
+          "respuestas_validas": [
+            "9",
+            "nueve"
+          ],
+          "respuesta_modelo": "9",
+          "pista": "Primero suma 6 + 8 = 14. Luego piensa cuánto le falta a 5 para llegar a 14."
+        }
+      ]
+    },
+    {
+      "codigo": "MA03 OA 12",
+      "curso": 3,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Argumentar y comunicar",
+        "Resolver problemas"
+      ],
+      "descripcion_oficial": "Generar, describir y registrar patrones numéricos, usando una variedad de estrategias en tablas del 100, de manera manual y/o con software educativo.",
+      "contenidos": [
+        "Patrones numéricos en la tabla del 100",
+        "Regularidades en filas, columnas y diagonales",
+        "Registro y descripción verbal de reglas de formación"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar reglas aditivas en filas, columnas y diagonales de la tabla del 100",
+        "Extender un patrón numérico y explicar su regla",
+        "Detectar errores en una secuencia registrada"
+      ],
+      "indicadores_aprendizaje": [
+        "Describe regularidades al desplazarse por filas, columnas y diagonales en la tabla del 100",
+        "Genera y continúa patrones numéricos registrando la regla aplicada",
+        "Identifica y corrige un número que no cumple un patrón dado"
+      ],
+      "prerrequisitos_directos": [
+        "MA02 OA 12"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA01 OA 11",
+        "MA02 OA 01"
+      ],
+      "oa_retroceso_principal": "MA02 OA 12",
+      "oa_retroceso_alternativos": [
+        "MA03 OA 01",
+        "MA02 OA 09"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA04 OA 13"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA02 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Profundiza los patrones numéricos mediante la representación estructurada de la tabla del 100."
+        },
+        {
+          "oa_destino": "MA04 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara el paso a patrones en tablas de entrada-salida que involucran una operación en 4.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA03 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Comprender reglas de cambio numérico apoya el cálculo de valores desconocidos en 3.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA03 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "Contar de 5 en 5, 10 en 10 y 100 en 100 apoya la lectura de patrones en la tabla del 100."
+        },
+        {
+          "oa_destino": "MA03 OA 05",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "La comprensión de unidades y decenas explica por qué bajar una fila equivale a sumar 10."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA03-12-01",
+          "descripcion": "Confunde el movimiento en filas (+1) con el movimiento en columnas (+10) o diagonales (+11/+9) en la tabla del 100.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA02 OA 12",
+          "oa_retroceso_alternativo": "MA03 OA 01",
+          "justificacion_retroceso": "Requiere reforzar la estructura decimal de la tabla del 100 y el conteo de 10 en 10 (MA03 OA 01) junto con patrones numéricos simples (MA02 OA 12)."
+        },
+        {
+          "codigo_error": "ERR-MA03-12-02",
+          "descripcion": "Calcula mal el siguiente término al cruzar una decena o al restar reiteradamente.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": "MA02 OA 09",
+          "oa_retroceso_alternativo": "MA03 OA 06",
+          "justificacion_retroceso": "Se debe afianzar el cálculo aditivo y sustractivo con cambio de decena en MA03 OA 06."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA03-12-01": {
+          "principal": "MA02 OA 12",
+          "alternativo": "MA03 OA 01",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA03-12-02": {
+          "principal": "MA02 OA 09",
+          "alternativo": "MA03 OA 06",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Vincula las regularidades visuales de la tabla del 100 con la estructura del sistema decimal y la formulación explícita de reglas numéricas.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-12-A",
+          "oa": "MA03 OA 12",
+          "variante": "A",
+          "enunciado": "En una tabla del 100, un patrón avanza en diagonal bajando una fila y moviéndose un lugar a la derecha: 12, 23, 34, 45, ___. ¿Qué número sigue?",
+          "respuestas_validas": [
+            "56",
+            "cincuenta y seis"
+          ],
+          "respuesta_modelo": "56",
+          "pista": "Observa cuánto aumenta cada vez: de 12 a 23 suma 11 (baja 10 y avanza 1).",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "55": {
+              "codigo_error": "ERR-MA03-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA03 OA 01"
+            },
+            "46": {
+              "codigo_error": "ERR-MA03-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA02 OA 12"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! Bajar una fila suma 10 y avanzar un lugar suma 1, es decir +11 cada vez: 45 + 11 = 56.",
+          "retroalimentacion_incorrecta": "Cada paso en esa diagonal suma 11 (10 por bajar una fila y 1 por moverse a la derecha). Así, 45 + 11 = 56."
+        },
+        {
+          "id": "P-MA03-12-B",
+          "oa": "MA03 OA 12",
+          "variante": "B",
+          "enunciado": "Observa el patrón numérico: 84, 77, 70, 63, ___. ¿Qué número continúa la secuencia?",
+          "respuestas_validas": [
+            "56",
+            "cincuenta y seis"
+          ],
+          "respuesta_modelo": "56",
+          "pista": "Calcula cuánto disminuye de 84 a 77 y de 77 a 70; luego resta ese mismo valor a 63.",
+          "error_tipico_asociado": "error_calculo",
+          "errores_por_respuesta": {
+            "57": {
+              "codigo_error": "ERR-MA03-12-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA03 OA 06"
+            },
+            "53": {
+              "codigo_error": "ERR-MA03-12-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA02 OA 12"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! El patrón resta 7 en cada paso, por lo que 63 - 7 = 56.",
+          "retroalimentacion_incorrecta": "Fíjate en la regla: 84 - 7 = 77, 77 - 7 = 70, 70 - 7 = 63. Entonces 63 - 7 = 56."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-12-1",
+          "dificultad": "inicial",
+          "enunciado": "En la tabla del 100 marcas los números 14, 24, 34, 44, ___. ¿Qué número sigue y cuál es la regla?",
+          "respuestas_validas": [
+            "54"
+          ],
+          "respuesta_modelo": "54",
+          "pista": "Al bajar por una misma columna en la tabla del 100 siempre aumentas una decena (+10).",
+          "pasos_guia": [
+            "Compara dos números seguidos: 24 - 14 = 10.",
+            "Confirma que la regla es sumar 10.",
+            "Suma 44 + 10 = 54."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA03 OA 13",
+      "curso": 3,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Representar"
+      ],
+      "descripcion_oficial": "Resolver ecuaciones de un paso que involucren adiciones y sustracciones y un símbolo geométrico que represente un número desconocido, en forma pictórica y simbólica del 0 al 100.",
+      "contenidos": [
+        "Ecuaciones aditivas de un paso del 0 al 100",
+        "Símbolo geométrico como incógnita",
+        "Relación inversa entre adición y sustracción y comprobación"
+      ],
+      "subhabilidades_evaluables": [
+        "Hallar el valor de un símbolo desconocido en sumas y restas",
+        "Representar una ecuación de un paso en balanza o esquema parte-todo",
+        "Comprobar la solución reemplazando el valor hallado"
+      ],
+      "indicadores_aprendizaje": [
+        "Resuelve ecuaciones de la forma △ + a = b, a + △ = b, b - △ = a y △ - a = b hasta 100",
+        "Aplica la operación inversa para despejar el símbolo desconocido",
+        "Verifica su respuesta comprobando la igualdad"
+      ],
+      "prerrequisitos_directos": [
+        "MA02 OA 13"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA01 OA 12",
+        "MA02 OA 10"
+      ],
+      "oa_retroceso_principal": "MA02 OA 13",
+      "oa_retroceso_alternativos": [
+        "MA03 OA 07",
+        "MA02 OA 09"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA04 OA 14"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA02 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Transita desde igualdades numéricas con espacios vacíos hacia ecuaciones formales con símbolo geométrico."
+        },
+        {
+          "oa_destino": "MA04 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Se amplía en 4.º básico incorporando inecuaciones de un paso y comprobación sistemática."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA03 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Fortalece la flexibilidad numérica en el ámbito del 0 al 100."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA03 OA 07",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La familia de operaciones entre adición y sustracción fundamenta la operación inversa."
+        },
+        {
+          "oa_destino": "MA03 OA 06",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El cálculo fluido de adiciones y sustracciones hasta 1000 asegura la resolución sin errores aritméticos."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA03-13-01",
+          "descripcion": "Aplica la misma operación visible en lugar de la operación inversa (por ejemplo, suma 32 + 14 en △ + 14 = 32).",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA02 OA 13",
+          "oa_retroceso_alternativo": "MA03 OA 07",
+          "justificacion_retroceso": "Debe reforzar la relación inversa entre adición y sustracción (MA03 OA 07) y la conservación del equilibrio en balanza (MA02 OA 13)."
+        },
+        {
+          "codigo_error": "ERR-MA03-13-02",
+          "descripcion": "En ecuaciones con incógnita en el sustraendo (50 - □ = 27), suma ambos números (50 + 27 = 77) sin verificar la coherencia del resultado.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA03 OA 07",
+          "oa_retroceso_alternativo": "MA02 OA 13",
+          "justificacion_retroceso": "Indica dificultad para interpretar la relación parte-todo en la sustracción; requiere trabajar familias de operaciones en MA03 OA 07."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA03-13-01": {
+          "principal": "MA02 OA 13",
+          "alternativo": "MA03 OA 07",
+          "dificultad": "error_procedimiento"
+        },
+        "ERR-MA03-13-02": {
+          "principal": "MA03 OA 07",
+          "alternativo": "MA02 OA 13",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Introduce formalmente la noción de incógnita mediante símbolos geométricos y la resolución por operación inversa como puente hacia el álgebra simbólica.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 3.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA03-13-A",
+          "variante": "A",
+          "enunciado": "Encuentra el número que representa △ para que la igualdad sea verdadera: △ + 14 = 32",
+          "respuestas_validas": [
+            "18"
+          ],
+          "respuesta_modelo": "18",
+          "pista": "Piensa: ¿qué número sumado con 14 da 32? Puedes usar la operación inversa: 32 - 14.",
+          "error_tipico_asociado": "error_procedimiento",
+          "oa": "MA03 OA 13",
+          "errores_por_respuesta": {
+            "46": {
+              "codigo_error": "ERR-MA03-13-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA03 OA 07"
+            },
+            "22": {
+              "codigo_error": "ERR-MA03-13-01",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA02 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! Usando la operación inversa: 32 - 14 = 18, y comprobamos que 18 + 14 = 32.",
+          "retroalimentacion_incorrecta": "Como △ + 14 = 32, debes restar 14 a 32 (no sumarlo). 32 - 14 = 18."
+        },
+        {
+          "id": "P-MA03-13-B",
+          "variante": "B",
+          "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 50 - □ = 27",
+          "respuestas_validas": [
+            "23"
+          ],
+          "respuesta_modelo": "23",
+          "pista": "Si tenías 50 y después de quitar □ te quedaron 27, ¿cuánto quitaste? Calcula 50 - 27 y luego comprueba.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "oa": "MA03 OA 13",
+          "errores_por_respuesta": {
+            "77": {
+              "codigo_error": "ERR-MA03-13-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA03 OA 07"
+            },
+            "33": {
+              "codigo_error": "ERR-MA03-13-01",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA02 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 50 - 23 = 27, por lo tanto □ = 23.",
+          "retroalimentacion_incorrecta": "Si a 50 le quitas □ y quedan 27, □ debe ser menor que 50. Calcula 50 - 27 = 23 y comprueba."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA03-13-INI",
+          "dificultad": "inicial",
+          "enunciado": "Una balanza está en equilibrio: en un lado hay ○ + 9 y en el otro lado hay 25. ¿Qué número representa ○?",
+          "respuestas_validas": [
+            "16"
+          ],
+          "respuesta_modelo": "16",
+          "pista": "Si quitas 9 en ambos lados de la balanza, el equilibrio se mantiene. Calcula 25 - 9.",
+          "explicacion_paso_a_paso": "1) Planteamos la igualdad: ○ + 9 = 25. 2) Usamos la resta inversa: 25 - 9 = 16. 3) Comprobamos: 16 + 9 = 25. El equilibrio se cumple, por lo tanto ○ = 16."
+        },
+        {
+          "id": "R-MA03-13-INT",
+          "dificultad": "intermedio",
+          "enunciado": "Tenías 64 láminas, regalaste △ láminas y te quedaron 38. En la ecuación 64 - △ = 38, ¿qué número representa △?",
+          "respuestas_validas": [
+            "26",
+            "26 láminas",
+            "26 laminas"
+          ],
+          "respuesta_modelo": "26",
+          "pista": "El total es 64 y las dos partes son 38 y △. Para hallar la parte que falta, resta 64 - 38.",
+          "explicacion_paso_a_paso": "1) En 64 - △ = 38, el todo es 64 y una parte es 38. 2) Restamos: 64 - 38 = 26. 3) Comprobamos reemplazando △ por 26: 64 - 26 = 38. Correcto, △ = 26."
+        }
+      ]
+    },
+    {
+      "codigo": "MA04 OA 13",
+      "curso": 4,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Identificar y describir patrones numéricos en tablas que involucren una operación, de manera manual y/o usando software educativo.",
+      "contenidos": [
+        "Patrones numéricos en tablas de entrada y salida",
+        "Reglas que involucran una operación (+, -, ×, ÷)",
+        "Predicción de valores faltantes en tablas"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar la operación única que relaciona entrada y salida en una tabla",
+        "Completar valores faltantes aplicando la regla descubierta",
+        "Describir con palabras la regla de una tabla numérica"
+      ],
+      "indicadores_aprendizaje": [
+        "Descubre la operación constante entre columnas de una tabla",
+        "Verifica su regla en todas las filas de la tabla",
+        "Calcula nuevos valores de salida o entrada usando la regla"
+      ],
+      "prerrequisitos_directos": [
+        "MA03 OA 12"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA02 OA 12",
+        "MA03 OA 08"
+      ],
+      "oa_retroceso_principal": "MA03 OA 12",
+      "oa_retroceso_alternativos": [
+        "MA03 OA 08",
+        "MA04 OA 03"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA05 OA 14"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA03 OA 12",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Evoluciona desde patrones lineales en la tabla del 100 hacia tablas de correspondencia de una operación."
+        },
+        {
+          "oa_destino": "MA05 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara el descubrimiento de reglas generales en sucesiones para hacer predicciones en 5.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA04 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "El uso de relaciones inversas en tablas se complementa con la resolución de ecuaciones en 4.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA03 OA 08",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El dominio de tablas de multiplicar permite reconocer patrones multiplicativos en tablas."
+        },
+        {
+          "oa_destino": "MA04 OA 06",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "La división apoya la identificación de reglas de reparto o el cálculo inverso de entradas."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA04-13-01",
+          "descripcion": "Analiza solo el cambio vertical en una columna sin relacionar la columna de entrada con la de salida.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA03 OA 12",
+          "oa_retroceso_alternativo": "MA03 OA 08",
+          "justificacion_retroceso": "Requiere conectar patrones en secuencias (MA03 OA 12) con relaciones multiplicativas o aditivas entre pares de valores (MA03 OA 08)."
+        },
+        {
+          "codigo_error": "ERR-MA04-13-02",
+          "descripcion": "Formula una regla que solo funciona para la primera fila de la tabla y no la verifica en las demás filas.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA03 OA 12",
+          "oa_retroceso_alternativo": "MA04 OA 05",
+          "justificacion_retroceso": "Es necesario verificar que la operación identificada (sumar, restar, multiplicar o dividir) se cumpla en todos los pares de la tabla."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA04-13-01": {
+          "principal": "MA03 OA 12",
+          "alternativo": "MA03 OA 08",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA04-13-02": {
+          "principal": "MA03 OA 12",
+          "alternativo": "MA04 OA 05",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Introduce la mirada funcional temprana mediante tablas de entrada y salida con una operación, base directa de las reglas de sucesiones y funciones.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 4.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-13-A",
+          "oa": "MA04 OA 13",
+          "variante": "A",
+          "enunciado": "Observa la tabla Entrada → Salida: (2 → 8), (4 → 16), (5 → 20), (7 → ___). ¿Qué número falta en la salida?",
+          "respuestas_validas": [
+            "28",
+            "veintiocho"
+          ],
+          "respuesta_modelo": "28",
+          "pista": "Busca una misma operación que transforme 2 en 8, 4 en 16 y 5 en 20.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "24": {
+              "codigo_error": "ERR-MA04-13-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA03 OA 12"
+            },
+            "13": {
+              "codigo_error": "ERR-MA04-13-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA03 OA 08"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La regla es multiplicar la entrada por 4, por eso 7 × 4 = 28.",
+          "retroalimentacion_incorrecta": "Comprueba la relación en cada par: 2 × 4 = 8, 4 × 4 = 16, 5 × 4 = 20. Entonces 7 × 4 = 28."
+        },
+        {
+          "id": "P-MA04-13-B",
+          "oa": "MA04 OA 13",
+          "variante": "B",
+          "enunciado": "En una tabla Entrada → Salida se cumple: (10 → 17), (15 → 22), (23 → 30), (31 → ___). ¿Cuál es el número de salida para 31?",
+          "respuestas_validas": [
+            "38",
+            "treinta y ocho"
+          ],
+          "respuesta_modelo": "38",
+          "pista": "Compara cada entrada con su salida: ¿cuánto se suma a 10 para obtener 17, y a 15 para obtener 22?",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "37": {
+              "codigo_error": "ERR-MA04-13-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA03 OA 12"
+            },
+            "39": {
+              "codigo_error": "ERR-MA04-13-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA04 OA 03"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! La regla de la tabla es sumar 7 a la entrada: 31 + 7 = 38.",
+          "retroalimentacion_incorrecta": "En cada fila la salida es 7 unidades mayor que la entrada (10 + 7 = 17, 15 + 7 = 22). Por eso 31 + 7 = 38."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-13-1",
+          "dificultad": "inicial",
+          "enunciado": "En la tabla Entrada → Salida: (3 → 15), (6 → 30), (8 → 40). ¿Qué salida corresponde a la entrada 9?",
+          "respuestas_validas": [
+            "45"
+          ],
+          "respuesta_modelo": "45",
+          "pista": "Verifica por cuánto se multiplica cada número de entrada para obtener su salida.",
+          "pasos_guia": [
+            "Compara 3 y 15: 3 × 5 = 15.",
+            "Verifica con los demás pares: 6 × 5 = 30 y 8 × 5 = 40.",
+            "Aplica la regla a 9: 9 × 5 = 45."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA04 OA 14",
+      "curso": 4,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Representar"
+      ],
+      "descripcion_oficial": "Resolver ecuaciones e inecuaciones de un paso que involucren adiciones y sustracciones, comprobando los resultados en forma pictórica y simbólica del 0 al 100 y aplicando las relaciones inversas entre la adición y la sustracción.",
+      "contenidos": [
+        "Ecuaciones de un paso del 0 al 100",
+        "Inecuaciones de un paso con adición y sustracción",
+        "Relaciones inversas y comprobación de soluciones"
+      ],
+      "subhabilidades_evaluables": [
+        "Resolver ecuaciones aditivas aplicando relaciones inversas",
+        "Identificar soluciones naturales de inecuaciones de un paso",
+        "Comprobar soluciones en forma pictórica y simbólica"
+      ],
+      "indicadores_aprendizaje": [
+        "Resuelve ecuaciones e inecuaciones de un paso en el ámbito del 0 al 100",
+        "Comprueba si un número dado es solución de una ecuación o inecuación",
+        "Reconoce que una inecuación admite múltiples soluciones naturales"
+      ],
+      "prerrequisitos_directos": [
+        "MA03 OA 13"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA02 OA 13",
+        "MA03 OA 07"
+      ],
+      "oa_retroceso_principal": "MA03 OA 13",
+      "oa_retroceso_alternativos": [
+        "MA02 OA 13",
+        "MA03 OA 07"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA05 OA 15"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA03 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Extiende la resolución de ecuaciones de un paso incorporando inecuaciones y comprobación formal."
+        },
+        {
+          "oa_destino": "MA05 OA 15",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Se aplica en 5.º básico a la resolución de problemas contextualizados con ecuaciones e inecuaciones."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA04 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Comparte el uso de operaciones inversas para hallar valores desconocidos."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA04 OA 03",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La fluidez en adición y sustracción hasta 1000 evita errores de cálculo al despejar."
+        },
+        {
+          "oa_destino": "MA03 OA 07",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "Las relaciones inversas entre suma y resta fundamentan el despeje."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA04-14-01",
+          "descripcion": "Resuelve una inecuación estricta (x + a < b) eligiendo el valor límite que hace verdadera la igualdad en lugar de la desigualdad.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA02 OA 13",
+          "oa_retroceso_alternativo": "MA03 OA 13",
+          "justificacion_retroceso": "Confunde desigualdad estricta con igualdad; conviene reforzar el significado de '<' y '>' en MA02 OA 13."
+        },
+        {
+          "codigo_error": "ERR-MA04-14-02",
+          "descripcion": "Aplica incorrectamente la relación inversa entre adición y sustracción y no comprueba la solución obtenida.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA03 OA 13",
+          "oa_retroceso_alternativo": "MA03 OA 07",
+          "justificacion_retroceso": "Requiere volver a ecuaciones de un paso con comprobación (MA03 OA 13) y relación inversa (MA03 OA 07)."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA04-14-01": {
+          "principal": "MA02 OA 13",
+          "alternativo": "MA03 OA 13",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA04-14-02": {
+          "principal": "MA03 OA 13",
+          "alternativo": "MA03 OA 07",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Incorpora las inecuaciones de un paso junto a las ecuaciones, introduciendo la idea fundamental de conjunto solución frente a solución única.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 4.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA04-14-A",
+          "oa": "MA04 OA 14",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación aplicando la operación inversa: □ - 18 = 26. ¿Qué número representa □?",
+          "respuestas_validas": [
+            "44",
+            "cuarenta y cuatro"
+          ],
+          "respuesta_modelo": "44",
+          "pista": "Si a un número le restas 18 y obtienes 26, suma 26 + 18 para encontrarlo.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "8": {
+              "codigo_error": "ERR-MA04-14-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA03 OA 13"
+            },
+            "34": {
+              "codigo_error": "ERR-MA04-14-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA04 OA 03"
+            }
+          },
+          "retroalimentacion_correcta": "¡Correcto! 26 + 18 = 44, y comprobamos que 44 - 18 = 26.",
+          "retroalimentacion_incorrecta": "Como se está restando 18 a □, usa la operación inversa (sumar): 26 + 18 = 44."
+        },
+        {
+          "id": "P-MA04-14-B",
+          "oa": "MA04 OA 14",
+          "variante": "B",
+          "enunciado": "En la inecuación △ + 9 < 20, ¿cuál es el mayor número natural que puede tomar △?",
+          "respuestas_validas": [
+            "10",
+            "diez"
+          ],
+          "respuesta_modelo": "10",
+          "pista": "Primero calcula 20 - 9 = 11. Recuerda que △ + 9 debe ser estrictamente menor que 20, no igual.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "11": {
+              "codigo_error": "ERR-MA04-14-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA02 OA 13"
+            },
+            "19": {
+              "codigo_error": "ERR-MA04-14-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA03 OA 13"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! Como △ < 11, el mayor número natural que cumple la desigualdad es 10 (10 + 9 = 19 < 20).",
+          "retroalimentacion_incorrecta": "Si △ fuera 11, daría 11 + 9 = 20, que no es menor que 20. El mayor número natural posible es 10."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA04-14-1",
+          "dificultad": "inicial",
+          "enunciado": "Encuentra el mayor número natural que cumple la inecuación: ○ + 6 < 15.",
+          "respuestas_validas": [
+            "8"
+          ],
+          "respuesta_modelo": "8",
+          "pista": "Resta 6 a 15 para saber el límite, y elige el mayor número natural estrictamente menor que ese límite.",
+          "pasos_guia": [
+            "Calcula 15 - 6 = 9, así que ○ < 9.",
+            "Los números naturales menores que 9 son 1, 2, 3, 4, 5, 6, 7 y 8.",
+            "El mayor es 8. Comprobación: 8 + 6 = 14, y 14 < 15."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 14",
+      "curso": 5,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Descubrir alguna regla que explique una sucesión dada y que permita hacer predicciones.",
+      "contenidos": [
+        "Sucesiones numéricas y geométricas",
+        "Reglas de formación de una sucesión",
+        "Predicción de términos en posiciones futuras"
+      ],
+      "subhabilidades_evaluables": [
+        "Descubrir la regla que explica una sucesión dada",
+        "Predecir el valor de un término lejano usando la regla",
+        "Justificar la predicción verificando los primeros términos"
+      ],
+      "indicadores_aprendizaje": [
+        "Explica con sus palabras la regla que genera una sucesión",
+        "Calcula términos posteriores sin enumerar toda la lista",
+        "Verifica que la regla propuesta coincide con todos los términos conocidos"
+      ],
+      "prerrequisitos_directos": [
+        "MA04 OA 13"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA03 OA 12",
+        "MA04 OA 05"
+      ],
+      "oa_retroceso_principal": "MA04 OA 13",
+      "oa_retroceso_alternativos": [
+        "MA04 OA 05",
+        "MA03 OA 12"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA06 OA 09",
+        "MA06 OA 10"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA04 OA 13",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía los patrones en tablas de una operación hacia el descubrimiento de reglas para predecir términos."
+        },
+        {
+          "oa_destino": "MA06 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Progresa en 6.º básico hacia la formulación de reglas de tablas en lenguaje matemático."
+        },
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Da origen a la generalización con expresiones con letras en 6.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA05 OA 15",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Ambas habilidades preparan la modelización simbólica de relaciones numéricas en 5.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA04 OA 05",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La multiplicación permite calcular directamente términos en posiciones lejanas."
+        },
+        {
+          "oa_destino": "MA05 OA 26",
+          "familia_destino": "datos_estadistica_y_probabilidad",
+          "tipo": "indirecta",
+          "justificacion": "La lectura y completación de tablas apoya la organización de datos de una sucesión."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA05-14-01",
+          "descripcion": "Extiende la sucesión solo paso a paso sin formular una regla que permita predecir términos lejanos (ej. término 10).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA04 OA 13",
+          "oa_retroceso_alternativo": "MA03 OA 12",
+          "justificacion_retroceso": "Requiere pasar de una regla recursiva local a una relación entre posición y valor, apoyándose en tablas de MA04 OA 13."
+        },
+        {
+          "codigo_error": "ERR-MA05-14-02",
+          "descripcion": "Confunde el número de posición con el valor del término o aplica erróneamente una regla multiplicativa.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA04 OA 13",
+          "oa_retroceso_alternativo": "MA04 OA 05",
+          "justificacion_retroceso": "Conviene reforzar la lectura de tablas posición-valor (MA04 OA 13) y la multiplicación (MA04 OA 05)."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA05-14-01": {
+          "principal": "MA04 OA 13",
+          "alternativo": "MA03 OA 12",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA05-14-02": {
+          "principal": "MA04 OA 13",
+          "alternativo": "MA04 OA 05",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Marca la transición clave desde describir el paso siguiente (recurrencia) hacia formular una regla general que permita predecir cualquier término.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 5.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-14-A",
+          "oa": "MA05 OA 14",
+          "variante": "A",
+          "enunciado": "Observa la sucesión de múltiplos: posición 1 → 6, posición 2 → 12, posición 3 → 18, posición 4 → 24. ¿Qué número estará en la posición 10?",
+          "respuestas_validas": [
+            "60",
+            "sesenta"
+          ],
+          "respuesta_modelo": "60",
+          "pista": "Relaciona cada posición con su valor: 1×6=6, 2×6=12, 3×6=18... Ahora aplica esa regla a la posición 10.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "30": {
+              "codigo_error": "ERR-MA05-14-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA04 OA 13"
+            },
+            "54": {
+              "codigo_error": "ERR-MA05-14-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA04 OA 05"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! La regla es multiplicar la posición por 6, así que en la posición 10 está 10 × 6 = 60.",
+          "retroalimentacion_incorrecta": "Cada valor es 6 veces su posición (1×6=6, 2×6=12, 3×6=18). Para la posición 10 se calcula 10 × 6 = 60."
+        },
+        {
+          "id": "P-MA05-14-B",
+          "oa": "MA05 OA 14",
+          "variante": "B",
+          "enunciado": "En una sucesión, el término de cada posición se obtiene multiplicando la posición por 3 y sumando 1: (1 → 4), (2 → 7), (3 → 10), (4 → 13). ¿Qué número corresponde a la posición 8?",
+          "respuestas_validas": [
+            "25",
+            "veinticinco"
+          ],
+          "respuesta_modelo": "25",
+          "pista": "Aplica la regla a la posición 8: multiplica 8 por 3 y luego suma 1.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "24": {
+              "codigo_error": "ERR-MA05-14-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA04 OA 13"
+            },
+            "16": {
+              "codigo_error": "ERR-MA05-14-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA04 OA 13"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 8 × 3 + 1 = 24 + 1 = 25.",
+          "retroalimentacion_incorrecta": "Reemplaza la posición 8 en la regla (posición × 3 + 1): 8 × 3 = 24, y 24 + 1 = 25."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-14-1",
+          "dificultad": "inicial",
+          "enunciado": "Una secuencia de figuras usa palitos: figura 1 usa 4 palitos, figura 2 usa 8, figura 3 usa 12. ¿Cuántos palitos usará la figura 7?",
+          "respuestas_validas": [
+            "28"
+          ],
+          "respuesta_modelo": "28",
+          "pista": "Descubre por cuánto se multiplica el número de figura para obtener la cantidad de palitos.",
+          "pasos_guia": [
+            "Observa la relación: 1×4=4, 2×4=8, 3×4=12.",
+            "La regla es: número de figura × 4.",
+            "Para la figura 7: 7 × 4 = 28 palitos."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 15",
+      "curso": 5,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Representar"
+      ],
+      "descripcion_oficial": "Resolver problemas, usando ecuaciones e inecuaciones de un paso, que involucren adiciones y sustracciones, en forma pictórica y simbólica.",
+      "contenidos": [
+        "Modelamiento de problemas con ecuaciones de un paso",
+        "Inecuaciones aditivas en contexto",
+        "Resolución pictórica y simbólica con letra como incógnita"
+      ],
+      "subhabilidades_evaluables": [
+        "Traducir un problema cotidiano a una ecuación o inecuación de un paso",
+        "Resolver ecuaciones de la forma x + a = b y x - a = b",
+        "Interpretar la solución en el contexto del problema"
+      ],
+      "indicadores_aprendizaje": [
+        "Plantea una ecuación o inecuación que modela una situación aditiva",
+        "Resuelve correctamente ecuaciones e inecuaciones de un paso",
+        "Verifica y responde en el contexto del problema"
+      ],
+      "prerrequisitos_directos": [
+        "MA04 OA 14"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA03 OA 13",
+        "MA04 OA 07"
+      ],
+      "oa_retroceso_principal": "MA04 OA 14",
+      "oa_retroceso_alternativos": [
+        "MA03 OA 13",
+        "MA04 OA 07"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA06 OA 10",
+        "MA06 OA 11"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA04 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Lleva las ecuaciones e inecuaciones de un paso al contexto de resolución de problemas."
+        },
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Apoya la transición al uso sistemático de letras en expresiones y ecuaciones en 6.º básico."
+        },
+        {
+          "oa_destino": "MA06 OA 11",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Progresa en 6.º básico hacia ecuaciones de primer grado con coeficientes multiplicativos."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA05 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Se articula con el descubrimiento de reglas para fortalecer el razonamiento algebraico en 5.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA04 OA 07",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La resolución de problemas rutinarios y no rutinarios sustenta el modelamiento del enunciado."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA05-15-01",
+          "descripcion": "Suma en vez de restar (o resta en vez de sumar) al despejar la incógnita en una ecuación de un paso.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA04 OA 14",
+          "oa_retroceso_alternativo": "MA03 OA 13",
+          "justificacion_retroceso": "Requiere reforzar la relación inversa entre adición y sustracción en ecuaciones de un paso (MA04 OA 14)."
+        },
+        {
+          "codigo_error": "ERR-MA05-15-02",
+          "descripcion": "Modela mal el problema verbal eligiendo la operación contraria a la descrita en el enunciado (por ejemplo, calcula 15 - 9 en lugar de 15 + 9).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA04 OA 14",
+          "oa_retroceso_alternativo": "MA04 OA 07",
+          "justificacion_retroceso": "Se debe fortalecer la comprensión de enunciados aditivos y su traducción a ecuaciones (MA04 OA 14 y MA04 OA 07)."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA05-15-01": {
+          "principal": "MA04 OA 14",
+          "alternativo": "MA03 OA 13",
+          "dificultad": "error_procedimiento"
+        },
+        "ERR-MA05-15-02": {
+          "principal": "MA04 OA 14",
+          "alternativo": "MA04 OA 07",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Consolida la modelación de situaciones reales mediante ecuaciones e inecuaciones de un paso, introduciendo la letra como representación de la incógnita.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 5.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-15-A",
+          "oa": "MA05 OA 15",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: x + 14 = 32. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "18",
+            "x=18",
+            "x = 18"
+          ],
+          "respuesta_modelo": "18",
+          "pista": "Usa la operación inversa: resta 14 a 32 para despejar x.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Muy bien! Al restar 32 - 14 obtienes 18, y comprobamos que 18 + 14 = 32.",
+          "retroalimentacion_incorrecta": "Fíjate que 14 está sumando a x; para encontrar x debes restar 14 a 32, no sumarlo.",
+          "errores_por_respuesta": {
+            "46": {
+              "codigo_error": "ERR-MA05-15-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA04 OA 14"
+            },
+            "28": {
+              "codigo_error": "ERR-MA05-15-01",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA04 OA 03"
+            }
+          }
+        },
+        {
+          "id": "P-MA05-15-B",
+          "oa": "MA05 OA 15",
+          "variante": "B",
+          "enunciado": "Camila tenía algunos stickers. Regaló 9 y le quedaron 15 (ecuación: x - 9 = 15). ¿Cuántos stickers tenía al inicio?",
+          "respuestas_validas": [
+            "24",
+            "x=24",
+            "x = 24"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Si al quitar 9 quedaron 15, suma 15 + 9 para recuperar la cantidad inicial.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Excelente! Camila tenía 24 stickers porque 24 - 9 = 15.",
+          "retroalimentacion_incorrecta": "Como regaló 9, al principio debía tener más que 15. Suma 15 + 9 para hallar el total inicial.",
+          "errores_por_respuesta": {
+            "6": {
+              "codigo_error": "ERR-MA05-15-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA04 OA 14"
+            },
+            "16": {
+              "codigo_error": "ERR-MA05-15-01",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA04 OA 03"
+            }
+          }
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-15-1",
+          "dificultad": "inicial",
+          "enunciado": "Resuelve la ecuación: x + 25 = 60. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "35",
+            "x=35",
+            "x = 35"
+          ],
+          "respuesta_modelo": "35",
+          "paso_a_paso": [
+            "Identifica la incógnita x en la ecuación x + 25 = 60.",
+            "Resta 25 a ambos lados para mantener el equilibrio: x = 60 - 25.",
+            "Calcula la sustracción: 60 - 25 = 35.",
+            "Comprueba reemplazando: 35 + 25 = 60."
+          ],
+          "pista": "Aplica la operación inversa de sumar 25: resta 25 a 60."
+        },
+        {
+          "id": "R-MA05-15-2",
+          "dificultad": "intermedio",
+          "enunciado": "En la inecuación x + 5 < 12, ¿cuál es el mayor número natural que puede tomar x para que la desigualdad sea verdadera?",
+          "respuestas_validas": [
+            "6",
+            "x=6",
+            "x = 6"
+          ],
+          "respuesta_modelo": "6",
+          "paso_a_paso": [
+            "Resta 5 a ambos lados de la desigualdad: x < 12 - 5.",
+            "Obtienes x < 7.",
+            "Los números naturales menores que 7 son 1, 2, 3, 4, 5 y 6 (y 0 si se incluye).",
+            "El mayor número natural que cumple x < 7 es 6. Comprobación: 6 + 5 = 11, y 11 < 12."
+          ],
+          "pista": "Primero encuentra qué valores cumplen x < 12 - 5, y recuerda que el signo '<' significa estrictamente menor (no igual)."
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 09",
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Representar",
+        "Resolver problemas"
+      ],
+      "descripcion_oficial": "Demostrar que comprenden la relación entre los valores de una tabla y aplicarla en la resolución de problemas sencillos: identificando patrones entre los valores de la tabla; formulando una regla con lenguaje matemático.",
+      "contenidos": [
+        "Relación funcional entre columnas de una tabla",
+        "Formulación de reglas en lenguaje matemático",
+        "Aplicación de reglas de tablas en problemas sencillos"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar patrones entre valores de entrada y salida en una tabla",
+        "Formular la regla usando lenguaje matemático (ej. 2n + 3)",
+        "Usar la regla para resolver problemas y predecir valores"
+      ],
+      "indicadores_aprendizaje": [
+        "Determina la regla que vincula los valores de dos columnas de una tabla",
+        "Expresa la regla en lenguaje matemático y la verifica",
+        "Aplica la relación de la tabla para calcular valores solicitados en un problema"
+      ],
+      "prerrequisitos_directos": [
+        "MA05 OA 14"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA04 OA 13"
+      ],
+      "oa_retroceso_principal": "MA05 OA 14",
+      "oa_retroceso_alternativos": [
+        "MA04 OA 13",
+        "MA06 OA 02"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA06 OA 10",
+        "MA07 OA 06",
+        "MA07 OA 08"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA05 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Formaliza las reglas descubiertas en sucesiones usando tablas y lenguaje matemático."
+        },
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Se articula directamente con la escritura de generalizaciones con letras en 6.º básico."
+        },
+        {
+          "oa_destino": "MA07 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara el estudio de tablas de valores para proporcionalidad directa e inversa en 7.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Formular reglas de tablas alimenta la representación algebraica con letras."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA06 OA 02",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El manejo de las cuatro operaciones y su jerarquía permite evaluar y comprobar reglas de dos pasos."
+        },
+        {
+          "oa_destino": "MA05 OA 16",
+          "familia_destino": "espacio_formas_y_transformaciones",
+          "tipo": "indirecta",
+          "justificacion": "Los pares ordenados de una tabla se proyectan al primer cuadrante del plano cartesiano."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA06-09-01",
+          "descripcion": "Identifica solo la diferencia entre salidas consecutivas sin relacionar directamente el valor de entrada con el de salida.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA05 OA 14",
+          "oa_retroceso_alternativo": "MA04 OA 13",
+          "justificacion_retroceso": "Requiere retomar la búsqueda de reglas que relacionen posición/entrada con salida en MA05 OA 14."
+        },
+        {
+          "codigo_error": "ERR-MA06-09-02",
+          "descripcion": "Aplica mal el orden de operaciones al evaluar una regla de dos pasos (por ejemplo, suma antes de multiplicar).",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA06 OA 02",
+          "oa_retroceso_alternativo": "MA05 OA 14",
+          "justificacion_retroceso": "Conviene reforzar la jerarquía de las cuatro operaciones combinadas en MA06 OA 02."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA06-09-01": {
+          "principal": "MA05 OA 14",
+          "alternativo": "MA04 OA 13",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA06-09-02": {
+          "principal": "MA06 OA 02",
+          "alternativo": "MA05 OA 14",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Puente fundamental entre el estudio de patrones aritméticos de primer ciclo y la noción de relación funcional y lenguaje algebraico de 7.º y 8.º básico.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 6.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-09-A",
+          "oa": "MA06 OA 09",
+          "variante": "A",
+          "enunciado": "En una tabla que relaciona el número de figura (n) con la cantidad de cuadrados (c) se tiene: (1 → 5), (2 → 8), (3 → 11), (4 → 14). La regla es 3n + 2. ¿Cuántos cuadrados tendrá la figura 10?",
+          "respuestas_validas": [
+            "32",
+            "treinta y dos"
+          ],
+          "respuesta_modelo": "32",
+          "pista": "Reemplaza n = 10 en la regla 3n + 2: primero multiplica 3 × 10 y luego suma 2.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "36": {
+              "codigo_error": "ERR-MA06-09-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 02"
+            },
+            "17": {
+              "codigo_error": "ERR-MA06-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 14"
+            }
+          },
+          "retroalimentacion_correcta": "¡Correcto! Al evaluar 3 × 10 + 2 obtienes 30 + 2 = 32 cuadrados.",
+          "retroalimentacion_incorrecta": "Recuerda multiplicar primero y sumar después: 3 × 10 = 30, y 30 + 2 = 32."
+        },
+        {
+          "id": "P-MA06-09-B",
+          "oa": "MA06 OA 09",
+          "variante": "B",
+          "enunciado": "Una tienda vende cuadernos según la tabla Cantidad (x) → Precio ($): (1 → 900), (2 → 1800), (3 → 2700), (4 → 3600). ¿Cuánto costarán 7 cuadernos?",
+          "respuestas_validas": [
+            "6300",
+            "$6300",
+            "6.300",
+            "$6.300"
+          ],
+          "respuesta_modelo": "6300",
+          "pista": "Identifica el precio de 1 cuaderno (la regla es 900 × x) y multiplica por 7.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "4500": {
+              "codigo_error": "ERR-MA06-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 14"
+            },
+            "6400": {
+              "codigo_error": "ERR-MA06-09-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA06 OA 02"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La regla es 900 × x, por lo que 7 cuadernos cuestan 900 × 7 = $6300.",
+          "retroalimentacion_incorrecta": "Cada cuaderno cuesta $900 (regla: 900 × cantidad). Para 7 cuadernos, calcula 900 × 7 = 6300."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Observa la tabla Entrada (n) → Salida: (1 → 3), (2 → 5), (3 → 7), (4 → 9). Si la regla es 2n + 1, ¿qué salida corresponde a n = 6?",
+          "respuestas_validas": [
+            "13"
+          ],
+          "respuesta_modelo": "13",
+          "pista": "Multiplica 2 por 6 y luego suma 1.",
+          "pasos_guia": [
+            "Verifica la regla en los datos: 2(1)+1=3, 2(2)+1=5, 2(3)+1=7.",
+            "Reemplaza n = 6: 2 × 6 + 1.",
+            "Calcula 12 + 1 = 13."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 10",
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Representar generalizaciones de relaciones entre números naturales, usando expresiones con letras y ecuaciones.",
+      "contenidos": [
+        "Uso de letras para representar números generales",
+        "Generalización de propiedades numéricas (conmutatividad, perímetro, áreas)",
+        "Expresiones algebraicas simples y ecuaciones"
+      ],
+      "subhabilidades_evaluables": [
+        "Representar con letras relaciones numéricas generales",
+        "Traducir frases verbales a expresiones algebraicas simples",
+        "Evaluar expresiones con letras para valores naturales dados"
+      ],
+      "indicadores_aprendizaje": [
+        "Usa letras para generalizar propiedades como a + b = b + a o perímetros",
+        "Traduce expresiones como 'el triple de n aumentado en 4' a 3n + 4",
+        "Evalúa expresiones con letras reemplazando por números naturales"
+      ],
+      "prerrequisitos_directos": [
+        "MA05 OA 14",
+        "MA06 OA 09"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA05 OA 15"
+      ],
+      "oa_retroceso_principal": "MA05 OA 14",
+      "oa_retroceso_alternativos": [
+        "MA06 OA 09",
+        "MA05 OA 15"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA06 OA 11",
+        "MA07 OA 06"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA05 OA 14",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Transforma las reglas verbales de sucesiones en expresiones simbólicas con letras."
+        },
+        {
+          "oa_destino": "MA07 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Se profundiza en 7.º básico al construir ecuaciones y generalizar en el conjunto de los enteros."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA06 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Las reglas de tablas de 6.º básico se simbolizan formalmente mediante letras en este OA."
+        },
+        {
+          "oa_destino": "MA06 OA 11",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "El manejo de expresiones con letras prepara la resolución formal de ecuaciones en 6.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA05 OA 21",
+          "familia_destino": "magnitudes_y_geometria_metrica",
+          "tipo": "indirecta",
+          "justificacion": "Las fórmulas de perímetro y área de rectángulos (2a + 2b, a·b) son ejemplos concretos de generalización."
+        },
+        {
+          "oa_destino": "MA06 OA 02",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "Las operaciones aritméticas y sus propiedades son el objeto que se generaliza con letras."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA06-10-01",
+          "descripcion": "Interpreta la letra como etiqueta de un objeto (por ejemplo, 'm' = manzanas) y no como un número general o variable.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA05 OA 14",
+          "oa_retroceso_alternativo": "MA06 OA 09",
+          "justificacion_retroceso": "Requiere trabajar generalizaciones numéricas desde tablas de valores (MA06 OA 09 y MA05 OA 14) mostrando que la letra representa cualquier número natural."
+        },
+        {
+          "codigo_error": "ERR-MA06-10-02",
+          "descripcion": "Confunde 'el doble de un número' (2x) con 'un número aumentado en 2' (x + 2), o invierte el orden en una sustracción.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA06 OA 09",
+          "oa_retroceso_alternativo": "MA05 OA 15",
+          "justificacion_retroceso": "Debe ejercitar la traducción entre lenguaje natural, tablas numéricas y expresiones con letras."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA06-10-01": {
+          "principal": "MA05 OA 14",
+          "alternativo": "MA06 OA 09",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA06-10-02": {
+          "principal": "MA06 OA 09",
+          "alternativo": "MA05 OA 15",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Introduce formalmente la variable como número generalizado, abriendo la puerta al lenguaje algebraico de la educación básica superior.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 6.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-10-A",
+          "oa": "MA06 OA 10",
+          "variante": "A",
+          "enunciado": "¿Cuál expresión con letras representa 'el doble de un número x, aumentado en 5'?",
+          "respuestas_validas": [
+            "2x + 5",
+            "2x+5",
+            "2*x+5",
+            "2*x + 5",
+            "5 + 2x",
+            "5+2x"
+          ],
+          "respuesta_modelo": "2x + 5",
+          "pista": "'El doble de x' se escribe 2x, y 'aumentado en 5' significa sumar 5.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "x + 2 + 5": {
+              "codigo_error": "ERR-MA06-10-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 09"
+            },
+            "2(x + 5)": {
+              "codigo_error": "ERR-MA06-10-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 'El doble de x' es 2x, y aumentado en 5 se escribe 2x + 5.",
+          "retroalimentacion_incorrecta": "Separa la frase en dos partes: 'el doble de x' es 2x, y 'aumentado en 5' agrega + 5, quedando 2x + 5."
+        },
+        {
+          "id": "P-MA06-10-B",
+          "oa": "MA06 OA 10",
+          "variante": "B",
+          "enunciado": "El perímetro de un cuadrado de lado a se generaliza con la expresión 4a. Si a = 7 cm, ¿cuál es el valor de 4a? (escribe solo el número)",
+          "respuestas_validas": [
+            "28",
+            "28 cm"
+          ],
+          "respuesta_modelo": "28",
+          "pista": "Recuerda que 4a significa 4 multiplicado por a. Reemplaza a por 7.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "47": {
+              "codigo_error": "ERR-MA06-10-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 09"
+            },
+            "11": {
+              "codigo_error": "ERR-MA06-10-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! 4a = 4 × 7 = 28.",
+          "retroalimentacion_incorrecta": "En lenguaje algebraico 4a significa 4 × a (no juntar dígitos ni sumar). Así, 4 × 7 = 28."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-10-1",
+          "dificultad": "inicial",
+          "enunciado": "Si n representa un número natural cualquiera, ¿cuánto vale la expresión 3n - 2 cuando n = 5?",
+          "respuestas_validas": [
+            "13"
+          ],
+          "respuesta_modelo": "13",
+          "pista": "Reemplaza n por 5, multiplica 3 × 5 y luego resta 2.",
+          "pasos_guia": [
+            "Identifica que 3n significa 3 × n.",
+            "Sustituye n = 5: 3 × 5 - 2.",
+            "Calcula 15 - 2 = 13."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 11",
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Representar"
+      ],
+      "descripcion_oficial": "Resolver ecuaciones de primer grado con una incógnita, utilizando estrategias como usar una balanza, usar la descomposición y la correspondencia 1 a 1 y aplicar procedimientos formales de resolución.",
+      "contenidos": [
+        "Ecuaciones de primer grado con una incógnita (ax + b = c)",
+        "Estrategias: balanza, descomposición y correspondencia 1 a 1",
+        "Procedimientos formales de resolución y verificación"
+      ],
+      "subhabilidades_evaluables": [
+        "Resolver ecuaciones aditivas y multiplicativas de primer grado",
+        "Representar ecuaciones mediante balanza y descomposición",
+        "Comprobar la solución obtenida en la ecuación original"
+      ],
+      "indicadores_aprendizaje": [
+        "Resuelve ecuaciones de la forma x + b = c, ax = b y ax + b = c en los naturales",
+        "Aplica estrategias de equilibrio en balanza y descomposición",
+        "Verifica la validez de la solución sustituyendo en la ecuación"
+      ],
+      "prerrequisitos_directos": [
+        "MA05 OA 15"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA04 OA 14",
+        "MA06 OA 10"
+      ],
+      "oa_retroceso_principal": "MA05 OA 15",
+      "oa_retroceso_alternativos": [
+        "MA06 OA 10",
+        "MA06 OA 02"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA07 OA 09"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA05 OA 15",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía las ecuaciones aditivas de un paso hacia ecuaciones de primer grado con dos pasos."
+        },
+        {
+          "oa_destino": "MA07 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Progresa en 7.º básico hacia ecuaciones e inecuaciones lineales con coeficientes enteros y fraccionarios."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Utiliza las expresiones con letras introducidas en 6.º básico para plantear y resolver ecuaciones."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA06 OA 02",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "El dominio de las cuatro operaciones sostiene el despeje y la verificación."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA06-11-01",
+          "descripcion": "Aplica mal el orden de despeje en ecuaciones de la forma ax + b = c (por ejemplo, divide por a antes de restar b).",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA05 OA 15",
+          "oa_retroceso_alternativo": "MA06 OA 10",
+          "justificacion_retroceso": "Requiere consolidar la estrategia de balanza y descomposición paso a paso antes del procedimiento formal."
+        },
+        {
+          "codigo_error": "ERR-MA06-11-02",
+          "descripcion": "Aplica la operación inversa solo a un lado de la igualdad o suma el término independiente en lugar de restarlo.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA05 OA 15",
+          "oa_retroceso_alternativo": "MA06 OA 02",
+          "justificacion_retroceso": "Se debe reforzar el principio de equilibrio en la balanza (MA05 OA 15) y la comprobación obligatoria de la solución."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA06-11-01": {
+          "principal": "MA05 OA 15",
+          "alternativo": "MA06 OA 10",
+          "dificultad": "error_procedimiento"
+        },
+        "ERR-MA06-11-02": {
+          "principal": "MA05 OA 15",
+          "alternativo": "MA06 OA 02",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Consolida la transición desde modelos intuitivos (balanza y correspondencia 1 a 1) hacia algoritmos formales de resolución de ecuaciones lineales.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 6.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-11-A",
+          "oa": "MA06 OA 11",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: x + 9 = 17. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "8",
+            "x=8",
+            "x = 8"
+          ],
+          "respuesta_modelo": "8",
+          "pista": "Para dejar sola la x, resta 9 en ambos lados de la igualdad: 17 - 9.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "26": {
+              "codigo_error": "ERR-MA06-11-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 15"
+            },
+            "7": {
+              "codigo_error": "ERR-MA06-11-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA06 OA 02"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! Restando 9 en ambos lados obtienes x = 17 - 9 = 8.",
+          "retroalimentacion_incorrecta": "Para mantener el equilibrio debes restar 9 en ambos lados: 17 - 9 = 8."
+        },
+        {
+          "id": "P-MA06-11-B",
+          "oa": "MA06 OA 11",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: 3x + 4 = 19. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "5",
+            "x=5",
+            "x = 5"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Primero resta 4 en ambos lados para encontrar cuánto vale 3x, y luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "23": {
+              "codigo_error": "ERR-MA06-11-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA05 OA 15"
+            },
+            "15": {
+              "codigo_error": "ERR-MA06-11-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA05 OA 15"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! 3x = 19 - 4 = 15, y al dividir por 3 obtienes x = 5.",
+          "retroalimentacion_incorrecta": "Primero resta 4 a ambos lados (3x = 15) y luego divide por 3 (x = 5). Comprueba: 3(5) + 4 = 19."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-11-1",
+          "dificultad": "inicial",
+          "enunciado": "En una balanza en equilibrio hay una caja con peso x más 6 kg en un platillo, y 14 kg en el otro platillo (x + 6 = 14). ¿Cuántos kg pesa la caja x?",
+          "respuestas_validas": [
+            "8",
+            "8 kg",
+            "x=8",
+            "x = 8"
+          ],
+          "respuesta_modelo": "8",
+          "pista": "Si quitas 6 kg de ambos platillos, la balanza sigue en equilibrio. ¿Cuánto queda en el segundo platillo?",
+          "explicacion_paso_a_paso": "1. Partimos de la ecuación x + 6 = 14. 2. Restamos 6 en ambos lados: x + 6 - 6 = 14 - 6. 3. Obtenemos x = 8. 4. Verificamos: 8 + 6 = 14."
+        },
+        {
+          "id": "R-MA06-11-2",
+          "dificultad": "intermedio",
+          "enunciado": "Resuelve la ecuación: 2x - 5 = 11. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "8",
+            "x=8",
+            "x = 8"
+          ],
+          "respuesta_modelo": "8",
+          "pista": "Primero suma 5 en ambos lados para deshacer la resta, y luego divide el resultado por 2.",
+          "explicacion_paso_a_paso": "1. Sumamos 5 en ambos miembros: 2x - 5 + 5 = 11 + 5, entonces 2x = 16. 2. Dividimos ambos lados por 2: x = 16 ÷ 2 = 8. 3. Verificamos: 2 × 8 - 5 = 16 - 5 = 11."
+        }
+      ]
+    },
+    {
+      "codigo": "MA07 OA 06",
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Utilizar el lenguaje algebraico para generalizar relaciones entre números, para establecer y formular reglas y propiedades y construir ecuaciones.",
+      "contenidos": [
+        "Lenguaje algebraico para generalizar relaciones numéricas",
+        "Traducción del lenguaje natural al algebraico y viceversa",
+        "Formulación de reglas, propiedades y ecuaciones"
+      ],
+      "subhabilidades_evaluables": [
+        "Traducir enunciados cotidianos y geométricos a lenguaje algebraico",
+        "Generalizar propiedades aritméticas y patrones mediante expresiones",
+        "Construir ecuaciones que representen situaciones problemáticas"
+      ],
+      "indicadores_aprendizaje": [
+        "Representa relaciones numéricas y geométricas usando expresiones algebraicas",
+        "Interpreta el significado de una expresión algebraica en contexto",
+        "Formula ecuaciones a partir de enunciados verbales"
+      ],
+      "prerrequisitos_directos": [
+        "MA06 OA 10"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA06 OA 09",
+        "MA05 OA 14"
+      ],
+      "oa_retroceso_principal": "MA06 OA 10",
+      "oa_retroceso_alternativos": [
+        "MA06 OA 09",
+        "MA07 OA 01"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA07 OA 07",
+        "MA07 OA 09",
+        "MA08 OA 06",
+        "MA08 OA 07"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA06 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía la representación con letras hacia la formulación sistemática de reglas, propiedades y ecuaciones."
+        },
+        {
+          "oa_destino": "MA07 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Da la base sintáctica para identificar y reducir términos semejantes en 7.º básico."
+        },
+        {
+          "oa_destino": "MA08 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "La expresión simbólica de reglas sustenta la escritura de reglas funcionales y = mx en 8.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA07 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Comprender la estructura de expresiones algebraicas precede a su reducción."
+        },
+        {
+          "oa_destino": "MA07 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Construir ecuaciones desde lenguaje natural es el primer paso del modelamiento en MA07 OA 09."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA07 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La adición y sustracción de enteros permite evaluar expresiones en Z."
+        },
+        {
+          "oa_destino": "MA07 OA 13",
+          "familia_destino": "magnitudes_y_geometria_metrica",
+          "tipo": "indirecta",
+          "justificacion": "Las fórmulas de área de triángulos, paralelogramos y trapecios ejemplifican el lenguaje algebraico."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA07-06-01",
+          "descripcion": "Traduce mal expresiones verbales con paréntesis o diferencias (confunde 'el doble de un número disminuido en 3' con 2(x - 3) o viceversa).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA06 OA 10",
+          "oa_retroceso_alternativo": "MA06 OA 09",
+          "justificacion_retroceso": "Requiere reforzar la traducción de enunciados simples a expresiones con letras (MA06 OA 10) verificando con valores numéricos."
+        },
+        {
+          "codigo_error": "ERR-MA07-06-02",
+          "descripcion": "Comete errores de signo al evaluar o formular expresiones algebraicas que involucran números enteros negativos.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": "MA07 OA 01",
+          "oa_retroceso_alternativo": "MA06 OA 10",
+          "justificacion_retroceso": "El origen del error está en la operatoria con números enteros; conviene reforzar MA07 OA 01."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA07-06-01": {
+          "principal": "MA06 OA 10",
+          "alternativo": "MA06 OA 09",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA07-06-02": {
+          "principal": "MA07 OA 01",
+          "alternativo": "MA06 OA 10",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-06-A",
+          "oa": "MA07 OA 06",
+          "variante": "A",
+          "enunciado": "Un número entero se representa por n. ¿Cómo se escribe en lenguaje algebraico 'el triple de un número disminuido en 7'?",
+          "respuestas_validas": [
+            "3n - 7",
+            "3n-7",
+            "3*n-7",
+            "3*n - 7"
+          ],
+          "respuesta_modelo": "3n - 7",
+          "pista": "'El triple de n' es 3n, y 'disminuido en 7' significa restar 7.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "3(n - 7)": {
+              "codigo_error": "ERR-MA07-06-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 10"
+            },
+            "n + 3 - 7": {
+              "codigo_error": "ERR-MA07-06-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 10"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! El triple de n es 3n, y al disminuirlo en 7 queda 3n - 7.",
+          "retroalimentacion_incorrecta": "Traduce por partes: 'el triple de n' es 3n, y 'disminuido en 7' es - 7, resultando 3n - 7."
+        },
+        {
+          "id": "P-MA07-06-B",
+          "oa": "MA07 OA 06",
+          "variante": "B",
+          "enunciado": "Evalúa la expresión algebraica 2x - 5 cuando x = -3. ¿Cuál es el resultado?",
+          "respuestas_validas": [
+            "-11"
+          ],
+          "respuesta_modelo": "-11",
+          "pista": "Sustituye x por -3: calcula primero 2 × (-3) = -6, y luego resta 5.",
+          "error_tipico_asociado": "error_calculo",
+          "errores_por_respuesta": {
+            "-1": {
+              "codigo_error": "ERR-MA07-06-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA07 OA 01"
+            },
+            "1": {
+              "codigo_error": "ERR-MA07-06-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA07 OA 01"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! 2(-3) - 5 = -6 - 5 = -11.",
+          "retroalimentacion_incorrecta": "Reemplaza x = -3: 2 × (-3) = -6, y luego -6 - 5 = -11 (ambos tienen signo negativo)."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-06-1",
+          "dificultad": "inicial",
+          "enunciado": "La edad de Ana es a años y la de su hermano es el doble de la edad de Ana más 4 años. ¿Qué expresión algebraica representa la edad del hermano?",
+          "respuestas_validas": [
+            "2a + 4",
+            "2a+4",
+            "4 + 2a"
+          ],
+          "respuesta_modelo": "2a + 4",
+          "pista": "Representa primero el doble de a y luego suma 4.",
+          "pasos_guia": [
+            "Identifica la variable: a = edad de Ana.",
+            "El doble de la edad de Ana es 2a.",
+            "Más 4 años se expresa como 2a + 4."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA07 OA 07",
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz (a, b, c ∈ Z).",
+      "contenidos": [
+        "Términos algebraicos y términos semejantes",
+        "Reducción de expresiones algebraicas con coeficientes enteros",
+        "Expresiones de la forma ax + by + cz"
+      ],
+      "subhabilidades_evaluables": [
+        "Identificar términos semejantes por su factor literal",
+        "Sumar y restar coeficientes enteros de términos semejantes",
+        "Simplificar expresiones algebraicas con varias variables"
+      ],
+      "indicadores_aprendizaje": [
+        "Agrupa correctamente términos semejantes en expresiones algebraicas",
+        "Reduce expresiones con coeficientes positivos y negativos",
+        "Explica por qué dos términos no semejantes no pueden sumarse en un solo término"
+      ],
+      "prerrequisitos_directos": [
+        "MA07 OA 06",
+        "MA07 OA 01"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA06 OA 10"
+      ],
+      "oa_retroceso_principal": "MA07 OA 06",
+      "oa_retroceso_alternativos": [
+        "MA07 OA 01",
+        "MA06 OA 10"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 06",
+        "MA08 OA 08"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA07 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Utiliza la sintaxis del lenguaje algebraico para operar y simplificar expresiones."
+        },
+        {
+          "oa_destino": "MA08 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara la multiplicación y factorización de expresiones algebraicas en 8.º básico."
+        },
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Permite agrupar términos con x en ecuaciones del tipo ax + b = cx + d en 8.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA07 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Simplificar expresiones facilita el planteamiento y despeje de ecuaciones lineales."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA07 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La adición y sustracción de números enteros sustenta la reducción de coeficientes en Z."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA07-07-01",
+          "descripcion": "Suma términos no semejantes (por ejemplo, reduce 3x + 2y a 5xy o 5x).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA07 OA 06",
+          "oa_retroceso_alternativo": "MA06 OA 10",
+          "justificacion_retroceso": "Indica incomprensión del significado de términos semejantes; requiere volver a representaciones concretas/pictóricas de variables distintas en MA07 OA 06."
+        },
+        {
+          "codigo_error": "ERR-MA07-07-02",
+          "descripcion": "Opera incorrectamente los signos de los coeficientes enteros al agrupar términos semejantes (por ejemplo, 4x - 7x = 3x).",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": "MA07 OA 01",
+          "oa_retroceso_alternativo": "MA07 OA 06",
+          "justificacion_retroceso": "El error corresponde a la sustracción de enteros; debe reforzar MA07 OA 01."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA07-07-01": {
+          "principal": "MA07 OA 06",
+          "alternativo": "MA06 OA 10",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA07-07-02": {
+          "principal": "MA07 OA 01",
+          "alternativo": "MA07 OA 06",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-07-A",
+          "oa": "MA07 OA 07",
+          "variante": "A",
+          "enunciado": "Reduce los términos semejantes de la expresión: 5x + 3y - 2x + 4y.",
+          "respuestas_validas": [
+            "3x + 7y",
+            "3x+7y",
+            "7y + 3x",
+            "7y+3x"
+          ],
+          "respuesta_modelo": "3x + 7y",
+          "pista": "Agrupa por separado los términos con x (5x - 2x) y los términos con y (3y + 4y).",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "10xy": {
+              "codigo_error": "ERR-MA07-07-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 06"
+            },
+            "7x + 7y": {
+              "codigo_error": "ERR-MA07-07-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA07 OA 01"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! (5x - 2x) + (3y + 4y) = 3x + 7y.",
+          "retroalimentacion_incorrecta": "Solo se reducen términos con la misma letra: 5x - 2x = 3x y 3y + 4y = 7y, quedando 3x + 7y."
+        },
+        {
+          "id": "P-MA07-07-B",
+          "oa": "MA07 OA 07",
+          "variante": "B",
+          "enunciado": "Reduce la expresión algebraica: 4a - 7a + 2b - 5b.",
+          "respuestas_validas": [
+            "-3a - 3b",
+            "-3a-3b",
+            "-3b - 3a",
+            "-3b-3a"
+          ],
+          "respuesta_modelo": "-3a - 3b",
+          "pista": "Calcula (4 - 7)a y (2 - 5)b cuidando los signos negativos.",
+          "error_tipico_asociado": "error_calculo",
+          "errores_por_respuesta": {
+            "3a + 3b": {
+              "codigo_error": "ERR-MA07-07-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA07 OA 01"
+            },
+            "-6ab": {
+              "codigo_error": "ERR-MA07-07-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 06"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! 4a - 7a = -3a y 2b - 5b = -3b, por lo que resulta -3a - 3b.",
+          "retroalimentacion_incorrecta": "Recuerda la resta de enteros: 4 - 7 = -3 y 2 - 5 = -3. Así obtienes -3a - 3b."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-07-1",
+          "dificultad": "inicial",
+          "enunciado": "Reduce la expresión: 6m + 2n - 4m + n.",
+          "respuestas_validas": [
+            "2m + 3n",
+            "2m+3n",
+            "3n + 2m"
+          ],
+          "respuesta_modelo": "2m + 3n",
+          "pista": "Agrupa los términos con m y los términos con n (recuerda que n equivale a 1n).",
+          "pasos_guia": [
+            "Agrupa términos semejantes: (6m - 4m) + (2n + 1n).",
+            "Opera los coeficientes: 6 - 4 = 2 y 2 + 1 = 3.",
+            "Escribe la expresión reducida: 2m + 3n."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA07 OA 08",
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones",
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Mostrar que comprenden las proporciones directas e inversas: realizando tablas de valores para relaciones proporcionales; graficando los valores de la tabla; explicando las características de la gráfica; resolviendo problemas de la vida diaria y de otras asignaturas.",
+      "contenidos": [
+        "Proporcionalidad directa y constante k = y/x",
+        "Proporcionalidad inversa y constante k = x·y",
+        "Tablas de valores, gráficos cartesianos y problemas cotidianos"
+      ],
+      "subhabilidades_evaluables": [
+        "Distinguir situaciones de proporcionalidad directa e inversa",
+        "Completar tablas y determinar la constante de proporcionalidad",
+        "Graficar e interpretar las características de ambas gráficas"
+      ],
+      "indicadores_aprendizaje": [
+        "Reconoce cuándo dos variables son directa o inversamente proporcionales",
+        "Calcula valores desconocidos en tablas y problemas proporcionales",
+        "Explica que la gráfica directa es una recta por el origen y la inversa es una curva hipérbola"
+      ],
+      "prerrequisitos_directos": [
+        "MA06 OA 09",
+        "MA06 OA 03"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA05 OA 16"
+      ],
+      "oa_retroceso_principal": "MA06 OA 09",
+      "oa_retroceso_alternativos": [
+        "MA06 OA 03",
+        "MA07 OA 14"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 07"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA06 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Profundiza las relaciones entre valores de una tabla clasificándolas en proporcionalidad directa e inversa."
+        },
+        {
+          "oa_destino": "MA08 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "La proporcionalidad directa (y = kx) constituye el modelo base de la función lineal en 8.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA07 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Expresar relaciones proporcionales como y = kx o x·y = k emplea lenguaje algebraico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA06 OA 03",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "directa",
+          "justificacion": "El concepto de razón sustenta la igualdad de razones en proporcionalidad directa."
+        },
+        {
+          "oa_destino": "MA07 OA 04",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "indirecta",
+          "justificacion": "El cálculo de porcentajes es una aplicación directa de la proporcionalidad directa."
+        },
+        {
+          "oa_destino": "MA07 OA 14",
+          "familia_destino": "espacio_formas_y_transformaciones",
+          "tipo": "directa",
+          "justificacion": "La representación de pares ordenados en el plano cartesiano permite graficar tablas proporcionales."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA07-08-01",
+          "descripcion": "Aplica proporcionalidad directa en un problema de proporcionalidad inversa (multiplica en cruz en vez de mantener constante el producto x·y).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA06 OA 09",
+          "oa_retroceso_alternativo": "MA06 OA 03",
+          "justificacion_retroceso": "Requiere distinguir relaciones donde el cociente y/x es constante frente a aquellas donde el producto x·y es constante, retomando tablas (MA06 OA 09) y razones (MA06 OA 03)."
+        },
+        {
+          "codigo_error": "ERR-MA07-08-02",
+          "descripcion": "Interpreta erróneamente la gráfica en el plano cartesiano (no reconoce que la proporcionalidad directa pasa por el origen (0,0) en línea recta).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA07 OA 14",
+          "oa_retroceso_alternativo": "MA06 OA 09",
+          "justificacion_retroceso": "Conviene reforzar la ubicación e interpretación de pares ordenados en el plano cartesiano (MA07 OA 14)."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA07-08-01": {
+          "principal": "MA06 OA 09",
+          "alternativo": "MA06 OA 03",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA07-08-02": {
+          "principal": "MA07 OA 14",
+          "alternativo": "MA06 OA 09",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-08-A",
+          "oa": "MA07 OA 08",
+          "variante": "A",
+          "enunciado": "Un automóvil viaja a velocidad constante y recorre 180 km en 3 horas (proporcionalidad directa). ¿Cuántos kilómetros recorrerá en 5 horas?",
+          "respuestas_validas": [
+            "300",
+            "300 km"
+          ],
+          "respuesta_modelo": "300",
+          "pista": "Calcula primero cuántos kilómetros recorre en 1 hora (180 ÷ 3) y luego multiplica por 5.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "108": {
+              "codigo_error": "ERR-MA07-08-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 03"
+            },
+            "240": {
+              "codigo_error": "ERR-MA07-08-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA06 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La constante es 180 ÷ 3 = 60 km/h, por lo que en 5 horas recorre 60 × 5 = 300 km.",
+          "retroalimentacion_incorrecta": "Como es proporcionalidad directa, calcula el valor unitario: 180 ÷ 3 = 60 km por hora. Luego 60 × 5 = 300 km."
+        },
+        {
+          "id": "P-MA07-08-B",
+          "oa": "MA07 OA 08",
+          "variante": "B",
+          "enunciado": "Para pintar una sala, 4 trabajadores tardan 6 horas (proporcionalidad inversa). Al mismo ritmo, ¿cuántas horas tardarán 8 trabajadores?",
+          "respuestas_validas": [
+            "3",
+            "3 horas"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Al duplicar la cantidad de trabajadores, el tiempo se reduce a la mitad: el producto (trabajadores × horas) es constante.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "12": {
+              "codigo_error": "ERR-MA07-08-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 09"
+            },
+            "2": {
+              "codigo_error": "ERR-MA07-08-01",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA06 OA 03"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! El producto constante es 4 × 6 = 24, y 24 ÷ 8 = 3 horas.",
+          "retroalimentacion_incorrecta": "Es proporcionalidad inversa (más trabajadores implica menos tiempo). Como 4 × 6 = 24, con 8 trabajadores se demoran 24 ÷ 8 = 3 horas."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-08-1",
+          "dificultad": "inicial",
+          "enunciado": "Si 3 kg de manzanas cuestan $3600, ¿cuánto costarán 5 kg al mismo precio por kilo? (escribe solo el número)",
+          "respuestas_validas": [
+            "6000",
+            "$6000",
+            "6.000"
+          ],
+          "respuesta_modelo": "6000",
+          "pista": "Encuentra primero el precio de 1 kg dividiendo 3600 por 3, y luego multiplica por 5.",
+          "pasos_guia": [
+            "Identifica que es proporcionalidad directa (más kilos, mayor precio).",
+            "Calcula la constante: 3600 ÷ 3 = 1200 pesos por kg.",
+            "Multiplica por 5: 1200 × 5 = 6000 pesos."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA07 OA 09",
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Resolver problemas",
+        "Representar"
+      ],
+      "descripcion_oficial": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma: ax = b; x/a = b (a, b y c en Z; a ≠ 0); ax < b; ax > b; x/a < b; x/a > b (a, b y c en N; a ≠ 0); ax + b = c.",
+      "contenidos": [
+        "Ecuaciones lineales ax = b, x/a = b y ax + b = c en Z",
+        "Inecuaciones lineales ax < b, ax > b, x/a < b, x/a > b en N",
+        "Modelamiento de problemas cotidianos"
+      ],
+      "subhabilidades_evaluables": [
+        "Modelar situaciones cotidianas con ecuaciones e inecuaciones lineales",
+        "Resolver ecuaciones de la forma ax + b = c y x/a = b",
+        "Determinar soluciones de inecuaciones multiplicativas en N"
+      ],
+      "indicadores_aprendizaje": [
+        "Traduce problemas a ecuaciones o inecuaciones lineales",
+        "Resuelve correctamente ecuaciones con coeficientes enteros",
+        "Comprueba la pertinencia de la solución en el contexto del problema"
+      ],
+      "prerrequisitos_directos": [
+        "MA06 OA 11"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA05 OA 15",
+        "MA07 OA 06"
+      ],
+      "oa_retroceso_principal": "MA06 OA 11",
+      "oa_retroceso_alternativos": [
+        "MA07 OA 06",
+        "MA07 OA 01"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 08",
+        "MA08 OA 09"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA06 OA 11",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Extiende las ecuaciones de 6.º básico incorporando enteros, forma x/a = b e inecuaciones multiplicativas."
+        },
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Progresa en 8.º básico hacia ecuaciones con paréntesis e incógnita en ambos lados."
+        },
+        {
+          "oa_destino": "MA08 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Prepara las inecuaciones lineales con coeficientes racionales en 8.º básico."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA07 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "El lenguaje algebraico permite plantear las ecuaciones e inecuaciones desde los enunciados."
+        },
+        {
+          "oa_destino": "MA07 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "La reducción de términos apoya la simplificación de ecuaciones."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA07 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La adición y sustracción de enteros sustenta el despeje en Z."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA07-09-01",
+          "descripcion": "En ecuaciones de la forma x/a = b, divide b por a en lugar de multiplicar por a (ej. responde 6/4 en x/4 = 6).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA06 OA 11",
+          "oa_retroceso_alternativo": "MA07 OA 06",
+          "justificacion_retroceso": "Confunde la operación inversa de la división; requiere reforzar la interpretación de x/a como reparto y su inversa multiplicativa."
+        },
+        {
+          "codigo_error": "ERR-MA07-09-02",
+          "descripcion": "Aplica el despeje en orden incorrecto o comete errores de signo con enteros en ecuaciones ax + b = c.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA06 OA 11",
+          "oa_retroceso_alternativo": "MA07 OA 01",
+          "justificacion_retroceso": "Debe retomar el despeje paso a paso en MA06 OA 11 y la aritmética de enteros en MA07 OA 01."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA07-09-01": {
+          "principal": "MA06 OA 11",
+          "alternativo": "MA07 OA 06",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA07-09-02": {
+          "principal": "MA06 OA 11",
+          "alternativo": "MA07 OA 01",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-09-A",
+          "oa": "MA07 OA 09",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "5",
+            "x=5",
+            "x = 5"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Primero resta 5 a ambos lados de la ecuación para despejar 3x; luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "25": {
+              "codigo_error": "ERR-MA07-09-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 11"
+            },
+            "15": {
+              "codigo_error": "ERR-MA07-09-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA06 OA 11"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! Restas 5 en ambos lados (3x = 15) y luego divides por 3 para obtener x = 5.",
+          "retroalimentacion_incorrecta": "Primero resta 5 a 20 (queda 3x = 15) y luego divide 15 entre 3 para obtener x = 5."
+        },
+        {
+          "id": "P-MA07-09-B",
+          "oa": "MA07 OA 09",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: x/4 = 6. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "24",
+            "x=24",
+            "x = 24"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Pregúntate: ¿qué número dividido por 4 da como resultado 6? Usa la operación inversa de dividir.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "1.5": {
+              "codigo_error": "ERR-MA07-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 11"
+            },
+            "2": {
+              "codigo_error": "ERR-MA07-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA06 OA 11"
+            }
+          },
+          "retroalimentacion_correcta": "¡Exacto! Como x está dividido por 4, multiplicas ambos lados por 4: x = 6 × 4 = 24.",
+          "retroalimentacion_incorrecta": "La operación inversa de dividir por 4 es multiplicar por 4. Así, x = 6 × 4 = 24."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Resuelve la ecuación: 4x = 28. ¿Cuál es el valor de x?",
+          "pista": "Como el 4 multiplica a la x, divide ambos lados de la igualdad por 4.",
+          "pasos_guia": [
+            "Identifica la operación que acompaña a x: multiplicación por 4.",
+            "Divide ambos lados por 4: x = 28 ÷ 4.",
+            "Obtiene x = 7 y comprueba: 4 × 7 = 28."
+          ],
+          "respuesta_modelo": "7",
+          "respuestas_validas": [
+            "7",
+            "x=7",
+            "x = 7"
+          ]
+        },
+        {
+          "id": "R-MA07-09-2",
+          "dificultad": "intermedio",
+          "enunciado": "Compré 2 cuadernos iguales y un lápiz de $500, gastando $2.100 en total. Si la ecuación es 2x + 500 = 2100, ¿cuánto cuesta cada cuaderno (valor de x)?",
+          "pista": "Resta primero el valor del lápiz ($500) al total gastado, y luego divide por 2 cuadernos.",
+          "pasos_guia": [
+            "Resta 500 en ambos lados: 2x = 2100 - 500 = 1600.",
+            "Divide ambos lados por 2: x = 1600 ÷ 2 = 800.",
+            "Comprueba en el contexto: 2 × 800 + 500 = 1600 + 500 = 2100."
+          ],
+          "respuesta_modelo": "800",
+          "respuestas_validas": [
+            "800",
+            "$800",
+            "x=800",
+            "x = 800"
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 06",
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Representar",
+        "Modelar",
+        "Resolver problemas"
+      ],
+      "descripcion_oficial": "Mostrar que comprenden las operaciones de expresiones algebraicas: representándolas de manera pictórica y simbólica; relacionándolas con el área de cuadrados, rectángulos y volúmenes de paralelepípedos; determinando formas factorizadas.",
+      "contenidos": [
+        "Multiplicación de monomios y polinomios (distributividad)",
+        "Representación geométrica mediante áreas de rectángulos y cuadrados",
+        "Factorización por factor común y productos notables iniciales"
+      ],
+      "subhabilidades_evaluables": [
+        "Aplicar la propiedad distributiva en expresiones algebraicas",
+        "Relacionar productos algebraicos con áreas de rectángulos",
+        "Factorizar expresiones algebraicas extrayendo factor común"
+      ],
+      "indicadores_aprendizaje": [
+        "Desarrolla productos como a(b + c) y (x + a)(x + b) de forma pictórica y simbólica",
+        "Identifica el factor común para factorizar una expresión algebraica",
+        "Relaciona expresiones algebraicas con áreas y volúmenes de figuras geométricas"
+      ],
+      "prerrequisitos_directos": [
+        "MA07 OA 07"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA07 OA 06",
+        "MA04 OA 04"
+      ],
+      "oa_retroceso_principal": "MA07 OA 07",
+      "oa_retroceso_alternativos": [
+        "MA08 OA 01",
+        "MA06 OA 18"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 08"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA07 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Extiende la reducción de términos semejantes hacia el producto y factorización de expresiones algebraicas."
+        },
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "La distributividad es indispensable para resolver ecuaciones con paréntesis del tipo a(x + b) = c."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Operar paréntesis algebraicos habilita la resolución de ecuaciones lineales más complejas en 8.º básico."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA08 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La multiplicación de enteros asegura el manejo correcto de signos en productos algebraicos."
+        },
+        {
+          "oa_destino": "MA06 OA 18",
+          "familia_destino": "magnitudes_y_geometria_metrica",
+          "tipo": "indirecta",
+          "justificacion": "El cálculo de áreas de superficies de rectángulos y paralelepípedos da sentido geométrico a los productos."
+        },
+        {
+          "oa_destino": "MA08 OA 03",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "indirecta",
+          "justificacion": "Las propiedades de potencias fundamentan productos como x · x = x²."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA08-06-01",
+          "descripcion": "Aplica incompletamente la propiedad distributiva multiplicando solo el primer término dentro del paréntesis (ej. 3(x + 4) = 3x + 4).",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA07 OA 07",
+          "oa_retroceso_alternativo": "MA04 OA 04",
+          "justificacion_retroceso": "Requiere visualizar la distributividad mediante áreas de rectángulos y reforzar la reducción de términos (MA07 OA 07)."
+        },
+        {
+          "codigo_error": "ERR-MA08-06-02",
+          "descripcion": "Comete errores con la regla de los signos o al multiplicar potencias de igual base (ej. x · x = 2x en lugar de x²).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA08 OA 01",
+          "oa_retroceso_alternativo": "MA07 OA 07",
+          "justificacion_retroceso": "Conviene reforzar la multiplicación de enteros (MA08 OA 01) y la interpretación geométrica de x² como área de un cuadrado de lado x."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA08-06-01": {
+          "principal": "MA07 OA 07",
+          "alternativo": "MA04 OA 04",
+          "dificultad": "error_procedimiento"
+        },
+        "ERR-MA08-06-02": {
+          "principal": "MA08 OA 01",
+          "alternativo": "MA07 OA 07",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-06-A",
+          "oa": "MA08 OA 06",
+          "variante": "A",
+          "enunciado": "Desarrolla la expresión algebraica aplicando la propiedad distributiva: 3(2x + 5).",
+          "respuestas_validas": [
+            "6x + 15",
+            "6x+15",
+            "15 + 6x"
+          ],
+          "respuesta_modelo": "6x + 15",
+          "pista": "Multiplica el 3 por cada término dentro del paréntesis: 3·(2x) y 3·5.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "6x + 5": {
+              "codigo_error": "ERR-MA08-06-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 07"
+            },
+            "5x + 8": {
+              "codigo_error": "ERR-MA08-06-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 07"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! 3·2x + 3·5 = 6x + 15.",
+          "retroalimentacion_incorrecta": "Recuerda multiplicar el 3 por ambos términos del paréntesis: 3·2x = 6x y 3·5 = 15, resultando 6x + 15."
+        },
+        {
+          "id": "P-MA08-06-B",
+          "oa": "MA08 OA 06",
+          "variante": "B",
+          "enunciado": "Factoriza la expresión 4x + 12 sacando el máximo factor común.",
+          "respuestas_validas": [
+            "4(x + 3)",
+            "4(x+3)",
+            "4*(x+3)",
+            "4*(x + 3)"
+          ],
+          "respuesta_modelo": "4(x + 3)",
+          "pista": "Busca el mayor número que divide exactamente a 4 y a 12, y escríbelo fuera del paréntesis.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "4(x + 12)": {
+              "codigo_error": "ERR-MA08-06-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 07"
+            },
+            "2(2x + 6)": {
+              "codigo_error": "ERR-MA08-06-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 07"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! El máximo factor común es 4, por lo que 4x + 12 = 4(x + 3).",
+          "retroalimentacion_incorrecta": "Tanto 4 como 12 son divisibles por 4: 4x ÷ 4 = x y 12 ÷ 4 = 3, así resulta 4(x + 3)."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-06-1",
+          "dificultad": "inicial",
+          "enunciado": "Un rectángulo tiene ancho 5 y largo (x + 2). Escribe la expresión algebraica desarrollada que representa su área.",
+          "respuestas_validas": [
+            "5x + 10",
+            "5x+10"
+          ],
+          "respuesta_modelo": "5x + 10",
+          "pista": "El área es ancho por largo: 5(x + 2). Multiplica 5 por x y 5 por 2.",
+          "pasos_guia": [
+            "Plantea el área como producto: 5(x + 2).",
+            "Aplica la propiedad distributiva: 5·x + 5·2.",
+            "Obtienes la expresión desarrollada: 5x + 10."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 07",
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Mostrar que comprenden la noción de función por medio de un cambio lineal: utilizando tablas; usando metáforas de máquinas; estableciendo reglas entre x e y; representando de manera gráfica (plano cartesiano, diagramas de Venn), de manera manual y/o con software educativo.",
+      "contenidos": [
+        "Noción de función y cambio lineal f(x) = mx",
+        "Representaciones múltiples: tabla, máquina, fórmula, diagrama y plano cartesiano",
+        "Variable independiente y dependiente"
+      ],
+      "subhabilidades_evaluables": [
+        "Evaluar una función lineal f(x) = mx para distintos valores de x",
+        "Determinar la regla de una función lineal a partir de una tabla o gráfica",
+        "Representar una función lineal en el plano cartesiano"
+      ],
+      "indicadores_aprendizaje": [
+        "Reconoce una función como una regla que asigna a cada entrada x una única salida y",
+        "Construye tablas y gráficos cartesianos de funciones lineales f(x) = mx",
+        "Identifica la constante de cambio m a partir de una tabla o situación"
+      ],
+      "prerrequisitos_directos": [
+        "MA07 OA 08"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA06 OA 09",
+        "MA07 OA 06",
+        "MA07 OA 14"
+      ],
+      "oa_retroceso_principal": "MA07 OA 08",
+      "oa_retroceso_alternativos": [
+        "MA07 OA 06",
+        "MA07 OA 14"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 10"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA07 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Formaliza la proporcionalidad directa como función lineal f(x) = mx."
+        },
+        {
+          "oa_destino": "MA08 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Generaliza la función lineal sumando una constante para obtener la función afín f(x) = mx + c."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA08 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "La función lineal es el caso particular con ordenada al origen cero de la función afín."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA07 OA 14",
+          "familia_destino": "espacio_formas_y_transformaciones",
+          "tipo": "directa",
+          "justificacion": "El plano cartesiano permite graficar la recta que pasa por el origen."
+        },
+        {
+          "oa_destino": "MA08 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "La multiplicación de enteros permite evaluar funciones lineales con pendiente o entradas negativas."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA08-07-01",
+          "descripcion": "Confunde variable independiente (x) con variable dependiente (y) al evaluar o leer un par ordenado en la tabla o gráfica.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA07 OA 08",
+          "oa_retroceso_alternativo": "MA07 OA 14",
+          "justificacion_retroceso": "Requiere reforzar la relación entrada-salida en tablas proporcionales (MA07 OA 08) y la lectura de coordenadas (x, y) en MA07 OA 14."
+        },
+        {
+          "codigo_error": "ERR-MA08-07-02",
+          "descripcion": "No identifica la constante de proporcionalidad (pendiente m) a partir de una tabla de cambio lineal.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA07 OA 08",
+          "oa_retroceso_alternativo": "MA07 OA 06",
+          "justificacion_retroceso": "Conviene volver al cálculo de k = y/x en proporcionalidad directa (MA07 OA 08)."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA08-07-01": {
+          "principal": "MA07 OA 08",
+          "alternativo": "MA07 OA 14",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA08-07-02": {
+          "principal": "MA07 OA 08",
+          "alternativo": "MA07 OA 06",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-07-A",
+          "oa": "MA08 OA 07",
+          "variante": "A",
+          "enunciado": "Una función lineal está definida por f(x) = 4x. ¿Cuál es el valor de f(-3)?",
+          "respuestas_validas": [
+            "-12"
+          ],
+          "respuesta_modelo": "-12",
+          "pista": "Reemplaza x por -3 en la regla f(x) = 4x y multiplica 4 × (-3).",
+          "error_tipico_asociado": "error_calculo",
+          "errores_por_respuesta": {
+            "12": {
+              "codigo_error": "ERR-MA08-07-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA08 OA 01"
+            },
+            "1": {
+              "codigo_error": "ERR-MA08-07-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 08"
+            }
+          },
+          "retroalimentacion_correcta": "¡Correcto! Al sustituir x = -3 se obtiene f(-3) = 4 × (-3) = -12.",
+          "retroalimentacion_incorrecta": "En f(x) = 4x debes multiplicar 4 por -3. Positivo por negativo da negativo: -12."
+        },
+        {
+          "id": "P-MA08-07-B",
+          "oa": "MA08 OA 07",
+          "variante": "B",
+          "enunciado": "Una máquina funcional lineal transforma cada entrada x en y según la tabla: (1 → 5), (2 → 10), (3 → 15). ¿Cuál es la entrada x si la salida es y = 35?",
+          "respuestas_validas": [
+            "7",
+            "x=7",
+            "x = 7"
+          ],
+          "respuesta_modelo": "7",
+          "pista": "Primero identifica la regla (y = 5x) y luego divide 35 por 5 para hallar x.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "175": {
+              "codigo_error": "ERR-MA08-07-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 08"
+            },
+            "30": {
+              "codigo_error": "ERR-MA08-07-02",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 08"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! La regla es y = 5x, entonces 5x = 35 implica x = 7.",
+          "retroalimentacion_incorrecta": "La máquina multiplica por 5 (y = 5x). Para ir desde la salida 35 a la entrada x, divide 35 ÷ 5 = 7."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-07-1",
+          "dificultad": "inicial",
+          "enunciado": "En la función lineal f(x) = -2x, calcula el valor de f(6).",
+          "respuestas_validas": [
+            "-12"
+          ],
+          "respuesta_modelo": "-12",
+          "pista": "Reemplaza x por 6 y multiplica -2 × 6.",
+          "pasos_guia": [
+            "Identifica la regla: multiplicar la entrada por -2.",
+            "Sustituye x = 6: f(6) = -2 × 6.",
+            "Calcula el producto: -12."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 08",
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Resolver problemas",
+        "Representar"
+      ],
+      "descripcion_oficial": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d.",
+      "contenidos": [
+        "Ecuaciones lineales ax + b = cx + d y a(x + b) = c",
+        "Ecuaciones con coeficientes fraccionarios simples x/a + b = c",
+        "Modelamiento y verificación en problemas cotidianos"
+      ],
+      "subhabilidades_evaluables": [
+        "Agrupar términos con incógnita en un miembro y constantes en el otro",
+        "Resolver ecuaciones con paréntesis aplicando distributividad",
+        "Modelar problemas verbales con ecuaciones lineales y verificar su solución"
+      ],
+      "indicadores_aprendizaje": [
+        "Resuelve ecuaciones de la forma ax + b = cx + d y a(x + b) = c",
+        "Plantea ecuaciones lineales para modelar situaciones cotidianas",
+        "Comprueba la solución reemplazando en la ecuación original"
+      ],
+      "prerrequisitos_directos": [
+        "MA07 OA 09",
+        "MA07 OA 07"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA08 OA 06",
+        "MA08 OA 01"
+      ],
+      "oa_retroceso_principal": "MA07 OA 09",
+      "oa_retroceso_alternativos": [
+        "MA07 OA 07",
+        "MA08 OA 06",
+        "MA08 OA 01"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [
+        "MA08 OA 09",
+        "MA08 OA 10"
+      ],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA07 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía las ecuaciones lineales de 7.º básico a formas con paréntesis e incógnita en ambos miembros."
+        },
+        {
+          "oa_destino": "MA08 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Los procedimientos de despeje se transfieren al trabajo con inecuaciones lineales racionales."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA08 OA 06",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Aplica la propiedad distributiva trabajada en MA08 OA 06 para eliminar paréntesis."
+        },
+        {
+          "oa_destino": "MA08 OA 10",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "indirecta",
+          "justificacion": "Resolver f(x) = y en una función afín conduce directamente a una ecuación lineal mx + c = y."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA08 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "directa",
+          "justificacion": "La multiplicación y división de enteros sostiene el despeje con coeficientes negativos."
+        },
+        {
+          "oa_destino": "MA08 OA 02",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "indirecta",
+          "justificacion": "La operatoria con racionales apoya ecuaciones de la forma x/a + b = c."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA08-08-01",
+          "descripcion": "Al transponer términos de un lado a otro en ax + b = cx + d, mantiene el mismo signo en lugar de aplicar la operación inversa.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA07 OA 09",
+          "oa_retroceso_alternativo": "MA07 OA 07",
+          "justificacion_retroceso": "Requiere retomar la conservación de la igualdad en MA07 OA 09 y la reducción de términos semejantes en MA07 OA 07."
+        },
+        {
+          "codigo_error": "ERR-MA08-08-02",
+          "descripcion": "Resuelve incorrectamente ecuaciones con paréntesis a(x + b) = c por error en la propiedad distributiva o en signos enteros.",
+          "dificultad_matematica": "error_procedimiento",
+          "oa_retroceso": "MA08 OA 06",
+          "oa_retroceso_alternativo": "MA08 OA 01",
+          "justificacion_retroceso": "Conviene reforzar la propiedad distributiva en MA08 OA 06 y la operatoria de enteros en MA08 OA 01."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA08-08-01": {
+          "principal": "MA07 OA 09",
+          "alternativo": "MA07 OA 07",
+          "dificultad": "error_procedimiento"
+        },
+        "ERR-MA08-08-02": {
+          "principal": "MA08 OA 06",
+          "alternativo": "MA08 OA 01",
+          "dificultad": "error_procedimiento"
+        }
+      },
+      "justificacion_pedagogica": "Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-08-A",
+          "oa": "MA08 OA 08",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "5",
+            "x=5",
+            "x = 5"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Resta 5 en ambos lados de la ecuación para despejar 3x, y luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "25": {
+              "codigo_error": "ERR-MA08-08-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 09"
+            },
+            "15": {
+              "codigo_error": "ERR-MA08-08-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 3x = 20 - 5 = 15, por lo que x = 5.",
+          "retroalimentacion_incorrecta": "Resta 5 en ambos lados para obtener 3x = 15, y luego divide por 3 para hallar x = 5."
+        },
+        {
+          "id": "P-MA08-08-B",
+          "oa": "MA08 OA 08",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: 5x - 6 = 2x + 12. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "6",
+            "x=6",
+            "x = 6"
+          ],
+          "respuesta_modelo": "6",
+          "pista": "Resta 2x en ambos lados y suma 6 en ambos lados para agrupar las x a la izquierda y los números a la derecha.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "2": {
+              "codigo_error": "ERR-MA08-08-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 09"
+            },
+            "18": {
+              "codigo_error": "ERR-MA08-08-01",
+              "dificultad": "error_procedimiento",
+              "oa_retroceso": "MA07 OA 07"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! Al agrupar obtienes 3x = 18, por lo tanto x = 6.",
+          "retroalimentacion_incorrecta": "Resta 2x en ambos lados (queda 3x - 6 = 12), suma 6 en ambos lados (3x = 18) y divide por 3 (x = 6)."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-08-01",
+          "nivel_dificultad": "inicial",
+          "enunciado": "Un pasaje cuesta $x. Si compras 4 pasajes y pagas un total de $3 200, ¿cuánto cuesta cada pasaje? (escribe solo el número):",
+          "pasos_guia": [
+            "Modela la situación con la ecuación 4x = 3200.",
+            "Divide ambos lados de la ecuación por 4.",
+            "Verifica: 4 × 800 = 3200."
+          ],
+          "respuestas_validas": [
+            "800",
+            "$800",
+            "x=800",
+            "x = 800"
+          ],
+          "respuesta_modelo": "800",
+          "retroalimentacion_correcta": "Correcto. Al resolver 4x = 3200 se obtiene x = 800 pesos por pasaje.",
+          "retroalimentacion_error": "Plantea la igualdad 4x = 3200 y divide el total por la cantidad de pasajes."
+        },
+        {
+          "id": "R-MA08-08-02",
+          "nivel_dificultad": "intermedio",
+          "enunciado": "El triple de un número aumentado en 7 es igual al doble del mismo número aumentado en 19. ¿Cuál es el número?",
+          "pasos_guia": [
+            "Traduce el enunciado a la ecuación: 3x + 7 = 2x + 19.",
+            "Resta 2x en ambos lados: x + 7 = 19.",
+            "Resta 7 en ambos lados: x = 12. Comprueba: 3(12) + 7 = 43 y 2(12) + 19 = 43."
+          ],
+          "respuestas_validas": [
+            "12",
+            "x=12",
+            "x = 12"
+          ],
+          "respuesta_modelo": "12",
+          "retroalimentacion_correcta": "Muy bien. El número es 12, ya que 3(12) + 7 = 43 y 2(12) + 19 = 43.",
+          "retroalimentacion_error": "Escribe primero la ecuación 3x + 7 = 2x + 19, agrupa los términos con x en un lado y los números en el otro."
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 09",
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Resolver problemas",
+        "Modelar",
+        "Representar"
+      ],
+      "descripcion_oficial": "Resolver inecuaciones lineales con coeficientes racionales en el contexto de la resolución de problemas, por medio de representaciones gráficas, simbólicas, de manera manual y/o con software educativo.",
+      "contenidos": [
+        "Inecuaciones lineales con coeficientes racionales",
+        "Representación gráfica en la recta numérica",
+        "Resolución de problemas con restricciones y desigualdades"
+      ],
+      "subhabilidades_evaluables": [
+        "Resolver inecuaciones lineales con coeficientes enteros y racionales",
+        "Representar el conjunto solución en la recta numérica",
+        "Interpretar la solución de una inecuación en un problema real"
+      ],
+      "indicadores_aprendizaje": [
+        "Resuelve inecuaciones de la forma ax + b < c con a, b, c racionales",
+        "Invierte el signo de desigualdad al multiplicar o dividir por un número negativo",
+        "Grafica e interpreta intervalos solución en contexto"
+      ],
+      "prerrequisitos_directos": [
+        "MA07 OA 09",
+        "MA08 OA 08"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA08 OA 02"
+      ],
+      "oa_retroceso_principal": "MA07 OA 09",
+      "oa_retroceso_alternativos": [
+        "MA08 OA 08",
+        "MA08 OA 02"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA07 OA 09",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Amplía las inecuaciones básicas en N hacia coeficientes racionales y soluciones en la recta numérica."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Comparte la estructura de despeje de ecuaciones lineales, añadiendo las propiedades del orden."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA08 OA 02",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "directa",
+          "justificacion": "La multiplicación y división de números racionales es esencial para despejar coeficientes fraccionarios y decimales."
+        },
+        {
+          "oa_destino": "MA08 OA 01",
+          "familia_destino": "sentido_numerico_y_operaciones",
+          "tipo": "indirecta",
+          "justificacion": "Las reglas de signos de enteros explican la inversión de la desigualdad al dividir por negativos."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA08-09-01",
+          "descripcion": "Olvida invertir el sentido de la desigualdad al multiplicar o dividir ambos miembros por un número negativo.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA07 OA 09",
+          "oa_retroceso_alternativo": "MA08 OA 08",
+          "justificacion_retroceso": "Requiere trabajar ejemplos numéricos concretos (si 2 < 5, entonces -2 > -5) junto con el despeje de inecuaciones (MA07 OA 09)."
+        },
+        {
+          "codigo_error": "ERR-MA08-09-02",
+          "descripcion": "Comete errores al operar coeficientes fraccionarios o decimales al despejar la inecuación.",
+          "dificultad_matematica": "error_calculo",
+          "oa_retroceso": "MA08 OA 02",
+          "oa_retroceso_alternativo": "MA08 OA 08",
+          "justificacion_retroceso": "El origen del error está en la operatoria con números racionales; conviene reforzar MA08 OA 02."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA08-09-01": {
+          "principal": "MA07 OA 09",
+          "alternativo": "MA08 OA 08",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA08-09-02": {
+          "principal": "MA08 OA 02",
+          "alternativo": "MA08 OA 08",
+          "dificultad": "error_calculo"
+        }
+      },
+      "justificacion_pedagogica": "Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-09-A",
+          "oa": "MA08 OA 09",
+          "variante": "A",
+          "enunciado": "Resuelve la inecuación: 0,5x + 3 < 7. ¿Cuál es la desigualdad que describe los valores de x?",
+          "respuestas_validas": [
+            "x < 8",
+            "x<8"
+          ],
+          "respuesta_modelo": "x < 8",
+          "pista": "Primero resta 3 en ambos lados (0,5x < 4) y luego divide por 0,5 (o multiplica por 2).",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "x < 2": {
+              "codigo_error": "ERR-MA08-09-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA08 OA 02"
+            },
+            "x > 8": {
+              "codigo_error": "ERR-MA08-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 09"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! 0,5x < 4 implica x < 4 ÷ 0,5, es decir, x < 8.",
+          "retroalimentacion_incorrecta": "Resta 3 en ambos lados: 0,5x < 4. Como 0,5 = 1/2, multiplica ambos lados por 2 y obtienes x < 8."
+        },
+        {
+          "id": "P-MA08-09-B",
+          "oa": "MA08 OA 09",
+          "variante": "B",
+          "enunciado": "Resuelve la inecuación: -2x > 10. ¿Cuál es el conjunto solución para x?",
+          "respuestas_validas": [
+            "x < -5",
+            "x<-5"
+          ],
+          "respuesta_modelo": "x < -5",
+          "pista": "Al dividir ambos lados por -2 (un número negativo), recuerda invertir el sentido del signo '>'.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "x > -5": {
+              "codigo_error": "ERR-MA08-09-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA07 OA 09"
+            },
+            "x < 5": {
+              "codigo_error": "ERR-MA08-09-02",
+              "dificultad": "error_calculo",
+              "oa_retroceso": "MA08 OA 01"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! Al dividir por -2 se invierte el signo y resulta x < -5.",
+          "retroalimentacion_incorrecta": "Cuando divides una inecuación por un número negativo (-2), el signo '>' cambia a '<'. Así, x < 10 ÷ (-2), es decir, x < -5."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Resuelve la inecuación: (1/3)x + 2 < 5. Escribe la desigualdad final para x.",
+          "respuestas_validas": [
+            "x < 9",
+            "x<9"
+          ],
+          "respuesta_modelo": "x < 9",
+          "pista": "Resta 2 en ambos lados y luego multiplica por 3.",
+          "pasos_guia": [
+            "Resta 2 en ambos miembros: (1/3)x < 3.",
+            "Multiplica ambos miembros por 3 (positivo, el signo no cambia): x < 9.",
+            "Verifica con un valor menor que 9, por ejemplo x = 6: (1/3)(6) + 2 = 4 < 5."
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "MA08 OA 10",
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones",
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "habilidades_transversales": [
+        "Modelar",
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "descripcion_oficial": "Mostrar que comprenden la función afín: generalizándola como la suma de una constante con una función lineal; trasladando funciones lineales en el plano cartesiano; determinando el cambio constante de un intervalo a otro, de manera gráfica y simbólica, de manera manual y/o con software educativo; relacionándola con el interés simple; utilizándola para resolver problemas de la vida diaria y de otras asignaturas.",
+      "contenidos": [
+        "Función afín f(x) = mx + c",
+        "Traslación vertical de funciones lineales en el plano cartesiano",
+        "Pendiente (cambio constante), intercepto e interés simple"
+      ],
+      "subhabilidades_evaluables": [
+        "Modelar situaciones de tarifa fija + costo variable con f(x) = mx + c",
+        "Determinar pendiente e intercepto desde tablas, fórmulas o gráficos",
+        "Relacionar la función afín con traslaciones de funciones lineales e interés simple"
+      ],
+      "indicadores_aprendizaje": [
+        "Generaliza la función afín como f(x) = mx + c a partir de una función lineal",
+        "Calcula el cambio constante entre intervalos y el valor inicial c",
+        "Resuelve problemas cotidianos y de interés simple usando funciones afines"
+      ],
+      "prerrequisitos_directos": [
+        "MA08 OA 07"
+      ],
+      "prerrequisitos_indirectos": [
+        "MA07 OA 08",
+        "MA08 OA 08",
+        "MA07 OA 14"
+      ],
+      "oa_retroceso_principal": "MA08 OA 07",
+      "oa_retroceso_alternativos": [
+        "MA08 OA 08",
+        "MA08 OA 05",
+        "MA07 OA 14"
+      ],
+      "habilidades_fundamentales_ingreso": [],
+      "oa_avance": [],
+      "conexiones_verticales": [
+        {
+          "oa_destino": "MA08 OA 07",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Generaliza la función lineal f(x) = mx sumando una constante c para obtener f(x) = mx + c."
+        }
+      ],
+      "conexiones_horizontales": [
+        {
+          "oa_destino": "MA08 OA 08",
+          "familia_destino": "patrones_algebra_y_funciones",
+          "tipo": "directa",
+          "justificacion": "Encontrar x dado f(x) en una función afín requiere resolver una ecuación lineal mx + c = y."
+        }
+      ],
+      "conexiones_transversales": [
+        {
+          "oa_destino": "MA08 OA 05",
+          "familia_destino": "racionales_proporcionalidad_y_potencias",
+          "tipo": "directa",
+          "justificacion": "Las variaciones porcentuales se conectan directamente con el modelamiento del interés simple."
+        },
+        {
+          "oa_destino": "MA07 OA 14",
+          "familia_destino": "espacio_formas_y_transformaciones",
+          "tipo": "directa",
+          "justificacion": "La representación de puntos en el plano cartesiano sustenta la traslación gráfica de rectas."
+        },
+        {
+          "oa_destino": "MA08 OA 13",
+          "familia_destino": "espacio_formas_y_transformaciones",
+          "tipo": "indirecta",
+          "justificacion": "El concepto geométrico de traslación explica el desplazamiento vertical de y = mx hacia y = mx + c."
+        }
+      ],
+      "errores_frecuentes": [
+        {
+          "codigo_error": "ERR-MA08-10-01",
+          "descripcion": "Confunde la pendiente (tasa de cambio m) con el intercepto o valor fijo inicial (c) en f(x) = mx + c.",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA08 OA 07",
+          "oa_retroceso_alternativo": "MA08 OA 08",
+          "justificacion_retroceso": "Requiere distinguir el cambio constante por unidad (m) del valor cuando x = 0 (c), reforzando la función lineal en MA08 OA 07."
+        },
+        {
+          "codigo_error": "ERR-MA08-10-02",
+          "descripcion": "Asume que una función afín con c ≠ 0 es proporcionalidad directa y aplica regla de tres simple (f(2x) = 2f(x)).",
+          "dificultad_matematica": "dificultad_conceptual",
+          "oa_retroceso": "MA08 OA 07",
+          "oa_retroceso_alternativo": "MA07 OA 08",
+          "justificacion_retroceso": "Conviene contrastar gráficamente la función lineal (pasa por (0,0)) con la función afín trasladada (corta el eje Y en (0, c))."
+        }
+      ],
+      "rutas_retroceso_por_error": {
+        "ERR-MA08-10-01": {
+          "principal": "MA08 OA 07",
+          "alternativo": "MA08 OA 08",
+          "dificultad": "dificultad_conceptual"
+        },
+        "ERR-MA08-10-02": {
+          "principal": "MA08 OA 07",
+          "alternativo": "MA07 OA 08",
+          "dificultad": "dificultad_conceptual"
+        }
+      },
+      "justificacion_pedagogica": "Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA08-10-A",
+          "oa": "MA08 OA 10",
+          "variante": "A",
+          "enunciado": "Un servicio de taxi cobra $500 de bajada de bandera más $300 por cada kilómetro recorrido, modelado por f(x) = 300x + 500. ¿Cuánto cuesta un viaje de 6 kilómetros? (escribe solo el número)",
+          "respuestas_validas": [
+            "2300",
+            "$2300",
+            "2.300",
+            "$2.300"
+          ],
+          "respuesta_modelo": "2300",
+          "pista": "Reemplaza x = 6 en f(x) = 300x + 500: multiplica 300 × 6 y luego suma el cargo fijo de 500.",
+          "error_tipico_asociado": "error_procedimiento",
+          "errores_por_respuesta": {
+            "1800": {
+              "codigo_error": "ERR-MA08-10-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA08 OA 07"
+            },
+            "3300": {
+              "codigo_error": "ERR-MA08-10-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA08 OA 07"
+            }
+          },
+          "retroalimentacion_correcta": "¡Muy bien! f(6) = 300(6) + 500 = 1800 + 500 = $2300.",
+          "retroalimentacion_incorrecta": "Primero calcula el costo por distancia (300 × 6 = 1800) y luego suma el cargo fijo ($500), dando 2300."
+        },
+        {
+          "id": "P-MA08-10-B",
+          "oa": "MA08 OA 10",
+          "variante": "B",
+          "enunciado": "Una función afín tiene la tabla: (0 → 4), (1 → 7), (2 → 10), (3 → 13). ¿Cuál es la expresión algebraica de f(x)?",
+          "respuestas_validas": [
+            "3x + 4",
+            "3x+4",
+            "f(x) = 3x + 4",
+            "f(x)=3x+4",
+            "y = 3x + 4",
+            "y=3x+4"
+          ],
+          "respuesta_modelo": "3x + 4",
+          "pista": "El cambio constante cuando x aumenta en 1 es la pendiente m, y el valor cuando x = 0 es la constante c.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "errores_por_respuesta": {
+            "4x + 3": {
+              "codigo_error": "ERR-MA08-10-01",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA08 OA 07"
+            },
+            "3x": {
+              "codigo_error": "ERR-MA08-10-02",
+              "dificultad": "dificultad_conceptual",
+              "oa_retroceso": "MA08 OA 07"
+            }
+          },
+          "retroalimentacion_correcta": "¡Excelente! Como aumenta de 3 en 3 (m = 3) y parte en 4 cuando x = 0 (c = 4), la función es f(x) = 3x + 4.",
+          "retroalimentacion_incorrecta": "Identifica los dos parámetros: la pendiente m = 7 - 4 = 3 y el valor inicial cuando x = 0 es c = 4. Así resulta 3x + 4."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA08-10-1",
+          "dificultad": "inicial",
+          "enunciado": "Un plan de celular cuesta $4000 fijos al mes más $50 por minuto hablado: f(x) = 50x + 4000. ¿Cuánto se paga si se hablan 20 minutos? (escribe solo el número)",
+          "respuestas_validas": [
+            "5000",
+            "$5000",
+            "5.000"
+          ],
+          "respuesta_modelo": "5000",
+          "pista": "Multiplica 50 por 20 minutos y suma el cargo fijo de 4000.",
+          "pasos_guia": [
+            "Sustituye x = 20 en la función: f(20) = 50(20) + 4000.",
+            "Calcula 50 × 20 = 1000.",
+            "Suma el cargo fijo: 1000 + 4000 = 5000 pesos."
+          ]
+        }
+      ]
+    }
+  ]
+}

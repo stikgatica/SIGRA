@@ -1,0 +1,1749 @@
+{
+  "nombre_sistema": "Mapa de Progresión Curricular SIGRA",
+  "version": "3.0",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º a 8.º básico, MINEDUC Chile (https://www.curriculumnacional.cl/)",
+  "justificacion_clasificacion": "SIGRA organiza los 182 OA oficiales de 1.º a 8.º básico en 6 Familias Diagnósticas y 18 Subcampos orientados a la detección precisa de brechas y selección de OA de retroceso al inicio del año escolar. Esta estructura propia separa el dominio de naturales y enteros del salto hacia racionales, proporcionalidad y potencias; integra las magnitudes cotidianas con la geometría métrica (ángulos, áreas y volúmenes de 1.º a 8.º); y conserva los cinco ejes curriculares oficiales del MINEDUC junto con las cuatro habilidades transversales como metadatos.",
+  "ejes_oficiales_mineduc": [
+    "Números y Operaciones / Números",
+    "Patrones y Álgebra / Álgebra y Funciones",
+    "Geometría",
+    "Medición",
+    "Datos y Probabilidades / Probabilidad y Estadística"
+  ],
+  "habilidades_transversales_mineduc": [
+    "Resolver problemas",
+    "Representar",
+    "Modelar",
+    "Argumentar y comunicar"
+  ],
+  "familias": {
+    "sentido_numerico_y_operaciones": {
+      "id": "sentido_numerico_y_operaciones",
+      "nombre": "Sentido Numérico y Operaciones (Naturales y Enteros)",
+      "descripcion": "Comprensión del sistema de numeración decimal, cálculo mental y operatoria aditiva y multiplicativa con naturales y enteros.",
+      "subcampos": [
+        "sistema_numeracion_natural",
+        "calculo_y_estructura_aditiva",
+        "calculo_y_estructura_multiplicativa"
+      ]
+    },
+    "racionales_proporcionalidad_y_potencias": {
+      "id": "racionales_proporcionalidad_y_potencias",
+      "nombre": "Racionales, Proporcionalidad y Potencias",
+      "descripcion": "Transición desde naturales hacia fracciones, decimales, números racionales, razones, porcentajes, potencias y raíces cuadradas.",
+      "subcampos": [
+        "fracciones_y_decimales",
+        "operatoria_racional",
+        "razones_porcentajes_y_potencias"
+      ]
+    },
+    "patrones_algebra_y_funciones": {
+      "id": "patrones_algebra_y_funciones",
+      "nombre": "Patrones, Álgebra y Funciones",
+      "descripcion": "Identificación de regularidades, lenguaje algebraico, resolución de ecuaciones e inecuaciones y modelamiento mediante funciones.",
+      "subcampos": [
+        "patrones_y_generalizacion",
+        "ecuaciones_e_inecuaciones",
+        "relaciones_y_funciones"
+      ]
+    },
+    "espacio_formas_y_transformaciones": {
+      "id": "espacio_formas_y_transformaciones",
+      "nombre": "Espacio, Formas y Transformaciones",
+      "descripcion": "Orientación espacial, plano cartesiano, caracterización de figuras 2D y 3D, construcciones, Teorema de Pitágoras e isometrías.",
+      "subcampos": [
+        "ubicacion_y_plano_cartesiano",
+        "figuras_2d_3d_y_relaciones",
+        "simetria_congruencia_e_isometrias"
+      ]
+    },
+    "magnitudes_y_geometria_metrica": {
+      "id": "magnitudes_y_geometria_metrica",
+      "nombre": "Magnitudes y Geometría Métrica",
+      "descripcion": "Medición de tiempo, longitud, masa, ángulos, perímetros, áreas de polígonos y círculo, superficies y volúmenes de cuerpos geométricos.",
+      "subcampos": [
+        "tiempo_longitud_y_masa",
+        "angulos_y_poligonos",
+        "perimetro_area_y_volumen"
+      ]
+    },
+    "datos_estadistica_y_probabilidad": {
+      "id": "datos_estadistica_y_probabilidad",
+      "nombre": "Datos, Estadística y Probabilidad",
+      "descripcion": "Recolección y representación gráfica de datos, medidas de tendencia central y posición, análisis crítico e incertidumbre/probabilidad.",
+      "subcampos": [
+        "recoleccion_y_representacion_datos",
+        "medidas_estadisticas_y_analisis",
+        "aleatoriedad_probabilidad_y_combinatoria"
+      ]
+    }
+  },
+  "asignacion_oas": {
+    "MA01 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 03": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 04": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 05": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 06": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 07": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 08": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 09": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 10": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA01 OA 11": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA01 OA 12": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA01 OA 13": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Geometría"
+    },
+    "MA01 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Geometría"
+    },
+    "MA01 OA 15": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Geometría"
+    },
+    "MA01 OA 16": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Medición"
+    },
+    "MA01 OA 17": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Medición"
+    },
+    "MA01 OA 18": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Medición"
+    },
+    "MA01 OA 19": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA01 OA 20": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 1,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA02 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 03": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 04": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 05": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 06": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 07": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 08": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 09": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 10": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 11": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA02 OA 12": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA02 OA 13": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA02 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Geometría"
+    },
+    "MA02 OA 15": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Geometría"
+    },
+    "MA02 OA 16": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Geometría"
+    },
+    "MA02 OA 17": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Medición"
+    },
+    "MA02 OA 18": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Medición"
+    },
+    "MA02 OA 19": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Medición"
+    },
+    "MA02 OA 20": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA02 OA 21": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA02 OA 22": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 2,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA03 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 03": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 04": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 05": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 06": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 07": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 08": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 09": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 10": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 11": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA03 OA 12": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA03 OA 13": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA03 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Geometría"
+    },
+    "MA03 OA 15": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Geometría"
+    },
+    "MA03 OA 16": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Geometría"
+    },
+    "MA03 OA 17": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Geometría"
+    },
+    "MA03 OA 18": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Geometría"
+    },
+    "MA03 OA 19": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Medición"
+    },
+    "MA03 OA 20": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Medición"
+    },
+    "MA03 OA 21": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Medición"
+    },
+    "MA03 OA 22": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Medición"
+    },
+    "MA03 OA 23": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA03 OA 24": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA03 OA 25": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA03 OA 26": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 3,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA04 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 03": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 04": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 05": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 06": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 07": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 08": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 09": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 10": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 11": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 12": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA04 OA 13": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA04 OA 14": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA04 OA 15": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Geometría"
+    },
+    "MA04 OA 16": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Geometría"
+    },
+    "MA04 OA 17": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Geometría"
+    },
+    "MA04 OA 18": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Geometría"
+    },
+    "MA04 OA 19": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Geometría"
+    },
+    "MA04 OA 20": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Medición"
+    },
+    "MA04 OA 21": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Medición"
+    },
+    "MA04 OA 22": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Medición"
+    },
+    "MA04 OA 23": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Medición"
+    },
+    "MA04 OA 24": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Medición"
+    },
+    "MA04 OA 25": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA04 OA 26": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA04 OA 27": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 4,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA05 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "sistema_numeracion_natural",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 03": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 04": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 05": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 06": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 07": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 08": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 09": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 10": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 11": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 12": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 13": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA05 OA 14": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA05 OA 15": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA05 OA 16": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Geometría"
+    },
+    "MA05 OA 17": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Geometría"
+    },
+    "MA05 OA 18": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Geometría"
+    },
+    "MA05 OA 19": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Medición"
+    },
+    "MA05 OA 20": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "tiempo_longitud_y_masa",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Medición"
+    },
+    "MA05 OA 21": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Medición"
+    },
+    "MA05 OA 22": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Medición"
+    },
+    "MA05 OA 23": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA05 OA 24": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA05 OA 25": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA05 OA 26": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA05 OA 27": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 5,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA06 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 02": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 03": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 04": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 05": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "fracciones_y_decimales",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 06": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 07": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 08": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Números y Operaciones"
+    },
+    "MA06 OA 09": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "patrones_y_generalizacion",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA06 OA 10": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA06 OA 11": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Patrones y Álgebra"
+    },
+    "MA06 OA 12": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 13": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 15": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 16": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 17": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Geometría"
+    },
+    "MA06 OA 18": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Medición"
+    },
+    "MA06 OA 19": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Medición"
+    },
+    "MA06 OA 20": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Medición"
+    },
+    "MA06 OA 21": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Medición"
+    },
+    "MA06 OA 22": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA06 OA 23": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA06 OA 24": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "recoleccion_y_representacion_datos",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 6,
+      "eje_mineduc": "Datos y Probabilidades"
+    },
+    "MA07 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_aditiva",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Números"
+    },
+    "MA07 OA 02": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Números"
+    },
+    "MA07 OA 03": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Números"
+    },
+    "MA07 OA 04": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Números"
+    },
+    "MA07 OA 05": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Números"
+    },
+    "MA07 OA 06": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA07 OA 07": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA07 OA 08": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones",
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA07 OA 09": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA07 OA 10": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "angulos_y_poligonos",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Geometría"
+    },
+    "MA07 OA 11": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Geometría"
+    },
+    "MA07 OA 12": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "simetria_congruencia_e_isometrias",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Geometría"
+    },
+    "MA07 OA 13": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Geometría"
+    },
+    "MA07 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Geometría"
+    },
+    "MA07 OA 15": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA07 OA 16": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA07 OA 17": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA07 OA 18": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA07 OA 19": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 7,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA08 OA 01": {
+      "familia_principal": "sentido_numerico_y_operaciones",
+      "subcampo": "calculo_y_estructura_multiplicativa",
+      "familias_aprendizaje": [
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Números"
+    },
+    "MA08 OA 02": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "operatoria_racional",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Números"
+    },
+    "MA08 OA 03": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "sentido_numerico_y_operaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Números"
+    },
+    "MA08 OA 04": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Números"
+    },
+    "MA08 OA 05": {
+      "familia_principal": "racionales_proporcionalidad_y_potencias",
+      "subcampo": "razones_porcentajes_y_potencias",
+      "familias_aprendizaje": [
+        "racionales_proporcionalidad_y_potencias",
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Números"
+    },
+    "MA08 OA 06": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA08 OA 07": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA08 OA 08": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA08 OA 09": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "ecuaciones_e_inecuaciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA08 OA 10": {
+      "familia_principal": "patrones_algebra_y_funciones",
+      "subcampo": "relaciones_y_funciones",
+      "familias_aprendizaje": [
+        "patrones_algebra_y_funciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Álgebra y Funciones"
+    },
+    "MA08 OA 11": {
+      "familia_principal": "magnitudes_y_geometria_metrica",
+      "subcampo": "perimetro_area_y_volumen",
+      "familias_aprendizaje": [
+        "magnitudes_y_geometria_metrica",
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Geometría"
+    },
+    "MA08 OA 12": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "figuras_2d_3d_y_relaciones",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones",
+        "racionales_proporcionalidad_y_potencias"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Geometría"
+    },
+    "MA08 OA 13": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Geometría"
+    },
+    "MA08 OA 14": {
+      "familia_principal": "espacio_formas_y_transformaciones",
+      "subcampo": "ubicacion_y_plano_cartesiano",
+      "familias_aprendizaje": [
+        "espacio_formas_y_transformaciones"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Geometría"
+    },
+    "MA08 OA 15": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA08 OA 16": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "medidas_estadisticas_y_analisis",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Probabilidad y Estadística"
+    },
+    "MA08 OA 17": {
+      "familia_principal": "datos_estadistica_y_probabilidad",
+      "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
+      "familias_aprendizaje": [
+        "datos_estadistica_y_probabilidad"
+      ],
+      "curso": 8,
+      "eje_mineduc": "Probabilidad y Estadística"
+    }
+  }
+}

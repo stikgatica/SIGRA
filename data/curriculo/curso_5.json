@@ -1,0 +1,748 @@
+{
+  "curso": 5,
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 5.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA05 OA 07",
+      "curso": 5,
+      "eje": "Números y Operaciones",
+      "titulo": "Fracciones propias, equivalentes y comparación",
+      "descripcion_oficial": "Demostrar que comprenden las fracciones propias: representándolas de manera concreta, pictórica y simbólica; creando grupos de fracciones equivalentes —simplificando y amplificando— de manera concreta, pictórica y simbólica, de forma manual y/o con software educativo; comparando fracciones propias con igual y distinto denominador de manera concreta, pictórica y simbólica.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Representar fracciones propias, crear fracciones equivalentes mediante amplificación y simplificación, y comparar fracciones con igual y distinto denominador.",
+      "oa_previos_indispensables": [
+        "MA04 OA 08"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA05 OA 09",
+        "MA05 OA 10"
+      ],
+      "oa_posteriores": [
+        "MA05 OA 09",
+        "MA05 OA 10",
+        "MA06 OA 03"
+      ],
+      "justificacion_relaciones": "Requiere comprender y comparar fracciones como parte de un entero con distintos denominadores (MA04 OA 08). La equivalencia mediante amplificación y simplificación habilita directamente la suma y resta de fracciones con distinto denominador (MA05 OA 09), la conversión a decimales (MA05 OA 10) y, en 6.º básico, la simplificación de razones (MA06 OA 03).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Fracción propia (numerador menor que denominador)",
+          "Fracciones equivalentes",
+          "Amplificación (multiplicar numerador y denominador por un mismo número natural mayor que 1)",
+          "Simplificación (dividir numerador y denominador por un mismo divisor común mayor que 1)",
+          "Fracción irreductible",
+          "Comparación de fracciones con igual y distinto denominador"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Sumar o restar el mismo número al numerador y al denominador para intentar obtener una fracción equivalente (por ejemplo, transformar 2/3 en 4/5 sumando 2 arriba y abajo).",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA04 OA 08",
+            "estrategia_remediacion": "Mostrar con barras de fracciones del mismo largo que sumar a ambos términos cambia la proporción del entero; solo multiplicar o dividir mantiene la misma cantidad."
+          },
+          {
+            "descripcion": "Multiplicar o dividir solo el numerador o solo el denominador al amplificar o simplificar.",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA04 OA 08",
+            "estrategia_remediacion": "Usar flechas paralelas arriba y abajo (×2 arriba y ×2 abajo) para asegurar la simetría de la operación."
+          },
+          {
+            "descripcion": "Pensar que una fracción es mayor solo porque tiene un denominador más grande (por ejemplo, creer que 1/8 es mayor que 1/4).",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA04 OA 08",
+            "estrategia_remediacion": "Comparar tiras fraccionarias iguales: al dividir el mismo entero en más partes, cada parte resulta más pequeña."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "Recuerda que para obtener una fracción equivalente debes aplicar la misma multiplicación o división tanto arriba como abajo.",
+          "nivel_2": "Revisa qué número multiplica o divide exactamente al numerador y aplica exactamente la misma operación al denominador.",
+          "nivel_3": "Escribe la operación en ambos términos: por ejemplo, (numerador × k) / (denominador × k) para amplificar, o (numerador ÷ d) / (denominador ÷ d) para simplificar."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-07-A",
+          "oa": "MA05 OA 07",
+          "variante": "A",
+          "enunciado": "Amplifica la fracción 2/3 por 2. ¿Qué fracción equivalente obtienes? (escribe como a/b)",
+          "respuestas_validas": [
+            "4/6"
+          ],
+          "respuesta_modelo": "4/6",
+          "pista": "Multiplica tanto el numerador (2) como el denominador (3) por 2.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Muy bien! Al multiplicar 2 × 2 = 4 y 3 × 2 = 6 obtienes 4/6, que representa la misma parte del entero que 2/3.",
+          "retroalimentacion_incorrecta": "Revisa que hayas multiplicado por 2 tanto el numerador como el denominador, sin sumar 2 ni dejar igual uno de los dos números."
+        },
+        {
+          "id": "P-MA05-07-B",
+          "oa": "MA05 OA 07",
+          "variante": "B",
+          "enunciado": "Simplifica la fracción 6/8 dividiendo arriba y abajo por 2. ¿Qué fracción equivalente obtienes? (escribe como a/b)",
+          "respuestas_validas": [
+            "3/4"
+          ],
+          "respuesta_modelo": "3/4",
+          "pista": "Divide el numerador 6 en 2 y el denominador 8 en 2.",
+          "error_tipico_asociado": "error_calculo",
+          "retroalimentacion_correcta": "¡Excelente! 6 ÷ 2 = 3 y 8 ÷ 2 = 4, por lo que 6/8 equivale a 3/4.",
+          "retroalimentacion_incorrecta": "Asegúrate de dividir ambos números por 2: la mitad de 6 es 3 y la mitad de 8 es 4."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-07-1",
+          "dificultad": "inicial",
+          "enunciado": "Amplifica la fracción 3/5 por 3 para encontrar una fracción equivalente. (escribe como a/b)",
+          "respuestas_validas": [
+            "9/15"
+          ],
+          "respuesta_modelo": "9/15",
+          "paso_a_paso": [
+            "Identifica el numerador (3) y el denominador (5).",
+            "Multiplica el numerador por 3: 3 × 3 = 9.",
+            "Multiplica el denominador por 3: 5 × 3 = 15.",
+            "Escribe la nueva fracción equivalente: 9/15."
+          ],
+          "pista": "Multiplica arriba y abajo por 3."
+        },
+        {
+          "id": "R-MA05-07-2",
+          "dificultad": "intermedio",
+          "enunciado": "Entre 2/3 y 5/9 de un mismo entero, ¿cuál fracción es mayor? (escribe como a/b)",
+          "respuestas_validas": [
+            "2/3"
+          ],
+          "respuesta_modelo": "2/3",
+          "paso_a_paso": [
+            "Busca un denominador común amplificando 2/3 por 3 para obtener denominador 9.",
+            "Calcula: (2 × 3) / (3 × 3) = 6/9.",
+            "Compara las fracciones con igual denominador: 6/9 es mayor que 5/9.",
+            "Concluye que 2/3 es mayor que 5/9."
+          ],
+          "pista": "Amplifica 2/3 por 3 para que ambas fracciones tengan denominador 9 y luego compara los numeradores."
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 08",
+      "curso": 5,
+      "eje": "Números y Operaciones",
+      "titulo": "Fracciones impropias y números mixtos asociados",
+      "descripcion_oficial": "Demostrar que comprenden las fracciones impropias de uso común de denominadores 2, 3, 4, 5, 6, 8, 10, 12 y los números mixtos asociados: usando material concreto y pictórico para representarlas, de manera manual y/o con software educativo; identificando y determinando equivalencias entre fracciones impropias y números mixtos; representando estas fracciones y estos números mixtos en la recta numérica.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Identificar, representar y convertir fracciones impropias de uso común y sus números mixtos equivalentes.",
+      "oa_previos_indispensables": [
+        "MA04 OA 10"
+      ],
+      "oa_relacionados_mismo_nivel": [],
+      "oa_posteriores": [
+        "MA06 OA 06"
+      ],
+      "justificacion_relaciones": "Profundiza la identificación y representación de números mixtos iniciada en 4.º básico (MA04 OA 10) incorporando la conversión sistemática hacia y desde fracciones impropias. Es prerrequisito directo en 6.º básico para sumar y restar fracciones impropias y números mixtos (MA06 OA 06).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Fracción impropia (numerador mayor o igual que el denominador)",
+          "Número mixto (parte entera acompañada de una fracción propia)",
+          "Equivalencia entre fracción impropia y número mixto",
+          "Ubicación en la recta numérica más allá del 1"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Confundir el resto con el cociente al convertir una fracción impropia a número mixto (por ejemplo, escribir 7/4 como 3 1/4 en vez de 1 3/4).",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA04 OA 10",
+            "estrategia_remediacion": "Asociar cada parte de la división con un dibujo de enteros: el cociente indica cuántos enteros completos se llenan y el resto indica cuántas partes sobran."
+          },
+          {
+            "descripcion": "Al pasar de número mixto a fracción impropia, sumar el entero con el numerador sin multiplicar primero por el denominador (por ejemplo, transformar 2 1/3 en 3/3).",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA04 OA 10",
+            "estrategia_remediacion": "Representar cada entero dividido en partes del tamaño del denominador: 2 enteros en tercios equivalen a 3/3 + 3/3 = 6/3, más 1/3 son 7/3."
+          },
+          {
+            "descripcion": "Cambiar el denominador durante la conversión entre número mixto y fracción impropia.",
+            "tipo": "distraccion",
+            "oa_previo_sugerido": "MA04 OA 10",
+            "estrategia_remediacion": "Recordar que el tamaño de las partes (el denominador) nunca cambia al reagrupar enteros."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "Piensa cuántos enteros completos puedes formar con esas partes y cuántas partes te quedan sueltas.",
+          "nivel_2": "De fracción impropia a mixto: divide el numerador por el denominador. De mixto a impropia: multiplica el entero por el denominador y suma el numerador.",
+          "nivel_3": "Mantén siempre el mismo denominador: en 7/4, 4 cabe 1 vez en 7 y sobran 3 cuartos; en 2 1/3, cada entero tiene 3 tercios."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-08-A",
+          "oa": "MA05 OA 08",
+          "variante": "A",
+          "enunciado": "Convierte la fracción impropia 7/4 a número mixto (ejemplo: 1 3/4):",
+          "respuestas_validas": [
+            "1 3/4",
+            "1 y 3/4"
+          ],
+          "respuesta_modelo": "1 3/4",
+          "pista": "Pregúntate cuántos grupos completos de 4 cuartos caben en 7 cuartos y cuántos cuartos sobran.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Correcto! Con 7 cuartos formas 1 entero completo (4/4) y te sobran 3/4, es decir, 1 3/4.",
+          "retroalimentacion_incorrecta": "Divide 7 en 4: cabe 1 vez (ese es el entero) y sobran 3 (ese es el nuevo numerador). El denominador sigue siendo 4."
+        },
+        {
+          "id": "P-MA05-08-B",
+          "oa": "MA05 OA 08",
+          "variante": "B",
+          "enunciado": "Convierte el número mixto 2 1/3 a fracción impropia (escribe como a/b):",
+          "respuestas_validas": [
+            "7/3"
+          ],
+          "respuesta_modelo": "7/3",
+          "pista": "Cada entero equivale a 3/3. Calcula cuántos tercios hay en 2 enteros y suma el tercio restante.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "retroalimentacion_correcta": "¡Muy bien! 2 enteros son 6/3, y al sumar 1/3 obtienes 7/3.",
+          "retroalimentacion_incorrecta": "Multiplica el número entero (2) por el denominador (3) para saber cuántos tercios hay en los enteros, y luego suma el numerador (1)."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-08-1",
+          "dificultad": "inicial",
+          "enunciado": "Escribe la fracción impropia 5/2 como número mixto (ejemplo: 1 1/2):",
+          "respuestas_validas": [
+            "2 1/2",
+            "2 y 1/2"
+          ],
+          "respuesta_modelo": "2 1/2",
+          "paso_a_paso": [
+            "Divide el numerador 5 por el denominador 2.",
+            "El 2 cabe 2 veces en el 5 (2 × 2 = 4), así que hay 2 enteros completos.",
+            "Sobra 5 - 4 = 1 medio.",
+            "Escribe el número mixto conservando el denominador: 2 1/2."
+          ],
+          "pista": "Cada 2 mitades forman 1 entero. ¿Cuántos enteros formas con 5 mitades?"
+        },
+        {
+          "id": "R-MA05-08-2",
+          "dificultad": "intermedio",
+          "enunciado": "Convierte el número mixto 3 2/5 a fracción impropia (escribe como a/b):",
+          "respuestas_validas": [
+            "17/5"
+          ],
+          "respuesta_modelo": "17/5",
+          "paso_a_paso": [
+            "Multiplica la parte entera (3) por el denominador (5): 3 × 5 = 15 quintos.",
+            "Suma los 2 quintos adicionales: 15 + 2 = 17 quintos.",
+            "Conserva el denominador 5.",
+            "La fracción impropia equivalente es 17/5."
+          ],
+          "pista": "Multiplica 3 × 5 y luego suma 2; recuerda mantener el denominador 5."
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 09",
+      "curso": 5,
+      "eje": "Números y Operaciones",
+      "titulo": "Adición y sustracción de fracciones propias con distinto denominador",
+      "descripcion_oficial": "Resolver adiciones y sustracciones con fracciones propias con denominadores menores o iguales a 12: de manera pictórica y simbólica; amplificando o simplificando.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Sumar y restar fracciones propias con denominadores menores o iguales a 12 igualando denominadores mediante amplificación o simplificación.",
+      "oa_previos_indispensables": [
+        "MA05 OA 07",
+        "MA04 OA 09"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA05 OA 07"
+      ],
+      "oa_posteriores": [
+        "MA06 OA 06"
+      ],
+      "justificacion_relaciones": "Exige igualar denominadores mediante equivalencia de fracciones (MA05 OA 07) y operar numeradores con igual denominador (MA04 OA 09). No depende de MA05 OA 08 porque trabaja exclusivamente con fracciones propias. Habilita la adición y sustracción de fracciones impropias y números mixtos en 6.º básico (MA06 OA 06).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Denominador común",
+          "Igualación de denominadores por amplificación o simplificación",
+          "Adición y sustracción de fracciones propias",
+          "Simplificación del resultado final"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Sumar o restar los numeradores entre sí y los denominadores entre sí directamente (por ejemplo, 1/2 + 1/4 = 2/6).",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA04 OA 09",
+            "estrategia_remediacion": "Dibujar ambas fracciones sobre enteros iguales: un medio y un cuarto no tienen el mismo tamaño de parte, por lo que primero hay que subdividir el medio en dos cuartos."
+          },
+          {
+            "descripcion": "Cambiar el denominador para igualarlo, pero olvidar multiplicar también el numerador correspondiente.",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA05 OA 07",
+            "estrategia_remediacion": "Reforzar la amplificación de fracciones equivalentes antes de sumar o restar."
+          },
+          {
+            "descripcion": "Equivocarse al sumar o restar los numeradores una vez igualados los denominadores.",
+            "tipo": "error_calculo",
+            "oa_previo_sugerido": "MA04 OA 09",
+            "estrategia_remediacion": "Separar claramente el paso de igualar denominadores del paso de calcular la suma o resta final."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "No puedes sumar ni restar fracciones mientras tengan distinto denominador; primero transfórmalas para que compartan el mismo denominador.",
+          "nivel_2": "Fíjate si uno de los denominadores es múltiplo del otro y amplifica la otra fracción para igualarlos.",
+          "nivel_3": "Cuando ambas fracciones tengan el mismo denominador, suma o resta solo los numeradores y conserva ese denominador común."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-09-A",
+          "oa": "MA05 OA 09",
+          "variante": "A",
+          "enunciado": "Calcula: 1/2 + 1/4 = (escribe como a/b)",
+          "respuestas_validas": [
+            "3/4"
+          ],
+          "respuesta_modelo": "3/4",
+          "pista": "Amplifica 1/2 por 2 para expresarlo en cuartos y luego suma con 1/4.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "retroalimentacion_correcta": "¡Excelente! Como 1/2 equivale a 2/4, al sumar 2/4 + 1/4 obtienes 3/4.",
+          "retroalimentacion_incorrecta": "Recuerda que no se suman los denominadores. Primero transforma 1/2 en 2/4 y luego suma los numeradores."
+        },
+        {
+          "id": "P-MA05-09-B",
+          "oa": "MA05 OA 09",
+          "variante": "B",
+          "enunciado": "Calcula: 2/3 - 1/6 = (escribe como a/b)",
+          "respuestas_validas": [
+            "3/6",
+            "1/2"
+          ],
+          "respuesta_modelo": "1/2 (o 3/6)",
+          "pista": "Transforma 2/3 a sextos amplificando por 2 antes de restar 1/6.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Muy bien! 2/3 equivale a 4/6, y 4/6 - 1/6 = 3/6, que simplificado es 1/2.",
+          "retroalimentacion_incorrecta": "Primero amplifica 2/3 por 2 para obtener 4/6; luego resta 4/6 - 1/6 manteniendo el denominador 6."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula: 1/3 + 1/6 = (escribe como a/b, simplificada o sin simplificar)",
+          "respuestas_validas": [
+            "3/6",
+            "1/2"
+          ],
+          "respuesta_modelo": "1/2 (o 3/6)",
+          "paso_a_paso": [
+            "Observa que 6 es múltiplo de 3, por lo que puedes usar 6 como denominador común.",
+            "Amplifica 1/3 por 2: (1 × 2) / (3 × 2) = 2/6.",
+            "Suma los numeradores manteniendo el denominador: 2/6 + 1/6 = 3/6.",
+            "Si simplificas 3/6 por 3 obtienes 1/2."
+          ],
+          "pista": "Convierte 1/3 a sextos multiplicando arriba y abajo por 2."
+        },
+        {
+          "id": "R-MA05-09-2",
+          "dificultad": "intermedio",
+          "enunciado": "Matías bebió 3/4 de litro de agua en la mañana y 1/8 de litro menos en la tarde. ¿Cuánto bebió en la tarde? Calcula 3/4 - 1/8 (escribe como a/b):",
+          "respuestas_validas": [
+            "5/8"
+          ],
+          "respuesta_modelo": "5/8",
+          "paso_a_paso": [
+            "Iguala los denominadores transformando 3/4 a octavos.",
+            "Amplifica 3/4 por 2: (3 × 2) / (4 × 2) = 6/8.",
+            "Resta los numeradores conservando el denominador 8: 6/8 - 1/8 = 5/8.",
+            "Matías bebió 5/8 de litro de agua en la tarde."
+          ],
+          "pista": "Amplifica 3/4 por 2 para trabajar ambas fracciones en octavos."
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 10",
+      "curso": 5,
+      "eje": "Números y Operaciones",
+      "titulo": "Equivalencia entre fracciones y números decimales",
+      "descripcion_oficial": "Determinar el decimal que corresponde a fracciones con denominador 2, 4, 5 y 10.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Determinar el número decimal equivalente a fracciones con denominadores 2, 4, 5 y 10 mediante amplificación a décimos o centésimos.",
+      "oa_previos_indispensables": [
+        "MA05 OA 07"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA05 OA 07"
+      ],
+      "oa_posteriores": [
+        "MA06 OA 04"
+      ],
+      "justificacion_relaciones": "Se apoya directamente en la amplificación de fracciones equivalentes (MA05 OA 07) para llevar denominadores 2, 4 y 5 a denominadores 10 o 100 y escribirlos en notación decimal. Habilita en 6.º básico la equivalencia entre fracciones, decimales y porcentajes (MA06 OA 04).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Fracción decimal (denominador 10 o 100)",
+          "Décimos (una cifra después de la coma) y centésimos (dos cifras después de la coma)",
+          "Amplificación a denominador 10 o 100",
+          "Equivalencias clave: 1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; 1/5 = 0,2"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Escribir el numerador y el denominador separados por una coma decimal (por ejemplo, transformar 3/4 en 3,4 o 1/2 en 1,2).",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA05 OA 07",
+            "estrategia_remediacion": "Recordar que una fracción propia es menor que 1, por lo que su número decimal siempre comienza con 0 antes de la coma (0,...)."
+          },
+          {
+            "descripcion": "Ubicar mal la posición decimal al pasar de centésimos o décimos (por ejemplo, escribir 5/100 como 0,5 en vez de 0,05, o 25/100 como 2,5).",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA05 OA 07",
+            "estrategia_remediacion": "Usar tabla de valor posicional (Unidades , Décimos Centésimos) y cuadrículas de 10 y 100 cuadrados."
+          },
+          {
+            "descripcion": "Multiplicar mal al amplificar una fracción a denominador 10 o 100 (por ejemplo, 3 × 25 = 65 en lugar de 75).",
+            "tipo": "error_calculo",
+            "oa_previo_sugerido": "MA05 OA 07",
+            "estrategia_remediacion": "Relacionar cuartos con monedas o partes de 100: 1/4 = 25/100, 2/4 = 50/100, 3/4 = 75/100."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "Amplifica la fracción hasta que su denominador sea 10 o 100.",
+          "nivel_2": "Si el denominador es 2 o 5, llévalo a 10 (décimos). Si el denominador es 4, multiplícalo por 25 para llevarlo a 100 (centésimos).",
+          "nivel_3": "Una vez en décimos (a/10) escribe 0,a; una vez en centésimos (ab/100) escribe 0,ab."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-10-A",
+          "oa": "MA05 OA 10",
+          "variante": "A",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 1/2? (ejemplo: 0,5)",
+          "respuestas_validas": [
+            "0.5",
+            "0,5"
+          ],
+          "respuesta_modelo": "0,5",
+          "pista": "Amplifica 1/2 por 5 para obtener una fracción con denominador 10.",
+          "error_tipico_asociado": "dificultad_conceptual",
+          "retroalimentacion_correcta": "¡Correcto! 1/2 amplificado por 5 es 5/10, que corresponde a 5 décimos: 0,5.",
+          "retroalimentacion_incorrecta": "Recuerda que 1/2 es menor que 1, así que no puede ser 1,2. Amplifica 1/2 por 5 para llegar a 5/10 y escríbelo como décimos."
+        },
+        {
+          "id": "P-MA05-10-B",
+          "oa": "MA05 OA 10",
+          "variante": "B",
+          "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (ejemplo: 0,75)",
+          "respuestas_validas": [
+            "0.75",
+            "0,75"
+          ],
+          "respuesta_modelo": "0,75",
+          "pista": "Amplifica 3/4 por 25 para obtener una fracción con denominador 100.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Excelente! 3/4 = 75/100, que se escribe en forma decimal como 0,75.",
+          "retroalimentacion_incorrecta": "Multiplica numerador y denominador de 3/4 por 25 para obtener 75/100 (75 centésimos), lo cual se escribe 0,75."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-10-1",
+          "dificultad": "inicial",
+          "enunciado": "Escribe el número decimal que corresponde a la fracción 2/5 (ejemplo: 0,4):",
+          "respuestas_validas": [
+            "0.4",
+            "0,4"
+          ],
+          "respuesta_modelo": "0,4",
+          "paso_a_paso": [
+            "Busca por qué número multiplicar 5 para obtener 10: 5 × 2 = 10.",
+            "Amplifica 2/5 por 2: (2 × 2) / (5 × 2) = 4/10.",
+            "Lee 4/10 como 4 décimos.",
+            "Escribe el número decimal: 0,4."
+          ],
+          "pista": "Amplifica 2/5 por 2 para obtener décimos."
+        },
+        {
+          "id": "R-MA05-10-2",
+          "dificultad": "intermedio",
+          "enunciado": "Una botella contiene 1/4 de litro de jugo. ¿Cómo se expresa esa cantidad como número decimal? (ejemplo: 0,25)",
+          "respuestas_validas": [
+            "0.25",
+            "0,25"
+          ],
+          "respuesta_modelo": "0,25",
+          "paso_a_paso": [
+            "Como el denominador 4 no divide exactamente a 10, busca llegar a 100 multiplicando por 25.",
+            "Amplifica 1/4 por 25: (1 × 25) / (4 × 25) = 25/100.",
+            "Lee 25/100 como 25 centésimos.",
+            "Escribe el número decimal: 0,25."
+          ],
+          "pista": "Multiplica arriba y abajo por 25 para expresar 1/4 en centésimos."
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 15",
+      "curso": 5,
+      "eje": "Patrones y Álgebra",
+      "titulo": "Ecuaciones e inecuaciones aditivas de un paso",
+      "descripcion_oficial": "Resolver problemas, usando ecuaciones e inecuaciones de un paso, que involucren adiciones y sustracciones, en forma pictórica y simbólica.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Plantear y resolver problemas cotidianos mediante ecuaciones e inecuaciones de un paso con adición o sustracción.",
+      "oa_previos_indispensables": [
+        "MA03 OA 13",
+        "MA03 OA 06"
+      ],
+      "oa_relacionados_mismo_nivel": [],
+      "oa_posteriores": [
+        "MA06 OA 11"
+      ],
+      "justificacion_relaciones": "Retoma la resolución de ecuaciones simples de un paso de 3.º básico (MA03 OA 13) y el cálculo de adiciones y sustracciones con y sin reserva/canje (MA03 OA 06) para incorporar formalmente inecuaciones y resolución de problemas simbólicos. Prepara las ecuaciones de primer grado con multiplicación y adición en 6.º básico (MA06 OA 11).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Incógnita (valor desconocido representado por una letra o símbolo)",
+          "Ecuación de un paso (igualdad con =)",
+          "Inecuación de un paso (desigualdad con < o >)",
+          "Operación inversa (relación entre suma y resta)",
+          "Modelo de balanza en equilibrio y desequilibrio"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Aplicar la misma operación en vez de la operación inversa al despejar la incógnita (por ejemplo, en x + 14 = 32 sumar 32 + 14 = 46).",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA03 OA 13",
+            "estrategia_remediacion": "Usar la metáfora de la balanza: si agregamos 14 al lado de la incógnita, debemos quitar 14 a ambos lados para mantener el equilibrio, y siempre reemplazar la respuesta para comprobar."
+          },
+          {
+            "descripcion": "Cometer errores de canje o reserva al realizar la suma o resta final para hallar la incógnita.",
+            "tipo": "error_calculo",
+            "oa_previo_sugerido": "MA03 OA 06",
+            "estrategia_remediacion": "Alinear unidades y decenas en vertical y comprobar con la operación inversa."
+          },
+          {
+            "descripcion": "Confundir el signo de desigualdad (< o >) con el signo igual (=), entregando un único valor cuando la inecuación pide un conjunto de soluciones o un valor límite.",
+            "tipo": "dificultad_conceptual",
+            "oa_previo_sugerido": "MA03 OA 13",
+            "estrategia_remediacion": "Representar la inecuación con una balanza inclinada y probar 2 o 3 números naturales para verificar cuáles cumplen la condición."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "Identifica qué operación está acompañando a la incógnita (sumar o restar) y usa la operación contraria para encontrar su valor.",
+          "nivel_2": "Si a x se le suma un número, resta ese número al resultado. Si a x se le resta un número, suma ese número al resultado.",
+          "nivel_3": "Cuando tengas un número candidato, reemplázalo en la ecuación o inecuación original para comprobar si la igualdad o desigualdad se cumple."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-15-A",
+          "oa": "MA05 OA 15",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: x + 14 = 32. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "18",
+            "x=18",
+            "x = 18"
+          ],
+          "respuesta_modelo": "18",
+          "pista": "Usa la operación inversa: resta 14 a 32 para despejar x.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Muy bien! Al restar 32 - 14 obtienes 18, y comprobamos que 18 + 14 = 32.",
+          "retroalimentacion_incorrecta": "Fíjate que 14 está sumando a x; para encontrar x debes restar 14 a 32, no sumarlo."
+        },
+        {
+          "id": "P-MA05-15-B",
+          "oa": "MA05 OA 15",
+          "variante": "B",
+          "enunciado": "Camila tenía algunos stickers. Regaló 9 y le quedaron 15 (ecuación: x - 9 = 15). ¿Cuántos stickers tenía al inicio?",
+          "respuestas_validas": [
+            "24",
+            "x=24",
+            "x = 24"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Si al quitar 9 quedaron 15, suma 15 + 9 para recuperar la cantidad inicial.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Excelente! Camila tenía 24 stickers porque 24 - 9 = 15.",
+          "retroalimentacion_incorrecta": "Como regaló 9, al principio debía tener más que 15. Suma 15 + 9 para hallar el total inicial."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-15-1",
+          "dificultad": "inicial",
+          "enunciado": "Resuelve la ecuación: x + 25 = 60. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "35",
+            "x=35",
+            "x = 35"
+          ],
+          "respuesta_modelo": "35",
+          "paso_a_paso": [
+            "Identifica la incógnita x en la ecuación x + 25 = 60.",
+            "Resta 25 a ambos lados para mantener el equilibrio: x = 60 - 25.",
+            "Calcula la sustracción: 60 - 25 = 35.",
+            "Comprueba reemplazando: 35 + 25 = 60."
+          ],
+          "pista": "Aplica la operación inversa de sumar 25: resta 25 a 60."
+        },
+        {
+          "id": "R-MA05-15-2",
+          "dificultad": "intermedio",
+          "enunciado": "En la inecuación x + 5 < 12, ¿cuál es el mayor número natural que puede tomar x para que la desigualdad sea verdadera?",
+          "respuestas_validas": [
+            "6",
+            "x=6",
+            "x = 6"
+          ],
+          "respuesta_modelo": "6",
+          "paso_a_paso": [
+            "Resta 5 a ambos lados de la desigualdad: x < 12 - 5.",
+            "Obtienes x < 7.",
+            "Los números naturales menores que 7 son 1, 2, 3, 4, 5 y 6 (y 0 si se incluye).",
+            "El mayor número natural que cumple x < 7 es 6. Comprobación: 6 + 5 = 11, y 11 < 12."
+          ],
+          "pista": "Primero encuentra qué valores cumplen x < 12 - 5, y recuerda que el signo '<' significa estrictamente menor (no igual)."
+        }
+      ]
+    },
+    {
+      "codigo": "MA05 OA 23",
+      "curso": 5,
+      "eje": "Datos y Probabilidades",
+      "titulo": "Cálculo e interpretación del promedio de datos",
+      "descripcion_oficial": "Calcular el promedio de datos e interpretarlo en su contexto.",
+      "fuente_oficial": "Bases Curriculares Matemática 5.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "tema_corpus": "niveles/nivel_5_basico.md",
+      "habilidad_principal": "Calcular la media aritmética (promedio) de un conjunto de datos e interpretarla como valor representativo o de reparto equitativo.",
+      "oa_previos_indispensables": [
+        "MA04 OA 06",
+        "MA03 OA 06"
+      ],
+      "oa_relacionados_mismo_nivel": [],
+      "oa_posteriores": [
+        "MA07 OA 16"
+      ],
+      "justificacion_relaciones": "El cálculo del promedio requiere sumar correctamente los datos (MA03 OA 06) y dividir la suma total por la cantidad de datos (MA04 OA 06). Sienta la base conceptual para las medidas de tendencia central (media, mediana y moda) en 7.º básico (MA07 OA 16).",
+      "material_pedagogico_sigra": {
+        "nota_autoria": "Material pedagógico, pistas, errores frecuentes y reactivos elaborados por SIGRA 2.0 en alineación con las Bases Curriculares MINEDUC.",
+        "conceptos_clave": [
+          "Promedio o media aritmética",
+          "Suma total de los datos",
+          "Cantidad de datos",
+          "Reparto equitativo o nivelación de cantidades",
+          "Interpretación del promedio en contexto (rango entre el dato menor y el mayor)"
+        ],
+        "errores_frecuentes": [
+          {
+            "descripcion": "Sumar todos los datos y olvidar dividir por la cantidad de datos.",
+            "tipo": "error_procedimiento",
+            "oa_previo_sugerido": "MA04 OA 06",
+            "estrategia_remediacion": "Verificar si el resultado está entre el dato menor y el dato mayor; si es mayor que todos los datos, faltó dividir."
+          },
+          {
+            "descripcion": "Dividir por un número incorrecto al contar mal cuántos datos hay (por ejemplo, omitir un dato repetido o un cero).",
+            "tipo": "distraccion",
+            "oa_previo_sugerido": "MA04 OA 06",
+            "estrategia_remediacion": "Numerar cada dato antes de sumar para saber con certeza cuál es el divisor."
+          },
+          {
+            "descripcion": "Cometer un error en la suma acumulada o en la división exacta final.",
+            "tipo": "error_calculo",
+            "oa_previo_sugerido": "MA03 OA 06",
+            "estrategia_remediacion": "Agrupar sumandos convenientes (por ejemplo, que formen decenas) y comprobar la división multiplicando el resultado por la cantidad de datos."
+          }
+        ],
+        "pistas_graduadas": {
+          "nivel_1": "Para calcular el promedio debes hacer dos pasos: primero suma todos los datos y luego divide por cuántos datos hay.",
+          "nivel_2": "Cuenta con cuidado cuántos números forman el conjunto (incluidos los repetidos); ese número será tu divisor.",
+          "nivel_3": "Comprueba tu resultado: el promedio siempre debe quedar entre el dato más pequeño y el dato más grande."
+        }
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA05-23-A",
+          "oa": "MA05 OA 23",
+          "variante": "A",
+          "enunciado": "Calcula el promedio de las siguientes notas: 5, 6 y 7.",
+          "respuestas_validas": [
+            "6",
+            "6,0",
+            "6.0"
+          ],
+          "respuesta_modelo": "6",
+          "pista": "Suma las 3 notas y divide el resultado por 3.",
+          "error_tipico_asociado": "error_procedimiento",
+          "retroalimentacion_correcta": "¡Muy bien! 5 + 6 + 7 = 18, y 18 ÷ 3 = 6. El promedio de las notas es 6.",
+          "retroalimentacion_incorrecta": "Recuerda sumar primero los tres números (5 + 6 + 7 = 18) y luego dividir esa suma por 3 porque hay 3 notas."
+        },
+        {
+          "id": "P-MA05-23-B",
+          "oa": "MA05 OA 23",
+          "variante": "B",
+          "enunciado": "En 4 días, Tomás leyó 10, 12, 14 y 12 páginas. ¿Cuál es el promedio diario de páginas leídas?",
+          "respuestas_validas": [
+            "12",
+            "12 páginas",
+            "12 paginas"
+          ],
+          "respuesta_modelo": "12",
+          "pista": "Suma las páginas de los 4 días y divide el total por 4.",
+          "error_tipico_asociado": "error_calculo",
+          "retroalimentacion_correcta": "¡Excelente! El total es 10 + 12 + 14 + 12 = 48 páginas, y 48 ÷ 4 = 12 páginas diarias en promedio.",
+          "retroalimentacion_incorrecta": "Revisa tu suma (10 + 12 + 14 + 12 = 48) y recuerda dividir por 4 días, contando ambos días en que leyó 12 páginas."
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA05-23-1",
+          "dificultad": "inicial",
+          "enunciado": "Las edades de 4 amigos son 10, 11, 10 y 13 años. ¿Cuál es el promedio de edad del grupo?",
+          "respuestas_validas": [
+            "11",
+            "11 años",
+            "11 anos"
+          ],
+          "respuesta_modelo": "11",
+          "paso_a_paso": [
+            "Cuenta cuántos datos hay: son 4 edades.",
+            "Suma todas las edades: 10 + 11 + 10 + 13 = 44.",
+            "Divide la suma total por la cantidad de datos: 44 ÷ 4 = 11.",
+            "Verifica que 11 está entre 10 (edad menor) y 13 (edad mayor). El promedio es 11 años."
+          ],
+          "pista": "Suma las 4 edades y luego divide el total entre 4."
+        },
+        {
+          "id": "R-MA05-23-2",
+          "dificultad": "intermedio",
+          "enunciado": "En 5 partidos de básquetbol, un equipo anotó 18, 22, 20, 16 y 24 puntos. ¿Cuál es el promedio de puntos por partido?",
+          "respuestas_validas": [
+            "20",
+            "20 puntos"
+          ],
+          "respuesta_modelo": "20",
+          "paso_a_paso": [
+            "Identifica la cantidad de partidos: 5 datos.",
+            "Suma los puntajes agrupando convenientemente: (18 + 22) + (16 + 24) + 20 = 40 + 40 + 20 = 100.",
+            "Divide el total de puntos por el número de partidos: 100 ÷ 5 = 20.",
+            "Interpreta: si el equipo hubiera anotado lo mismo en cada partido, habría hecho 20 puntos por encuentro."
+          ],
+          "pista": "Agrupa 18 + 22 y 16 + 24 para sumar más fácil, y luego divide el total por 5."
+        }
+      ]
+    }
+  ]
+}

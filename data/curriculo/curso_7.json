@@ -1,0 +1,644 @@
+{
+  "curso": 7,
+  "estado_validacion_relaciones": "pendiente_revision_docente",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl) — relaciones de prerrequisito propuestas para revisión docente",
+  "oas": [
+    {
+      "codigo": "MA07 OA 01",
+      "curso": 7,
+      "eje": "Números",
+      "nombre": "Adición y sustracción de números enteros",
+      "descripcion_oficial": "Mostrar que comprenden la adición y la sustracción de números enteros: representando los números enteros en la recta numérica; representándolas de manera concreta, pictórica y simbólica; dándole significado a los símbolos + y – según el contexto (por ejemplo: un movimiento en una dirección seguido de un movimiento equivalente en la posición opuesta no representa ningún cambio de posición); resolviendo problemas en contextos cotidianos.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "oa_previos_indispensables": [
+        "MA03 OA 06"
+      ],
+      "oa_posteriores": [
+        "MA08 OA 01"
+      ],
+      "justificacion_prerrequisitos": "Propuesta para revisión docente (articulación 7.º básico fundamentada en Bases Curriculares MINEDUC): extiende el dominio de la adición y sustracción de números naturales (MA03 OA 06) al conjunto de los números enteros (Z), incorporando el concepto de signo, opuesto aditivo y desplazamiento direccional en la recta numérica.",
+      "habilidades_cognitivas": [
+        "Representar",
+        "Resolver problemas",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Número entero (positivos, negativos y cero)",
+        "Recta numérica",
+        "Valor absoluto",
+        "Inverso aditivo (opuesto)",
+        "Adición y sustracción de enteros"
+      ],
+      "criterios_logro": [
+        "Ubica y ordena números enteros positivos y negativos en la recta numérica.",
+        "Interpreta los signos + y - como posiciones relativas o desplazamientos en contextos reales (temperaturas, altitud, saldos).",
+        "Calcula adiciones de enteros de igual y distinto signo con precisión.",
+        "Transforma sustracciones de enteros en adiciones del inverso aditivo y resuelve problemas cotidianos."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Sumar los valores absolutos cuando los sumandos tienen signos distintos o asignar un signo incorrecto al resultado.",
+          "tipo": "dificultad_conceptual",
+          "ejemplo": "Resolver -5 + 8 como -13 o 13 en lugar de 3.",
+          "oa_previo_sugerido": "MA03 OA 06",
+          "estrategia_correccion": "Modelar en la recta numérica partiendo en -5 y avanzando 8 unidades hacia la derecha, o usar fichas de dos colores para cancelar pares nulos (+1 y -1)."
+        },
+        {
+          "descripcion": "Restar un número negativo como si fuera una resta de naturales, sin aplicar el inverso aditivo.",
+          "tipo": "error_procedimiento",
+          "ejemplo": "Calcular 4 - (-7) = -3 en lugar de 4 + 7 = 11.",
+          "oa_previo_sugerido": "MA03 OA 06",
+          "estrategia_correccion": "Explicar que restar un negativo equivale a quitar una deuda (ganar) y practicar la regla a - (-b) = a + b con ejemplos concretos."
+        },
+        {
+          "descripcion": "Omitir el signo negativo en la respuesta final cuando la cantidad queda bajo cero.",
+          "tipo": "distraccion",
+          "ejemplo": "Responder 4 en lugar de -4 cuando la temperatura baja 6 °C desde 2 °C.",
+          "oa_previo_sugerido": "MA03 OA 06",
+          "estrategia_correccion": "Pedir al estudiante que verifique si el resultado está sobre cero o bajo cero antes de escribir el signo definitivo."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-01-A",
+          "oa": "MA07 OA 01",
+          "variante": "A",
+          "enunciado": "Calcula con números enteros: -5 + 8 =",
+          "respuestas_validas": [
+            "3",
+            "+3"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Ubícate en -5 en la recta numérica y avanza 8 espacios hacia la derecha (los positivos). ¿En qué número llegas?",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA07-01-B",
+          "oa": "MA07 OA 01",
+          "variante": "B",
+          "enunciado": "Si la temperatura está en 2 °C y baja 6 °C, ¿en cuántos grados queda? (incluye el signo):",
+          "respuestas_validas": [
+            "-4",
+            "-4°c",
+            "-4 °c"
+          ],
+          "respuesta_modelo": "-4",
+          "pista": "Desde 2 °C, al bajar 2 °C llegas a 0 °C. ¿Cuántos grados más debes seguir bajando bajo cero?",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-01-1",
+          "dificultad": "inicial",
+          "enunciado": "En un edificio, el ascensor parte en el piso -2 (segundo subterráneo) y sube 5 pisos. ¿A qué piso llega?",
+          "pista": "Subir significa sumar en sentido positivo: plantea -2 + 5.",
+          "pasos_guia": [
+            "Identifica la posición inicial: -2.",
+            "Identifica el desplazamiento: subir 5 pisos equivale a +5.",
+            "Avanza 2 pisos desde -2 para llegar al 0 y luego los 3 pisos restantes hasta el piso 3."
+          ],
+          "respuesta_modelo": "3",
+          "respuestas_validas": [
+            "3",
+            "+3",
+            "piso 3"
+          ]
+        },
+        {
+          "id": "R-MA07-01-2",
+          "dificultad": "intermedio",
+          "enunciado": "Calcula la siguiente sustracción de números enteros: 4 - (-7) =",
+          "pista": "Restar un número negativo equivale a sumar su opuesto positivo.",
+          "pasos_guia": [
+            "Reconoce que se está restando el entero negativo -7.",
+            "Transforma la sustracción en adición del inverso aditivo: 4 + 7.",
+            "Calcula la suma final: 11."
+          ],
+          "respuesta_modelo": "11",
+          "respuestas_validas": [
+            "11",
+            "+11"
+          ]
+        }
+      ],
+      "orientacion_pedagogica_sigra": {
+        "nota_autoria": "Material pedagógico elaborado para SIGRA 2.0; no constituye texto oficial del MINEDUC.",
+        "explicacion_simple": "Los números enteros permiten contar hacia arriba (positivos, +) y hacia abajo (negativos, -) tomando el 0 como referencia. Sumar un positivo mueve a la derecha y sumar un negativo mueve a la izquierda.",
+        "analogia_cotidiana": "Un termómetro en invierno (temperaturas sobre y bajo 0 °C) o un ascensor con pisos sobre el nivel de la calle y subterráneos.",
+        "representacion_concreta_pictorica_simbolica": "Concreto: fichas bicolores (azul = +1, roja = -1) formando pares nulos. Pictórico: saltos en la recta numérica horizontal o vertical. Simbólico: reglas de signos para adición y sustracción de enteros.",
+        "estrategia_retroalimentacion": "Ante errores de signo, evita dar la regla de memoria de inmediato; solicita ubicar el primer número en la recta y describir la dirección del segundo."
+      }
+    },
+    {
+      "codigo": "MA07 OA 03",
+      "curso": 7,
+      "eje": "Números",
+      "nombre": "Multiplicación y división de fracciones y decimales positivos",
+      "descripcion_oficial": "Resolver problemas que involucren la multiplicación y la división de fracciones y de decimales positivos de manera concreta, pictórica y simbólica (de forma manual y/o con software educativo).",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "oa_previos_indispensables": [
+        "MA06 OA 06",
+        "MA04 OA 05"
+      ],
+      "oa_posteriores": [
+        "MA08 OA 02"
+      ],
+      "justificacion_prerrequisitos": "Propuesta para revisión docente (articulación 7.º básico fundamentada en Bases Curriculares MINEDUC): requiere comprensión operativa de fracciones propias, impropias y números mixtos (MA06 OA 06), además de fluidez en el algoritmo de multiplicación de naturales (MA04 OA 05).",
+      "habilidades_cognitivas": [
+        "Resolver problemas",
+        "Representar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Multiplicación de fracciones (fracción de una fracción)",
+        "División de fracciones e inverso multiplicativo (recíproco)",
+        "Multiplicación de decimales positivos",
+        "División de decimales positivos",
+        "Simplificación de fracciones"
+      ],
+      "criterios_logro": [
+        "Representa pictóricamente la multiplicación de fracciones mediante modelos de área (rectángulos divididos).",
+        "Multiplica fracciones operando numerador por numerador y denominador por denominador, simplificando el resultado.",
+        "Divide fracciones multiplicando por el inverso multiplicativo del divisor y justifica el sentido de repartir o medir.",
+        "Resuelve problemas cotidianos que involucran multiplicar y dividir decimales positivos ubicando correctamente la coma decimal."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Multiplicar cruzado al multiplicar fracciones (confundiendo con comparación o división).",
+          "tipo": "error_procedimiento",
+          "ejemplo": "Calcular (2/3) × (3/4) como (2×4)/(3×3) = 8/9 en lugar de 6/12 = 1/2.",
+          "oa_previo_sugerido": "MA06 OA 06",
+          "estrategia_correccion": "Usar un rectángulo dividido en tercios y cuartos para mostrar que el numerador cuenta las celdas doblemente sombreadas (2×3) y el denominador el total de celdas (3×4)."
+        },
+        {
+          "descripcion": "Dividir fracciones multiplicando directo sin invertir la segunda fracción (divisor).",
+          "tipo": "error_procedimiento",
+          "ejemplo": "Calcular (1/2) ÷ (1/4) = 1/8 en lugar de 2.",
+          "oa_previo_sugerido": "MA06 OA 06",
+          "estrategia_correccion": "Plantear la pregunta de medida: '¿Cuántos cuartos caben en una mitad?' para evidenciar que la respuesta debe ser mayor que 1."
+        },
+        {
+          "descripcion": "Ubicar mal la coma decimal al multiplicar o dividir números decimales.",
+          "tipo": "error_calculo",
+          "ejemplo": "Responder 2,5 × 4 = 100 en lugar de 10,0.",
+          "oa_previo_sugerido": "MA04 OA 05",
+          "estrategia_correccion": "Fomentar la estimación previa del orden de magnitud (2,5 está entre 2 y 3; por 4 debe estar entre 8 y 12) antes de contar las cifras decimales."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-03-A",
+          "oa": "MA07 OA 03",
+          "variante": "A",
+          "enunciado": "Calcula: (2/3) × (3/4) = (escribe como a/b):",
+          "respuestas_validas": [
+            "1/2",
+            "6/12"
+          ],
+          "respuesta_modelo": "1/2 (o 6/12)",
+          "pista": "Multiplica los numeradores entre sí (2 × 3) y los denominadores entre sí (3 × 4). Luego, si puedes, simplifica.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA07-03-B",
+          "oa": "MA07 OA 03",
+          "variante": "B",
+          "enunciado": "Calcula: (1/2) ÷ (1/4) =",
+          "respuestas_validas": [
+            "2",
+            "4/2"
+          ],
+          "respuesta_modelo": "2",
+          "pista": "Piensa cuántos cuartos caben en la mitad de un entero, o multiplica 1/2 por la fracción invertida de 1/4.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-03-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula la siguiente multiplicación de decimales: 2,5 × 4 =",
+          "pista": "Multiplica 25 × 4 como si fueran números naturales y luego ubica la coma dejando 1 cifra decimal.",
+          "pasos_guia": [
+            "Estima el resultado: 2,5 × 4 debe ser un poco más que 2 × 4 = 8.",
+            "Multiplica sin la coma: 25 × 4 = 100.",
+            "Como 2,5 tiene una cifra decimal, ubica la coma dejando una cifra a la derecha: 10,0 = 10."
+          ],
+          "respuesta_modelo": "10",
+          "respuestas_validas": [
+            "10",
+            "10,0",
+            "10.0"
+          ]
+        },
+        {
+          "id": "R-MA07-03-2",
+          "dificultad": "intermedio",
+          "enunciado": "Una botella contiene 1,5 litros de jugo y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se llenan?",
+          "pista": "Plantea la división 1,5 ÷ 0,25. Puedes amplificar ambos números por 100 para dividir números naturales: 150 ÷ 25.",
+          "pasos_guia": [
+            "Identifica la operación: repartir 1,5 litros en porciones de 0,25 litros corresponde a 1,5 ÷ 0,25.",
+            "Multiplica dividendo y divisor por 100 para eliminar las comas: 150 ÷ 25.",
+            "Calcula 150 ÷ 25 = 6 vasos."
+          ],
+          "respuesta_modelo": "6",
+          "respuestas_validas": [
+            "6",
+            "6 vasos"
+          ]
+        }
+      ],
+      "orientacion_pedagogica_sigra": {
+        "nota_autoria": "Material pedagógico elaborado para SIGRA 2.0; no constituye texto oficial del MINEDUC.",
+        "explicacion_simple": "Multiplicar fracciones significa tomar una parte de otra parte (numerador por numerador y denominador por denominador). Dividir fracciones equivale a preguntar cuántas veces cabe el divisor en el dividendo, lo que simbólicamente se resuelve multiplicando por el inverso del divisor.",
+        "analogia_cotidiana": "Cortar una torta a la mitad y luego repartir esa mitad en porciones de un cuarto de torta, o envasar litros de jugo en vasos medidores.",
+        "representacion_concreta_pictorica_simbolica": "Concreto: plegado de papel transparente y tazas medidoras. Pictórico: cuadrículas de área y barras fraccionarias. Simbólico: algoritmo (a/b)×(c/d) = (ac)/(bd) y amplificación de decimales por potencias de 10.",
+        "estrategia_retroalimentacion": "Solicita siempre una estimación de sentido antes de revisar el algoritmo, especialmente para desmontar la creencia de que 'multiplicar siempre agranda' y 'dividir siempre achica'."
+      }
+    },
+    {
+      "codigo": "MA07 OA 04",
+      "curso": 7,
+      "eje": "Números",
+      "nombre": "Concepto, cálculo y aplicación de porcentajes",
+      "descripcion_oficial": "Mostrar que comprenden el concepto de porcentaje: representándolo pictóricamente; calculando de varias maneras; aplicándolo a situaciones sencillas.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "oa_previos_indispensables": [
+        "MA06 OA 04"
+      ],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "Propuesta para revisión docente (articulación 7.º básico fundamentada en Bases Curriculares MINEDUC): consolida la noción inicial de porcentaje como parte de 100 y su relación con fracciones y decimales introducida en 6.º básico (MA06 OA 04), avanzando hacia múltiples estrategias de cálculo y resolución de problemas.",
+      "habilidades_cognitivas": [
+        "Representar",
+        "Resolver problemas",
+        "Modelar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Porcentaje como razón con consecuente 100",
+        "Equivalencia porcentaje-fracción-decimal",
+        "Porcentajes referentes (10 %, 25 %, 50 %, 75 %, 100 %)",
+        "Cálculo de descuento y recargo porcentual"
+      ],
+      "criterios_logro": [
+        "Representa porcentajes en cuadrículas de 100 partes y en barras proporcionales.",
+        "Calcula el porcentaje de una cantidad utilizando al menos dos estrategias (fracción equivalente, decimal o regla de tres / cálculo del 10 %).",
+        "Resuelve problemas sencillos de descuentos, aumentos y encuestas interpretando correctamente qué cantidad representa el 100 %."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confundir el porcentaje con una cantidad fija y restarlo o sumarlo directamente al precio.",
+          "tipo": "dificultad_conceptual",
+          "ejemplo": "En un descuento del 25 % sobre $200, restar 200 - 25 = 175 en lugar de calcular el 25 % de 200.",
+          "oa_previo_sugerido": "MA06 OA 04",
+          "estrategia_correccion": "Recordar que 25 % significa '25 de cada 100'; si hay 200 (dos grupos de 100), el descuento es dos veces 25, es decir, 50."
+        },
+        {
+          "descripcion": "Responder el valor del descuento cuando se pregunta por el precio final (o viceversa).",
+          "tipo": "distraccion",
+          "ejemplo": "Entregar $300 en vez de $1.700 cuando se pregunta por el precio final de un producto de $2.000 con 15 % de descuento.",
+          "oa_previo_sugerido": "MA06 OA 04",
+          "estrategia_correccion": "Subrayar la pregunta del enunciado y distinguir explícitamente dos pasos: 1) monto del descuento y 2) precio final."
+        },
+        {
+          "descripcion": "Olvidar dividir por 100 al aplicar la fórmula (N × p) ÷ 100.",
+          "tipo": "error_calculo",
+          "ejemplo": "Calcular el 20 % de 150 como 150 × 20 = 3.000.",
+          "oa_previo_sugerido": "MA06 OA 04",
+          "estrategia_correccion": "Contrastar el resultado con el total (el 20 % de 150 no puede ser mayor que 150) y practicar el atajo de calcular primero el 10 %."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-04-A",
+          "oa": "MA07 OA 04",
+          "variante": "A",
+          "enunciado": "¿Cuánto es el 20 % de 150?",
+          "respuestas_validas": [
+            "30"
+          ],
+          "respuesta_modelo": "30",
+          "pista": "Primero calcula el 10 % de 150 dividiendo por 10; luego multiplica ese resultado por 2 para obtener el 20 %.",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA07-04-B",
+          "oa": "MA07 OA 04",
+          "variante": "B",
+          "enunciado": "Una polera cuesta $200 y tiene 25 % de descuento. ¿De cuánto es el descuento en pesos?",
+          "respuestas_validas": [
+            "50",
+            "$50"
+          ],
+          "respuesta_modelo": "50",
+          "pista": "El 25 % equivale a la cuarta parte (1/4) del total. Divide 200 por 4.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-04-1",
+          "dificultad": "inicial",
+          "enunciado": "En un curso de 40 estudiantes, el 50 % participa en talleres deportivos. ¿Cuántos estudiantes participan?",
+          "pista": "El 50 % representa exactamente la mitad del total.",
+          "pasos_guia": [
+            "Identifica el 100 % (el total del curso): 40 estudiantes.",
+            "Asocia el 50 % con la fracción 1/2 (la mitad).",
+            "Divide 40 ÷ 2 = 20 estudiantes."
+          ],
+          "respuesta_modelo": "20",
+          "respuestas_validas": [
+            "20",
+            "20 estudiantes"
+          ]
+        },
+        {
+          "id": "R-MA07-04-2",
+          "dificultad": "intermedio",
+          "enunciado": "Un cuaderno vale $2.000 y tiene un 15 % de descuento. ¿Cuál es el precio final que debes pagar?",
+          "pista": "Calcula primero el 10 % y el 5 % de 2.000 para hallar el descuento; luego réstalo al precio original.",
+          "pasos_guia": [
+            "Calcula el 10 % de 2.000: 2.000 ÷ 10 = 200.",
+            "Calcula el 5 % (la mitad del 10 %): 100. Así, el 15 % de descuento es 200 + 100 = $300.",
+            "Resta el descuento al precio original: 2.000 - 300 = $1.700."
+          ],
+          "respuesta_modelo": "1700",
+          "respuestas_validas": [
+            "1700",
+            "1.700",
+            "$1700",
+            "$1.700"
+          ]
+        }
+      ],
+      "orientacion_pedagogica_sigra": {
+        "nota_autoria": "Material pedagógico elaborado para SIGRA 2.0; no constituye texto oficial del MINEDUC.",
+        "explicacion_simple": "Un porcentaje expresa cuántas partes de cada 100 corresponden a una situación. Se puede calcular multiplicando por la fracción p/100, por el decimal equivalente o combinando porcentajes fáciles como 10 %, 25 % y 50 %.",
+        "analogia_cotidiana": "La batería del celular (100 % llena, 50 % a la mitad, 25 % un cuarto) y las liquidaciones con descuentos en tiendas.",
+        "representacion_concreta_pictorica_simbolica": "Concreto: 100 fichas o bloques base 10 formando una placa. Pictórico: cuadrícula de 10×10 y barra porcentual de 0 % a 100 %. Simbólico: p % de N = (p/100) × N.",
+        "estrategia_retroalimentacion": "Promueve siempre la verificación por estimación: si piden el 20 % de 150, pregunta primero cuánto sería el 50 % (75) y el 10 % (15) para acotar la respuesta."
+      }
+    },
+    {
+      "codigo": "MA07 OA 09",
+      "curso": 7,
+      "eje": "Álgebra y Funciones",
+      "nombre": "Modelamiento y resolución de ecuaciones e inecuaciones lineales",
+      "descripcion_oficial": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma: ax = b; x/a = b (a, b y c en Z; a ≠ 0); ax < b; ax > b; x/a < b; x/a > b (a, b y c en N; a ≠ 0); ax + b = c.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "oa_previos_indispensables": [
+        "MA06 OA 11"
+      ],
+      "oa_posteriores": [
+        "MA08 OA 08"
+      ],
+      "justificacion_prerrequisitos": "Propuesta para revisión docente (articulación 7.º básico fundamentada en Bases Curriculares MINEDUC): profundiza la resolución de ecuaciones de primer grado con una incógnita introducida en 6.º básico (MA06 OA 11), ampliándola a estructuras con división (x/a = b), dos pasos (ax + b = c) e inecuaciones lineales.",
+      "habilidades_cognitivas": [
+        "Modelar",
+        "Resolver problemas",
+        "Representar",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Incógnita y ecuación lineal",
+        "Igualdad y balanza en equilibrio",
+        "Operación inversa para despejar la incógnita",
+        "Inecuación lineal y conjunto solución",
+        "Comprobación de la solución"
+      ],
+      "criterios_logro": [
+        "Traduce enunciados cotidianos a ecuaciones lineales de la forma ax = b, x/a = b y ax + b = c.",
+        "Despeja la incógnita aplicando operaciones inversas en ambos lados de la igualdad manteniendo el equilibrio.",
+        "Resuelve inecuaciones lineales sencillas e interpreta su conjunto solución en contexto.",
+        "Comprueba la solución obtenida sustituyendo el valor hallado en la ecuación original."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Aplicar la misma operación en vez de la operación inversa al transponer términos.",
+          "tipo": "error_procedimiento",
+          "ejemplo": "En 3x + 5 = 20, escribir 3x = 20 + 5 = 25 en lugar de 3x = 20 - 5 = 15.",
+          "oa_previo_sugerido": "MA06 OA 11",
+          "estrategia_correccion": "Usar el modelo de balanza en equilibrio: para eliminar +5 del lado izquierdo se debe restar 5 en ambos platillos."
+        },
+        {
+          "descripcion": "Confundir la estructura x/a = b con ax = b, dividiendo en lugar de multiplicar.",
+          "tipo": "dificultad_conceptual",
+          "ejemplo": "En x/4 = 6, responder x = 6 ÷ 4 = 1,5 en lugar de x = 6 × 4 = 24.",
+          "oa_previo_sugerido": "MA06 OA 11",
+          "estrategia_correccion": "Leer la ecuación en lenguaje natural: '¿Qué número dividido en 4 partes iguales da 6?' y comprobar sustituyendo 24/4 = 6."
+        },
+        {
+          "descripcion": "Cometer un error de cálculo al dividir o restar durante el despeje sin comprobar la respuesta.",
+          "tipo": "error_calculo",
+          "ejemplo": "En 4x = 28, escribir x = 6 en lugar de x = 7.",
+          "oa_previo_sugerido": "MA06 OA 11",
+          "estrategia_correccion": "Instalar la verificación obligatoria: reemplazar el valor hallado en 4 × ( ) y confirmar si resulta 28."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-09-A",
+          "oa": "MA07 OA 09",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: 3x + 5 = 20. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "5",
+            "x=5",
+            "x = 5"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Primero resta 5 a ambos lados de la ecuación para despejar 3x; luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA07-09-B",
+          "oa": "MA07 OA 09",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: x/4 = 6. ¿Cuál es el valor de x?",
+          "respuestas_validas": [
+            "24",
+            "x=24",
+            "x = 24"
+          ],
+          "respuesta_modelo": "24",
+          "pista": "Pregúntate: ¿qué número dividido por 4 da como resultado 6? Usa la operación inversa de dividir.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-09-1",
+          "dificultad": "inicial",
+          "enunciado": "Resuelve la ecuación: 4x = 28. ¿Cuál es el valor de x?",
+          "pista": "Como el 4 multiplica a la x, divide ambos lados de la igualdad por 4.",
+          "pasos_guia": [
+            "Identifica la operación que acompaña a x: multiplicación por 4.",
+            "Divide ambos lados por 4: x = 28 ÷ 4.",
+            "Obtiene x = 7 y comprueba: 4 × 7 = 28."
+          ],
+          "respuesta_modelo": "7",
+          "respuestas_validas": [
+            "7",
+            "x=7",
+            "x = 7"
+          ]
+        },
+        {
+          "id": "R-MA07-09-2",
+          "dificultad": "intermedio",
+          "enunciado": "Compré 2 cuadernos iguales y un lápiz de $500, gastando $2.100 en total. Si la ecuación es 2x + 500 = 2100, ¿cuánto cuesta cada cuaderno (valor de x)?",
+          "pista": "Resta primero el valor del lápiz ($500) al total gastado, y luego divide por 2 cuadernos.",
+          "pasos_guia": [
+            "Resta 500 en ambos lados: 2x = 2100 - 500 = 1600.",
+            "Divide ambos lados por 2: x = 1600 ÷ 2 = 800.",
+            "Comprueba en el contexto: 2 × 800 + 500 = 1600 + 500 = 2100."
+          ],
+          "respuesta_modelo": "800",
+          "respuestas_validas": [
+            "800",
+            "$800",
+            "x=800",
+            "x = 800"
+          ]
+        }
+      ],
+      "orientacion_pedagogica_sigra": {
+        "nota_autoria": "Material pedagógico elaborado para SIGRA 2.0; no constituye texto oficial del MINEDUC.",
+        "explicacion_simple": "Una ecuación es una igualdad con un valor desconocido (x) que funciona como una balanza equilibrada: cualquier operación que hagas en un lado debes hacerla en el otro hasta dejar la x sola. En una inecuación, la balanza está inclinada (< o >) y el resultado es un conjunto de valores posibles.",
+        "analogia_cotidiana": "Una balanza de dos platillos con bolsas cerradas de igual peso (x) y pesas conocidas, o calcular el precio unitario en una boleta de compras.",
+        "representacion_concreta_pictorica_simbolica": "Concreto: balanza con cubos y sobres que representan la incógnita. Pictórico: diagramas de balanza y barras de modelo. Simbólico: despeje algebraico paso a paso y comprobación.",
+        "estrategia_retroalimentacion": "Cuando el estudiante falle el despeje, pídele que reemplace su número en la ecuación original para que descubra por sí mismo que la igualdad no se cumple."
+      }
+    },
+    {
+      "codigo": "MA07 OA 16",
+      "curso": 7,
+      "eje": "Probabilidad y Estadística",
+      "nombre": "Tablas de frecuencias, gráficos y medidas de tendencia central",
+      "descripcion_oficial": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo, y calcular medidas de tendencia central (media aritmética, mediana y moda) para resumir información.",
+      "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "pendiente_revision_docente",
+      "oa_previos_indispensables": [
+        "MA05 OA 23"
+      ],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "Propuesta para revisión docente (articulación 7.º básico fundamentada en Bases Curriculares MINEDUC): amplía el cálculo e interpretación del promedio de datos introducido en 5.º básico (MA05 OA 23) hacia el conjunto completo de medidas de tendencia central (media, mediana y moda) y la organización en tablas de frecuencias.",
+      "habilidades_cognitivas": [
+        "Representar",
+        "Resolver problemas",
+        "Argumentar y comunicar"
+      ],
+      "conceptos_clave": [
+        "Población y muestra",
+        "Frecuencia absoluta y frecuencia relativa",
+        "Media aritmética (promedio)",
+        "Mediana (valor central ordenado)",
+        "Moda (valor más frecuente)"
+      ],
+      "criterios_logro": [
+        "Organiza datos de una muestra en tablas de frecuencia absoluta y relativa y selecciona gráficos adecuados.",
+        "Calcula la media aritmética sumando todos los datos y dividiendo por la cantidad total de observaciones.",
+        "Determina la mediana ordenando los datos de menor a mayor, tanto para cantidad impar como par de datos.",
+        "Identifica la moda en conjuntos de datos numéricos y categóricos y compara cuál medida representa mejor una muestra."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Calcular la mediana eligiendo el dato del centro sin ordenar previamente la lista.",
+          "tipo": "error_procedimiento",
+          "ejemplo": "En 9, 3, 7, 5, 11 elegir 7 por coincidencia o en 2, 10, 4 elegir 10 sin ordenar a 2, 4, 10.",
+          "oa_previo_sugerido": "MA05 OA 23",
+          "estrategia_correccion": "Reforzar la regla invariable de dos pasos: 1) ordenar siempre de menor a mayor, 2) tachar extremos de uno en uno hasta hallar el centro."
+        },
+        {
+          "descripcion": "Dividir por un número distinto al total de datos (por ejemplo, por la cantidad de valores únicos) al calcular la media.",
+          "tipo": "error_calculo",
+          "ejemplo": "En las notas 4, 5, 6, 5 sumar 20 y dividir por 3 (valores distintos) en vez de 4.",
+          "oa_previo_sugerido": "MA05 OA 23",
+          "estrategia_correccion": "Contar explícitamente todos los datos de la lista (incluidos los repetidos) antes de realizar la división."
+        },
+        {
+          "descripcion": "Confundir la moda con la frecuencia máxima (responder cuántas veces se repite en vez de qué dato es).",
+          "tipo": "dificultad_conceptual",
+          "ejemplo": "En 12, 13, 12, 14, 12, 13 responder que la moda es 3 (las repeticiones) en lugar de 12.",
+          "oa_previo_sugerido": "MA05 OA 23",
+          "estrategia_correccion": "Vincular 'moda' con 'el dato que está de moda' (el valor observado, no el conteo)."
+        }
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA07-16-A",
+          "oa": "MA07 OA 16",
+          "variante": "A",
+          "enunciado": "Calcula la media aritmética (promedio) de las siguientes notas: 4, 5, 6 y 5.",
+          "respuestas_validas": [
+            "5",
+            "5,0",
+            "5.0"
+          ],
+          "respuesta_modelo": "5",
+          "pista": "Suma las 4 notas y luego divide el resultado por la cantidad total de notas (4).",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA07-16-B",
+          "oa": "MA07 OA 16",
+          "variante": "B",
+          "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 7, 5, 11.",
+          "respuestas_validas": [
+            "7"
+          ],
+          "respuesta_modelo": "7",
+          "pista": "Primero ordena los 5 números de menor a mayor y luego identifica el que queda exactamente en el medio.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA07-16-1",
+          "dificultad": "inicial",
+          "enunciado": "Las edades de un grupo de amigos son: 12, 13, 12, 14, 12, 13. ¿Cuál es la moda de las edades?",
+          "pista": "Cuenta cuántas veces aparece cada edad y elige la edad que más se repite.",
+          "pasos_guia": [
+            "Cuenta la frecuencia de cada edad: 12 aparece 3 veces, 13 aparece 2 veces y 14 aparece 1 vez.",
+            "Identifica el valor con mayor frecuencia: 12 años.",
+            "Verifica que respondes el dato (12) y no la cantidad de repeticiones (3)."
+          ],
+          "respuesta_modelo": "12",
+          "respuestas_validas": [
+            "12",
+            "12 años"
+          ]
+        },
+        {
+          "id": "R-MA07-16-2",
+          "dificultad": "intermedio",
+          "enunciado": "En una encuesta sobre la cantidad de mascotas por casa se obtuvieron los datos: 0, 2, 1, 2, 3, 4. Calcula la mediana de estos datos.",
+          "pista": "Ordena los 6 datos de menor a mayor. Como hay una cantidad par de datos, promedia los dos que quedan en el centro.",
+          "pasos_guia": [
+            "Ordena los datos de menor a mayor: 0, 1, 2, 2, 3, 4.",
+            "Identifica los dos datos centrales (posiciones 3 y 4): 2 y 2.",
+            "Calcula el promedio de ambos: (2 + 2) ÷ 2 = 2."
+          ],
+          "respuesta_modelo": "2",
+          "respuestas_validas": [
+            "2",
+            "2 mascotas"
+          ]
+        }
+      ],
+      "orientacion_pedagogica_sigra": {
+        "nota_autoria": "Material pedagógico elaborado para SIGRA 2.0; no constituye texto oficial del MINEDUC.",
+        "explicacion_simple": "Las tablas de frecuencias ordenan cuántos datos hay de cada valor, y las medidas de tendencia central resumen el grupo en un solo número: la media reparte equitativamente (promedio), la mediana es el valor del medio al ordenar y la moda es el dato más repetido.",
+        "analogia_cotidiana": "Las notas de un semestre en el colegio (promedio), ordenar a los estudiantes por estatura y mirar al del centro (mediana) o ver la talla de zapatilla más vendida en una tienda (moda).",
+        "representacion_concreta_pictorica_simbolica": "Concreto: torres de cubos apilables para nivelar la media y ordenar físicamente para la mediana. Pictórico: gráficos de barras y diagramas de puntos. Simbólico: tablas de frecuencia absoluta/relativa y fórmulas de media, mediana y moda.",
+        "estrategia_retroalimentacion": "Ante confusiones entre las tres medidas, asocia cada nombre con una acción breve: Media = repartir parejo, Mediana = ordenar y mirar el medio, Moda = la más repetida."
+      }
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "curso": 2,
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA02 OA 09",
+      "curso": 2,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden la adición y la sustracción en el ámbito del 0 al 100 (sin reserva).",
+      "fuente_oficial": "Bases Curriculares Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Adición de números de hasta dos cifras sin canje en el ámbito del 0 al 100",
+        "Sustracción de números de hasta dos cifras sin desagrupación en el ámbito del 0 al 100",
+        "Valor posicional de decenas y unidades en el cálculo escrito y mental",
+        "Resolución de problemas aditivos de juntar, agregar, quitar y comparar",
+        "Relación inversa entre suma y resta para comprobar resultados"
+      ],
+      "habilidades_necesarias": [
+        "Descomponer números de dos dígitos en decenas y unidades",
+        "Alinear unidades con unidades y decenas con decenas",
+        "Modelar situaciones cotidianas mediante una operación de suma o resta",
+        "Comprobar resultados usando conteo, recta numérica o la operación inversa"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 09"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA02 OA 11",
+        "MA02 OA 13"
+      ],
+      "oa_posteriores": [
+        "MA03 OA 06",
+        "MA03 OA 08",
+        "MA03 OA 13"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración SIGRA: Extender la suma y la resta hasta 100 exige dominar primero el cálculo aditivo hasta 20 (MA01 OA 09). A su vez, este OA sostiene la adición iterada de MA02 OA 11 y el equilibrio de expresiones en MA02 OA 13, preparando el salto hacia adiciones y sustracciones con reserva (MA03 OA 06), multiplicaciones mayores (MA03 OA 08) y ecuaciones simples (MA03 OA 13).",
+      "indicadores_de_logro": [
+        "Resuelve adiciones sin reserva hasta 100 agrupando unidades y decenas por separado.",
+        "Calcula sustracciones sin desagrupación hasta 100 verificando que el minuendo sea mayor o igual al sustraendo en cada posición.",
+        "Identifica la operación adecuada frente a un problema cotidiano con cantidades hasta 100.",
+        "Verifica una resta sumando el resultado con el número que se quitó."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Sumar o restar mezclando unidades con decenas cuando uno de los números tiene una sola cifra (por ejemplo, calcular 42 + 5 como 92).",
+          "estrategia_superacion": "Usar una tabla de valor posicional con columnas D y U y representar ambos números con bloques multibase antes de operar.",
+          "oa_previo_sugerido": "MA01 OA 09"
+        },
+        {
+          "tipo": "error_calculo",
+          "descripcion": "Cometer errores de conteo en los dígitos de las unidades o decenas al sumar o restar mentalmente.",
+          "estrategia_superacion": "Practicar descomposiciones aditivas del 0 al 9 y verificar cada cálculo contando hacia adelante o hacia atrás en la tabla del 100.",
+          "oa_previo_sugerido": "MA01 OA 09"
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Confundir si un problema requiere sumar o restar guiándose solo por una palabra aislada sin analizar la acción descrita.",
+          "estrategia_superacion": "Dibujar un esquema parte-todo para distinguir si falta el total o una de las partes antes de elegir el signo.",
+          "oa_previo_sugerido": "MA01 OA 09"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "No distinguir el valor de un dígito según ocupe el lugar de las decenas o de las unidades.",
+        "Creer que en la resta se puede cambiar el orden de los números igual que en la suma.",
+        "Dificultad para interpretar problemas de comparación como 'cuántos más tiene'."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-09-A",
+          "variante": "A",
+          "enunciado": "En una biblioteca escolar hay 34 libros de cuentos y llegan 25 libros nuevos. ¿Cuántos libros de cuentos hay ahora en total?",
+          "respuestas_validas": [
+            "59",
+            "59 libros",
+            "cincuenta y nueve"
+          ],
+          "respuesta_modelo": "59",
+          "pista": "Suma primero las unidades (4 + 5) y luego las decenas (30 + 20).",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA02-09-B",
+          "variante": "B",
+          "enunciado": "Martina reunió 68 láminas y regaló 23 a su hermano. ¿Cuántas láminas le quedaron a Martina?",
+          "respuestas_validas": [
+            "45",
+            "45 laminas",
+            "45 láminas",
+            "cuarenta y cinco"
+          ],
+          "respuesta_modelo": "45",
+          "pista": "Resta las unidades (8 - 3) y luego resta las decenas (60 - 20).",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "Calcula 41 + 17 separando decenas y unidades.",
+          "respuestas_validas": [
+            "58",
+            "cincuenta y ocho"
+          ],
+          "respuesta_modelo": "58",
+          "pista": "Junta 40 + 10 y aparte 1 + 7; después une ambos resultados."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "Un bus lleva 76 pasajeros y en una parada bajan 34. ¿Cuántos pasajeros siguen en el bus?",
+          "respuestas_validas": [
+            "42",
+            "42 pasajeros",
+            "cuarenta y dos"
+          ],
+          "respuesta_modelo": "42",
+          "pista": "A 76 quítale 30 y luego quítale 4."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avance": "Responde correctamente ambas variantes diagnósticas o corrige con una pista mínima explicando decenas y unidades; puede avanzar a MA02 OA 11 o MA03 OA 06.",
+        "refuerzo_mismo_nivel": "Acierta solo una variante o muestra fallas de alineación/cálculo en decenas y unidades; practicar con ejercicios de reforzamiento de MA02 OA 09.",
+        "retroceso_oa_previo": "Falla ambas variantes con dificultad conceptual para sumar o restar dígitos básicos; retroceder a MA01 OA 09."
+      }
+    },
+    {
+      "codigo": "MA02 OA 11",
+      "curso": 2,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden la multiplicación usando representaciones concretas y pictóricas, expresándola como adición de sumandos iguales (tablas del 2, 5 y 10).",
+      "fuente_oficial": "Bases Curriculares Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Grupos con igual cantidad de elementos en situaciones concretas y dibujos",
+        "Adición iterada de sumandos iguales",
+        "Escritura de la multiplicación como cantidad de grupos por elementos en cada grupo",
+        "Construcción y aplicación de las tablas del 2, del 5 y del 10",
+        "Conteo de 2 en 2, de 5 en 5 y de 10 en 10"
+      ],
+      "habilidades_necesarias": [
+        "Agrupar objetos en conjuntos de igual tamaño",
+        "Traducir una suma repetida a una expresión con el signo ×",
+        "Contar por saltos iguales en secuencias de 2, 5 y 10",
+        "Resolver problemas sencillos de grupos iguales usando dibujos o arreglos"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 09"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA02 OA 09"
+      ],
+      "oa_posteriores": [
+        "MA03 OA 08"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración SIGRA: Comprender la multiplicación como suma reiterada requiere soltura en adiciones simples (MA01 OA 09) y se fortalece con el cálculo hasta 100 de MA02 OA 09. Dominar las tablas del 2, 5 y 10 sienta la base directa para ampliar las tablas de multiplicar en MA03 OA 08.",
+      "indicadores_de_logro": [
+        "Representa con dibujos o material concreto situaciones de grupos con igual cantidad de elementos.",
+        "Expresa una adición de sumandos iguales como una multiplicación y viceversa.",
+        "Calcula productos de las tablas del 2, 5 y 10 mediante conteo de saltos o suma repetida.",
+        "Resuelve problemas cotidianos que involucran grupos de 2, 5 o 10 elementos."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Sumar los dos factores en vez de multiplicar (por ejemplo, responder 7 para 5 × 2).",
+          "estrategia_superacion": "Dibujar 5 bolsas con 2 fichas en cada una y contar el total de 2 en 2 para diferenciar 'veces' de 'más'.",
+          "oa_previo_sugerido": "MA01 OA 09"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Contar un grupo de más o de menos al realizar la suma iterada o el conteo por saltos.",
+          "estrategia_superacion": "Tachar o marcar con dedos cada grupo contado mientras se escribe la secuencia (5, 10, 15, 20).",
+          "oa_previo_sugerido": "MA01 OA 09"
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Confundir el número de grupos con la cantidad de elementos por grupo al leer el enunciado.",
+          "estrategia_superacion": "Subrayar con dos colores distintos 'cuántos grupos hay' y 'cuántos elementos tiene cada grupo' antes de dibujar.",
+          "oa_previo_sugerido": "MA01 OA 09"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "No reconocer que la multiplicación exige grupos del mismo tamaño.",
+        "Confundir el símbolo × con el símbolo +.",
+        "Memorizar resultados sin comprender qué significa 'veces' en una situación concreta."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-11-A",
+          "variante": "A",
+          "enunciado": "Hay 4 cajas y cada caja tiene 5 lápices. ¿Cuántos lápices hay en total?",
+          "respuestas_validas": [
+            "20",
+            "20 lapices",
+            "20 lápices",
+            "veinte"
+          ],
+          "respuesta_modelo": "20",
+          "pista": "Puedes escribirlo como 5 + 5 + 5 + 5 o contar de 5 en 5 cuatro veces.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA02-11-B",
+          "variante": "B",
+          "enunciado": "Si compras 6 paquetes con 2 galletas en cada uno, ¿cuántas galletas tienes en total?",
+          "respuestas_validas": [
+            "12",
+            "12 galletas",
+            "doce"
+          ],
+          "respuesta_modelo": "12",
+          "pista": "Cuenta de 2 en 2 seis veces: 2, 4, 6...",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "Escribe el resultado de 3 × 10 pensándolo como 10 + 10 + 10.",
+          "respuestas_validas": [
+            "30",
+            "treinta"
+          ],
+          "respuesta_modelo": "30",
+          "pista": "Cuenta de 10 en 10 tres veces."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "En un jardín hay 7 maceteros y en cada uno florecieron 5 flores. ¿Cuántas flores hay en total?",
+          "respuestas_validas": [
+            "35",
+            "35 flores",
+            "treinta y cinco"
+          ],
+          "respuesta_modelo": "35",
+          "pista": "Haz 7 saltos de 5 en 5: 5, 10, 15, 20..."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avance": "Resuelve correctamente ambas variantes y logra explicar la relación entre grupos iguales y multiplicación; puede proyectarse hacia MA03 OA 08.",
+        "refuerzo_mismo_nivel": "Resuelve una variante o comete errores de conteo en los saltos; reforzar con arreglos concretos y los ejercicios de MA02 OA 11.",
+        "retroceso_oa_previo": "Confunde reiteradamente multiplicar con sumar los dos números o no logra sumar iteradamente; retroceder a MA01 OA 09."
+      }
+    },
+    {
+      "codigo": "MA02 OA 13",
+      "curso": 2,
+      "eje": "Patrones y Álgebra",
+      "descripcion_oficial": "Demostrar, explicar y registrar la igualdad y la desigualdad en forma concreta y pictórica del 0 al 20, usando el símbolo igual (=) y los símbolos no igual (>, <).",
+      "fuente_oficial": "Bases Curriculares Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Noción de igualdad como equilibrio entre dos cantidades o expresiones",
+        "Noción de desigualdad como desequilibrio (mayor que y menor que)",
+        "Uso de los símbolos =, > y < en el ámbito del 0 al 20",
+        "Representación con balanza concreta o pictórica",
+        "Completación de igualdades simples agregando o quitando elementos"
+      ],
+      "habilidades_necesarias": [
+        "Comparar dos cantidades o sumas simples hasta 20",
+        "Interpretar una balanza equilibrada o inclinada",
+        "Registrar correctamente los símbolos =, > y < entre dos expresiones",
+        "Argumentar por qué dos expresiones representan el mismo o distinto valor"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 06"
+      ],
+      "oa_previos_complementarios": [
+        "MA01 OA 11"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA02 OA 09"
+      ],
+      "oa_posteriores": [
+        "MA03 OA 13"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración SIGRA: Comparar expresiones mediante =, > y < necesita saber componer y descomponer números (MA01 OA 06) y reconocer regularidades simples (MA01 OA 11). Se vincula con MA02 OA 09 al evaluar sumas y restas equivalentes y prepara el terreno para resolver ecuaciones de un paso en MA03 OA 13.",
+      "indicadores_de_logro": [
+        "Determina si dos cantidades o sumas hasta 20 son iguales o desiguales usando una balanza o dibujos.",
+        "Escribe el símbolo correcto (=, > o <) al comparar dos números o expresiones simples.",
+        "Identifica qué número falta para equilibrar una igualdad sencilla en el ámbito del 0 al 20.",
+        "Explica con sus palabras que el signo = significa 'tiene el mismo valor que'."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Interpretar el signo = únicamente como 'aquí va el resultado' y no como equivalencia entre ambos lados (por ejemplo, responder 12 en 7 + 5 = ___ + 4).",
+          "estrategia_superacion": "Modelar ambos lados sobre una balanza de platos y comprobar que el total del lado izquierdo debe igualar al total del lado derecho.",
+          "oa_previo_sugerido": "MA01 OA 06"
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Invertir la orientación de los símbolos > y < al registrar cuál cantidad es mayor.",
+          "estrategia_superacion": "Asociar la abertura amplia del símbolo al número mayor y la punta al número menor, leyendo siempre de izquierda a derecha.",
+          "oa_previo_sugerido": "MA01 OA 06"
+        },
+        {
+          "tipo": "error_calculo",
+          "descripcion": "Calcular mal uno de los lados de la expresión antes de comparar.",
+          "estrategia_superacion": "Escribir el valor parcial debajo de cada expresión antes de decidir qué símbolo colocar en el medio.",
+          "oa_previo_sugerido": "MA01 OA 06"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Concepción operacional rígida del signo igual en vez de concepción relacional.",
+        "Confusión al comparar expresiones cuando la suma aparece al lado derecho del signo igual.",
+        "Dificultad para leer en voz alta 'es menor que' y 'es mayor que' según la dirección del símbolo."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-13-A",
+          "variante": "A",
+          "enunciado": "¿Qué símbolo debes escribir entre las dos expresiones para que sea verdadero: 8 + 6 ___ 15? (Responde con =, > o <).",
+          "respuestas_validas": [
+            "<",
+            "menor que",
+            "es menor que"
+          ],
+          "respuesta_modelo": "<",
+          "pista": "Calcula primero 8 + 6 y compara ese resultado con 15. La punta del símbolo apunta al número menor.",
+          "error_tipico_asociado": "distraccion"
+        },
+        {
+          "id": "P-MA02-13-B",
+          "variante": "B",
+          "enunciado": "Para que una balanza quede equilibrada, ¿qué número falta en el espacio? 9 + 4 = 10 + ___",
+          "respuestas_validas": [
+            "3",
+            "tres"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Calcula cuánto vale 9 + 4; el lado derecho también debe sumar esa misma cantidad.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "Completa con el símbolo =, > o <: 17 ___ 12.",
+          "respuestas_validas": [
+            ">",
+            "mayor que",
+            "es mayor que"
+          ],
+          "respuesta_modelo": ">",
+          "pista": "La abertura grande mira siempre hacia el número mayor."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "¿Qué número falta para que la igualdad sea verdadera? 6 + 8 = ___ + 5",
+          "respuestas_validas": [
+            "9",
+            "nueve"
+          ],
+          "respuesta_modelo": "9",
+          "pista": "Primero suma 6 + 8 = 14. Luego piensa cuánto le falta a 5 para llegar a 14."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avance": "Usa correctamente =, > y < y equilibra expresiones en ambas variantes; listo para avanzar a MA03 OA 13.",
+        "refuerzo_mismo_nivel": "Falla la orientación del símbolo o el cálculo de un lado; reforzar con balanza pictórica y ejercicios de MA02 OA 13.",
+        "retroceso_oa_previo": "No logra descomponer ni comparar cantidades hasta 20; retroceder a MA01 OA 06."
+      }
+    },
+    {
+      "codigo": "MA02 OA 15",
+      "curso": 2,
+      "eje": "Geometría",
+      "descripcion_oficial": "Describir, comparar y construir figuras 2D (triángulos, cuadrados, rectángulos y círculos) con material concreto.",
+      "fuente_oficial": "Bases Curriculares Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Elementos de figuras 2D: lados rectos, líneas curvas y vértices",
+        "Características de triángulos, cuadrados, rectángulos y círculos",
+        "Comparación de figuras según número de lados, longitud relativa de lados y número de vértices",
+        "Construcción de figuras 2D con geoplano, palitos, papel doblado o cuadrícula"
+      ],
+      "habilidades_necesarias": [
+        "Contar lados y vértices de figuras planas",
+        "Distinguir líneas rectas de líneas curvas",
+        "Comparar similitudes y diferencias entre dos figuras 2D",
+        "Construir una figura solicitada respetando sus atributos geométricos"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 14"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA02 OA 19"
+      ],
+      "oa_posteriores": [
+        "MA03 OA 21"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración SIGRA: Describir y construir figuras 2D profundiza el reconocimiento inicial de figuras y líneas de MA01 OA 14. Se articula con MA02 OA 19 al comparar longitudes de lados y sirve de base para calcular el perímetro de figuras regulares e irregulares en MA03 OA 21.",
+      "indicadores_de_logro": [
+        "Identifica la cantidad de lados y vértices de triángulos, cuadrados y rectángulos.",
+        "Reconoce que el círculo está formado por una línea curva cerrada y no tiene lados rectos ni vértices.",
+        "Compara dos figuras 2D señalando al menos una semejanza y una diferencia.",
+        "Construye triángulos, cuadrados y rectángulos con material concreto en distintas posiciones."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "No reconocer un cuadrado o un triángulo cuando aparece rotado o apoyado sobre un vértice.",
+          "estrategia_superacion": "Girar recortes de cartulina frente al estudiante y comprobar que el número y largo de sus lados no cambia al rotar la figura.",
+          "oa_previo_sugerido": "MA01 OA 14"
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Decir que el círculo tiene 'un lado redondo' o confundir vértices con lados.",
+          "estrategia_superacion": "Recorrer el contorno con el dedo distinguiendo tramos rectos (lados) y esquinas donde se unen dos lados (vértices), contrastando con el borde curvo del círculo.",
+          "oa_previo_sugerido": "MA01 OA 14"
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Contar dos veces un mismo lado o vértice al describir una figura.",
+          "estrategia_superacion": "Marcar cada lado con una rayita y cada vértice con un punto de color mientras se cuenta.",
+          "oa_previo_sugerido": "MA01 OA 14"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Identificar figuras solo por su apariencia prototípica horizontal y no por sus propiedades.",
+        "Confundir cuadrado y rectángulo sin atender a la igualdad de longitud de los cuatro lados del cuadrado.",
+        "Mezclar vocabulario de figuras 2D (cuadrado, círculo) con cuerpos 3D (cubo, esfera)."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-15-A",
+          "variante": "A",
+          "enunciado": "Soy una figura 2D que tiene 3 lados rectos y 3 vértices. ¿Qué figura soy?",
+          "respuestas_validas": [
+            "triangulo",
+            "triángulo",
+            "un triangulo",
+            "un triángulo"
+          ],
+          "respuesta_modelo": "triángulo",
+          "pista": "Piensa en el nombre de la figura plana que tiene exactamente tres esquinas y tres lados rectos.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA02-15-B",
+          "variante": "B",
+          "enunciado": "¿Cuántos vértices tiene un rectángulo?",
+          "respuestas_validas": [
+            "4",
+            "cuatro",
+            "4 vertices",
+            "4 vértices"
+          ],
+          "respuesta_modelo": "4",
+          "pista": "Los vértices son las esquinas donde se juntan dos lados rectos.",
+          "error_tipico_asociado": "distraccion"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "¿Qué figura 2D tiene borde curvo y 0 vértices?",
+          "respuestas_validas": [
+            "circulo",
+            "círculo",
+            "un circulo",
+            "un círculo"
+          ],
+          "respuesta_modelo": "círculo",
+          "pista": "Es redonda y no tiene ninguna esquina."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "Si construyes un cuadrado usando palitos del mismo largo, ¿cuántos palitos necesitas como mínimo?",
+          "respuestas_validas": [
+            "4",
+            "cuatro",
+            "4 palitos"
+          ],
+          "respuesta_modelo": "4",
+          "pista": "Cuenta cuántos lados iguales tiene un cuadrado."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avance": "Identifica correctamente figuras y sus atributos en ambas variantes; preparado para avanzar hacia medición de contornos en MA03 OA 21.",
+        "refuerzo_mismo_nivel": "Comete errores al contar vértices o distinguir atributos; reforzar construyendo figuras con palitos o geoplano en MA02 OA 15.",
+        "retroceso_oa_previo": "No distingue figuras planas básicas ni líneas rectas y curvas; retroceder a MA01 OA 14."
+      }
+    },
+    {
+      "codigo": "MA02 OA 19",
+      "curso": 2,
+      "eje": "Medición",
+      "descripcion_oficial": "Determinar la longitud de objetos, usando unidades de medidas no estandarizadas y unidades estandarizadas (cm y m), en el contexto de la resolución de problemas.",
+      "fuente_oficial": "Bases Curriculares Matemática 2.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Medición de longitudes con unidades no estandarizadas (clips, palitos, pasos, cuartas)",
+        "Uso de unidades estandarizadas: centímetro (cm) y metro (m)",
+        "Uso correcto de la regla o huincha comenzando desde el 0",
+        "Selección de la unidad más adecuada según el tamaño del objeto",
+        "Resolución de problemas sencillos que comparan o suman longitudes"
+      ],
+      "habilidades_necesarias": [
+        "Alinear el extremo del objeto con el cero de la regla",
+        "Iterar una unidad no estandarizada sin dejar espacios ni superponer",
+        "Elegir entre centímetros y metros para estimar o medir un objeto",
+        "Comparar longitudes y calcular diferencias simples entre medidas"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 01"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA02 OA 15"
+      ],
+      "oa_posteriores": [
+        "MA03 OA 21"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración SIGRA: Determinar longitudes exige contar unidades con precisión (MA01 OA 01). Se conecta con MA02 OA 15 al medir lados de figuras planas y es requisito directo para medir y sumar lados al calcular perímetros en MA03 OA 21.",
+      "indicadores_de_logro": [
+        "Mide objetos cotidianos usando unidades no estandarizadas de forma continua y sin superposiciones.",
+        "Mide longitudes en centímetros usando una regla desde la marca del 0.",
+        "Elige adecuadamente entre centímetros (cm) y metros (m) según el tamaño del objeto o distancia.",
+        "Resuelve problemas simples de comparación o suma de longitudes."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Colocar el inicio del objeto en el número 1 de la regla en vez del 0, obteniendo una medida 1 cm mayor.",
+          "estrategia_superacion": "Destacar con una flecha la marca del 0 en la regla y contar los espacios entre marcas, no las rayitas sueltas.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Elegir metros para objetos muy pequeños o centímetros para distancias grandes sin noción de referencia.",
+          "estrategia_superacion": "Construir referentes corporales y escolares: 1 cm como el ancho de un dedo meñique y 1 m como el ancho aproximado de una puerta o el largo de un brazo extendido.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Dejar espacios vacíos o encimar unidades al medir con clips o palitos.",
+          "estrategia_superacion": "Practicar la medición colocando las unidades punta con punta a lo largo de una línea recta dibujada.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Creer que el número donde termina el objeto siempre indica su longitud, aunque no haya partido en 0.",
+        "No comprender que al usar una unidad más pequeña se obtiene un número mayor de unidades para el mismo objeto.",
+        "Confundir la abreviatura cm con m."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA02-19-A",
+          "variante": "A",
+          "enunciado": "Para medir el largo de un lápiz grafito, ¿qué unidad estandarizada es más adecuada: centímetros (cm) o metros (m)?",
+          "respuestas_validas": [
+            "cm",
+            "centimetros",
+            "centímetros",
+            "centimetro",
+            "centímetro"
+          ],
+          "respuesta_modelo": "cm",
+          "pista": "Recuerda que un metro es casi del tamaño de una puerta, mientras que un centímetro es parecido al ancho de un dedo.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA02-19-B",
+          "variante": "B",
+          "enunciado": "Una cinta mide 15 cm y otra cinta mide 12 cm. Si las pones una seguida de la otra en línea recta, ¿cuántos centímetros miden en total?",
+          "respuestas_validas": [
+            "27",
+            "27 cm",
+            "27 centimetros",
+            "27 centímetros",
+            "veintisiete"
+          ],
+          "respuesta_modelo": "27 cm",
+          "pista": "Suma las dos longitudes: 15 + 12.",
+          "error_tipico_asociado": "error_calculo"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel": "inicial",
+          "enunciado": "Para medir el largo del patio del colegio, ¿conviene más usar centímetros (cm) o metros (m)?",
+          "respuestas_validas": [
+            "m",
+            "metros",
+            "metro"
+          ],
+          "respuesta_modelo": "m",
+          "pista": "Para lugares largos y grandes se usa la unidad mayor."
+        },
+        {
+          "nivel": "intermedio",
+          "enunciado": "Un lápiz comienza en la marca 0 de la regla y termina en la marca 14. Otro lápiz mide 9 cm. ¿Cuántos centímetros más largo es el primer lápiz?",
+          "respuestas_validas": [
+            "5",
+            "5 cm",
+            "5 centimetros",
+            "5 centímetros",
+            "cinco"
+          ],
+          "respuesta_modelo": "5 cm",
+          "pista": "Calcula la diferencia restando 14 - 9."
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avance": "Elige adecuadamente cm y m y resuelve problemas de longitud en ambas variantes; listo para avanzar a perímetros en MA03 OA 21.",
+        "refuerzo_mismo_nivel": "Confunde la unidad apropiada o falla al operar con medidas; practicar con regla y referentes concretos en MA02 OA 19.",
+        "retroceso_oa_previo": "Presenta dificultades para contar unidades secuencialmente al medir; retroceder a MA01 OA 01."
+      }
+    }
+  ]
+}

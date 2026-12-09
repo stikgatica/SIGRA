@@ -1,0 +1,551 @@
+{
+  "curso": 1,
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA01 OA 01",
+      "curso": 1,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Contar números del 0 al 100 de 1 en 1, de 2 en 2, de 5 en 5 y de 10 en 10, hacia adelante y hacia atrás, empezando por cualquier número menor que 100.",
+      "fuente_oficial": "Bases Curriculares de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Secuencia numérica del 0 al 100 hacia adelante y hacia atrás",
+        "Conteo uno a uno con correspondencia término a término",
+        "Conteo salteado de 2 en 2, de 5 en 5 y de 10 en 10",
+        "Conteo a partir de un número distinto de 0 o 1 (sobreconteo)",
+        "Cardinabilidad y orden en la recta numérica y tabla del 100"
+      ],
+      "habilidades_necesarias": [
+        "Representar cantidades con material concreto, pictórico y simbólico (COPISI)",
+        "Argumentar y comunicar regularidades en secuencias numéricas",
+        "Resolver problemas sencillos que requieran conteo agrupado"
+      ],
+      "oa_previos_indispensables": [],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA01 OA 06",
+        "MA01 OA 11"
+      ],
+      "oa_posteriores": [
+        "MA01 OA 06",
+        "MA01 OA 11",
+        "MA02 OA 19"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA01 OA 01 constituye la base numérica inicial de 1.º básico. Dominar el conteo hacia adelante, hacia atrás y por tramos (2 en 2, 5 en 5, 10 en 10) habilita la composición aditiva (MA01 OA 06), la identificación de patrones numéricos (MA01 OA 11) y proyecta hacia la lectura de horas y conteo de minutos de 5 en 5 o mediciones en 2.º básico (MA02 OA 19).",
+      "indicadores_de_logro": [
+        "Cuentan de 1 en 1 números dados en una secuencia numérica hasta 100, partiendo de cualquier número.",
+        "Cuentan números de 2 en 2, de 5 en 5 y de 10 en 10 hacia adelante y hacia atrás.",
+        "Identifican y corrigen errores u omisiones en una secuencia numérica de 1 en 1, 2 en 2, 5 en 5 o 10 en 10.",
+        "Cuentan colecciones de objetos agrupándolos de 2 en 2, de 5 en 5 o de 10 en 10."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Al contar desde un número distinto de 1, el estudiante reinicia el conteo desde el 1 o incluye el número de partida como primer salto.",
+          "estrategia_superacion": "Practicar el sobreconteo guardando el número inicial en la cabeza y marcando cada avance en una recta numérica o con fichas.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Confusión en el cambio de decena (por ejemplo, pasar de 29 a 20 o de 39 a 30) al contar hacia adelante o hacia atrás.",
+          "estrategia_superacion": "Usar la tabla del 100 destacando con color la columna terminada en 9 y las decenas exactas (10, 20, 30, ...).",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Omitir un número o repetir un salto al contar de 2 en 2 o de 5 en 5 (por ejemplo, decir 5, 10, 15, 25).",
+          "estrategia_superacion": "Acompañar el conteo con palmadas, fichas agrupadas en pares o manos abiertas de 5 dedos para dar ritmo visual y auditivo.",
+          "oa_previo_sugerido": null
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Comprender que el último número nombrado representa la cantidad total del conjunto (principio de cardinalidad).",
+        "Mantener el paso constante en conteos regresivos (hacia atrás), especialmente al cruzar decenas como de 30 a 29.",
+        "Entender que contar de 2 en 2, 5 en 5 o 10 en 10 corresponde a agrupar cantidades iguales y no solo recitar una canción."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-01-A",
+          "variante": "A",
+          "enunciado": "Completa la secuencia contando de 5 en 5 hacia adelante: 15, 20, 25, ___. ¿Qué número va en el espacio?",
+          "respuestas_validas": [
+            "30",
+            "treinta"
+          ],
+          "respuesta_modelo": "30",
+          "pista": "Desde 25, avanza 5 pasos más usando los dedos de una mano: 26, 27, 28, 29...",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA01-01-B",
+          "variante": "B",
+          "enunciado": "Cuenta de 2 en 2 hacia atrás desde 20: 20, 18, 16, ___. ¿Qué número sigue?",
+          "respuestas_validas": [
+            "14",
+            "catorce"
+          ],
+          "respuesta_modelo": "14",
+          "pista": "Desde 16, retrocede 2 pasos hacia atrás: 15 y luego...",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "Cuenta de 10 en 10 hacia adelante desde 10 hasta 50 y escribe el número que sigue después de 40: 10, 20, 30, 40, ___.",
+          "pista": "Piensa en torres de 10 cubos: si tienes 4 torres (40) y agregas 1 torre más, llegas a...",
+          "respuesta": "50"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Sofía cuenta de 2 en 2 hacia adelante empezando en 24: 24, 26, 28, ___, 32. ¿Qué número falta en el espacio?",
+          "pista": "Desde 28 avanza 2 pasos más (29, ...) y fíjate en el cambio de decena.",
+          "respuesta": "30"
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar": "Responde correctamente ambas variantes (o 1 correcta tras verificación sin error de decena) demostrando conteo estable hacia adelante y atrás.",
+        "confirmar": "Acierta una variante y comete un error por distracción en la otra; aplicar ejercicio inicial o intermedio antes de avanzar.",
+        "retroceder": "Falla ambas variantes o confunde dirección del conteo y cambio de decena; reforzar conteo concreto de 1 en 1 y agrupaciones de 2, 5 y 10 con material manipulable."
+      }
+    },
+    {
+      "codigo": "MA01 OA 06",
+      "curso": 1,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Componer y descomponer números del 0 al 20 de manera aditiva, en forma concreta, pictórica y simbólica.",
+      "fuente_oficial": "Bases Curriculares de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Relación parte-parte-todo con números del 0 al 20",
+        "Composición aditiva de cantidades (juntar dos partes para formar un todo)",
+        "Descomposición aditiva de un número en distintas parejas de sumandos",
+        "Descomposición canónica en decena y unidades para números del 11 al 20 (ej. 14 = 10 + 4)",
+        "Representación concreta, pictórica y simbólica (COPISI)"
+      ],
+      "habilidades_necesarias": [
+        "Representar un mismo número de múltiples formas aditivas",
+        "Modelar situaciones parte-todo usando diagramas de números conectados",
+        "Argumentar y comunicar por qué dos descomposiciones distintas representan la misma cantidad"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 01"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA01 OA 01",
+        "MA01 OA 09"
+      ],
+      "oa_posteriores": [
+        "MA01 OA 09",
+        "MA02 OA 13"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: Para componer y descomponer números hasta 20 (MA01 OA 06) es indispensable dominar el conteo y la cardinalidad (MA01 OA 01). A su vez, comprender la estructura parte-todo es el puente directo para la adición y sustracción hasta 20 (MA01 OA 09) y para el reconocimiento de igualdades y relaciones numéricas en 2.º básico (MA02 OA 13).",
+      "indicadores_de_logro": [
+        "Determinan más de una descomposición en dos grupos de elementos que se pueden hacer con un conjunto de hasta 20 objetos.",
+        "Representan composiciones y descomposiciones de números hasta 20 de manera pictórica (diagramas parte-todo, marcos de 10).",
+        "Componen y descomponen cantidades hasta 20 de manera simbólica.",
+        "Identifican la parte faltante cuando se conoce el todo y una de sus partes."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Creer que un número tiene una única descomposición posible (por ejemplo, pensar que 8 solo es 4 y 4, y no 5 y 3 o 6 y 2).",
+          "estrategia_superacion": "Usar fichas bicolores dentro de un vaso, agitarlas y registrar todas las combinaciones posibles que forman el mismo número.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "error_calculo",
+          "descripcion": "Al buscar la parte faltante para formar un todo (ej. 10 = 6 + ___), sumar el todo con la parte conocida (10 + 6 = 16).",
+          "estrategia_superacion": "Representar el todo en un marco de 10 con fichas de un color para la parte conocida y contar los espacios vacíos que faltan para completar el total.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "En números del 11 al 19, separar los dígitos sin valor posicional (por ejemplo, decir que 15 se descompone en 1 y 5 en lugar de 10 y 5).",
+          "estrategia_superacion": "Construir el número con una barra de 10 cubos (decena) y cubos sueltos (unidades) para visualizar que el 1 vale 10.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Conservar la cantidad total cuando se redistribuyen los objetos entre dos grupos.",
+        "Entender que el todo siempre es mayor o igual que cada una de sus partes en números naturales.",
+        "Comprender la estructura 10 + unidades en los números entre 11 y 20."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-06-A",
+          "variante": "A",
+          "enunciado": "Si descompones el número 10 en dos partes y una parte es 7, ¿cuál es la otra parte?",
+          "respuestas_validas": [
+            "3",
+            "tres"
+          ],
+          "respuesta_modelo": "3",
+          "pista": "Imagina 10 dedos: si ya tienes 7 levantados, ¿cuántos te faltan para completar los 10?",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA01-06-B",
+          "variante": "B",
+          "enunciado": "El número 14 se puede descomponer en 10 y otra parte. ¿Qué número falta para completar 14 = 10 + ___?",
+          "respuestas_validas": [
+            "4",
+            "cuatro"
+          ],
+          "respuesta_modelo": "4",
+          "pista": "Piensa en un grupo de 10 cubos y cuenta cuántos cubos sueltos necesitas agregar para llegar a 14.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "Tienes 8 manzanas y las repartes en dos platos. Si pones 5 manzanas en el primer plato, ¿cuántas manzanas van en el segundo plato?",
+          "pista": "Cuenta desde 5 hacia adelante hasta llegar a 8: 6, 7, 8. ¿Cuántos pasos diste?",
+          "respuesta": "3"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Compón el número que se forma al juntar una parte de 10 y otra parte de 6. ¿Qué número total obtienes?",
+          "pista": "Si a 10 le agregas 6 unidades más, llegas a un número entre 10 y 20.",
+          "respuesta": "16"
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar": "Resuelve correctamente ambas variantes comprendiendo la relación parte-parte-todo hasta 20.",
+        "confirmar": "Resuelve una variante y duda en la descomposición con 10; practicar con marcos de 10 y ejercicios de reforzamiento.",
+        "retroceder": "Confunde partes con el todo o falla el conteo al completar cantidades; retroceder a MA01 OA 01 para afianzar conteo y cardinalidad."
+      }
+    },
+    {
+      "codigo": "MA01 OA 09",
+      "curso": 1,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden la adición y la sustracción de números del 0 al 20 progresivamente, de 0 a 5, de 6 a 10, de 11 a 20 con dos sumandos: usando un lenguaje cotidiano para describir acciones desde su propia experiencia; representando adiciones y sustracciones con material concreto y pictórico, de manera manual y/o usando software educativo; representando el proceso en forma simbólica; resolviendo problemas en contextos familiares; creando problemas matemáticos y resolviéndolos.",
+      "fuente_oficial": "Bases Curriculares de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Significado de la adición como juntar y agregar",
+        "Significado de la sustracción como separar, quitar y comparar",
+        "Símbolos matemáticos +, - y = en frases numéricas",
+        "Cálculo de sumas y restas en ámbito progresivo: 0 a 5, 6 a 10 y 11 a 20",
+        "Resolución de problemas aditivos cotidianos con dos sumandos"
+      ],
+      "habilidades_necesarias": [
+        "Resolver problemas cotidianos eligiendo entre sumar o restar",
+        "Representar acciones de agregar, juntar, quitar y separar con dibujos y símbolos",
+        "Modelar situaciones familiares mediante frases numéricas de adición y sustracción"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 06"
+      ],
+      "oa_previos_complementarios": [
+        "MA01 OA 01"
+      ],
+      "oa_relacionados_mismo_nivel": [
+        "MA01 OA 06"
+      ],
+      "oa_posteriores": [
+        "MA02 OA 09",
+        "MA02 OA 11"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: La comprensión de la adición y sustracción hasta 20 (MA01 OA 09) se apoya directamente en la composición y descomposición aditiva (MA01 OA 06) y el conteo (MA01 OA 01). Este aprendizaje es la base indispensable para operar hasta 100 en 2.º básico (MA02 OA 09) y para iniciar la multiplicación como suma iterada (MA02 OA 11).",
+      "indicadores_de_logro": [
+        "Representan adiciones y sustracciones con material concreto, dibujos y frases numéricas.",
+        "Resuelven problemas cotidianos de agregar, juntar, quitar y separar con números hasta 20.",
+        "Relacionan una acción cotidiana (ganar, perder, regalar, juntar) con la operación correspondiente (+ o -).",
+        "Explican con sus propias palabras cómo obtuvieron el resultado de una suma o resta."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Elegir la operación incorrecta en un problema verbal por fijarse solo en una palabra aislada sin comprender la acción (por ejemplo, sumar cuando se quita).",
+          "estrategia_superacion": "Dramatizar o dibujar la historia paso a paso identificando si al final habrá más o menos elementos que al principio.",
+          "oa_previo_sugerido": "MA01 OA 06"
+        },
+        {
+          "tipo": "error_calculo",
+          "descripcion": "Cometer error de 1 unidad al sumar o restar por contar el número inicial como primer salto (ej. calcular 8 + 3 diciendo 8, 9, 10 -> 10).",
+          "estrategia_superacion": "Practicar el sobreconteo en la recta numérica marcando los arcos de salto después del número inicial.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Confundir el signo + con el signo - al resolver frases numéricas simbólicas.",
+          "estrategia_superacion": "Encerrar con color el signo antes de calcular y verbalizar su significado ('más: agrego', 'menos: quito').",
+          "oa_previo_sugerido": "MA01 OA 06"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Comprender el signo '=' como equivalencia ('vale lo mismo que') y no solo como 'aquí va el resultado'.",
+        "Transitar desde el conteo total desde 1 hacia estrategias más eficientes como sobreconteo o completar la decena.",
+        "Entender que la sustracción deshace la adición (relación inversa entre juntar y separar)."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-09-A",
+          "variante": "A",
+          "enunciado": "Matías tiene 8 lápices y su hermana le regala 5 lápices más. ¿Cuántos lápices tiene Matías en total?",
+          "respuestas_validas": [
+            "13",
+            "trece",
+            "13 lapices",
+            "13 lápices"
+          ],
+          "respuesta_modelo": "13",
+          "pista": "Como le regalan lápices, debes juntar 8 y 5. Empieza en 8 y avanza 5 pasos (o completa 10 con 2 y suma los 3 que quedan).",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA01-09-B",
+          "variante": "B",
+          "enunciado": "En un árbol había 15 pájaros y volaron 6. ¿Cuántos pájaros quedaron en el árbol?",
+          "respuestas_validas": [
+            "9",
+            "nueve",
+            "9 pajaros",
+            "9 pájaros"
+          ],
+          "respuesta_modelo": "9",
+          "pista": "Si volaron 6 pájaros, quedaron menos. A 15 quítale 5 para llegar a 10 y luego quita 1 más.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "En una caja hay 6 pelotas rojas y 4 pelotas azules. ¿Cuántas pelotas hay en total?",
+          "pista": "Junta 6 y 4. Puedes usar tus dedos o un marco de 10 para ver cuánto forman.",
+          "respuesta": "10"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Camila tenía 14 galletas y se comió 5. ¿Cuántas galletas le quedaron?",
+          "pista": "A 14 quítale 4 para llegar a 10, y luego quítale 1 galleta más.",
+          "respuesta": "9"
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar": "Resuelve correctamente ambas variantes (adición y sustracción hasta 20) eligiendo la operación adecuada.",
+        "confirmar": "Acierta una operación y falla la otra por error de cálculo de 1 unidad; aplicar ejercicios de reforzamiento con apoyo pictórico.",
+        "retroceder": "Confunde sumar con restar o no logra operar hasta 10; retroceder a MA01 OA 06 para fortalecer composición y descomposición parte-todo."
+      }
+    },
+    {
+      "codigo": "MA01 OA 11",
+      "curso": 1,
+      "eje": "Patrones y Álgebra",
+      "descripcion_oficial": "Reconocer, describir, crear y continuar patrones repetitivos (sonidos, figuras, ritmos...) y patrones numéricos hasta el 20, crecientes y decrecientes, usando material concreto, pictórico y simbólico, de manera manual y/o por medio de software educativo.",
+      "fuente_oficial": "Bases Curriculares de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Patrones repetitivos de figuras, colores, sonidos o movimientos (AB, AAB, ABB, ABC)",
+        "Identificación del núcleo o unidad que se repite en un patrón",
+        "Patrones numéricos crecientes hasta 20 (sumar una cantidad fija)",
+        "Patrones numéricos decrecientes hasta 20 (restar una cantidad fija)",
+        "Descripción oral y continuación de secuencias"
+      ],
+      "habilidades_necesarias": [
+        "Argumentar y comunicar cuál es la regla de formación de un patrón",
+        "Representar patrones con material concreto, dibujos y números",
+        "Resolver problemas identificando elementos faltantes o erróneos en una secuencia"
+      ],
+      "oa_previos_indispensables": [
+        "MA01 OA 01"
+      ],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA01 OA 01",
+        "MA01 OA 14"
+      ],
+      "oa_posteriores": [
+        "MA02 OA 13"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: Para continuar patrones numéricos crecientes y decrecientes hasta 20 (MA01 OA 11) el estudiante requiere manejar el conteo hacia adelante, atrás y por saltos (MA01 OA 01). Este desarrollo del pensamiento algebraico temprano prepara directamente para trabajar igualdades, desigualdades y relaciones numéricas en 2.º básico (MA02 OA 13).",
+      "indicadores_de_logro": [
+        "Identifican y describen patrones repetitivos que tienen de 1 a 3 elementos.",
+        "Continúan un patrón repetitivo de figuras, colores o sonidos identificando el elemento que sigue.",
+        "Identifican la regla de formación en patrones numéricos crecientes y decrecientes hasta el 20.",
+        "Completan elementos faltantes en secuencias numéricas y figurales."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "error_procedimiento",
+          "descripcion": "Al continuar un patrón repetitivo (ej. círculo, cuadrado, triángulo...), fijarse solo en el último elemento en vez de identificar el bloque completo que se repite.",
+          "estrategia_superacion": "Encerrar con un óvalo o separar con líneas verticales el núcleo que se repite antes de predecir el siguiente elemento.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "error_calculo",
+          "descripcion": "En un patrón numérico creciente o decreciente, cambiar el tamaño del salto a mitad de la secuencia (ej. 2, 4, 6, 7).",
+          "estrategia_superacion": "Escribir arriba de cada flecha entre números cuánto se sumó o restó (+2, +2, +2) para comprobar que la regla se mantiene igual.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "No distinguir si la secuencia numérica está creciendo (aumentando) o decreciendo (disminuyendo).",
+          "estrategia_superacion": "Leer los primeros tres números en voz alta y preguntar explícitamente: '¿los números se hacen más grandes o más pequeños?'.",
+          "oa_previo_sugerido": "MA01 OA 01"
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Diferenciar una secuencia aleatoria de un patrón con regla regular.",
+        "Identificar la unidad mínima de repetición (núcleo del patrón) en patrones tipo AAB o ABC.",
+        "Reconocer que un patrón numérico mantiene constante la diferencia entre términos consecutivos."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-11-A",
+          "variante": "A",
+          "enunciado": "Observa el patrón de figuras: estrella, luna, luna, estrella, luna, luna, estrella, ___. ¿Qué figura sigue?",
+          "respuestas_validas": [
+            "luna",
+            "una luna"
+          ],
+          "respuesta_modelo": "luna",
+          "pista": "Separa el patrón en grupos que se repiten: (estrella, luna, luna). Después de estrella siempre viene...",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA01-11-B",
+          "variante": "B",
+          "enunciado": "Observa el patrón numérico decreciente: 18, 16, 14, 12, ___. ¿Qué número sigue?",
+          "respuestas_validas": [
+            "10",
+            "diez"
+          ],
+          "respuesta_modelo": "10",
+          "pista": "Fíjate si los números suben o bajan y de cuánto en cuánto cambian: de 18 a 16 baja 2, de 16 a 14 baja 2...",
+          "error_tipico_asociado": "error_calculo"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "Continúa el patrón de colores: rojo, azul, rojo, azul, rojo, ___. ¿Qué color viene ahora?",
+          "pista": "Lee los colores con ritmo: rojo-azul, rojo-azul, rojo-...",
+          "respuesta": "azul"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Descubre la regla y completa el número que falta en el patrón creciente: 3, 6, 9, 12, ___.",
+          "pista": "Cuenta cuánto aumenta cada vez desde 3 hasta 6, y desde 6 hasta 9. Luego suma esa misma cantidad a 12.",
+          "respuesta": "15"
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar": "Identifica correctamente tanto el patrón repetitivo como el patrón numérico explicando o aplicando la regla constante.",
+        "confirmar": "Acierta el patrón repetitivo pero falla el numérico; reforzar con ejercicios de patrones crecientes y decrecientes en recta numérica.",
+        "retroceder": "Falla ambos tipos de patrones o no logra mantener saltos regulares; retroceder a MA01 OA 01 para practicar conteo regular."
+      }
+    },
+    {
+      "codigo": "MA01 OA 14",
+      "curso": 1,
+      "eje": "Geometría",
+      "descripcion_oficial": "Identificar en el entorno figuras 3D y figuras 2D y relacionarlas, usando material concreto.",
+      "fuente_oficial": "Bases Curriculares de Matemática 1.º básico, MINEDUC Chile (curriculumnacional.cl)",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "contenidos_asociados": [
+        "Figuras 2D básicas: cuadrado, rectángulo, triángulo y círculo",
+        "Figuras 3D básicas del entorno: cubo, paralelepípedo (prisma rectangular), esfera, cilindro y cono",
+        "Diferencia entre figuras planas (2D) y cuerpos con volumen (3D)",
+        "Relación entre figuras 3D y 2D mediante las caras o huellas (ej. la cara de un cubo es un cuadrado)",
+        "Identificación de objetos cotidianos según su forma geométrica"
+      ],
+      "habilidades_necesarias": [
+        "Representar figuras 2D y 3D mediante trazado, estampado de caras y modelado con material concreto",
+        "Argumentar y comunicar similitudes y diferencias entre figuras planas y cuerpos geométricos",
+        "Modelar objetos reales del entorno asociándolos con figuras geométricas"
+      ],
+      "oa_previos_indispensables": [],
+      "oa_previos_complementarios": [],
+      "oa_relacionados_mismo_nivel": [
+        "MA01 OA 11"
+      ],
+      "oa_posteriores": [
+        "MA02 OA 15"
+      ],
+      "justificacion_relaciones_sigra": "Elaboración pedagógica SIGRA: MA01 OA 14 inicia la exploración geométrica en 1.º básico reconociendo figuras 2D y 3D en objetos cotidianos y sus relaciones de caras/huellas. Este aprendizaje concreto es el requisito directo para describir, comparar y construir figuras 2D y 3D con sus elementos en 2.º básico (MA02 OA 15).",
+      "indicadores_de_logro": [
+        "Muestran diferencias que se dan entre dos figuras 2D (por ejemplo, cuadrado y círculo) o entre figuras 2D y 3D.",
+        "Clasifican figuras 2D y 3D y explican el criterio usado.",
+        "Relacionan partes de una figura 3D (sus caras) con figuras 2D.",
+        "Reconocen en entornos cercanos figuras 3D y figuras 2D."
+      ],
+      "errores_frecuentes": [
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "Confundir el nombre de una figura 3D con una figura 2D (por ejemplo, llamar 'círculo' a una pelota/esfera o 'cuadrado' a un dado/cubo).",
+          "estrategia_superacion": "Manipular objetos reales comparando una moneda o recorte plano de papel (2D) con una pelota o dado que se puede tomar y ocupa espacio (3D).",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "dificultad_conceptual",
+          "descripcion": "No reconocer un triángulo o cuadrado cuando cambia de orientación (por ejemplo, un cuadrado apoyado en un vértice o un triángulo con la punta hacia abajo).",
+          "estrategia_superacion": "Girar figuras recortadas en cartulina frente al estudiante mostrando que siguen teniendo la misma cantidad de lados y esquinas aunque roten.",
+          "oa_previo_sugerido": null
+        },
+        {
+          "tipo": "distraccion",
+          "descripcion": "Confundir el rectángulo con el cuadrado sin observar si todos sus lados tienen igual longitud.",
+          "estrategia_superacion": "Superponer o medir los lados con palitos de helado o tiras de papel para comprobar si los cuatro lados son iguales o si dos son más largos.",
+          "oa_previo_sugerido": null
+        }
+      ],
+      "dificultades_conceptuales": [
+        "Distinguir entre una figura plana (2D, sin grosor apreciable) y un cuerpo geométrico (3D, que ocupa lugar en el espacio).",
+        "Comprender que las figuras 2D se encuentran en las caras planas de las figuras 3D.",
+        "Reconocer figuras geométricas independientemente de su tamaño, color o posición."
+      ],
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA01-14-A",
+          "variante": "A",
+          "enunciado": "Si apoyas un dado (cubo) sobre plasticina para dejar la huella de una de sus caras, ¿qué figura 2D se marca?",
+          "respuestas_validas": [
+            "cuadrado",
+            "un cuadrado"
+          ],
+          "respuesta_modelo": "cuadrado",
+          "pista": "Mira una sola cara plana de un dado: tiene 4 lados iguales y 4 esquinas.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA01-14-B",
+          "variante": "B",
+          "enunciado": "Una pelota de fútbol se parece a una figura 3D que puede rodar por todos lados. ¿Cómo se llama esa figura 3D?",
+          "respuestas_validas": [
+            "esfera",
+            "una esfera"
+          ],
+          "respuesta_modelo": "esfera",
+          "pista": "Recuerda que 'círculo' es una figura plana (2D). La figura 3D con forma de pelota se llama...",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "nivel_dificultad": "inicial",
+          "enunciado": "Nombra una figura 2D que tenga exactamente 3 lados y 3 esquinas (vértices).",
+          "pista": "Piensa en la forma de un trozo de pizza o de una señal de tránsito de tres puntas.",
+          "respuesta": "triángulo"
+        },
+        {
+          "nivel_dificultad": "intermedio",
+          "enunciado": "Si marcas en un papel la base plana de una lata de conserva (cilindro), ¿qué figura 2D obtienes?",
+          "pista": "Observa la tapa redonda y plana de una lata de bebida o conserva.",
+          "respuesta": "círculo"
+        }
+      ],
+      "criterios_avance_retroceso": {
+        "avanzar": "Distingue correctamente figuras 2D y 3D y relaciona las caras de un cuerpo 3D con su figura 2D correspondiente.",
+        "confirmar": "Reconoce figuras cotidianas pero confunde el nombre 2D con el 3D; reforzar con estampado de caras y comparación concreto-pictórica.",
+        "retroceder": "No diferencia figuras planas de cuerpos con volumen ni identifica figuras básicas; reforzar exploración táctil y clasificación de objetos del entorno."
+      }
+    }
+  ]
+}

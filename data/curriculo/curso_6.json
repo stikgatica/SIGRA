@@ -1,0 +1,475 @@
+{
+  "curso": 6,
+  "estado_validacion_relaciones": "fundamentado_bases_mineduc",
+  "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 6.º básico, MINEDUC Chile (curriculumnacional.cl)",
+  "oas": [
+    {
+      "codigo": "MA06 OA 03",
+      "curso": 6,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden el concepto de razón de manera concreta, pictórica y simbólica.",
+      "fuente_oficial": "Bases Curriculares Matemática 6.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "elaboracion_pedagogica_sigra": "Contenido didáctico, preguntas diagnósticas, pistas, errores frecuentes y ejercicios de reforzamiento elaborados por SIGRA 2.0.",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "habilidad_resumen": "Comprender el concepto de razón como comparación por cociente entre dos cantidades, representarla en forma concreta, pictórica y simbólica, y obtener razones equivalentes.",
+      "conceptos_clave": [
+        "razón (a : b o a/b)",
+        "antecedente y consecuente",
+        "razón parte-parte y parte-todo",
+        "razones equivalentes por amplificación y simplificación"
+      ],
+      "prerrequisitos": ["MA05 OA 07"],
+      "oa_previos_indispensables": ["MA05 OA 07"],
+      "oa_posteriores": ["MA06 OA 04"],
+      "justificacion_prerrequisitos": "Comparar, amplificar y simplificar razones requiere dominar la equivalencia de fracciones propia de 5.º básico (MA05 OA 07).",
+      "tema_corpus": "niveles/nivel_6_basico.md",
+      "indicadores_evaluacion_sigra": [
+        "Describe la razón entre dos cantidades dadas en contextos cotidianos respetando el orden solicitado.",
+        "Representa razones de manera concreta (fichas o cubos) y pictórica (diagramas de barras o cuadrículas).",
+        "Simplifica y amplifica razones para obtener razones equivalentes y resolver problemas sencillos."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Invertir el orden de los términos de la razón (escribir b:a cuando se pregunta por la razón entre a y b).",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA05 OA 07",
+          "estrategia_remediacion": "Subrayar en el enunciado cuál cantidad se nombra primero (antecedente) y cuál después (consecuente) antes de escribir la razón."
+        },
+        {
+          "descripcion": "Comparar cantidades mediante resta (diferencia) en lugar de comparación multiplicativa o cociente.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA05 OA 07",
+          "estrategia_remediacion": "Usar fichas de dos colores agrupadas en paquetes iguales para mostrar que la relación se mantiene al duplicar o triplicar los grupos."
+        },
+        {
+          "descripcion": "Simplificar solo uno de los términos de la razón o dividir ambos por divisores distintos.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 07",
+          "estrategia_remediacion": "Retomar la simplificación de fracciones equivalentes dividiendo antecedente y consecuente por el mismo divisor común."
+        }
+      ],
+      "estrategias_didacticas_copisi": {
+        "concreto": "Formar grupos con fichas de dos colores (por ejemplo, 2 fichas rojas por cada 3 azules) y repetir el patrón para observar razones equivalentes.",
+        "pictorico": "Representar las dos cantidades con barras de igual unidad o cuadrículas divididas en partes iguales.",
+        "simbolico": "Escribir la razón en notación a:b o a/b, leerla como 'a es a b' y simplificar o amplificar multiplicando o dividiendo ambos términos por el mismo número distinto de cero."
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-03-A",
+          "oa": "MA06 OA 03",
+          "variante": "A",
+          "enunciado": "En un grupo hay 4 niñas y 8 niños. Escribe la razón simplificada entre niñas y niños (ejemplo: 1:2):",
+          "respuestas_validas": ["1:2", "1/2"],
+          "respuesta_modelo": "1:2",
+          "pista": "Escribe primero la razón 4:8 y luego divide ambos números por su mayor divisor común, que es 4.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA06-03-B",
+          "oa": "MA06 OA 03",
+          "variante": "B",
+          "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 2:3):",
+          "respuestas_validas": ["2:3", "2/3"],
+          "respuesta_modelo": "2:3",
+          "pista": "Busca un número que divida exactamente al 6 y al 9 al mismo tiempo, y divide ambos términos por ese número.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-03-1",
+          "dificultad": "inicial",
+          "enunciado": "Para preparar jugo se mezclan 2 vasos de concentrado con 6 vasos de agua. ¿Cuál es la razón simplificada entre vasos de concentrado y vasos de agua? (ejemplo: 1:3)",
+          "respuestas_validas": ["1:3", "1/3"],
+          "respuesta_modelo": "1:3",
+          "pista": "Anota primero los vasos de concentrado y luego los de agua (2:6) y divide ambos por 2.",
+          "explicacion_paso_a_paso": "1. Identificamos el orden pedido: concentrado es a agua, es decir, 2:6. 2. Dividimos ambos términos por 2: 2 ÷ 2 = 1 y 6 ÷ 2 = 3. 3. La razón simplificada es 1:3."
+        },
+        {
+          "id": "R-MA06-03-2",
+          "dificultad": "intermedio",
+          "enunciado": "En un taller la razón entre lápices rojos y azules es 2:5. Si hay 10 lápices rojos, ¿cuántos lápices azules hay?",
+          "respuestas_validas": ["25"],
+          "respuesta_modelo": "25",
+          "pista": "¿Por qué número debes multiplicar 2 para obtener 10? Multiplica también el 5 por ese mismo número.",
+          "explicacion_paso_a_paso": "1. La razón base es 2:5 (2 rojos por cada 5 azules). 2. Como hay 10 lápices rojos y 2 × 5 = 10, amplificamos la razón por 5. 3. Multiplicamos los lápices azules por 5: 5 × 5 = 25. Hay 25 lápices azules."
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 04",
+      "curso": 6,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Demostrar que comprenden el concepto de porcentaje de manera concreta, pictórica y simbólica.",
+      "fuente_oficial": "Bases Curriculares Matemática 6.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "elaboracion_pedagogica_sigra": "Contenido didáctico, preguntas diagnósticas, pistas, errores frecuentes y ejercicios de reforzamiento elaborados por SIGRA 2.0.",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "habilidad_resumen": "Comprender el porcentaje como una razón de consecuente 100 y establecer equivalencias entre porcentajes, fracciones y números decimales.",
+      "conceptos_clave": [
+        "porcentaje como razón de cada 100 (p % = p/100)",
+        "cuadrícula de 100 partes iguales",
+        "equivalencia porcentaje-fracción-decimal",
+        "porcentajes de referencia (10 %, 25 %, 50 %, 75 %, 100 %)"
+      ],
+      "prerrequisitos": ["MA06 OA 03", "MA05 OA 10"],
+      "oa_previos_indispensables": ["MA06 OA 03", "MA05 OA 10"],
+      "oa_posteriores": ["MA07 OA 04"],
+      "justificacion_prerrequisitos": "El porcentaje es una razón especial respecto de 100 (MA06 OA 03) que se vincula directamente con la conversión entre fracciones y números decimales (MA05 OA 10).",
+      "tema_corpus": "niveles/nivel_6_basico.md",
+      "indicadores_evaluacion_sigra": [
+        "Explica que un porcentaje indica cuántas partes se consideran de un total de 100 partes iguales.",
+        "Representa porcentajes en cuadrículas de 10 × 10 y en barras porcentuales.",
+        "Convierte porcentajes frecuentes a fracción irreducible y número decimal, y viceversa."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confundir el decimal con el porcentaje sin multiplicar por 100 (por ejemplo, escribir 0,5 como 5 % en lugar de 50 %).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA05 OA 10",
+          "estrategia_remediacion": "Escribir 0,5 como 0,50 = 50/100 y representarlo en una cuadrícula de 100 cuadrados para visualizar 50 partes de 100."
+        },
+        {
+          "descripcion": "Leer el denominador de una fracción directamente como porcentaje (por ejemplo, creer que 1/4 es 4 %).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA06 OA 03",
+          "estrategia_remediacion": "Amplificar la fracción hasta obtener denominador 100 (1/4 = 25/100) antes de expresarla con el símbolo %."
+        },
+        {
+          "descripcion": "Omitir el cero decimal al pasar porcentajes menores a 10 % a número decimal (escribir 5 % como 0,5 en lugar de 0,05).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 10",
+          "estrategia_remediacion": "Pasar primero por la fracción decimal 5/100 (cinco centésimos) para ubicar el 5 en la posición de los centésimos: 0,05."
+        }
+      ],
+      "estrategias_didacticas_copisi": {
+        "concreto": "Usar tableros o placas de 100 cubitos (base 10) para cubrir 25, 50 o 75 unidades y comprobar cuántas partes de 100 corresponden a 1/4, 1/2 y 3/4.",
+        "pictorico": "Pintar cuadrículas de 10 × 10 y barras divididas en 10 secciones de 10 % para relacionar el porcentaje con fracciones y decimales.",
+        "simbolico": "Establecer la cadena de equivalencias p % = p/100 = número decimal, amplificando fracciones a denominador 100."
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-04-A",
+          "oa": "MA06 OA 04",
+          "variante": "A",
+          "enunciado": "¿A qué porcentaje equivale la fracción 1/4? (escribe con o sin %):",
+          "respuestas_validas": ["25", "25%"],
+          "respuesta_modelo": "25%",
+          "pista": "Amplifica 1/4 multiplicando numerador y denominador por 25 para obtener una fracción con denominador 100.",
+          "error_tipico_asociado": "dificultad_conceptual"
+        },
+        {
+          "id": "P-MA06-04-B",
+          "oa": "MA06 OA 04",
+          "variante": "B",
+          "enunciado": "¿A qué porcentaje equivale el número decimal 0,5? (escribe con o sin %):",
+          "respuestas_validas": ["50", "50%"],
+          "respuesta_modelo": "50%",
+          "pista": "Recuerda que 0,5 es lo mismo que 0,50, es decir, 50 centésimos (50 de cada 100).",
+          "error_tipico_asociado": "dificultad_conceptual"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-04-1",
+          "dificultad": "inicial",
+          "enunciado": "En una cuadrícula de 100 cuadrados iguales se pintaron 35 cuadrados. ¿Qué porcentaje de la cuadrícula está pintado? (escribe con o sin %)",
+          "respuestas_validas": ["35", "35%"],
+          "respuesta_modelo": "35%",
+          "pista": "Un porcentaje indica cuántas partes hay pintadas de cada 100 partes iguales.",
+          "explicacion_paso_a_paso": "1. La cuadrícula tiene 100 partes iguales en total. 2. Como hay 35 partes pintadas, la razón es 35/100. 3. 35 de cada 100 equivale a 35 %."
+        },
+        {
+          "id": "R-MA06-04-2",
+          "dificultad": "intermedio",
+          "enunciado": "¿A qué porcentaje equivale la fracción 3/5? (escribe con o sin %)",
+          "respuestas_validas": ["60", "60%"],
+          "respuesta_modelo": "60%",
+          "pista": "¿Por qué número debes multiplicar 5 para llegar a 100? Multiplica también el 3 por ese mismo número.",
+          "explicacion_paso_a_paso": "1. Buscamos una fracción equivalente a 3/5 con denominador 100. 2. Como 5 × 20 = 100, multiplicamos numerador y denominador por 20: (3 × 20) / (5 × 20) = 60/100. 3. Por lo tanto, 3/5 equivale a 60 %."
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 06",
+      "curso": 6,
+      "eje": "Números y Operaciones",
+      "descripcion_oficial": "Resolver adiciones y sustracciones de fracciones propias e impropias y números mixtos con numeradores y denominadores de hasta dos dígitos.",
+      "fuente_oficial": "Bases Curriculares Matemática 6.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "elaboracion_pedagogica_sigra": "Contenido didáctico, preguntas diagnósticas, pistas, errores frecuentes y ejercicios de reforzamiento elaborados por SIGRA 2.0.",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "habilidad_resumen": "Sumar y restar fracciones propias, fracciones impropias y números mixtos con igual o distinto denominador, expresando y simplificando el resultado.",
+      "conceptos_clave": [
+        "fracción propia e impropia",
+        "número mixto",
+        "denominador común y mínimo común múltiplo",
+        "reagrupación (canje de 1 entero en fracción)",
+        "simplificación de resultados"
+      ],
+      "prerrequisitos": ["MA05 OA 09", "MA05 OA 08"],
+      "oa_previos_indispensables": ["MA05 OA 09", "MA05 OA 08"],
+      "oa_posteriores": ["MA07 OA 03"],
+      "justificacion_prerrequisitos": "Integra la adición y sustracción de fracciones con distinto denominador (MA05 OA 09) con la conversión entre fracciones impropias y números mixtos (MA05 OA 08).",
+      "tema_corpus": "niveles/nivel_6_basico.md",
+      "indicadores_evaluacion_sigra": [
+        "Convierte números mixtos a fracciones impropias y viceversa para facilitar el cálculo.",
+        "Iguala denominadores mediante amplificación antes de sumar o restar fracciones.",
+        "Resuelve adiciones y sustracciones que involucran reagrupación de enteros y simplifica el resultado."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Sumar o restar numeradores entre sí y denominadores entre sí sin buscar denominador común (por ejemplo, 1/2 + 1/4 = 2/6).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 09",
+          "estrategia_remediacion": "Mostrar con barras fraccionarias que medios y cuartos tienen distinto tamaño y deben dividirse en partes iguales antes de operarse."
+        },
+        {
+          "descripcion": "Convertir mal un número mixto a fracción impropia (sumar el entero con el numerador sin multiplicar por el denominador).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 08",
+          "estrategia_remediacion": "Descomponer cada entero en fracciones equivalentes a la unidad (por ejemplo, 2 1/3 = 3/3 + 3/3 + 1/3 = 7/3) antes de usar la regla abreviada."
+        },
+        {
+          "descripcion": "Al restar números mixtos con fracción menor en el minuendo, restar el numerador menor al mayor sin canjear un entero.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA05 OA 08",
+          "estrategia_remediacion": "Practicar el canje de 1 entero en b/b o transformar ambos números mixtos a fracciones impropias antes de restar."
+        }
+      ],
+      "estrategias_didacticas_copisi": {
+        "concreto": "Utilizar tiras o círculos fraccionarios para juntar y quitar enteros junto con partes fraccionarias, realizando canjes físicos cuando la suma supera un entero.",
+        "pictorico": "Dibujar barras divididas en partes iguales o rectas numéricas graduadas en el denominador común para representar la suma o resta.",
+        "simbolico": "Igualar denominadores mediante amplificación, convertir números mixtos a fracciones impropias cuando convenga, operar numeradores manteniendo el denominador común y simplificar."
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-06-A",
+          "oa": "MA06 OA 06",
+          "variante": "A",
+          "enunciado": "Calcula: 1 1/2 + 1/4 = (escribe como número mixto o fracción impropia, ej. 1 3/4 o 7/4):",
+          "respuestas_validas": ["1 3/4", "7/4"],
+          "respuesta_modelo": "1 3/4 (o 7/4)",
+          "pista": "Transforma 1/2 a cuartos (2/4) para que ambas fracciones tengan el mismo denominador, y luego suma.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA06-06-B",
+          "oa": "MA06 OA 06",
+          "variante": "B",
+          "enunciado": "Calcula: 5/4 - 1/2 = (escribe como a/b):",
+          "respuestas_validas": ["3/4"],
+          "respuesta_modelo": "3/4",
+          "pista": "Amplifica 1/2 para escribirlo con denominador 4 (2/4) y luego resta los numeradores.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-06-1",
+          "dificultad": "inicial",
+          "enunciado": "Calcula: 2 1/3 + 1 1/3 = (escribe como número mixto o fracción impropia, ej. 3 2/3 o 11/3)",
+          "respuestas_validas": ["3 2/3", "11/3"],
+          "respuesta_modelo": "3 2/3 (o 11/3)",
+          "pista": "Como las fracciones tienen el mismo denominador (3), suma los enteros por un lado y las fracciones por otro.",
+          "explicacion_paso_a_paso": "1. Sumamos las partes enteras: 2 + 1 = 3. 2. Sumamos las partes fraccionarias: 1/3 + 1/3 = 2/3. 3. Juntamos ambos resultados: 3 2/3 (equivalente a 11/3)."
+        },
+        {
+          "id": "R-MA06-06-2",
+          "dificultad": "intermedio",
+          "enunciado": "Calcula: 2 1/6 - 5/6 = (escribe como número mixto o fracción impropia simplificada, ej. 1 1/3 o 4/3)",
+          "respuestas_validas": ["1 1/3", "4/3", "1 2/6", "8/6"],
+          "respuesta_modelo": "1 1/3 (o 4/3)",
+          "pista": "Convierte 2 1/6 a fracción impropia (13/6) o canjea 1 entero por 6/6 para quedar con 1 7/6 antes de restar 5/6.",
+          "explicacion_paso_a_paso": "1. Convertimos 2 1/6 a fracción impropia: (2 × 6 + 1)/6 = 13/6. 2. Restamos manteniendo el denominador 6: 13/6 - 5/6 = 8/6. 3. Simplificamos dividiendo por 2: 4/3, que equivale a 1 1/3."
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 11",
+      "curso": 6,
+      "eje": "Patrones y Álgebra",
+      "descripcion_oficial": "Resolver ecuaciones de primer grado con una incógnita, utilizando estrategias como usar una balanza, usar la descomposición y la correspondencia 1 a 1 y aplicar procedimientos formales de resolución.",
+      "fuente_oficial": "Bases Curriculares Matemática 6.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "elaboracion_pedagogica_sigra": "Contenido didáctico, preguntas diagnósticas, pistas, errores frecuentes y ejercicios de reforzamiento elaborados por SIGRA 2.0.",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "habilidad_resumen": "Resolver ecuaciones lineales simples de la forma x + a = b, x - a = b, ax = b y ax ± b = c (con coeficientes naturales) mediante balanza, descomposición y operaciones inversas, verificando la solución.",
+      "conceptos_clave": [
+        "ecuación de primer grado",
+        "incógnita",
+        "igualdad como equilibrio (balanza)",
+        "descomposición y correspondencia 1 a 1",
+        "operaciones inversas y verificación"
+      ],
+      "prerrequisitos": ["MA05 OA 15"],
+      "oa_previos_indispensables": ["MA05 OA 15"],
+      "oa_posteriores": ["MA07 OA 09"],
+      "justificacion_prerrequisitos": "Extiende la resolución de ecuaciones de un paso con una incógnita de 5.º básico (MA05 OA 15) a ecuaciones de dos pasos y procedimientos formales de despeje.",
+      "tema_corpus": "niveles/nivel_6_basico.md",
+      "indicadores_evaluacion_sigra": [
+        "Modela ecuaciones de primer grado mediante una balanza en equilibrio.",
+        "Aplica la descomposición y la correspondencia 1 a 1 o las operaciones inversas en ambos lados de la igualdad.",
+        "Verifica la solución reemplazando el valor hallado en la ecuación original."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Aplicar una operación solo en un lado de la igualdad, rompiendo el equilibrio de la ecuación.",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA05 OA 15",
+          "estrategia_remediacion": "Volver al modelo de balanza para mostrar que cualquier peso que se quita o agrega en un platillo debe repetirse en el otro."
+        },
+        {
+          "descripcion": "Aplicar la misma operación en lugar de la operación inversa (por ejemplo, en x + 9 = 17 sumar 9 a 17 y obtener 26).",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 15",
+          "estrategia_remediacion": "Pedir siempre la verificación reemplazando el valor encontrado en la ecuación original para detectar inmediatamente si cumple la igualdad."
+        },
+        {
+          "descripcion": "En ecuaciones de dos pasos como 3x + 4 = 19, dividir antes de eliminar el término independiente o equivocarse en el orden de despeje.",
+          "tipo": "error_procedimiento",
+          "oa_previo_sugerido": "MA05 OA 15",
+          "estrategia_remediacion": "Aislar primero el bloque con la incógnita (3x) quitando o agregando la constante, y finalmente repartir en partes iguales dividiendo por el coeficiente."
+        }
+      ],
+      "estrategias_didacticas_copisi": {
+        "concreto": "Usar una balanza de platillos con bolsas cerradas (incógnita x) y cubos unitarios para quitar cantidades iguales de ambos lados hasta dejar una sola bolsa.",
+        "pictorico": "Dibujar balanzas equilibradas o diagramas de barras donde se tacha la misma cantidad en ambos lados y se reparte el resto en grupos iguales.",
+        "simbolico": "Aplicar operaciones inversas en ambos miembros de la ecuación (sumar/restar el mismo número y luego dividir por el coeficiente de x) y comprobar sustituyendo."
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-11-A",
+          "oa": "MA06 OA 11",
+          "variante": "A",
+          "enunciado": "Resuelve la ecuación: x + 9 = 17. ¿Cuál es el valor de x?",
+          "respuestas_validas": ["8", "x=8", "x = 8"],
+          "respuesta_modelo": "8",
+          "pista": "Para dejar sola la x, resta 9 en ambos lados de la igualdad: 17 - 9.",
+          "error_tipico_asociado": "error_procedimiento"
+        },
+        {
+          "id": "P-MA06-11-B",
+          "oa": "MA06 OA 11",
+          "variante": "B",
+          "enunciado": "Resuelve la ecuación: 3x + 4 = 19. ¿Cuál es el valor de x?",
+          "respuestas_validas": ["5", "x=5", "x = 5"],
+          "respuesta_modelo": "5",
+          "pista": "Primero resta 4 en ambos lados para encontrar cuánto vale 3x, y luego divide por 3.",
+          "error_tipico_asociado": "error_procedimiento"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-11-1",
+          "dificultad": "inicial",
+          "enunciado": "En una balanza en equilibrio hay una caja con peso x más 6 kg en un platillo, y 14 kg en el otro platillo (x + 6 = 14). ¿Cuántos kg pesa la caja x?",
+          "respuestas_validas": ["8", "8 kg", "x=8", "x = 8"],
+          "respuesta_modelo": "8",
+          "pista": "Si quitas 6 kg de ambos platillos, la balanza sigue en equilibrio. ¿Cuánto queda en el segundo platillo?",
+          "explicacion_paso_a_paso": "1. Partimos de la ecuación x + 6 = 14. 2. Restamos 6 en ambos lados: x + 6 - 6 = 14 - 6. 3. Obtenemos x = 8. 4. Verificamos: 8 + 6 = 14."
+        },
+        {
+          "id": "R-MA06-11-2",
+          "dificultad": "intermedio",
+          "enunciado": "Resuelve la ecuación: 2x - 5 = 11. ¿Cuál es el valor de x?",
+          "respuestas_validas": ["8", "x=8", "x = 8"],
+          "respuesta_modelo": "8",
+          "pista": "Primero suma 5 en ambos lados para deshacer la resta, y luego divide el resultado por 2.",
+          "explicacion_paso_a_paso": "1. Sumamos 5 en ambos miembros: 2x - 5 + 5 = 11 + 5, entonces 2x = 16. 2. Dividimos ambos lados por 2: x = 16 ÷ 2 = 8. 3. Verificamos: 2 × 8 - 5 = 16 - 5 = 11."
+        }
+      ]
+    },
+    {
+      "codigo": "MA06 OA 13",
+      "curso": 6,
+      "eje": "Geometría",
+      "descripcion_oficial": "Demostrar que comprenden el concepto de área de una superficie en cubos y paralelepípedos, calculando el área de sus redes (plantillas) asociadas.",
+      "fuente_oficial": "Bases Curriculares Matemática 6.º básico (MINEDUC Chile) (curriculumnacional.cl)",
+      "elaboracion_pedagogica_sigra": "Contenido didáctico, preguntas diagnósticas, pistas, errores frecuentes y ejercicios de reforzamiento elaborados por SIGRA 2.0.",
+      "estado_validacion": "fundamentado_bases_mineduc",
+      "habilidad_resumen": "Comprender y calcular el área total de la superficie de cubos y paralelepípedos rectos a partir de la suma de las áreas de las caras de sus redes asociadas.",
+      "conceptos_clave": [
+        "área de superficie",
+        "red (plantilla) de un cuerpo geométrico",
+        "cubo (6 caras cuadradas congruentes)",
+        "paralelepípedo recto (3 pares de caras rectangulares congruentes)",
+        "unidades cuadradas (cm², m²)"
+      ],
+      "prerrequisitos": ["MA04 OA 23"],
+      "oa_previos_indispensables": ["MA04 OA 23"],
+      "oa_posteriores": [],
+      "justificacion_prerrequisitos": "El cálculo del área de superficie mediante redes se apoya directamente en el concepto y cálculo de área de rectángulos y cuadrados trabajado en 4.º básico (MA04 OA 23).",
+      "tema_corpus": "niveles/nivel_6_basico.md",
+      "indicadores_evaluacion_sigra": [
+        "Identifica la cantidad y forma de las caras de un cubo y de un paralelepípedo al desplegar su red.",
+        "Calcula el área de la superficie de un cubo multiplicando por 6 el área de una cara cuadrada.",
+        "Calcula el área total de un paralelepípedo sumando el área de sus 6 caras rectangulares (3 pares de caras opuestas congruentes)."
+      ],
+      "errores_frecuentes": [
+        {
+          "descripcion": "Confundir área de superficie con volumen y multiplicar las tres dimensiones entre sí (largo × ancho × alto).",
+          "tipo": "dificultad_conceptual",
+          "oa_previo_sugerido": "MA04 OA 23",
+          "estrategia_remediacion": "Desarmar físicamente una caja de cartón para mostrar que el área de superficie corresponde al papel necesario para cubrirla por fuera, no al espacio interior."
+        },
+        {
+          "descripcion": "Sumar solo 3 caras distintas del paralelepípedo olvidando multiplicar por 2 las caras opuestas.",
+          "tipo": "distraccion",
+          "oa_previo_sugerido": "MA04 OA 23",
+          "estrategia_remediacion": "Numerar o colorear los 3 pares de caras en la red (arriba/abajo, frente/atrás, izquierda/derecha) y verificar que siempre se sumen 6 caras."
+        },
+        {
+          "descripcion": "Calcular el área de una cara cuadrada sumando los lados (perímetro) o multiplicando por 2 en lugar de lado × lado.",
+          "tipo": "error_calculo",
+          "oa_previo_sugerido": "MA04 OA 23",
+          "estrategia_remediacion": "Recordar con una cuadrícula que el área de un cuadrado de lado a es a × a (por ejemplo, 4 × 4 = 16 cm²) y no 4 × 2 ni 4 + 4."
+        }
+      ],
+      "estrategias_didacticas_copisi": {
+        "concreto": "Desarmar cajas de cartón (paralelepípedos y cubos) para observar sus 6 caras planas y medir cada rectángulo o cuadrado con regla.",
+        "pictorico": "Dibujar la red desplegada en papel cuadriculado, rotulando el largo y ancho de cada cara y pintando del mismo color las caras congruentes.",
+        "simbolico": "Aplicar A_cubo = 6 × (a × a) y A_paralelepípedo = 2 × (l × a + l × h + a × h), expresando el resultado en unidades cuadradas (cm² o m²)."
+      },
+      "preguntas_diagnostico": [
+        {
+          "id": "P-MA06-13-A",
+          "oa": "MA06 OA 13",
+          "variante": "A",
+          "enunciado": "Un cubo tiene aristas de 4 cm. ¿Cuál es el área total de su superficie en cm²? (escribe solo el número):",
+          "respuestas_validas": ["96", "96 cm2", "96 cm²"],
+          "respuesta_modelo": "96",
+          "pista": "Calcula primero el área de una cara cuadrada (4 × 4) y luego multiplícala por las 6 caras del cubo.",
+          "error_tipico_asociado": "error_calculo"
+        },
+        {
+          "id": "P-MA06-13-B",
+          "oa": "MA06 OA 13",
+          "variante": "B",
+          "enunciado": "Un paralelepípedo recto (caja rectangular) mide 5 cm de largo, 3 cm de ancho y 2 cm de alto. ¿Cuál es el área total de su superficie en cm²? (escribe solo el número):",
+          "respuestas_validas": ["62", "62 cm2", "62 cm²"],
+          "respuesta_modelo": "62",
+          "pista": "Calcula el área de las tres caras diferentes (5×3, 5×2 y 3×2), súmalas y multiplica el resultado por 2 porque cada cara tiene una cara opuesta igual.",
+          "error_tipico_asociado": "distraccion"
+        }
+      ],
+      "ejercicios_reforzamiento": [
+        {
+          "id": "R-MA06-13-1",
+          "dificultad": "inicial",
+          "enunciado": "Una red de cubo está formada por 6 cuadrados iguales de 3 cm de lado. ¿Cuál es el área total del cubo en cm²? (escribe solo el número)",
+          "respuestas_validas": ["54", "54 cm2", "54 cm²"],
+          "respuesta_modelo": "54",
+          "pista": "Calcula el área de un cuadrado de 3 cm × 3 cm y luego multiplica por 6.",
+          "explicacion_paso_a_paso": "1. Área de una cara cuadrada: 3 cm × 3 cm = 9 cm². 2. Como el cubo tiene 6 caras iguales: 6 × 9 cm² = 54 cm²."
+        },
+        {
+          "id": "R-MA06-13-2",
+          "dificultad": "intermedio",
+          "enunciado": "Se quiere forrar con papel una caja rectangular de 6 cm de largo, 4 cm de ancho y 3 cm de alto. ¿Cuántos cm² de papel se necesitan como mínimo? (escribe solo el número)",
+          "respuestas_validas": ["108", "108 cm2", "108 cm²"],
+          "respuesta_modelo": "108",
+          "pista": "Encuentra el área de las caras de 6×4, 6×3 y 4×3, suma esos tres valores y multiplica por 2.",
+          "explicacion_paso_a_paso": "1. Caras superior e inferior: 2 × (6 × 4) = 2 × 24 = 48 cm². 2. Caras frontal y trasera: 2 × (6 × 3) = 2 × 18 = 36 cm². 3. Caras laterales: 2 × (4 × 3) = 2 × 12 = 24 cm². 4. Área total: 48 + 36 + 24 = 108 cm²."
+        }
+      ]
+    }
+  ]
+}
