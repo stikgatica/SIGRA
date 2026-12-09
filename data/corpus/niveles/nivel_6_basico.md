@@ -1,8 +1,8 @@
 ---
 curso: 6
 nivel: 6.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Geometría
-oas: MA06 OA 03, MA06 OA 04, MA06 OA 06, MA06 OA 11, MA06 OA 13
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición
+oas: MA06 OA 02, MA06 OA 03, MA06 OA 04, MA06 OA 06, MA06 OA 11, MA06 OA 13, MA06 OA 18
 fuente_oficial: Bases Curriculares Matemática 6.º básico (MINEDUC Chile)
 ---
 
@@ -398,3 +398,64 @@ Dibujar la red desplegada del cubo o paralelepípedo en papel cuadriculado, anot
 - [ ] Identifico las 6 caras de un cubo o paralelepípedo al observar su red.
 - [ ] Diferencio el área de superficie (forrar por fuera) del volumen (llenar por dentro).
 - [ ] Calculo correctamente el área total en unidades cuadradas (`cm²` o `m²`) sin olvidar ninguna cara.
+
+---
+
+## MA06 OA 02 — Resolución de problemas con las cuatro operaciones en ámbitos mayores a 10 000
+
+- **Código oficial:** `MA06 OA 02`
+- **Curso y eje:** 6.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Realizar cálculos que involucren las cuatro operaciones en el contexto de la resolución de problemas, utilizando la calculadora en ámbitos superiores a 10 000.
+
+### Explicación del concepto (11–12 años)
+Resolver problemas con números grandes (precios, presupuestos, descuentos, cuotas) implica combinar adiciones, sustracciones, multiplicaciones y divisiones respetando el **orden lógico del enunciado** y la **jerarquía de operaciones** (primero paréntesis, luego multiplicaciones y divisiones de izquierda a derecha, y al final sumas y restas). El uso de paréntesis permite expresar con claridad qué cálculo ocurre primero.
+
+### Procedimiento paso a paso
+1. Extrae los datos del enunciado e identifica qué cantidad busca la pregunta final.
+2. Plantea los pasos o una expresión combinada usando **paréntesis** cuando una suma o resta deba realizarse antes que una multiplicación o división.
+3. Ejecuta cada cálculo en orden y estima un resultado aproximado para detectar errores de magnitud.
+4. Verifica que la respuesta final responda exactamente lo preguntado y tenga unidades coherentes (pesos, cuotas, unidades).
+
+### Ejemplo resuelto
+**Problema:** Una bicicleta cuesta `$120 000`. Si se da un pie de `$30 000` y el resto se paga en `6` cuotas iguales, ¿cuál es el valor de cada cuota?
+- **Paso 1 (saldo pendiente):** Restamos el pie al precio total: `120 000 - 30 000 = 90 000`.
+- **Paso 2 (valor de cada cuota):** Dividimos el saldo en `6` cuotas iguales: `90 000 ÷ 6 = 15 000`.
+- **Expresión combinada:** `(120 000 - 30 000) ÷ 6 = 90 000 ÷ 6 = 15 000`.
+- **Comprobación:** `6 × 15 000 + 30 000 = 90 000 + 30 000 = 120 000`.
+- **Respuesta:** Cada cuota vale **`$15 000`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Omitir los paréntesis en la expresión combinada** (escribir `120 000 - 30 000 ÷ 6` y dividir antes de restar): encierra entre paréntesis la operación que ocurre primero en la historia del problema.
+- **Saltarse una etapa del enunciado** (dividir `120 000 ÷ 6` olvidando descontar el pie): marca cada dato a medida que lo usas. Si necesitas reforzar problemas multietapa, repasa `MA05 OA 06`.
+
+---
+
+## MA06 OA 18 — Superficie total de cubos y paralelepípedos
+
+- **Código oficial:** `MA06 OA 18`
+- **Curso y eje:** 6.º básico — Medición
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Calcular la superficie de cubos y paralelepípedos, expresando el resultado en cm² y m².
+
+### Explicación del concepto (11–12 años)
+El **área de superficie total** de un cuerpo geométrico es la suma de las áreas de **todas sus caras exteriores** (piensa en cuánto papel necesitas para forrar una caja por fuera). No debe confundirse con el volumen (el espacio que cabe adentro).
+- Un **cubo** tiene `6` caras cuadradas idénticas de lado `a`: `Superficie = 6 × a × a = 6 × a²`.
+- Un **paralelepípedo** (caja rectangular de largo `l`, ancho `a` y alto `h`) tiene `6` caras rectangulares organizadas en `3` pares opuestos iguales: `Superficie = 2 × (l × a + l × h + a × h)`.
+
+### Procedimiento paso a paso
+1. Identifica si el cuerpo es un cubo (todas las aristas iguales) o un paralelepípedo (largo, ancho y alto).
+2. En un **cubo**, calcula el área de una cara cuadrada (`arista × arista`) y multiplícala por `6`.
+3. En un **paralelepípedo**, calcula el área de cada una de las 3 caras distintas (`l × a`, `l × h`, `a × h`), súmalas y multiplica por `2` (porque cada cara tiene una opuesta igual).
+4. Escribe la unidad cuadrada correspondiente (`cm²` o `m²`).
+
+### Ejemplo resuelto
+**Problema:** Un cubo tiene aristas de `4 cm`. ¿Cuál es el área de su superficie total en `cm²`?
+- **Paso 1:** Calculamos el área de una cara cuadrada: `4 cm × 4 cm = 16 cm²`.
+- **Paso 2:** Como el cubo tiene `6` caras iguales, multiplicamos por `6`: `6 × 16 cm² = 96 cm²`.
+- **Respuesta:** El área de superficie total del cubo es **`96 cm²`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Calcular el volumen en vez de la superficie** (`4 × 4 × 4 = 64`): recuerda que superficie es forrar las caras exteriores (`cm²`), mientras que volumen es llenar el interior (`cm³`).
+- **Multiplicar `6 × arista` sin elevar al cuadrado** (`6 × 4 = 24`) u **olvidar multiplicar por `2` las 3 caras del paralelepípedo**: dibuja o imagina la red de las 6 caras para asegurarte de contarlas todas.
+- **Pista de apoyo:** Si necesitas reforzar el cálculo de áreas de rectángulos y cuadrados, repasa `MA04 OA 23` y las redes de cuerpos en `MA06 OA 13`.

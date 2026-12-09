@@ -1,8 +1,8 @@
 ---
 curso: 5
 nivel: 5.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Datos y Probabilidades
-oas: MA05 OA 07, MA05 OA 08, MA05 OA 09, MA05 OA 10, MA05 OA 15, MA05 OA 23
+ejes: Números y Operaciones, Patrones y Álgebra, Medición, Datos y Probabilidades
+oas: MA05 OA 04, MA05 OA 05, MA05 OA 06, MA05 OA 07, MA05 OA 08, MA05 OA 09, MA05 OA 10, MA05 OA 15, MA05 OA 22, MA05 OA 23
 fuente_oficial: Bases Curriculares Matemática 5.º básico (MINEDUC Chile)
 ---
 
@@ -449,3 +449,136 @@ El **promedio** (o media aritmética) es el valor que le tocaría a cada dato si
 
 ### 15. Orientaciones de Remediación y Apoyo Docente/Tutor SIGRA
 Si el estudiante omite la división o no comprende por qué se divide, trabajar primero con torres de cubos para vivenciar el reparto equitativo. Si el fallo es puramente de división exacta o suma con reserva, el diagnóstico adaptativo deriva a `MA04 OA 06` o `MA03 OA 06`.
+
+---
+
+## MA05 OA 04 — División de dividendos de 3 dígitos por divisores de 1 dígito e interpretación del resto
+
+- **Código oficial:** `MA05 OA 04`
+- **Curso y eje:** 5.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Demostrar que comprenden la división con dividendos de tres dígitos y divisores de un dígito: interpretando el resto; resolviendo problemas rutinarios y no rutinarios que impliquen divisiones.
+
+### Explicación del concepto (10–11 años)
+En **`MA05 OA 04`**, la **división de dividendos de 3 dígitos por divisores de 1 dígito** e **interpretación del resto** consiste en repartir centenas, decenas y unidades paso a paso cumpliendo `dividendo = divisor × cociente + resto` (con `resto < divisor`). Según la pregunta, el resto se descarta (grupos completos), obliga a sumar `1` al cociente (cajas o furgones para todos) o indica cuánto sobra.
+
+### Procedimiento paso a paso
+1. Comienza por la cifra de la izquierda (las centenas). Pregunta cuántas veces cabe el divisor en ese primer dividendo parcial.
+2. Multiplica ese dígito del cociente por el divisor, réstalo y baja la cifra siguiente (decenas).
+3. **Regla clave del cero en el cociente:** Si al bajar una cifra el nuevo dividendo parcial es **menor** que el divisor, escribe **`0`** en el cociente y luego baja la cifra siguiente (unidades). Nunca omitas ese cero.
+4. Repite el paso para las unidades y obtén el **resto** final (verifica que `resto < divisor`).
+5. Comprueba con `divisor × cociente + resto = dividendo` y decide cómo interpretar el resto según el contexto del problema.
+
+### Ejemplos resueltos
+**Ejemplo 1 (cero en el cociente):** Calcula `618 ÷ 6`.
+- **Paso 1 (centenas):** `6 ÷ 6 = 1`, resto `0`.
+- **Paso 2 (decenas):** Bajamos el `1`. Como `1 < 6`, el `6` cabe `0` veces en `1`: escribimos **`0`** en el cociente.
+- **Paso 3 (unidades):** Bajamos el `8` junto al `1`, formando `18`. Calculamos `18 ÷ 6 = 3`, resto `0`.
+- **Comprobación:** `6 × 103 + 0 = 618` (también por descomposición: `600 ÷ 6 = 100` y `18 ÷ 6 = 3`, total `103`).
+- **Respuesta:** **`103`**.
+
+**Ejemplo 2 (interpretación del resto):** Un curso de `134` estudiantes va de paseo en furgones con capacidad para `8` personas cada uno. ¿Cuántos furgones se necesitan como mínimo para trasladar a todos?
+- **Paso 1:** Calculamos `134 ÷ 8`. En `13`, `8` cabe `1` vez (`13 - 8 = 5`). Bajamos el `4` y formamos `54`.
+- **Paso 2:** En `54`, `8` cabe `6` veces (`6 × 8 = 48`), y queda un resto de `54 - 48 = 6`.
+- **Paso 3 (interpretación del resto):** Con `16` furgones viajan `128` estudiantes y sobran `6` estudiantes. Para que nadie quede fuera, se necesita `1` furgón adicional: `16 + 1 = 17`.
+- **Respuesta:** Se necesitan **`17` furgones**.
+
+### Errores frecuentes y pistas de apoyo
+- **Omitir el cero en el cociente** (`618 ÷ 6 = 13` en vez de `103`): estima antes de dividir (`600 ÷ 6 = 100`, así que la respuesta debe ser cercana a `100`, nunca `13`).
+- **Ignorar el resto en problemas reales:** relee la pregunta final para decidir si debes usar el cociente, sumar `1` al cociente o responder con el resto.
+- **Pista de apoyo:** Si cuesta dividir números de 2 dígitos o aplicar las tablas, refuerza `MA04 OA 06` antes de avanzar a 3 dígitos.
+
+---
+
+## MA05 OA 05 — Operaciones combinadas, paréntesis y prioridad de las operaciones
+
+- **Código oficial:** `MA05 OA 05`
+- **Curso y eje:** 5.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda: usando la propiedad distributiva de la multiplicación respecto de la suma; aplicando el algoritmo de la multiplicación; resolviendo problemas rutinarios.
+
+### Explicación del concepto (10–11 años)
+En **`MA05 OA 05`**, cuando una misma expresión combina sumas, restas, multiplicaciones, divisiones y paréntesis, no se calcula simplemente de izquierda a derecha: existe un **orden o jerarquía de operaciones** universal para que todas las personas obtengan el mismo resultado. Los **paréntesis** indican qué debe resolverse primero, y fuera de ellos la **multiplicación y la división** tienen prioridad sobre la **adición y la sustracción**.
+
+### Procedimiento paso a paso
+1. **Paréntesis primero:** Resuelve todas las operaciones que estén dentro de `( )`.
+2. **Multiplicaciones y divisiones:** Luego resuelve multiplicaciones y divisiones de **izquierda a derecha**.
+3. **Sumas y restas al final:** Por último, calcula adiciones y sustracciones de **izquierda a derecha**.
+4. **Comprobación:** Reescribe la expresión paso a paso en líneas sucesivas (en forma de embudo) para no perder ningún término ni signo.
+
+### Ejemplos resueltos
+**Ejemplo 1 (prioridad de la multiplicación):** Calcula `6 + 4 × 3`.
+- **Paso 1:** No hay paréntesis; resolvemos primero la multiplicación: `4 × 3 = 12`.
+- **Paso 2:** Sumamos el resultado al `6`: `6 + 12 = 18`.
+- **Respuesta:** **`18`** (no `30`).
+
+**Ejemplo 2 (paréntesis, división y suma):** Calcula `(20 - 8) ÷ 4 + 5`.
+- **Paso 1 (paréntesis):** `20 - 8 = 12`, queda `12 ÷ 4 + 5`.
+- **Paso 2 (división):** `12 ÷ 4 = 3`, queda `3 + 5`.
+- **Paso 3 (suma):** `3 + 5 = 8`.
+- **Respuesta:** **`8`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Calcular de izquierda a derecha sin respetar la prioridad** (`6 + 4 × 3 = 30`): encierra mentalmente o con un subrayado cada multiplicación y división antes de sumar o restar.
+- **Ignorar el rol agrupador del paréntesis:** recuerda que el paréntesis protege la operación interior y obliga a resolverla antes de operar con el número exterior. Si necesitas afianzar multiplicación y propiedad distributiva, refuerza `MA04 OA 05`.
+
+---
+
+## MA05 OA 06 — Resolución de problemas con las cuatro operaciones y dinero
+
+- **Código oficial:** `MA05 OA 06`
+- **Curso y eje:** 5.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Resolver problemas rutinarios y no rutinarios que involucren las cuatro operaciones y combinaciones de ellas: que incluyan situaciones con dinero; usando la calculadora y el computador en ámbitos numéricos superiores al 10 000.
+
+### Explicación del concepto (10–11 años)
+Muchos problemas de la vida diaria (compras, presupuestos, vuelto, cuotas) requieren **más de una operación** en un orden lógico. Antes de calcular, conviene planificar qué resultado intermedio necesitamos encontrar primero y qué operación responde la pregunta final.
+
+### Procedimiento paso a paso
+1. Lee el problema completo y subraya los datos numéricos y la **pregunta final**.
+2. Divide el problema en etapas: identifica qué debes calcular primero (por ejemplo, el costo total de varios artículos) y qué debes calcular después (por ejemplo, el dinero que sobra o el valor por persona).
+3. Resuelve cada etapa con orden (respetando la prioridad de operaciones si escribes una expresión combinada).
+4. Revisa si el resultado tiene sentido con el dinero disponible y responde la pregunta exacta.
+
+### Ejemplo resuelto
+**Problema:** Un curso juntó `$18 000` para comprar `12` pelotas que cuestan `$1 200` cada una. ¿Cuánto dinero les sobra después de la compra?
+- **Paso 1 (costo total):** Multiplicamos la cantidad de pelotas por el precio unitario: `12 × 1 200 = 14 400`.
+- **Paso 2 (dinero sobrante):** Restamos el gasto al dinero reunido: `18 000 - 14 400 = 3 600`.
+- **Comprobación:** `14 400 + 3 600 = 18 000`.
+- **Respuesta:** Les sobran **`$3 600`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Detenerse en el resultado intermedio** (responder `$14 400` en vez de `$3 600`): vuelve a leer la pregunta final antes de entregar tu respuesta.
+- **Elegir un orden de operaciones incorrecto:** escribe un pequeño plan paso 1 y paso 2 antes de operar. Si necesitas reforzar problemas con una o dos operaciones más simples, repasa `MA04 OA 07`.
+
+---
+
+## MA05 OA 22 — Área de triángulos, paralelogramos y trapecios
+
+- **Código oficial:** `MA05 OA 22`
+- **Curso y eje:** 5.º básico — Medición
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Calcular áreas de triángulos, de paralelogramos y de trapecios, y estimar áreas de figuras irregulares, aplicando las siguientes estrategias: conteo de cuadrículas; comparación con el área de un rectángulo; completar figuras por traslación.
+
+### Explicación del concepto (10–11 años)
+El **área** mide la superficie interior de una figura en unidades cuadradas (`cm²`, `m²`). Podemos obtener el área de paralelogramos, triángulos y trapecios comparándolos con un **rectángulo**:
+- Un **paralelogramo** se transforma en un rectángulo de igual base y altura si trasladamos un triángulo de un extremo al otro: `Área = base × altura`.
+- Un **triángulo** ocupa exactamente la **mitad** del área de un rectángulo o paralelogramo con la misma base y altura: `Área = (base × altura) ÷ 2`.
+- Un **trapecio** se puede descomponer en un rectángulo y triángulos, o duplicar para formar un paralelogramo: `Área = ((base mayor + base menor) × altura) ÷ 2`.
+
+### Procedimiento paso a paso
+1. Identifica la figura (triángulo, paralelogramo o trapecio).
+2. Ubica la **base** y la **altura perpendicular** (la altura forma un ángulo recto de `90°` con la base; no uses un lado inclinado).
+3. Aplica la estrategia o fórmula correspondiente.
+4. Expresa el resultado siempre en unidades cuadradas (`cm²` o `m²`).
+
+### Ejemplo resuelto
+**Problema:** Un triángulo tiene una base de `8 cm` y una altura de `5 cm`. ¿Cuál es su área en `cm²`?
+- **Paso 1:** Calculamos primero el área del rectángulo asociado: `8 × 5 = 40 cm²`.
+- **Paso 2:** Como el triángulo es la mitad de ese rectángulo, dividimos por `2`: `40 ÷ 2 = 20 cm²`.
+- **Respuesta:** El área del triángulo es **`20 cm²`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Olvidar dividir por `2` en el triángulo** (`8 × 5 = 40 cm²`): recuerda que dos triángulos iguales forman el rectángulo completo, por eso un triángulo es la mitad.
+- **Usar un lado inclinado en lugar de la altura perpendicular:** busca siempre el segmento con ángulo recto (`90°`) respecto a la base.
+- **Pista de apoyo:** Si aún confundes área y perímetro o el área del rectángulo, repasa `MA04 OA 23`.

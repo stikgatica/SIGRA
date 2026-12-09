@@ -2,7 +2,7 @@
 curso: 3
 nivel: 3.º básico
 ejes: Números y Operaciones, Patrones y Álgebra, Medición
-oas: MA03 OA 06, MA03 OA 08, MA03 OA 11, MA03 OA 13, MA03 OA 21
+oas: MA03 OA 06, MA03 OA 08, MA03 OA 09, MA03 OA 11, MA03 OA 13, MA03 OA 21
 fuente_oficial: Bases Curriculares Matemática 3.º básico (MINEDUC Chile)
 ---
 
@@ -410,3 +410,33 @@ El **perímetro** es la medida de todo el **borde o contorno** de una figura. Im
 
 ### 15. Conexión con la vida cotidiana en Chile (Elaboración SIGRA)
 Medir cuánta cinta se necesita para decorar el borde del diario mural de la sala, calcular metros de reja para un patio o huerto escolar, o medir el marco de una fotografía familiar.
+
+---
+
+## MA03 OA 09 — División en el contexto de las tablas hasta 10 × 10
+
+- **Código oficial:** `MA03 OA 09`
+- **Curso y eje:** 3.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Demostrar que comprenden la división en el contexto de las tablas hasta 10 · 10: representando y explicando la división como repartición y agrupación en partes iguales, con material concreto y pictórico; creando y resolviendo problemas en contextos que incluyan la repartición y la agrupación; expresando la división como una sustracción repetida; describiendo y aplicando la relación inversa entre la división y la multiplicación; aplicando los resultados de las tablas de multiplicación hasta 10 · 10, sin realizar cálculos.
+
+### Explicación del concepto (8–9 años)
+**Dividir** es repartir un total en partes iguales o formar grupos del mismo tamaño. La división es la operación inversa de la **multiplicación**: saber cuánto es `24 ÷ 6` equivale a preguntarse "¿qué número multiplicado por `6` da `24`?". También se puede entender como restar el mismo número varias veces hasta llegar a `0`.
+
+### Procedimiento paso a paso
+1. Identifica el **total** que se reparte (dividendo) y la cantidad de grupos o tamaño de cada grupo (divisor).
+2. Plantea la división: `total ÷ divisor`.
+3. Usa la tabla de multiplicar del divisor para encontrar qué factor multiplicado por el divisor da el total.
+4. Comprueba tu resultado multiplicando `cociente × divisor = dividendo`.
+
+### Ejemplo resuelto
+**Problema:** Se reparten `24` galletas en partes iguales entre `6` niños. ¿Cuántas galletas recibe cada niño?
+- **Paso 1:** El total es `24` galletas y se reparten en `6` grupos iguales: `24 ÷ 6`.
+- **Paso 2:** Buscamos en la tabla del 6 qué número multiplicado por 6 da 24: `6 × 4 = 24`.
+- **Paso 3:** Comprobamos: `4 × 6 = 24`.
+- **Respuesta:** Cada niño recibe **`4` galletas**.
+
+### Errores frecuentes y pistas de apoyo
+- **Restar o multiplicar en vez de dividir** (`24 ÷ 6 -> 18`): lee si el problema pide "repartir en partes iguales" o "agrupar"; esa es señal de división.
+- **Confundir un producto en la tabla** (ej. pensar `6 × 8 = 42` en vez de `6 × 7 = 42`): comprueba siempre haciendo la multiplicación inversa. Si necesitas reforzar tablas de multiplicar, vuelve a `MA03 OA 08`.
+- **Pista de apoyo:** Dibuja los grupos y reparte elementos uno a uno, o pregunta: "¿qué número multiplicado por el divisor me da el total?".

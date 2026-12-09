@@ -1,8 +1,8 @@
 ---
 curso: 1
 nivel: 1.º básico
-ejes: Números y Operaciones, Patrones y Álgebra, Geometría
-oas: MA01 OA 01, MA01 OA 06, MA01 OA 09, MA01 OA 11, MA01 OA 14
+ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición, Datos y Probabilidades
+oas: MA01 OA 01, MA01 OA 03, MA01 OA 06, MA01 OA 09, MA01 OA 11, MA01 OA 12, MA01 OA 14, MA01 OA 18, MA01 OA 19
 fuente_oficial: Bases Curriculares Matemática 1.º básico (MINEDUC Chile)
 ---
 
@@ -303,3 +303,119 @@ Si apoyas un **dado** (que es un **cubo**, figura 3D) sobre plasticina para marc
 
 #### Vocabulario matemático
 `figura 2D`, `figura 3D`, `plano`, `cuerpo`, `cara`, `lado`, `esquina`, `cuadrado`, `rectángulo`, `triángulo`, `círculo`, `cubo`, `esfera`, `cilindro`, `cono`, `paralelepípedo`.
+
+---
+
+## MA01 OA 03 — Lectura y representación de números del 0 al 20
+
+- **Código oficial:** `MA01 OA 03`
+- **Curso y eje:** 1.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Leer números del 0 al 20 y representarlos en forma concreta, pictórica y simbólica.
+
+### Explicación del concepto (6–7 años)
+Cada número del 0 al 20 muestra cuántos objetos hay en un grupo. Podemos mostrar un número de tres maneras: con objetos que tocamos (cubos o porotos), con dibujos (puntitos o marcos de 10) y con su cifra escrita (por ejemplo, `17`). A partir del 10, los números se forman con un grupo de 10 (una decena) y las unidades que sobran.
+
+### Procedimiento paso a paso
+1. Cuenta los objetos uno a uno sin saltarte ninguno ni repetir.
+2. Si hay 10 o más objetos, arma primero un grupo completo de 10.
+3. Cuenta cuántos quedan sueltos fuera del grupo de 10.
+4. Escribe primero el `1` (por el grupo de 10) y a su derecha la cantidad de sueltos. Lee el número en voz alta.
+
+### Ejemplo resuelto
+**Problema:** Escribe con cifras la cantidad **diecisiete** y represéntala con grupos de 10.
+- **Paso 1:** Diecisiete significa "diez y siete más".
+- **Paso 2:** Armamos 1 grupo de 10 cubos y dejamos 7 cubos sueltos.
+- **Paso 3:** Escribimos `1` por el grupo de 10 y `7` por los cubos sueltos: **`17`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Invertir los dígitos** (escribir `71` por diecisiete): recuerda que el grupo de 10 siempre va a la izquierda; diecisiete es `10 + 7 = 17`.
+- **Escribir `107` en vez de `17`:** el cero del 10 se reemplaza por las 7 unidades sueltas.
+- **Contar doble o saltarse un dibujo:** tacha cada dibujo con el lápiz mientras cuentas. Si cuesta contar hasta 20, refuerza `MA01 OA 01`.
+
+---
+
+## MA01 OA 12 — Igualdad y desigualdad en la balanza (0 al 20)
+
+- **Código oficial:** `MA01 OA 12`
+- **Curso y eje:** 1.º básico — Patrones y Álgebra
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Describir y registrar la igualdad y la desigualdad como equilibrio y desequilibrio, usando una balanza en forma concreta, pictórica y simbólica del 0 al 20, usando el símbolo igual (=).
+
+### Explicación del concepto (6–7 años)
+Imagina una balanza de dos platillos. Cuando ambos platillos tienen la **misma cantidad** de cubos, la balanza está derecha o en **equilibrio**: eso significa el signo igual (`=`). Cuando un lado tiene más cubos que el otro, la balanza se inclina y hay **desequilibrio** (desigualdad).
+
+### Procedimiento paso a paso
+1. Cuenta cuántos objetos hay en el platillo izquierdo.
+2. Cuenta cuántos objetos hay en el platillo derecho.
+3. Compara las dos cantidades: si son iguales, la balanza está en equilibrio (`=`).
+4. Si un platillo tiene menos, cuenta cuántos cubos faltan para alcanzar al platillo que tiene más.
+
+### Ejemplo resuelto
+**Problema:** En el platillo izquierdo de una balanza hay `9` cubos y en el platillo derecho hay `6` cubos. ¿Cuántos cubos debes agregar al platillo derecho para que quede en equilibrio?
+- **Paso 1:** Comparamos `9` y `6`. Como `9` es mayor, el lado izquierdo baja.
+- **Paso 2:** Contamos desde `6` hasta llegar a `9`: 7, 8, 9 (son 3 cubos).
+- **Paso 3:** Comprobamos la igualdad: `9 = 6 + 3`.
+- **Respuesta:** Debes agregar **`3` cubos**.
+
+### Errores frecuentes y pistas de apoyo
+- **Pensar que `=` solo significa "el resultado":** muestra que `9 = 6 + 3` y `6 + 3 = 9` significan que ambos lados pesan lo mismo.
+- **Contar mal los cubos de un platillo:** agrupa y cuenta cada lado por separado antes de comparar.
+- **Pista de apoyo:** Pregúntate "¿cuánto le falta al lado más liviano para tener la misma cantidad que el otro?".
+
+---
+
+## MA01 OA 18 — Comparación de longitudes (largo y corto)
+
+- **Código oficial:** `MA01 OA 18`
+- **Curso y eje:** 1.º básico — Medición
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Identificar y comparar la longitud de objetos, usando palabras como largo y corto.
+
+### Explicación del concepto (6–7 años)
+La **longitud** indica qué tan largo o corto es un objeto de un extremo al otro. Para saber con seguridad cuál objeto es más largo y cuál es más corto, debemos ponerlos juntos empezando exactamente en la **misma línea de partida**.
+
+### Procedimiento paso a paso
+1. Coloca los objetos uno al lado del otro sobre una superficie plana.
+2. Alinea uno de sus extremos en la misma línea de inicio (por ejemplo, el borde de la mesa).
+3. Observa el otro extremo: el objeto que llega más lejos es el **más largo** y el que queda más atrás es el **más corto**.
+
+### Ejemplo resuelto
+**Problema:** Tres lápices están alineados desde la misma línea de partida: el lápiz rojo llega más lejos que el azul, y el azul llega más lejos que el verde. ¿Cuál lápiz es el más corto?
+- **Paso 1:** Verificamos que los tres parten desde la misma línea.
+- **Paso 2:** Ordenamos de más largo a más corto: rojo (más largo), azul (intermedio), verde (más corto).
+- **Respuesta:** El lápiz **verde** es el más corto.
+
+### Errores frecuentes y pistas de apoyo
+- **Comparar sin alinear el inicio:** un lápiz más corto puede parecer más largo si se coloca más adelante. Siempre iguala un extremo primero.
+- **Confundir largo con grueso:** la longitud mide de punta a punta, no qué tan ancho es el objeto.
+- **Pista de apoyo:** Dibuja una línea vertical de partida y ordena los objetos del más largo al más corto.
+
+---
+
+## MA01 OA 19 — Recolección y registro de datos en tablas y pictogramas
+
+- **Código oficial:** `MA01 OA 19`
+- **Curso y eje:** 1.º básico — Datos y Probabilidades
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Recolectar y registrar datos para responder preguntas estadísticas sobre sí mismo y el entorno, usando bloques, tablas de conteo y pictogramas.
+
+### Explicación del concepto (6–7 años)
+Cuando hacemos una pregunta a nuestros compañeros (por ejemplo, "¿cuál es tu fruta favorita?"), juntamos **datos**. Para no olvidar ninguna respuesta, la registramos en una **tabla de conteo** usando marcas (palotes `|`) o en un **pictograma** usando dibujos iguales. Cada marca o dibujo representa una respuesta.
+
+### Procedimiento paso a paso
+1. Lee el nombre de cada categoría en la tabla o pictograma (por ejemplo, Manzana, Plátano).
+2. Ubica la fila o columna que te pide la pregunta.
+3. Cuenta las marcas de conteo o dibujos de esa categoría uno por uno.
+4. Escribe el número total correspondiente a esa categoría.
+
+### Ejemplo resuelto
+**Problema:** En una tabla de conteo sobre frutas favoritas, Manzana tiene `||||` (4 palotes) y Plátano tiene `||||||` (6 palotes). ¿Cuántos niños eligieron Plátano?
+- **Paso 1:** Buscamos la fila llamada **Plátano**.
+- **Paso 2:** Contamos sus palotes de uno en uno: 1, 2, 3, 4, 5, 6.
+- **Respuesta:** **`6` niños** eligieron Plátano.
+
+### Errores frecuentes y pistas de apoyo
+- **Responder con el total de toda la tabla en vez de la categoría pedida:** subraya primero el nombre de la categoría que aparece en la pregunta.
+- **Saltarse o repetir un palote al contar:** señala cada marca con el dedo o agrupa de a 5. Si necesitas reforzar el conteo ordenado, revisa `MA01 OA 01`.
+- **Pista de apoyo:** Lee el título de la fila antes de empezar a contar las marcas.

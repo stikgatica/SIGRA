@@ -2,7 +2,7 @@
 curso: 2
 nivel: 2.º básico
 ejes: Números y Operaciones, Patrones y Álgebra, Geometría, Medición
-oas: MA02 OA 09, MA02 OA 11, MA02 OA 13, MA02 OA 15, MA02 OA 19
+oas: MA02 OA 01, MA02 OA 09, MA02 OA 11, MA02 OA 13, MA02 OA 15, MA02 OA 19
 fuente_oficial: Bases Curriculares Matemática 2.º básico (MINEDUC Chile)
 ---
 
@@ -393,3 +393,33 @@ Medir el largo de un objeto es descubrir cuántas unidades iguales caben de un e
 - **Avance:** Selecciona adecuadamente `cm`/`m` y resuelve problemas de longitud en ambas variantes -> proyectar a `MA03 OA 21`.
 - **Refuerzo mismo nivel:** Confunde la unidad o falla en la operación con medidas -> practicar con regla y referentes en `MA02 OA 19`.
 - **Retroceso:** Presenta errores al contar unidades en secuencia -> retroceder a `MA01 OA 01`.
+
+---
+
+## MA02 OA 01 — Conteo del 0 al 1 000 de 2 en 2, 5 en 5, 10 en 10 y 100 en 100
+
+- **Código oficial:** `MA02 OA 01`
+- **Curso y eje:** 2.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Contar números del 0 al 1000 de 2 en 2, de 5 en 5, de 10 en 10 y de 100 en 100, hacia adelante y hacia atrás, empezando por cualquier número menor que 1000.
+
+### Explicación del concepto (7–8 años)
+Contar por saltos iguales (de 2 en 2, de 5 en 5, de 10 en 10 o de 100 en 100) nos ayuda a avanzar o retroceder rápido sin contar de uno en uno. Cuando contamos de **10 en 10**, cambia el dígito de las **decenas**; cuando llegamos a 9 decenas (por ejemplo, `290`), al sumar una decena más completamos una nueva **centena** (`300`). Cuando contamos de **100 en 100**, cambia solo el dígito de las **centenas**.
+
+### Procedimiento paso a paso
+1. Identifica de cuánto en cuánto avanza o retrocede la secuencia (de 2, 5, 10 o 100) y si va hacia adelante (suma) o hacia atrás (resta).
+2. Ubica qué posición cambia (unidades, decenas o centenas).
+3. Aplica el mismo salto paso a paso.
+4. Si al contar de 10 en 10 pasas de 90, aumenta la centena en 1 y deja las decenas en 0 (ej. `290 -> 300`).
+
+### Ejemplo resuelto
+**Problema:** Completa la secuencia contando de 10 en 10 hacia adelante: `270, 280, 290, ___`.
+- **Paso 1:** Verificamos el salto: de `270` a `280` sumamos `10`, y de `280` a `290` sumamos `10`.
+- **Paso 2:** Sumamos `10` a `290`. Como `90 + 10 = 100`, formamos una centena nueva.
+- **Paso 3:** `200 + 100 = 300`.
+- **Respuesta:** El siguiente número es **`300`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Repetir la misma centena al cruzar 90** (escribir `280, 290, 200` en vez de `300`): recuerda que después de 9 decenas se completa la centena siguiente.
+- **Cambiar el dígito equivocado al contar de 100 en 100** (ej. `345 -> 355` en vez de `445`): marca la columna de las centenas antes de saltar.
+- **Pista de apoyo:** Si te cuesta el conteo ascendente o descendente básico, repasa `MA01 OA 01` con una tabla de números o recta numérica.

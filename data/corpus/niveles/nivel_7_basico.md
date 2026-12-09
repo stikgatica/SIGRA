@@ -1,8 +1,8 @@
 ---
 curso: 7
 nivel: 7.º básico
-ejes: Números, Álgebra y Funciones, Probabilidad y Estadística
-oas: MA07 OA 01, MA07 OA 03, MA07 OA 04, MA07 OA 09, MA07 OA 16
+ejes: Números, Álgebra y Funciones, Geometría, Probabilidad y Estadística
+oas: MA07 OA 01, MA07 OA 02, MA07 OA 03, MA07 OA 04, MA07 OA 09, MA07 OA 13, MA07 OA 16
 fuente_oficial: Bases Curriculares Matemática 7.º básico (MINEDUC Chile)
 estado_validacion_relaciones: pendiente_revision_docente
 ---
@@ -408,3 +408,69 @@ Población, muestra, dato cuantitativo y cualitativo, frecuencia absoluta ($f$),
 ### 15. Orientaciones de diferenciación y articulación con 8.º básico (Material SIGRA)
 - **Apoyo para estudiantes con brecha:** Reforzar el concepto de promedio como reparto equitativo (`MA05 OA 23`) con conjuntos pequeños de $3$ a $5$ datos.
 - **Articulación con 8.º básico:** El dominio de la ordenación de datos y de la mediana habilita directamente el cálculo e interpretación de cuartiles, percentiles y diagramas de cajón en 8.º básico.
+
+---
+
+## MA07 OA 02 — Multiplicación y división de fracciones positivas
+
+- **Código oficial:** `MA07 OA 02`
+- **Curso y eje:** 7.º básico — Números
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Explicar la multiplicación y la división de fracciones positivas: utilizando representaciones concretas, pictóricas y simbólicas; relacionándolas con la multiplicación y la división de números decimales.
+
+### Explicación del concepto (12–13 años)
+- **Multiplicar fracciones** significa calcular una "fracción de otra fracción" (por ejemplo, la mitad de `3/5` es `(1/2) × (3/5)`). En un modelo de área rectangular, las partes doblemente pintadas dan el numerador producto y el total de subdivisiones da el denominador producto: `(a/b) × (c/d) = (a × c) / (b × d)`.
+- **Dividir fracciones** equivale a preguntar cuántas veces cabe la segunda fracción en la primera, y se calcula multiplicando la primera fracción por el **inverso multiplicativo (recíproco)** de la segunda: `(a/b) ÷ (c/d) = (a/b) × (d/c)`.
+- Estas operaciones se conectan directamente con los números decimales equivalentes (por ejemplo, `1/2 = 0,5` y `3/5 = 0,6`, donde `0,5 × 0,6 = 0,30 = 3/10`).
+
+### Procedimiento paso a paso
+1. **Para multiplicar `(a/b) × (c/d)`:** Multiplica numerador por numerador y denominador por denominador. Si es posible, simplifica antes o al final hasta obtener una fracción irreductible.
+2. **Para dividir `(a/b) ÷ (c/d)`:** Mantén intacta la **primera** fracción, cambia `÷` por `×` e invierte la **segunda** fracción (`c/d` pasa a `d/c`). Luego multiplica en línea y simplifica.
+3. **Comprobación:** En la división, verifica que `cociente × divisor = dividendo`, o comprueba convirtiendo a decimales cuando sea exacto.
+
+### Ejemplo resuelto
+**Problema:** En un modelo de área se pinta la mitad de los `3/5` de un rectángulo. ¿Qué fracción del rectángulo completo quedó pintada?
+- **Paso 1:** "La mitad de `3/5`" corresponde a la multiplicación `(1/2) × (3/5)`.
+- **Paso 2:** Multiplicamos numeradores entre sí (`1 × 3 = 3`) y denominadores entre sí (`2 × 5 = 10`).
+- **Paso 3:** Verificamos si `3/10` se puede simplificar (ya es irreductible) y comprobamos con decimales: `0,5 × 0,6 = 0,3 = 3/10`.
+- **Respuesta:** Quedó pintada **`3/10`** del rectángulo.
+
+### Errores frecuentes y pistas de apoyo
+- **Invertir la primera fracción en vez de la segunda al dividir** (o dividir directo sin invertir): recuerda que solo se invierte el **divisor** (la segunda fracción).
+- **Mantener el denominador común como en la suma** (ej. `(2/3) × (1/3) = 2/3` en vez de `2/9`): en la multiplicación siempre se multiplican ambos denominadores entre sí.
+- **Pista de apoyo:** Si necesitas reforzar la relación entre fracciones y decimales o la simplificación, repasa `MA06 OA 07` y `MA06 OA 06`.
+
+---
+
+## MA07 OA 13 — Fórmulas de área de triángulos, paralelogramos y trapecios
+
+- **Código oficial:** `MA07 OA 13`
+- **Curso y eje:** 7.º básico — Geometría
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Desarrollar y aplicar la fórmula del área de triángulos, paralelogramos y trapecios.
+
+### Explicación del concepto (12–13 años)
+En 7.º básico formalizamos las estrategias visuales de medición de superficies en **fórmulas algebraicas** que permiten calcular tanto el área como una dimensión desconocida (por ejemplo, despejar la altura `h` conocida el área):
+- **Paralelogramo:** `A = b × h` (base por altura perpendicular).
+- **Triángulo:** `A = (b × h) / 2` (la mitad del paralelogramo de igual base y altura).
+- **Trapecio:** `A = ((B + b) × h) / 2`, donde `B` es la base mayor, `b` es la base menor y `h` es la altura perpendicular entre las dos bases paralelas.
+
+### Procedimiento paso a paso
+1. Identifica la figura y anota sus medidas conocidas (`B`, `b`, `h` o `A`), verificando que todas estén en la misma unidad de longitud.
+2. Asegúrate de usar la **altura perpendicular** (`h`), nunca un lado oblicuo.
+3. Sustituye los valores en la fórmula respetando los paréntesis (en el trapecio, **primero suma** `B + b`, luego multiplica por `h` y al final divide por `2`).
+4. Si la incógnita es la base o la altura, plantea la ecuación y despeja usando operaciones inversas (ej. si `(b × h) / 2 = A`, entonces `b × h = 2A`).
+5. Comprueba sustituyendo el resultado en la fórmula original y escribe las unidades (`cm²`, `m²` para áreas; `cm`, `m` para longitudes).
+
+### Ejemplo resuelto
+**Problema:** Un trapecio tiene base mayor `B = 10 cm`, base menor `b = 6 cm` y altura `h = 5 cm`. ¿Cuál es su área en `cm²`?
+- **Paso 1:** Escribimos la fórmula del trapecio: `A = ((B + b) × h) / 2`.
+- **Paso 2:** Sumamos primero las bases dentro del paréntesis: `10 + 6 = 16 cm`.
+- **Paso 3:** Multiplicamos por la altura: `16 × 5 = 80`.
+- **Paso 4:** Dividimos por `2`: `80 ÷ 2 = 40`.
+- **Respuesta:** El área del trapecio es **`40 cm²`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Olvidar dividir por `2`** en el triángulo o el trapecio, o **multiplicar las bases (`B × b`) en vez de sumarlas (`B + b`)**: recuerda que el trapecio duplicado forma un paralelogramo de base `(B + b)`.
+- **No respetar el paréntesis** al evaluar `((B + b) × h) / 2` o confundir la altura con un lado oblicuo: calcula siempre la suma `B + b` primero.
+- **Pista de apoyo:** Si necesitas reforzar el origen geométrico de estas áreas, repasa `MA05 OA 22`.

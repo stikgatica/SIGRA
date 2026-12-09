@@ -1,8 +1,8 @@
 ---
 curso: 4
 nivel: 4.º básico
-ejes: Números y Operaciones, Medición
-oas: MA04 OA 05, MA04 OA 06, MA04 OA 08, MA04 OA 09, MA04 OA 10, MA04 OA 23
+ejes: Números y Operaciones, Patrones y Álgebra, Medición
+oas: MA04 OA 03, MA04 OA 05, MA04 OA 06, MA04 OA 08, MA04 OA 09, MA04 OA 10, MA04 OA 14, MA04 OA 23
 fuente_oficial: Bases Curriculares Matemática 4.º básico (MINEDUC Chile)
 ---
 
@@ -492,3 +492,65 @@ Dibuja en papel cuadriculado **dos rectángulos diferentes** que tengan un área
 - [ ] Sé cuándo conviene medir un área en `cm²` y cuándo en `m²`.
 - [ ] Puedo calcular el área de un rectángulo y de un cuadrado multiplicando sus dimensiones.
 - [ ] Puedo construir distintos rectángulos que tengan la misma área.
+
+---
+
+## MA04 OA 03 — Adición y sustracción de números hasta 1 000
+
+- **Código oficial:** `MA04 OA 03`
+- **Curso y eje:** 4.º básico — Números y Operaciones
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Demostrar que comprenden la adición y la sustracción de números hasta 1 000: usando estrategias personales para realizar estas operaciones; descomponiendo los números involucrados; estimando sumas y diferencias; resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones; aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.
+
+### Explicación del concepto (9–10 años)
+Sumar y restar hasta `1 000` requiere respetar el **valor posicional** (centenas, decenas y unidades). Al sumar, cuando una columna llega a `10` o más, se realiza una **reserva** hacia la columna de la izquierda (y si hay tres o más sumandos, la reserva puede ser `2` o mayor). Al restar, cuando el dígito de arriba es menor que el de abajo, realizamos **canje** pidiendo una unidad de la posición superior; si hay un `0` en las decenas, hacemos doble canje desde las centenas.
+
+### Procedimiento paso a paso
+1. Alinea los números por valor posicional: unidades bajo unidades, decenas bajo decenas y centenas bajo centenas.
+2. Opera siempre de derecha a izquierda (primero unidades, luego decenas y finalmente centenas).
+3. En la **adición**, anota la reserva exacta arriba de la columna siguiente (puede ser 1, 2 o más).
+4. En la **sustracción con cero en las decenas**, canjea 1 centena en 10 decenas y luego 1 decena en 10 unidades (por ejemplo, `504` pasa a `4` centenas, `9` decenas y `14` unidades).
+5. Comprueba la resta sumando `diferencia + sustraendo = minuendo`.
+
+### Ejemplo resuelto
+**Problema:** Calcula la sustracción con canje a través del cero: `504 - 268`.
+- **Paso 1:** En las unidades no podemos restar `4 - 8`, y las decenas tienen `0`.
+- **Paso 2:** Canjeamos `1` centena de las `5`: quedan `4` centenas y `10` decenas. Luego canjeamos `1` decena: quedan `9` decenas y `14` unidades.
+- **Paso 3:** Restamos por columna: unidades `14 - 8 = 6`, decenas `9 - 6 = 3`, centenas `4 - 2 = 2`.
+- **Comprobación:** `236 + 268 = 504`.
+- **Respuesta:** **`236`**.
+
+### Errores frecuentes y pistas de apoyo
+- **Fallar en el doble canje con cero** (escribir `504 - 268 = 346` o `246`): recuerda descontar 1 a la centena y dejar 9 en las decenas al pasar 10 unidades.
+- **Anotar siempre reserva 1 al sumar 3 o 4 sumandos:** si una columna suma `23`, escribes `3` y la reserva es `2`.
+- **Pista de apoyo:** Si los canjes o reservas aún cuestan, repasa `MA03 OA 06` con tabla de valor posicional y bloques base 10.
+
+---
+
+## MA04 OA 14 — Ecuaciones e inecuaciones de un paso (0 al 100)
+
+- **Código oficial:** `MA04 OA 14`
+- **Curso y eje:** 4.º básico — Patrones y Álgebra
+- **Fuente oficial:** Bases Curriculares y Programas de Estudio de Matemática, MINEDUC Chile (`curriculumnacional.cl`).
+- **Descripción oficial (MINEDUC):** Resolver ecuaciones e inecuaciones de un paso que involucren adiciones y sustracciones, comprobando los resultados en forma pictórica y simbólica del 0 al 100 y aplicando las relaciones inversas entre la adición y la sustracción.
+
+### Explicación del concepto (9–10 años)
+Una **ecuación** es una igualdad con un valor desconocido (representado con `□` o una letra como `x`), donde ambos lados valen lo mismo (`=`). Una **inecuación** es una desigualdad que usa los signos menor que (`<`) o mayor que (`>`), y puede tener varios números que la cumplen. Para encontrar el valor desconocido usamos la **operación inversa**: la suma se deshace restando y la resta se deshace sumando.
+
+### Procedimiento paso a paso
+1. Lee la ecuación o inecuación e identifica qué operación acompaña al valor desconocido (`+` o `-`).
+2. Aplica la operación inversa para despejar el valor desconocido (si resta `18`, suma `18`; si suma `15`, resta `15`).
+3. En una **inecuación estricta** (`<` o `>`), verifica que el número elegido haga verdadera la desigualdad (no el valor exacto que las iguala).
+4. **Comprueba** reemplazando el valor hallado en la expresión original.
+
+### Ejemplo resuelto
+**Problema:** Resuelve la ecuación `□ - 18 = 26`. ¿Qué número representa `□`?
+- **Paso 1:** Al número desconocido se le restó `18` y el resultado fue `26`.
+- **Paso 2:** Aplicamos la operación inversa (adición): `□ = 26 + 18 = 44`.
+- **Paso 3:** Comprobamos reemplazando: `44 - 18 = 26`. La igualdad es verdadera.
+- **Respuesta:** `□ = 44`.
+
+### Errores frecuentes y pistas de apoyo
+- **Elegir el valor límite en una inecuación estricta** (en `x + 5 < 12`, responder `7` en vez de un valor menor como `6`): recuerda que `7 + 5 = 12`, y `12` no es menor que `12`.
+- **Restar cuando corresponde sumar** (en `□ - 18 = 26`, calcular `26 - 18 = 8`): comprueba siempre reemplazando (`8 - 18` no da `26`).
+- **Pista de apoyo:** Si necesitas reforzar el equilibrio y la relación inversa, revisa `MA03 OA 13` o `MA02 OA 13` con el modelo de balanza.
