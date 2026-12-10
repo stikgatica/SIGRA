@@ -27,11 +27,17 @@ def _entrar(cliente, clave):
     return cliente.post("/api/docente/entrar", json={"clave": clave})
 
 
-def test_sin_clave_configurada_el_acceso_queda_bloqueado(cliente_interfaz, monkeypatch):
+def test_sin_clave_configurada_el_panel_abre_sin_contrasena(cliente_interfaz, monkeypatch):
     monkeypatch.delenv("SIGRA_CLAVE_DOCENTE", raising=False)
+    estado = cliente_interfaz.get("/api/docente/estado")
+    assert estado.status_code == 200
+    assert estado.json() == {"autenticado": True, "clave_configurada": False}
+    for metodo, ruta in RUTAS_DOCENTE:
+        resp = cliente_interfaz.request(metodo, ruta, json={} if metodo == "POST" else None)
+        assert resp.status_code == 200, ruta
     r = _entrar(cliente_interfaz, "")
-    assert r.status_code == 503
-    assert "administrador" in r.json()["mensaje"]
+    assert r.status_code == 200
+    assert r.json()["autenticado"] is True
 
 
 def test_clave_incorrecta_da_401_sin_cookie(cliente_interfaz, monkeypatch):
@@ -63,11 +69,15 @@ def test_clave_correcta_entrega_cookie_y_abre_los_proxies(cliente_interfaz, monk
     assert resp.status_code == 401
 
 
-def test_sin_cookie_los_proxies_docentes_dan_401(cliente_interfaz):
+def test_con_clave_configurada_sin_cookie_los_proxies_docentes_dan_401(cliente_interfaz, monkeypatch):
+    monkeypatch.setenv("SIGRA_CLAVE_DOCENTE", CLAVE_PRUEBA)
     for metodo, ruta in RUTAS_DOCENTE:
         resp = cliente_interfaz.request(metodo, ruta, json={} if metodo == "POST" else None)
         assert resp.status_code == 401, ruta
-    assert cliente_interfaz.get("/api/docente/estado").json()["autenticado"] is False
+    assert cliente_interfaz.get("/api/docente/estado").json() == {
+        "autenticado": False,
+        "clave_configurada": True,
+    }
 
 
 def test_rutas_del_estudiante_no_piden_clave(cliente_interfaz):

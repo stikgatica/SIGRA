@@ -1246,11 +1246,15 @@
 
     btnVistaEstudiante.addEventListener("click", () => cambiarVista("estudiante"));
 
-    // Al pulsar "Panel Docente": se pregunta al servidor si ya hay sesión; si no, se pide la clave.
+    // Al pulsar "Panel Docente": si no hay clave configurada entra directo; si hay clave, la pide.
+    const btnCerrarSesionDocente = document.getElementById("btn-cerrar-sesion-docente");
     btnVistaDocente.addEventListener("click", async () => {
       try {
         const r = await fetch("/api/docente/estado");
         const d = await r.json();
+        if (btnCerrarSesionDocente) {
+          btnCerrarSesionDocente.classList.toggle("oculto", !d.clave_configurada);
+        }
         cambiarVista(d.autenticado ? "docente" : "acceso");
       } catch {
         cambiarVista("acceso");
@@ -1266,6 +1270,9 @@
           body: JSON.stringify({ clave: inputClaveDocente.value })
         });
         if (r.ok) {
+          if (btnCerrarSesionDocente) {
+            btnCerrarSesionDocente.classList.remove("oculto");
+          }
           cambiarVista("docente");
         } else {
           const d = await r.json().catch(() => ({}));

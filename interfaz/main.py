@@ -44,7 +44,12 @@ def _clave_configurada() -> str:
 
 
 def _hay_sesion_docente(request: Request) -> bool:
-    """True si la cookie trae un token que el servidor entregó antes."""
+    """Acceso libre por defecto cuando no hay SIGRA_CLAVE_DOCENTE configurada.
+
+    Si el administrador define una clave en el entorno, exige cookie válida.
+    """
+    if not _clave_configurada():
+        return True
     token = request.cookies.get(NOMBRE_COOKIE, "")
     return bool(token) and token in TOKENS_DOCENTE
 
@@ -67,13 +72,8 @@ def _intentos_recientes() -> int:
 def docente_entrar(datos: EntradaDocente):
     clave = _clave_configurada()
     if not clave:
-        return JSONResponse(
-            status_code=503,
-            content={
-                "codigo": "clave_no_configurada",
-                "mensaje": "Panel Docente bloqueado: el administrador debe configurar SIGRA_CLAVE_DOCENTE.",
-            },
-        )
+        # Sin clave configurada, el Panel Docente está habilitado sin contraseña.
+        return JSONResponse(content={"autenticado": True, "clave_configurada": False})
     if _intentos_recientes() >= MAX_INTENTOS_FALLIDOS:
         return JSONResponse(
             status_code=429,
