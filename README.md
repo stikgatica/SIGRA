@@ -39,6 +39,8 @@ cp .env.example .env
 
 > Para activar el apoyo RAG en modo real fuera de Docker, instala `python -m pip install -r requirements.txt` y define `SIGRA_MODO=real` + `GEMINI_API_KEY` en `.env` (nunca subido a Git).
 
+> **Panel Docente:** el acceso requiere la variable de entorno `SIGRA_CLAVE_DOCENTE` (sin ella el panel queda bloqueado). Con Docker Compose se toma de `.env`; en local sin Docker defínela en la terminal de la interfaz antes de arrancarla, por ejemplo `PowerShell: $env:SIGRA_CLAVE_DOCENTE = "tu-clave"`. Es un control de nivel prototipo (ver `docs/decisiones_y_limites.md`).
+
 ---
 
 ## 3. Arranque

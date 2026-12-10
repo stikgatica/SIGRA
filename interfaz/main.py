@@ -1,7 +1,10 @@
 """Proxy web FastAPI para servir la interfaz de diagnóstico adaptativo de SIGRA 2.0."""
 
+import hmac
 import json
 import os
+import secrets
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -9,12 +12,99 @@ from pathlib import Path
 
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 TIMEOUT_SEGUNDOS = int(os.getenv("SIGRA_PROXY_TIMEOUT", "30"))
 HTML_PATH = Path(__file__).resolve().parent / "index.html"
 
 app = FastAPI(title="SIGRA 2.0 Interfaz", version="2.0.0")
+
+# --- Acceso del Panel Docente (control de nivel prototipo) ---
+NOMBRE_COOKIE = "sigra_docente"
+MAX_INTENTOS_FALLIDOS = 5  # intentos fallidos permitidos...
+VENTANA_SEGUNDOS = 300  # ...dentro de esta ventana (5 minutos)
+
+# Tokens de sesión docente válidos (solo viven en memoria: se pierden al reiniciar).
+TOKENS_DOCENTE: set[str] = set()
+# Momentos (time.time()) de los intentos fallidos recientes.
+INTENTOS_FALLIDOS: list[float] = []
+
+
+class EntradaDocente(BaseModel):
+    """Cuerpo de /api/docente/entrar: solo acepta el campo `clave`."""
+
+    model_config = ConfigDict(extra="forbid")
+    clave: str
+
+
+def _clave_configurada() -> str:
+    """Lee la clave desde el entorno en cada uso (sin valor por defecto)."""
+    return os.getenv("SIGRA_CLAVE_DOCENTE", "")
+
+
+def _hay_sesion_docente(request: Request) -> bool:
+    """True si la cookie trae un token que el servidor entregó antes."""
+    token = request.cookies.get(NOMBRE_COOKIE, "")
+    return bool(token) and token in TOKENS_DOCENTE
+
+
+def _respuesta_no_autorizado() -> JSONResponse:
+    return JSONResponse(
+        status_code=401,
+        content={"codigo": "no_autorizado", "mensaje": "Acceso docente requerido."},
+    )
+
+
+def _intentos_recientes() -> int:
+    """Descarta intentos viejos y cuenta los que quedan dentro de la ventana."""
+    limite = time.time() - VENTANA_SEGUNDOS
+    INTENTOS_FALLIDOS[:] = [t for t in INTENTOS_FALLIDOS if t > limite]
+    return len(INTENTOS_FALLIDOS)
+
+
+@app.post("/api/docente/entrar")
+def docente_entrar(datos: EntradaDocente):
+    clave = _clave_configurada()
+    if not clave:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "codigo": "clave_no_configurada",
+                "mensaje": "Panel Docente bloqueado: el administrador debe configurar SIGRA_CLAVE_DOCENTE.",
+            },
+        )
+    if _intentos_recientes() >= MAX_INTENTOS_FALLIDOS:
+        return JSONResponse(
+            status_code=429,
+            content={"codigo": "demasiados_intentos", "mensaje": "Demasiados intentos. Espera unos minutos."},
+        )
+    # compare_digest compara en tiempo constante (evita pistas por tiempo de respuesta).
+    if not hmac.compare_digest(datos.clave.encode("utf-8"), clave.encode("utf-8")):
+        INTENTOS_FALLIDOS.append(time.time())
+        return JSONResponse(
+            status_code=401,
+            content={"codigo": "clave_incorrecta", "mensaje": "Clave incorrecta."},
+        )
+    INTENTOS_FALLIDOS.clear()
+    token = secrets.token_urlsafe(32)
+    TOKENS_DOCENTE.add(token)
+    respuesta = JSONResponse(content={"autenticado": True})
+    respuesta.set_cookie(NOMBRE_COOKIE, token, httponly=True, samesite="strict")
+    return respuesta
+
+
+@app.post("/api/docente/salir")
+def docente_salir(request: Request):
+    TOKENS_DOCENTE.discard(request.cookies.get(NOMBRE_COOKIE, ""))
+    respuesta = JSONResponse(content={"autenticado": False})
+    respuesta.delete_cookie(NOMBRE_COOKIE)
+    return respuesta
+
+
+@app.get("/api/docente/estado")
+def docente_estado(request: Request):
+    return {"autenticado": _hay_sesion_docente(request), "clave_configurada": bool(_clave_configurada())}
 
 
 def _reenviar_json(ruta: str, metodo: str = "GET", cuerpo: bytes | None = None) -> tuple[int, dict | list]:
@@ -69,9 +159,12 @@ def proxy_mapa(curso: int | None = Query(default=None)):
 
 @app.get("/api/matriz-q")
 def proxy_matriz_q(
+    request: Request,
     curso: int | None = Query(default=None),
     oa: str | None = Query(default=None),
 ):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
     params = {}
     if curso is not None:
         params["curso"] = str(curso)
@@ -104,6 +197,8 @@ def proxy_resultado(sesion_id: str):
 
 @app.post("/api/diagnosticos/informe-grupal")
 async def proxy_informe_grupal(request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
     cuerpo = await request.body()
     codigo, datos = _reenviar_json("/diagnosticos/informe-grupal", metodo="POST", cuerpo=cuerpo)
     return JSONResponse(status_code=codigo, content=datos)
@@ -111,6 +206,8 @@ async def proxy_informe_grupal(request: Request):
 
 @app.post("/api/diagnosticos/{sesion_id}/explicacion")
 async def proxy_explicacion(sesion_id: str, request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
     # Reenvía opcionalmente desarrollo_escrito e imagen_pizarra_base64 anónimos.
     cuerpo = await request.body()
     codigo, datos = _reenviar_json(

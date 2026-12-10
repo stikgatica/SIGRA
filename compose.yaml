@@ -31,6 +31,7 @@ services:
     environment:
       API_URL: "http://api:8000"
       SIGRA_PROXY_TIMEOUT: "30"
+      SIGRA_CLAVE_DOCENTE: "${SIGRA_CLAVE_DOCENTE:-}"
     depends_on:
       api:
         condition: service_healthy
