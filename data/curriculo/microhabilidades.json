@@ -12,8 +12,8 @@
     "grafo_sin_ciclos": true,
     "distribucion_por_tipo": {
       "conceptual": 144,
-      "procedimental": 245,
-      "resolucion_problemas": 101
+      "procedimental": 246,
+      "resolucion_problemas": 100
     },
     "distribucion_por_estado_validacion": {
       "fundamentado_bases_mineduc": 384,
@@ -5431,8 +5431,8 @@
       "eje_mineduc": "Patrones y Álgebra",
       "familia_id": "patrones_algebra_y_funciones",
       "subcampo": "ecuaciones_e_inecuaciones",
-      "descripcion": "Identificar soluciones naturales de inecuaciones de un paso",
-      "tipo_habilidad": "conceptual",
+      "descripcion": "Comprobar soluciones en forma pictórica y simbólica",
+      "tipo_habilidad": "procedimental",
       "es_nodo_basal": false,
       "habilidades_basales_ingreso": [],
       "microhabilidades_previas": [
@@ -5451,8 +5451,8 @@
       "eje_mineduc": "Patrones y Álgebra",
       "familia_id": "patrones_algebra_y_funciones",
       "subcampo": "ecuaciones_e_inecuaciones",
-      "descripcion": "Comprobar soluciones en forma pictórica y simbólica",
-      "tipo_habilidad": "resolucion_problemas",
+      "descripcion": "Identificar soluciones naturales de inecuaciones de un paso",
+      "tipo_habilidad": "conceptual",
       "es_nodo_basal": false,
       "habilidades_basales_ingreso": [],
       "microhabilidades_previas": [

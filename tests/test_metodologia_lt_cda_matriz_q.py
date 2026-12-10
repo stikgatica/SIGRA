@@ -751,3 +751,114 @@ def test_interfaz_incluye_tabla_cda_katex_y_etiquetas_legibles(cliente_interfaz)
     ):
         assert marcador in html, f"Falta el marcador '{marcador}' en la interfaz web."
 
+
+# ---------------------------------------------------------------------------
+# 9. Calibración de Matriz Q (182/182) y estados CDA en sesiones reales
+# ---------------------------------------------------------------------------
+
+
+def test_matriz_q_182_individuales_182_integradas_y_coherencia_ma04_oa_14():
+    individuales = [
+        pid
+        for pid, fila in MATRIZ_Q.items()
+        if len(fila.get("microhabilidades_requeridas", [])) == 1
+    ]
+    integradas = [
+        pid
+        for pid, fila in MATRIZ_Q.items()
+        if len(fila.get("microhabilidades_requeridas", [])) >= 2
+    ]
+
+    assert len(individuales) == 182
+    assert len(integradas) == 182
+    assert RESUMEN_MATRIZ_Q["preguntas_individuales"] == 182
+    assert RESUMEN_MATRIZ_Q["preguntas_integradas"] == 182
+
+    # Agrupar variantes A y B por OA y verificar los 182 OA.
+    por_oa: dict[str, dict[str, dict]] = {}
+    for fila in MATRIZ_Q.values():
+        oa = fila["oa"]
+        variante = fila["variante"]
+        por_oa.setdefault(oa, {})[variante] = fila
+
+    assert len(por_oa) == 182
+    for oa, variantes in por_oa.items():
+        assert "A" in variantes and "B" in variantes, f"El OA {oa} no tiene variantes A y B."
+        mhs_a = variantes["A"]["microhabilidades_requeridas"]
+        mhs_b = variantes["B"]["microhabilidades_requeridas"]
+        assert len(mhs_a) == 1, f"Variante A de {oa} debe ser individual (1 microhabilidad): {mhs_a}"
+        assert len(mhs_b) >= 2, f"Variante B de {oa} debe ser integrada (>=2 microhabilidades): {mhs_b}"
+        mh_1 = mhs_a[0]
+        assert mh_1 in mhs_b, (
+            f"En {oa}, la microhabilidad {mh_1} de variante A no está incluida en variante B ({mhs_b})."
+        )
+
+    # Coherencia curricular de MA04 OA 14: sin referencias a inecuaciones en P-MA04-14-A ni P-MA04-14-B.
+    for pid in ("P-MA04-14-A", "P-MA04-14-B"):
+        assert pid in MATRIZ_Q
+        mhs = MATRIZ_Q[pid]["microhabilidades_requeridas"]
+        assert len(mhs) >= 1
+        for mh_id in mhs:
+            descripcion = str(MICROHABILIDADES[mh_id].get("descripcion", "")).lower()
+            assert "inecuaci" not in descripcion, (
+                f"La microhabilidad {mh_id} mapeada a {pid} menciona inecuaciones: {descripcion}"
+            )
+
+
+def test_diagnostico_real_produce_logrado_en_desarrollo_y_requiere_reforzamiento(cliente_api):
+    # Caso 1: Acertando 2/2 en todos los OAs iniciales -> al menos 1 microhabilidad en `logrado`.
+    _sid_log, res_log = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        max_preguntas=10,
+        estrategia_respuesta=lambda pregunta, _paso: {"respuesta": _respuesta_correcta(pregunta)},
+    )
+    resumen_log = res_log["diagnostico_cognitivo"]["resumen_estados"]
+    assert resumen_log[ESTADO_LOGRADO] >= 1, f"Se esperaba >= 1 'logrado', se obtuvo: {resumen_log}"
+
+    # Caso 2: Haciendo 1/2 (1 acierto + 1 error) en el primer OA -> al menos 1 `en_desarrollo`.
+    estado_oa_1 = {"oa": None, "intentos": 0}
+
+    def estrategia_1_de_2(pregunta: dict, _paso: int) -> dict:
+        if estado_oa_1["oa"] is None:
+            estado_oa_1["oa"] = pregunta["oa"]
+        if pregunta["oa"] == estado_oa_1["oa"]:
+            estado_oa_1["intentos"] += 1
+            if estado_oa_1["intentos"] == 1:
+                return {"respuesta": _respuesta_correcta(pregunta)}
+            return {"respuesta": "999999"}
+        return {"respuesta": _respuesta_correcta(pregunta)}
+
+    _sid_des, res_des = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        max_preguntas=10,
+        estrategia_respuesta=estrategia_1_de_2,
+    )
+    resumen_des = res_des["diagnostico_cognitivo"]["resumen_estados"]
+    assert resumen_des[ESTADO_EN_DESARROLLO] >= 1, (
+        f"Se esperaba >= 1 'en_desarrollo' tras 1/2 en {estado_oa_1['oa']}, se obtuvo: {resumen_des}"
+    )
+
+    # Caso 3: Haciendo 0/2 en el primer OA -> al menos 1 `requiere_reforzamiento`.
+    estado_oa_0 = {"oa": None}
+
+    def estrategia_0_de_2(pregunta: dict, _paso: int) -> dict:
+        if estado_oa_0["oa"] is None:
+            estado_oa_0["oa"] = pregunta["oa"]
+        if pregunta["oa"] == estado_oa_0["oa"]:
+            return {"respuesta": "999999"}
+        return {"respuesta": "999999"}
+
+    _sid_ref, res_ref = _ejecutar_sesion_api(
+        cliente_api,
+        curso=6,
+        max_preguntas=10,
+        estrategia_respuesta=estrategia_0_de_2,
+    )
+    resumen_ref = res_ref["diagnostico_cognitivo"]["resumen_estados"]
+    assert resumen_ref[ESTADO_REQUIERE_REFORZAMIENTO] >= 1, (
+        f"Se esperaba >= 1 'requiere_reforzamiento' tras 0/2 en {estado_oa_0['oa']}, se obtuvo: {resumen_ref}"
+    )
+
+

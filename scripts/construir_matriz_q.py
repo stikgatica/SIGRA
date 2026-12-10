@@ -113,46 +113,14 @@ PALABRAS_CONCEPTUAL = (
     "seleccionar",
 )
 
-# Pistas léxicas para detectar preguntas contextualizadas o integradoras en variante B
-PISTAS_CONTEXTO_INTEGRADOR = (
-    "estudiante",
-    "niño",
-    "niña",
-    "curso",
-    "colegio",
-    "escuela",
-    "tienda",
-    "compra",
-    "peso",
-    "precio",
-    "dinero",
-    "litro",
-    "metro",
-    "kilómetro",
-    "hora",
-    "minuto",
-    "día",
-    "semana",
-    "caja",
-    "bolsa",
-    "paquete",
-    "furgón",
-    "bus",
-    "paseo",
-    "receta",
-    "terreno",
-    "cancha",
-    "tabla",
-    "gráfico",
-    "encuesta",
-    "descuento",
-    "porcentaje",
-    "razón",
-    "si ",
-    "cuántos",
-    "cuántas",
-    "cuánto",
-)
+# Ajustes de orden pedagógico para que mh_1 y mh_2 coincidan con las microhabilidades
+# evaluadas por las variantes diagnósticas A y B del OA.
+ORDEN_SUBHABILIDADES_POR_OA: dict[str, tuple[int, ...]] = {
+    # En MA04 OA 14 las preguntas A y B evalúan ecuaciones aditivas con relaciones
+    # inversas y comprobación de soluciones (no inecuaciones). La microhabilidad de
+    # inecuaciones queda como mh_3 (no_evaluado mientras no se pregunte).
+    "MA04 OA 14": (0, 2, 1),
+}
 
 
 def oa_a_prefijo_mh(codigo_oa: str) -> str:
@@ -175,6 +143,10 @@ def normalizar_subhabilidades(subhabilidades: list[str], codigo_oa: str) -> list
         raise ValueError(
             f"El OA {codigo_oa} tiene menos de 2 subhabilidades evaluables ({len(limpias)})."
         )
+    if codigo_oa in ORDEN_SUBHABILIDADES_POR_OA:
+        orden = ORDEN_SUBHABILIDADES_POR_OA[codigo_oa]
+        if len(orden) == len(limpias) and set(orden) == set(range(len(limpias))):
+            limpias = [limpias[i] for i in orden]
     if len(limpias) <= 3:
         return limpias
 
@@ -380,47 +352,24 @@ def construir_microhabilidades(
     return documento, mh_por_oa
 
 
-def es_pregunta_contextualizada(enunciado: str) -> bool:
-    """Determina si una pregunta variante B presenta contexto aplicado o integrador."""
-    texto = enunciado.lower()
-    if len(texto) >= 85:
-        return True
-    return any(pista in texto for pista in PISTAS_CONTEXTO_INTEGRADOR)
-
-
 def seleccionar_microhabilidades_pregunta(
     variante: str,
-    curso: int,
-    enunciado: str,
     ids_oa: list[str],
 ) -> list[str]:
-    """Asigna microhabilidades requeridas permitiendo evaluación individual e integrada.
+    """Asigna microhabilidades requeridas por variante para todos los OA.
 
-    - Variante A: evalúa individualmente la microhabilidad central/base (`[mh_1]`).
-    - Variante B:
-      * En 6.º–8.º básico integra al menos 2 microhabilidades del OA (`[mh_1, mh_2]`
-        o `[mh_1, mh_2, mh_3]`) para evaluar aplicación multietapa.
-      * En 3.º–5.º básico integra 2 microhabilidades si la pregunta es contextualizada
-        o evalúa la segunda microhabilidad de forma individual si es directa.
-      * En 1.º–2.º básico evalúa la segunda microhabilidad de forma individual salvo
-        que el enunciado sea contextualizado/integrador, en cuyo caso integra `[mh_1, mh_2]`.
+    - Variante A: evalúa de forma individual la microhabilidad nuclear del OA
+      (`[mh_1]`).
+    - Variante B: evalúa de forma integrada la microhabilidad nuclear junto con
+      la segunda microhabilidad (`[mh_1, mh_2]`), asegurando 2 evidencias reales
+      sobre `mh_1` al completar ambas variantes del OA (2/2 logrado, 1/2 en
+      desarrollo, 0/2 requiere reforzamiento).
     """
     if variante == "A":
         return [ids_oa[0]]
-
-    # Variante B
-    contextualizada = es_pregunta_contextualizada(enunciado)
-    if curso >= 6:
-        return list(ids_oa) if len(ids_oa) >= 2 else [ids_oa[0]]
-    if curso >= 3:
-        if contextualizada:
-            return [ids_oa[0], ids_oa[1]] if len(ids_oa) == 2 else [ids_oa[1], ids_oa[2]]
-        return [ids_oa[1]]
-
-    # Cursos 1.º y 2.º básico
-    if contextualizada:
+    if variante == "B":
         return [ids_oa[0], ids_oa[1]]
-    return [ids_oa[1]]
+    raise ValueError(f"Variante diagnóstica inesperada: {variante!r}")
 
 
 def calcular_nivel_complejidad(
@@ -549,8 +498,6 @@ def construir_matriz_q(
 
             mhs_req = seleccionar_microhabilidades_pregunta(
                 variante=variante,
-                curso=curso,
-                enunciado=pregunta["enunciado"],
                 ids_oa=ids_oa,
             )
             if len(mhs_req) == 1:
@@ -639,13 +586,39 @@ def validar_resultados(
     ciclos = verificar_grafo_sin_ciclos(mhs)
     assert not ciclos, f"Se encontraron ciclos en microhabilidades: {ciclos}"
 
-    # 5. Cobertura total de 364 preguntas en Matriz Q
+    # 5. Cobertura total de 364 preguntas en Matriz Q (182 individuales y 182 integradas)
     assert len(preguntas) == 364, f"Preguntas en Matriz Q: {len(preguntas)} != 364"
-    assert doc_q["preguntas_individuales"] > 0, "Debe haber preguntas individuales."
-    assert doc_q["preguntas_integradas"] > 0, "Debe haber preguntas integradas."
+    assert doc_q["preguntas_individuales"] == 182, (
+        f"Preguntas individuales esperadas: 182, encontradas: {doc_q['preguntas_individuales']}"
+    )
+    assert doc_q["preguntas_integradas"] == 182, (
+        f"Preguntas integradas esperadas: 182, encontradas: {doc_q['preguntas_integradas']}"
+    )
     assert (
         doc_q["preguntas_individuales"] + doc_q["preguntas_integradas"] == 364
     ), "La suma de individuales e integradas debe ser 364."
+
+    # 5b. En los 182 OA, mh_1 de variante A siempre está incluida en variante B
+    preguntas_por_oa: dict[str, dict[str, dict[str, Any]]] = {}
+    for p in preguntas.values():
+        preguntas_por_oa.setdefault(p["oa"], {})[p["variante"]] = p
+    for codigo_oa, pares in preguntas_por_oa.items():
+        assert set(pares.keys()) == {"A", "B"}, f"Faltan variantes A/B en {codigo_oa}"
+        mhs_a = pares["A"]["microhabilidades_requeridas"]
+        mhs_b = pares["B"]["microhabilidades_requeridas"]
+        assert len(mhs_a) == 1, f"Variante A de {codigo_oa} debe ser individual: {mhs_a}"
+        assert len(mhs_b) >= 2, f"Variante B de {codigo_oa} debe ser integrada: {mhs_b}"
+        assert mhs_a[0] in mhs_b, (
+            f"mh_1 ({mhs_a[0]}) de variante A no está incluida en variante B ({mhs_b}) de {codigo_oa}"
+        )
+
+    # 5c. Coherencia semántica en MA04 OA 14 (ecuaciones aditivas, sin inecuaciones en A/B)
+    for pid_ma04 in ("P-MA04-14-A", "P-MA04-14-B"):
+        for mh_id in preguntas[pid_ma04]["microhabilidades_requeridas"]:
+            desc = mhs[mh_id]["descripcion"].lower()
+            assert "inecuaci" not in desc, (
+                f"Microhabilidad incoherente en {pid_ma04}: {mh_id} ({desc})"
+            )
 
     # 6. Todas las microhabilidades requeridas, confirmaciones y retrocesos existen
     for pid, p in preguntas.items():

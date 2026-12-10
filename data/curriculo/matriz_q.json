@@ -4,12 +4,12 @@
   "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 1.º a 8.º básico, MINEDUC Chile (https://www.curriculumnacional.cl/)",
   "total_preguntas": 364,
   "total_microhabilidades": 490,
-  "preguntas_individuales": 209,
-  "preguntas_integradas": 155,
+  "preguntas_individuales": 182,
+  "preguntas_integradas": 182,
   "grafo_microhabilidades_sin_ciclos": true,
   "distribucion_complejidad": {
-    "1": 189,
-    "2": 115,
+    "1": 182,
+    "2": 122,
     "3": 60
   },
   "preguntas": {
@@ -388,11 +388,13 @@
       "variante": "B",
       "familia_id": "sentido_numerico_y_operaciones",
       "subcampo": "sistema_numeracion_natural",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA01-04-1",
         "MH-MA01-04-2"
       ],
       "vector_q": {
+        "MH-MA01-04-1": 1,
         "MH-MA01-04-2": 1
       },
       "enunciado": "Ordena de MENOR a MAYOR los números 18, 7 y 13. ¿Qué número va primero?",
@@ -750,11 +752,13 @@
       "variante": "B",
       "familia_id": "sentido_numerico_y_operaciones",
       "subcampo": "calculo_y_estructura_aditiva",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA01-07-1",
         "MH-MA01-07-2"
       ],
       "vector_q": {
+        "MH-MA01-07-1": 1,
         "MH-MA01-07-2": 1
       },
       "enunciado": "Usa la estrategia de dobles para calcular mentalmente: 6 + 7 = ___",
@@ -1203,11 +1207,13 @@
       "variante": "B",
       "familia_id": "patrones_algebra_y_funciones",
       "subcampo": "patrones_y_generalizacion",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA01-11-1",
         "MH-MA01-11-2"
       ],
       "vector_q": {
+        "MH-MA01-11-1": 1,
         "MH-MA01-11-2": 1
       },
       "enunciado": "Observa el patrón numérico decreciente: 18, 16, 14, 12, ___. ¿Qué número sigue?",
@@ -1308,11 +1314,13 @@
       "variante": "B",
       "familia_id": "patrones_algebra_y_funciones",
       "subcampo": "ecuaciones_e_inecuaciones",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA01-12-1",
         "MH-MA01-12-2"
       ],
       "vector_q": {
+        "MH-MA01-12-1": 1,
         "MH-MA01-12-2": 1
       },
       "enunciado": "¿Qué número falta para que la balanza quede en equilibrio? 6 + ___ = 10",
@@ -2297,11 +2305,13 @@
       "variante": "B",
       "familia_id": "sentido_numerico_y_operaciones",
       "subcampo": "sistema_numeracion_natural",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA02-02-1",
         "MH-MA02-02-2"
       ],
       "vector_q": {
+        "MH-MA02-02-1": 1,
         "MH-MA02-02-2": 1
       },
       "enunciado": "Camila tiene 5 barras de 10 cubos y 9 cubos sueltos. ¿Qué número representó Camila?",
@@ -2404,11 +2414,13 @@
       "variante": "B",
       "familia_id": "sentido_numerico_y_operaciones",
       "subcampo": "sistema_numeracion_natural",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA02-03-1",
         "MH-MA02-03-2"
       ],
       "vector_q": {
+        "MH-MA02-03-1": 1,
         "MH-MA02-03-2": 1
       },
       "enunciado": "En un tablero aparecen los puntajes 84, 48 y 79. ¿Cuál es el puntaje MENOR?",
@@ -2634,11 +2646,13 @@
       "variante": "B",
       "familia_id": "sentido_numerico_y_operaciones",
       "subcampo": "calculo_y_estructura_aditiva",
-      "nivel_complejidad": 1,
+      "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA02-05-1",
         "MH-MA02-05-2"
       ],
       "vector_q": {
+        "MH-MA02-05-1": 1,
         "MH-MA02-05-2": 1
       },
       "enunciado": "Otra forma de descomponer 54 es: 54 = 40 + ___. ¿Qué número falta?",
@@ -5065,9 +5079,11 @@
       "subcampo": "sistema_numeracion_natural",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-03-1",
         "MH-MA03-03-2"
       ],
       "vector_q": {
+        "MH-MA03-03-1": 1,
         "MH-MA03-03-2": 1
       },
       "enunciado": "Ordena de MENOR a MAYOR: 608, 680 y 618. ¿Cuál es el MENOR?",
@@ -5179,9 +5195,11 @@
       "subcampo": "calculo_y_estructura_aditiva",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-04-1",
         "MH-MA03-04-2"
       ],
       "vector_q": {
+        "MH-MA03-04-1": 1,
         "MH-MA03-04-2": 1
       },
       "enunciado": "Calcula mentalmente usando 'sumar en vez de restar': 70 - 27 = ___",
@@ -5293,9 +5311,11 @@
       "subcampo": "sistema_numeracion_natural",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-05-1",
         "MH-MA03-05-2"
       ],
       "vector_q": {
+        "MH-MA03-05-1": 1,
         "MH-MA03-05-2": 1
       },
       "enunciado": "¿Qué número se forma con 4 centenas, 12 decenas y 5 unidades?",
@@ -5413,9 +5433,11 @@
       "subcampo": "calculo_y_estructura_aditiva",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-06-1",
         "MH-MA03-06-2"
       ],
       "vector_q": {
+        "MH-MA03-06-1": 1,
         "MH-MA03-06-2": 1
       },
       "enunciado": "Calcula (con canje): 432 - 157 =",
@@ -5787,9 +5809,11 @@
       "subcampo": "calculo_y_estructura_multiplicativa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-09-1",
         "MH-MA03-09-2"
       ],
       "vector_q": {
+        "MH-MA03-09-1": 1,
         "MH-MA03-09-2": 1
       },
       "enunciado": "Calcula la división usando la multiplicación inversa: 45 ÷ 5 = ___",
@@ -6023,9 +6047,11 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-11-1",
         "MH-MA03-11-2"
       ],
       "vector_q": {
+        "MH-MA03-11-1": 1,
         "MH-MA03-11-2": 1
       },
       "enunciado": "Entre 1/4 y 3/4 de un mismo entero, ¿cuál fracción es mayor? (escribe como a/b)",
@@ -6136,9 +6162,11 @@
       "subcampo": "patrones_y_generalizacion",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-12-1",
         "MH-MA03-12-2"
       ],
       "vector_q": {
+        "MH-MA03-12-1": 1,
         "MH-MA03-12-2": 1
       },
       "enunciado": "Observa el patrón numérico: 75, 68, 61, 54, ___. ¿Qué número continúa la secuencia?",
@@ -6250,9 +6278,11 @@
       "subcampo": "ecuaciones_e_inecuaciones",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA03-13-1",
         "MH-MA03-13-2"
       ],
       "vector_q": {
+        "MH-MA03-13-1": 1,
         "MH-MA03-13-2": 1
       },
       "enunciado": "Encuentra el número que representa □ para que la igualdad sea verdadera: 10 - □ = 4",
@@ -6856,12 +6886,12 @@
       "subcampo": "angulos_y_poligonos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-18-2",
-        "MH-MA03-18-3"
+        "MH-MA03-18-1",
+        "MH-MA03-18-2"
       ],
       "vector_q": {
-        "MH-MA03-18-2": 1,
-        "MH-MA03-18-3": 1
+        "MH-MA03-18-1": 1,
+        "MH-MA03-18-2": 1
       },
       "enunciado": "Si doblas exactamente por la mitad un ángulo recto de 90°, ¿cuántos grados mide cada uno de los ángulos nuevos que se forman?",
       "respuesta_correcta": "45°",
@@ -6983,12 +7013,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-19-2",
-        "MH-MA03-19-3"
+        "MH-MA03-19-1",
+        "MH-MA03-19-2"
       ],
       "vector_q": {
-        "MH-MA03-19-2": 1,
-        "MH-MA03-19-3": 1
+        "MH-MA03-19-1": 1,
+        "MH-MA03-19-2": 1
       },
       "enunciado": "Un proyecto escolar comienza el 28 de abril y dura 5 días. Si abril tiene 30 días, ¿qué día de mayo termina el proyecto?",
       "respuesta_correcta": "3 de mayo",
@@ -7114,12 +7144,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-20-2",
-        "MH-MA03-20-3"
+        "MH-MA03-20-1",
+        "MH-MA03-20-2"
       ],
       "vector_q": {
-        "MH-MA03-20-2": 1,
-        "MH-MA03-20-3": 1
+        "MH-MA03-20-1": 1,
+        "MH-MA03-20-2": 1
       },
       "enunciado": "Si falta un cuarto de hora (15 minutos) para las 6:00, ¿qué hora es en formato digital?",
       "respuesta_correcta": "5:45",
@@ -7245,12 +7275,12 @@
       "subcampo": "perimetro_area_y_volumen",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-21-2",
-        "MH-MA03-21-3"
+        "MH-MA03-21-1",
+        "MH-MA03-21-2"
       ],
       "vector_q": {
-        "MH-MA03-21-2": 1,
-        "MH-MA03-21-3": 1
+        "MH-MA03-21-1": 1,
+        "MH-MA03-21-2": 1
       },
       "enunciado": "Un rectángulo mide 5 cm de largo y 2 cm de ancho. ¿Cuál es su perímetro en centímetros?",
       "respuesta_correcta": "14",
@@ -7378,12 +7408,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-22-2",
-        "MH-MA03-22-3"
+        "MH-MA03-22-1",
+        "MH-MA03-22-2"
       ],
       "vector_q": {
-        "MH-MA03-22-2": 1,
-        "MH-MA03-22-3": 1
+        "MH-MA03-22-1": 1,
+        "MH-MA03-22-2": 1
       },
       "enunciado": "En una balanza hay dos bolsas de azúcar de 500 g cada una y una bolsa de sal de 1 kg. ¿Cuántos kilogramos hay en total en la balanza?",
       "respuesta_correcta": "2 kg",
@@ -7511,12 +7541,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-23-2",
-        "MH-MA03-23-3"
+        "MH-MA03-23-1",
+        "MH-MA03-23-2"
       ],
       "vector_q": {
-        "MH-MA03-23-2": 1,
-        "MH-MA03-23-3": 1
+        "MH-MA03-23-1": 1,
+        "MH-MA03-23-2": 1
       },
       "enunciado": "Se encuestó a 30 estudiantes sobre su taller favorito: 12 eligieron Arte, 10 eligieron Música y el resto eligió Deportes. ¿Cuántos estudiantes eligieron Deportes?",
       "respuesta_correcta": "8",
@@ -7640,12 +7670,12 @@
       "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-24-2",
-        "MH-MA03-24-3"
+        "MH-MA03-24-1",
+        "MH-MA03-24-2"
       ],
       "vector_q": {
-        "MH-MA03-24-2": 1,
-        "MH-MA03-24-3": 1
+        "MH-MA03-24-1": 1,
+        "MH-MA03-24-2": 1
       },
       "enunciado": "En un juego con dados se registraron los puntajes: 9, 3, 11, 5, 8. Si ordenas los datos de menor a mayor, ¿cuál es el número que queda en el primer lugar (el menor) y cuál en el último (el mayor)? Responde escribiendo 'menor y mayor' (ejemplo: 1 y 9).",
       "respuesta_correcta": "3 y 11",
@@ -7765,12 +7795,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-25-2",
-        "MH-MA03-25-3"
+        "MH-MA03-25-1",
+        "MH-MA03-25-2"
       ],
       "vector_q": {
-        "MH-MA03-25-2": 1,
-        "MH-MA03-25-3": 1
+        "MH-MA03-25-1": 1,
+        "MH-MA03-25-2": 1
       },
       "enunciado": "En un pictograma de botellas recicladas, cada botella dibujada representa 10 botellas. Si el 3.º A tiene 3 botellas completas y media botella, ¿cuántas botellas recicló?",
       "respuesta_correcta": "35",
@@ -7895,12 +7925,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA03-26-2",
-        "MH-MA03-26-3"
+        "MH-MA03-26-1",
+        "MH-MA03-26-2"
       ],
       "vector_q": {
-        "MH-MA03-26-2": 1,
-        "MH-MA03-26-3": 1
+        "MH-MA03-26-1": 1,
+        "MH-MA03-26-2": 1
       },
       "enunciado": "En un diagrama de puntos sobre la cantidad de hermanos de un grupo de amigos (sobre el 0 hay 2 puntos, sobre el 1 hay 5 puntos, sobre el 2 hay 3 puntos y sobre el 3 hay 1 punto), ¿cuántos amigos tienen 2 o más hermanos?",
       "respuesta_correcta": "4",
@@ -8260,9 +8290,11 @@
       "subcampo": "calculo_y_estructura_aditiva",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-03-1",
         "MH-MA04-03-2"
       ],
       "vector_q": {
+        "MH-MA04-03-1": 1,
         "MH-MA04-03-2": 1
       },
       "enunciado": "Calcula la adición de tres sumandos: 248 + 176 + 319 = ___",
@@ -8374,9 +8406,11 @@
       "subcampo": "calculo_y_estructura_multiplicativa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-04-1",
         "MH-MA04-04-2"
       ],
       "vector_q": {
+        "MH-MA04-04-1": 1,
         "MH-MA04-04-2": 1
       },
       "enunciado": "Aplica la propiedad del 1 en la división: 135 ÷ 1 = ___",
@@ -8494,9 +8528,11 @@
       "subcampo": "calculo_y_estructura_multiplicativa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-05-1",
         "MH-MA04-05-2"
       ],
       "vector_q": {
+        "MH-MA04-05-1": 1,
         "MH-MA04-05-2": 1
       },
       "enunciado": "Multiplica: 215 × 3 = ___",
@@ -8884,12 +8920,12 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-08-2",
-        "MH-MA04-08-3"
+        "MH-MA04-08-1",
+        "MH-MA04-08-2"
       ],
       "vector_q": {
-        "MH-MA04-08-2": 1,
-        "MH-MA04-08-3": 1
+        "MH-MA04-08-1": 1,
+        "MH-MA04-08-2": 1
       },
       "enunciado": "Entre 1/2 y 1/5 de un mismo entero, ¿cuál fracción representa una parte mayor? (escribe como a/b)",
       "respuesta_correcta": "1/2",
@@ -8998,9 +9034,11 @@
       "subcampo": "operatoria_racional",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-09-1",
         "MH-MA04-09-2"
       ],
       "vector_q": {
+        "MH-MA04-09-1": 1,
         "MH-MA04-09-2": 1
       },
       "enunciado": "Calcula: 5/6 - 2/6 = (escribe como a/b, simplificada o sin simplificar)",
@@ -9119,12 +9157,12 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-10-2",
-        "MH-MA04-10-3"
+        "MH-MA04-10-1",
+        "MH-MA04-10-2"
       ],
       "vector_q": {
-        "MH-MA04-10-2": 1,
-        "MH-MA04-10-3": 1
+        "MH-MA04-10-1": 1,
+        "MH-MA04-10-2": 1
       },
       "enunciado": "En el número mixto 2 3/4, ¿cuántos enteros completos hay?",
       "respuesta_correcta": "2",
@@ -9241,9 +9279,11 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-11-1",
         "MH-MA04-11-2"
       ],
       "vector_q": {
+        "MH-MA04-11-1": 1,
         "MH-MA04-11-2": 1
       },
       "enunciado": "Entre 0,4 y 0,25, ¿cuál número decimal es mayor?",
@@ -9364,12 +9404,12 @@
       "subcampo": "operatoria_racional",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-12-2",
-        "MH-MA04-12-3"
+        "MH-MA04-12-1",
+        "MH-MA04-12-2"
       ],
       "vector_q": {
-        "MH-MA04-12-2": 1,
-        "MH-MA04-12-3": 1
+        "MH-MA04-12-1": 1,
+        "MH-MA04-12-2": 1
       },
       "enunciado": "Una cinta mide 2,5 metros y se cortan 1,35 metros. ¿Cuántos metros de cinta quedan?",
       "respuesta_correcta": "1,15",
@@ -9489,12 +9529,12 @@
       "subcampo": "patrones_y_generalizacion",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-13-2",
-        "MH-MA04-13-3"
+        "MH-MA04-13-1",
+        "MH-MA04-13-2"
       ],
       "vector_q": {
-        "MH-MA04-13-2": 1,
-        "MH-MA04-13-3": 1
+        "MH-MA04-13-1": 1,
+        "MH-MA04-13-2": 1
       },
       "enunciado": "En una tabla Entrada → Salida se cumple: (10 → 17), (15 → 22), (23 → 30), (31 → ___). ¿Cuál es el número de salida para 31?",
       "respuesta_correcta": "38",
@@ -9605,12 +9645,12 @@
       "subcampo": "ecuaciones_e_inecuaciones",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-14-2",
-        "MH-MA04-14-3"
+        "MH-MA04-14-1",
+        "MH-MA04-14-2"
       ],
       "vector_q": {
-        "MH-MA04-14-2": 1,
-        "MH-MA04-14-3": 1
+        "MH-MA04-14-1": 1,
+        "MH-MA04-14-2": 1
       },
       "enunciado": "Resuelve la ecuación aplicando la operación inversa: △ - 6 = 10. ¿Qué número representa △?",
       "respuesta_correcta": "16",
@@ -10076,12 +10116,12 @@
       "subcampo": "simetria_congruencia_e_isometrias",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-18-2",
-        "MH-MA04-18-3"
+        "MH-MA04-18-1",
+        "MH-MA04-18-2"
       ],
       "vector_q": {
-        "MH-MA04-18-2": 1,
-        "MH-MA04-18-3": 1
+        "MH-MA04-18-1": 1,
+        "MH-MA04-18-2": 1
       },
       "enunciado": "Un punto P está a 3 cuadritos a la izquierda de un eje vertical de simetría. Si reflejas el punto P respecto de ese eje, ¿a cuántos cuadritos a la derecha del eje quedará su imagen? (escribe solo el número)",
       "respuesta_correcta": "3",
@@ -10202,12 +10242,12 @@
       "subcampo": "angulos_y_poligonos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-19-2",
-        "MH-MA04-19-3"
+        "MH-MA04-19-1",
+        "MH-MA04-19-2"
       ],
       "vector_q": {
-        "MH-MA04-19-2": 1,
-        "MH-MA04-19-3": 1
+        "MH-MA04-19-1": 1,
+        "MH-MA04-19-2": 1
       },
       "enunciado": "Camila construyó tres ángulos con transportador: el ángulo A mide 115°, el ángulo B mide 85° y el ángulo C mide 140°. ¿Cuál de los tres ángulos tiene la MAYOR abertura?",
       "respuesta_correcta": "C",
@@ -10328,12 +10368,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-20-2",
-        "MH-MA04-20-3"
+        "MH-MA04-20-1",
+        "MH-MA04-20-2"
       ],
       "vector_q": {
-        "MH-MA04-20-2": 1,
-        "MH-MA04-20-3": 1
+        "MH-MA04-20-1": 1,
+        "MH-MA04-20-2": 1
       },
       "enunciado": "Un bus sale a las 19:15 (formato de 24 horas). ¿A qué hora sale en formato de 12 horas (incluye A.M. o P.M.)?",
       "respuesta_correcta": "7:15 P.M.",
@@ -10466,12 +10506,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-21-2",
-        "MH-MA04-21-3"
+        "MH-MA04-21-1",
+        "MH-MA04-21-2"
       ],
       "vector_q": {
-        "MH-MA04-21-2": 1,
-        "MH-MA04-21-3": 1
+        "MH-MA04-21-1": 1,
+        "MH-MA04-21-2": 1
       },
       "enunciado": "Un semáforo permanece en luz roja durante 2 minutos. ¿Cuántos segundos son 2 minutos?",
       "respuesta_correcta": "120 segundos",
@@ -10603,12 +10643,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-22-2",
-        "MH-MA04-22-3"
+        "MH-MA04-22-1",
+        "MH-MA04-22-2"
       ],
       "vector_q": {
-        "MH-MA04-22-2": 1,
-        "MH-MA04-22-3": 1
+        "MH-MA04-22-1": 1,
+        "MH-MA04-22-2": 1
       },
       "enunciado": "Un salto largo midió 300 cm. ¿Cuántos metros equivalen a 300 cm?",
       "respuesta_correcta": "3 m",
@@ -10722,9 +10762,11 @@
       "subcampo": "perimetro_area_y_volumen",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA04-23-1",
         "MH-MA04-23-2"
       ],
       "vector_q": {
+        "MH-MA04-23-1": 1,
         "MH-MA04-23-2": 1
       },
       "enunciado": "Un cuadrado tiene lados de 5 m. ¿Cuál es su área en m²?",
@@ -10839,12 +10881,12 @@
       "subcampo": "perimetro_area_y_volumen",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-24-2",
-        "MH-MA04-24-3"
+        "MH-MA04-24-1",
+        "MH-MA04-24-2"
       ],
       "vector_q": {
-        "MH-MA04-24-2": 1,
-        "MH-MA04-24-3": 1
+        "MH-MA04-24-1": 1,
+        "MH-MA04-24-2": 1
       },
       "enunciado": "Un cubo grande está formado por 3 pisos iguales, y cada piso tiene 9 cubitos unitarios. ¿Cuál es el volumen del cubo grande en unidades de cubo?",
       "respuesta_correcta": "27 unidades de cubo",
@@ -10965,12 +11007,12 @@
       "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-25-2",
-        "MH-MA04-25-3"
+        "MH-MA04-25-1",
+        "MH-MA04-25-2"
       ],
       "vector_q": {
-        "MH-MA04-25-2": 1,
-        "MH-MA04-25-3": 1
+        "MH-MA04-25-1": 1,
+        "MH-MA04-25-2": 1
       },
       "enunciado": "En una bolsa hay 10 fichas rojas y 10 azules. Se sacan al azar 10 fichas (con reposición) y salen 6 rojas y 4 azules. Si se repite el experimento otra vez, ¿saldrán obligatoriamente 6 rojas y 4 azules? Responde Sí o No.",
       "respuesta_correcta": "No",
@@ -11081,12 +11123,12 @@
       "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-26-2",
-        "MH-MA04-26-3"
+        "MH-MA04-26-1",
+        "MH-MA04-26-2"
       ],
       "vector_q": {
-        "MH-MA04-26-2": 1,
-        "MH-MA04-26-3": 1
+        "MH-MA04-26-1": 1,
+        "MH-MA04-26-2": 1
       },
       "enunciado": "Al lanzar un dado común de 6 caras 10 veces, salieron los números: 2, 5, 2, 1, 6, 4, 2, 5, 1, 4. ¿Qué cara del dado tuvo frecuencia 0 en este experimento?",
       "respuesta_correcta": "3",
@@ -11205,12 +11247,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA04-27-2",
-        "MH-MA04-27-3"
+        "MH-MA04-27-1",
+        "MH-MA04-27-2"
       ],
       "vector_q": {
-        "MH-MA04-27-2": 1,
-        "MH-MA04-27-3": 1
+        "MH-MA04-27-1": 1,
+        "MH-MA04-27-2": 1
       },
       "enunciado": "En un gráfico de barras sobre mascotas atendidas en una veterinaria, el eje vertical va de 10 en 10. La barra de Perros llega a 40, la barra de Gatos queda justo a la mitad entre 30 y 40, y la barra de Aves queda justo a la mitad entre 10 y 20. ¿Cuántas mascotas en total se atendieron entre Gatos y Aves?",
       "respuesta_correcta": "50",
@@ -11332,9 +11374,11 @@
       "subcampo": "sistema_numeracion_natural",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-01-1",
         "MH-MA05-01-2"
       ],
       "vector_q": {
+        "MH-MA05-01-1": 1,
         "MH-MA05-01-2": 1
       },
       "enunciado": "Redondea el número 3 682 400 a la centena de mil más cercana.",
@@ -11443,9 +11487,11 @@
       "subcampo": "calculo_y_estructura_multiplicativa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-02-1",
         "MH-MA05-02-2"
       ],
       "vector_q": {
+        "MH-MA05-02-1": 1,
         "MH-MA05-02-2": 1
       },
       "enunciado": "Usa 'doblar y dividir por 2' repetidamente para calcular mentalmente: 25 × 12 = ___",
@@ -11795,9 +11841,11 @@
       "subcampo": "calculo_y_estructura_multiplicativa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-05-1",
         "MH-MA05-05-2"
       ],
       "vector_q": {
+        "MH-MA05-05-1": 1,
         "MH-MA05-05-2": 1
       },
       "enunciado": "Calcula respetando el paréntesis: (20 - 8) ÷ 4 + 5 = ___",
@@ -12052,12 +12100,12 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-07-2",
-        "MH-MA05-07-3"
+        "MH-MA05-07-1",
+        "MH-MA05-07-2"
       ],
       "vector_q": {
-        "MH-MA05-07-2": 1,
-        "MH-MA05-07-3": 1
+        "MH-MA05-07-1": 1,
+        "MH-MA05-07-2": 1
       },
       "enunciado": "Simplifica la fracción 6/8 dividiendo arriba y abajo por 2. ¿Qué fracción equivalente obtienes? (escribe como a/b)",
       "respuesta_correcta": "3/4",
@@ -12181,9 +12229,11 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-08-1",
         "MH-MA05-08-2"
       ],
       "vector_q": {
+        "MH-MA05-08-1": 1,
         "MH-MA05-08-2": 1
       },
       "enunciado": "Convierte el número mixto 2 1/3 a fracción impropia (escribe como a/b):",
@@ -12307,9 +12357,11 @@
       "subcampo": "operatoria_racional",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-09-1",
         "MH-MA05-09-2"
       ],
       "vector_q": {
+        "MH-MA05-09-1": 1,
         "MH-MA05-09-2": 1
       },
       "enunciado": "Calcula: 2/3 - 1/6 = (escribe como a/b)",
@@ -12428,12 +12480,12 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-10-2",
-        "MH-MA05-10-3"
+        "MH-MA05-10-1",
+        "MH-MA05-10-2"
       ],
       "vector_q": {
-        "MH-MA05-10-2": 1,
-        "MH-MA05-10-3": 1
+        "MH-MA05-10-1": 1,
+        "MH-MA05-10-2": 1
       },
       "enunciado": "¿Qué número decimal corresponde a la fracción 3/4? (usa coma decimal, por ejemplo: 0,45)",
       "respuesta_correcta": "0,75",
@@ -12553,12 +12605,12 @@
       "subcampo": "fracciones_y_decimales",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-11-2",
-        "MH-MA05-11-3"
+        "MH-MA05-11-1",
+        "MH-MA05-11-2"
       ],
       "vector_q": {
-        "MH-MA05-11-2": 1,
-        "MH-MA05-11-3": 1
+        "MH-MA05-11-1": 1,
+        "MH-MA05-11-2": 1
       },
       "enunciado": "En una carrera, los tiempos en segundos fueron: Ana 12,085 s, Bruno 12,12 s y Carla 12,09 s. ¿Quién obtuvo el tiempo menor?",
       "respuesta_correcta": "Ana (12,085)",
@@ -12678,9 +12730,11 @@
       "subcampo": "operatoria_racional",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
+        "MH-MA05-12-1",
         "MH-MA05-12-2"
       ],
       "vector_q": {
+        "MH-MA05-12-1": 1,
         "MH-MA05-12-2": 1
       },
       "enunciado": "Calcula: 5 - 1,375 = (usa coma decimal)",
@@ -12806,12 +12860,12 @@
       "subcampo": "operatoria_racional",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-13-2",
-        "MH-MA05-13-3"
+        "MH-MA05-13-1",
+        "MH-MA05-13-2"
       ],
       "vector_q": {
-        "MH-MA05-13-2": 1,
-        "MH-MA05-13-3": 1
+        "MH-MA05-13-1": 1,
+        "MH-MA05-13-2": 1
       },
       "enunciado": "Una botella tiene 2,5 litros de jugo y se sirven 0,625 litros. ¿Cuántos litros quedan en la botella?",
       "respuesta_correcta": "1,875",
@@ -12931,12 +12985,12 @@
       "subcampo": "patrones_y_generalizacion",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-14-2",
-        "MH-MA05-14-3"
+        "MH-MA05-14-1",
+        "MH-MA05-14-2"
       ],
       "vector_q": {
-        "MH-MA05-14-2": 1,
-        "MH-MA05-14-3": 1
+        "MH-MA05-14-1": 1,
+        "MH-MA05-14-2": 1
       },
       "enunciado": "En una sucesión, el término de cada posición se obtiene multiplicando la posición por 3 y sumando 1: (1 → 4), (2 → 7), (3 → 10), (4 → 13). ¿Qué número corresponde a la posición 8?",
       "respuesta_correcta": "25",
@@ -13048,12 +13102,12 @@
       "subcampo": "ecuaciones_e_inecuaciones",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-15-2",
-        "MH-MA05-15-3"
+        "MH-MA05-15-1",
+        "MH-MA05-15-2"
       ],
       "vector_q": {
-        "MH-MA05-15-2": 1,
-        "MH-MA05-15-3": 1
+        "MH-MA05-15-1": 1,
+        "MH-MA05-15-2": 1
       },
       "enunciado": "Camila tenía algunos stickers. Regaló 9 y le quedaron 15 (ecuación: x - 9 = 15). ¿Cuántos stickers tenía al inicio?",
       "respuesta_correcta": "24",
@@ -13518,12 +13572,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-19-2",
-        "MH-MA05-19-3"
+        "MH-MA05-19-1",
+        "MH-MA05-19-2"
       ],
       "vector_q": {
-        "MH-MA05-19-2": 1,
-        "MH-MA05-19-3": 1
+        "MH-MA05-19-1": 1,
+        "MH-MA05-19-2": 1
       },
       "enunciado": "Un clip se apoya en una regla desde la marca de 3 cm hasta la marca de 6 cm y 5 mm. ¿Cuántos milímetros mide el clip en total?",
       "respuesta_correcta": "35 mm",
@@ -13652,12 +13706,12 @@
       "subcampo": "tiempo_longitud_y_masa",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-20-2",
-        "MH-MA05-20-3"
+        "MH-MA05-20-1",
+        "MH-MA05-20-2"
       ],
       "vector_q": {
-        "MH-MA05-20-2": 1,
-        "MH-MA05-20-3": 1
+        "MH-MA05-20-1": 1,
+        "MH-MA05-20-2": 1
       },
       "enunciado": "Un cable mide 450 mm de largo. ¿Cuántos centímetros mide este cable?",
       "respuesta_correcta": "45 cm",
@@ -13785,12 +13839,12 @@
       "subcampo": "perimetro_area_y_volumen",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-21-2",
-        "MH-MA05-21-3"
+        "MH-MA05-21-1",
+        "MH-MA05-21-2"
       ],
       "vector_q": {
-        "MH-MA05-21-2": 1,
-        "MH-MA05-21-3": 1
+        "MH-MA05-21-1": 1,
+        "MH-MA05-21-2": 1
       },
       "enunciado": "Se quiere construir un rectángulo cuyo perímetro sea 20 cm. Si su largo mide 7 cm, ¿cuántos centímetros debe medir su ancho?",
       "respuesta_correcta": "3 cm",
@@ -13908,12 +13962,12 @@
       "subcampo": "perimetro_area_y_volumen",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-22-2",
-        "MH-MA05-22-3"
+        "MH-MA05-22-1",
+        "MH-MA05-22-2"
       ],
       "vector_q": {
-        "MH-MA05-22-2": 1,
-        "MH-MA05-22-3": 1
+        "MH-MA05-22-1": 1,
+        "MH-MA05-22-2": 1
       },
       "enunciado": "Un paralelogramo tiene una base de 9 cm, un lado inclinado de 6 cm y una altura perpendicular de 4 cm. ¿Cuál es su área en cm²?",
       "respuesta_correcta": "36 cm²",
@@ -14038,12 +14092,12 @@
       "subcampo": "medidas_estadisticas_y_analisis",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-23-2",
-        "MH-MA05-23-3"
+        "MH-MA05-23-1",
+        "MH-MA05-23-2"
       ],
       "vector_q": {
-        "MH-MA05-23-2": 1,
-        "MH-MA05-23-3": 1
+        "MH-MA05-23-1": 1,
+        "MH-MA05-23-2": 1
       },
       "enunciado": "En 4 días, Tomás leyó 10, 12, 14 y 12 páginas. ¿Cuál es el promedio diario de páginas leídas?",
       "respuesta_correcta": "12",
@@ -14155,12 +14209,12 @@
       "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-24-2",
-        "MH-MA05-24-3"
+        "MH-MA05-24-1",
+        "MH-MA05-24-2"
       ],
       "vector_q": {
-        "MH-MA05-24-2": 1,
-        "MH-MA05-24-3": 1
+        "MH-MA05-24-1": 1,
+        "MH-MA05-24-2": 1
       },
       "enunciado": "En una bolsa hay 9 bolitas rojas y 1 bolita azul. Si sacas una bolita sin mirar, ¿es 'seguro', 'poco posible' o 'imposible' sacar la bolita azul?",
       "respuesta_correcta": "poco posible",
@@ -14272,12 +14326,12 @@
       "subcampo": "aleatoriedad_probabilidad_y_combinatoria",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-25-2",
-        "MH-MA05-25-3"
+        "MH-MA05-25-1",
+        "MH-MA05-25-2"
       ],
       "vector_q": {
-        "MH-MA05-25-2": 1,
-        "MH-MA05-25-3": 1
+        "MH-MA05-25-1": 1,
+        "MH-MA05-25-2": 1
       },
       "enunciado": "La Bolsa A tiene 2 fichas rojas y 2 azules. La Bolsa B tiene 3 fichas rojas y 7 azules. Si quieres sacar una ficha roja sin mirar, ¿qué bolsa conviene elegir: A o B?",
       "respuesta_correcta": "A",
@@ -14385,12 +14439,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-26-2",
-        "MH-MA05-26-3"
+        "MH-MA05-26-1",
+        "MH-MA05-26-2"
       ],
       "vector_q": {
-        "MH-MA05-26-2": 1,
-        "MH-MA05-26-3": 1
+        "MH-MA05-26-1": 1,
+        "MH-MA05-26-2": 1
       },
       "enunciado": "En una tabla de ventas semanales el total de lunes a miércoles fue 120 cuadernos. El lunes se vendieron 35 y el martes 45. ¿Cuántos cuadernos faltan por anotar para el miércoles?",
       "respuesta_correcta": "40",
@@ -14501,12 +14555,12 @@
       "subcampo": "recoleccion_y_representacion_datos",
       "nivel_complejidad": 2,
       "microhabilidades_requeridas": [
-        "MH-MA05-27-2",
-        "MH-MA05-27-3"
+        "MH-MA05-27-1",
+        "MH-MA05-27-2"
       ],
       "vector_q": {
-        "MH-MA05-27-2": 1,
-        "MH-MA05-27-3": 1
+        "MH-MA05-27-1": 1,
+        "MH-MA05-27-2": 1
       },
       "enunciado": "En un diagrama de tallo y hojas de edades (clave: 2 | 3 = 23): Tallo 1 tiene hojas 4, 7; Tallo 2 tiene hojas 0, 3, 5; Tallo 3 tiene hoja 1. ¿Cuál es el dato mayor del conjunto?",
       "respuesta_correcta": "31",
@@ -14631,13 +14685,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-01-1",
-        "MH-MA06-01-2",
-        "MH-MA06-01-3"
+        "MH-MA06-01-2"
       ],
       "vector_q": {
         "MH-MA06-01-1": 1,
-        "MH-MA06-01-2": 1,
-        "MH-MA06-01-3": 1
+        "MH-MA06-01-2": 1
       },
       "enunciado": "Un bus sale cada 6 minutos y otro cada 8 minutos. Si salen juntos a las 8:00, ¿en cuántos minutos más volverán a salir juntos por primera vez?",
       "respuesta_correcta": "24",
@@ -14890,13 +14942,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-03-1",
-        "MH-MA06-03-2",
-        "MH-MA06-03-3"
+        "MH-MA06-03-2"
       ],
       "vector_q": {
         "MH-MA06-03-1": 1,
-        "MH-MA06-03-2": 1,
-        "MH-MA06-03-3": 1
+        "MH-MA06-03-2": 1
       },
       "enunciado": "Simplifica la razón 6:9 a su forma equivalente más simple (ejemplo: 3:4):",
       "respuesta_correcta": "2:3",
@@ -15020,13 +15070,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-04-1",
-        "MH-MA06-04-2",
-        "MH-MA06-04-3"
+        "MH-MA06-04-2"
       ],
       "vector_q": {
         "MH-MA06-04-1": 1,
-        "MH-MA06-04-2": 1,
-        "MH-MA06-04-3": 1
+        "MH-MA06-04-2": 1
       },
       "enunciado": "¿A qué porcentaje equivale el número decimal 0,5? (escribe con o sin %):",
       "respuesta_correcta": "50%",
@@ -15157,13 +15205,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-05-1",
-        "MH-MA06-05-2",
-        "MH-MA06-05-3"
+        "MH-MA06-05-2"
       ],
       "vector_q": {
         "MH-MA06-05-1": 1,
-        "MH-MA06-05-2": 1,
-        "MH-MA06-05-3": 1
+        "MH-MA06-05-2": 1
       },
       "enunciado": "¿Entre qué dos números naturales consecutivos se ubica la fracción 11/4 en la recta numérica? (escribe como a y b, ejemplo: 1 y 2)",
       "respuesta_correcta": "2 y 3",
@@ -15294,13 +15340,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-06-1",
-        "MH-MA06-06-2",
-        "MH-MA06-06-3"
+        "MH-MA06-06-2"
       ],
       "vector_q": {
         "MH-MA06-06-1": 1,
-        "MH-MA06-06-2": 1,
-        "MH-MA06-06-3": 1
+        "MH-MA06-06-2": 1
       },
       "enunciado": "Calcula: 7/4 - 2/3 = (escribe como número mixto o fracción impropia, por ejemplo: 1 1/5 o 6/5):",
       "respuesta_correcta": "13/12 (o 1 1/12)",
@@ -15432,13 +15476,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-07-1",
-        "MH-MA06-07-2",
-        "MH-MA06-07-3"
+        "MH-MA06-07-2"
       ],
       "vector_q": {
         "MH-MA06-07-1": 1,
-        "MH-MA06-07-2": 1,
-        "MH-MA06-07-3": 1
+        "MH-MA06-07-2": 1
       },
       "enunciado": "Un bidón tiene 7,5 litros de agua y se reparte en partes iguales en 3 jarras. ¿Cuántos litros recibe cada jarra?",
       "respuesta_correcta": "2,5",
@@ -15577,13 +15619,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-08-1",
-        "MH-MA06-08-2",
-        "MH-MA06-08-3"
+        "MH-MA06-08-2"
       ],
       "vector_q": {
         "MH-MA06-08-1": 1,
-        "MH-MA06-08-2": 1,
-        "MH-MA06-08-3": 1
+        "MH-MA06-08-2": 1
       },
       "enunciado": "Un ciclista debe recorrer 10 km. En el primer tramo avanzó 3,45 km y en el segundo 4,125 km. ¿Cuántos kilómetros le faltan para llegar a la meta?",
       "respuesta_correcta": "2,425",
@@ -15709,13 +15749,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-09-1",
-        "MH-MA06-09-2",
-        "MH-MA06-09-3"
+        "MH-MA06-09-2"
       ],
       "vector_q": {
         "MH-MA06-09-1": 1,
-        "MH-MA06-09-2": 1,
-        "MH-MA06-09-3": 1
+        "MH-MA06-09-2": 1
       },
       "enunciado": "Una tienda vende cuadernos según la tabla Cantidad (x) → Precio ($): (1 → 900), (2 → 1800), (3 → 2700), (4 → 3600). ¿Cuánto costarán 7 cuadernos?",
       "respuesta_correcta": "6300",
@@ -15833,13 +15871,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-10-1",
-        "MH-MA06-10-2",
-        "MH-MA06-10-3"
+        "MH-MA06-10-2"
       ],
       "vector_q": {
         "MH-MA06-10-1": 1,
-        "MH-MA06-10-2": 1,
-        "MH-MA06-10-3": 1
+        "MH-MA06-10-2": 1
       },
       "enunciado": "El perímetro de un cuadrado de lado a se generaliza con la expresión 4a. Si a = 7 cm, ¿cuál es el valor de 4a? (escribe solo el número)",
       "respuesta_correcta": "28",
@@ -15959,13 +15995,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-11-1",
-        "MH-MA06-11-2",
-        "MH-MA06-11-3"
+        "MH-MA06-11-2"
       ],
       "vector_q": {
         "MH-MA06-11-1": 1,
-        "MH-MA06-11-2": 1,
-        "MH-MA06-11-3": 1
+        "MH-MA06-11-2": 1
       },
       "enunciado": "Resuelve la ecuación: 3x + 4 = 19. ¿Cuál es el valor de x?",
       "respuesta_correcta": "5",
@@ -16087,13 +16121,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-12-1",
-        "MH-MA06-12-2",
-        "MH-MA06-12-3"
+        "MH-MA06-12-2"
       ],
       "vector_q": {
         "MH-MA06-12-1": 1,
-        "MH-MA06-12-2": 1,
-        "MH-MA06-12-3": 1
+        "MH-MA06-12-2": 1
       },
       "enunciado": "¿Se puede construir un triángulo con tres varillas que miden 2 cm, 3 cm y 7 cm? (responde sí o no)",
       "respuesta_correcta": "no",
@@ -16450,13 +16482,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-15-1",
-        "MH-MA06-15-2",
-        "MH-MA06-15-3"
+        "MH-MA06-15-2"
       ],
       "vector_q": {
         "MH-MA06-15-1": 1,
-        "MH-MA06-15-2": 1,
-        "MH-MA06-15-3": 1
+        "MH-MA06-15-2": 1
       },
       "enunciado": "¿Cuántos grados mide un ángulo extendido (media vuelta completa)?",
       "respuesta_correcta": "180°",
@@ -16579,13 +16609,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-16-1",
-        "MH-MA06-16-2",
-        "MH-MA06-16-3"
+        "MH-MA06-16-2"
       ],
       "vector_q": {
         "MH-MA06-16-1": 1,
-        "MH-MA06-16-2": 1,
-        "MH-MA06-16-3": 1
+        "MH-MA06-16-2": 1
       },
       "enunciado": "Dos rectas se cortan formando una X. Si uno de los ángulos mide 115°, ¿cuántos grados mide el ángulo opuesto por el vértice a él?",
       "respuesta_correcta": "115°",
@@ -16706,13 +16734,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-17-1",
-        "MH-MA06-17-2",
-        "MH-MA06-17-3"
+        "MH-MA06-17-2"
       ],
       "vector_q": {
         "MH-MA06-17-1": 1,
-        "MH-MA06-17-2": 1,
-        "MH-MA06-17-3": 1
+        "MH-MA06-17-2": 1
       },
       "enunciado": "Tres ángulos interiores de un cuadrilátero miden 90°, 85° y 110°. ¿Cuántos grados mide el cuarto ángulo interior?",
       "respuesta_correcta": "75°",
@@ -16844,13 +16870,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-18-1",
-        "MH-MA06-18-2",
-        "MH-MA06-18-3"
+        "MH-MA06-18-2"
       ],
       "vector_q": {
         "MH-MA06-18-1": 1,
-        "MH-MA06-18-2": 1,
-        "MH-MA06-18-3": 1
+        "MH-MA06-18-2": 1
       },
       "enunciado": "Una caja con forma de paralelepípedo mide 5 cm de largo, 3 cm de ancho y 2 cm de alto. ¿Cuál es el área de su superficie total en cm²?",
       "respuesta_correcta": "62 cm²",
@@ -16981,13 +17005,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-19-1",
-        "MH-MA06-19-2",
-        "MH-MA06-19-3"
+        "MH-MA06-19-2"
       ],
       "vector_q": {
         "MH-MA06-19-1": 1,
-        "MH-MA06-19-2": 1,
-        "MH-MA06-19-3": 1
+        "MH-MA06-19-2": 1
       },
       "enunciado": "Un cubo de madera tiene aristas de 4 cm. ¿Cuál es su volumen en cm³?",
       "respuesta_correcta": "64 cm³",
@@ -17114,13 +17136,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-20-1",
-        "MH-MA06-20-2",
-        "MH-MA06-20-3"
+        "MH-MA06-20-2"
       ],
       "vector_q": {
         "MH-MA06-20-1": 1,
-        "MH-MA06-20-2": 1,
-        "MH-MA06-20-3": 1
+        "MH-MA06-20-2": 1
       },
       "enunciado": "Para construir un ángulo de 115° con transportador, el primer rayo se ubica en la marca de 20° (en vez de 0°). ¿En qué marca de la misma escala debe ubicarse el segundo rayo?",
       "respuesta_correcta": "135°",
@@ -17241,13 +17261,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-21-1",
-        "MH-MA06-21-2",
-        "MH-MA06-21-3"
+        "MH-MA06-21-2"
       ],
       "vector_q": {
         "MH-MA06-21-1": 1,
-        "MH-MA06-21-2": 1,
-        "MH-MA06-21-3": 1
+        "MH-MA06-21-2": 1
       },
       "enunciado": "En un triángulo isósceles, el ángulo superior mide 40° y los otros dos ángulos (basales) miden lo mismo. ¿Cuántos grados mide cada ángulo basal?",
       "respuesta_correcta": "70°",
@@ -17361,13 +17379,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-22-1",
-        "MH-MA06-22-2",
-        "MH-MA06-22-3"
+        "MH-MA06-22-2"
       ],
       "vector_q": {
         "MH-MA06-22-1": 1,
-        "MH-MA06-22-2": 1,
-        "MH-MA06-22-3": 1
+        "MH-MA06-22-2": 1
       },
       "enunciado": "En un diagrama de tallo y hojas de puntajes (clave 3 | 5 = 35): Grupo 1 tiene tallo 2 con hojas 1, 2, 4 y tallo 3 con hojas 0, 2. Grupo 2 tiene tallo 3 con hojas 1, 4, 6 y tallo 4 con hojas 0, 2. ¿Cuál es la diferencia entre el puntaje mayor del Grupo 2 y el puntaje menor del Grupo 1?",
       "respuesta_correcta": "21",
@@ -17481,13 +17497,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-23-1",
-        "MH-MA06-23-2",
-        "MH-MA06-23-3"
+        "MH-MA06-23-2"
       ],
       "vector_q": {
         "MH-MA06-23-1": 1,
-        "MH-MA06-23-2": 1,
-        "MH-MA06-23-3": 1
+        "MH-MA06-23-2": 1
       },
       "enunciado": "Al lanzar una moneda equilibrada 5 veces seguidas salió siempre Cara. En el sexto lanzamiento, ¿qué resultado es más probable: Cara, Sello o ambos igual?",
       "respuesta_correcta": "ambos igual",
@@ -17601,13 +17615,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA06-24-1",
-        "MH-MA06-24-2",
-        "MH-MA06-24-3"
+        "MH-MA06-24-2"
       ],
       "vector_q": {
         "MH-MA06-24-1": 1,
-        "MH-MA06-24-2": 1,
-        "MH-MA06-24-3": 1
+        "MH-MA06-24-2": 1
       },
       "enunciado": "En un gráfico de barra doble sobre libros leídos por 6.º A y 6.º B en dos meses: en Marzo 6.º A leyó 18 y 6.º B leyó 15; en Abril 6.º A leyó 14 y 6.º B leyó 22. ¿Cuántos libros leyó en total el 6.º B entre ambos meses?",
       "respuesta_correcta": "37",
@@ -17863,13 +17875,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-02-1",
-        "MH-MA07-02-2",
-        "MH-MA07-02-3"
+        "MH-MA07-02-2"
       ],
       "vector_q": {
         "MH-MA07-02-1": 1,
-        "MH-MA07-02-2": 1,
-        "MH-MA07-02-3": 1
+        "MH-MA07-02-2": 1
       },
       "enunciado": "¿Cuántas veces cabe 1/4 en 3/4? Calcula: (3/4) ÷ (1/4) =",
       "respuesta_correcta": "3",
@@ -18000,13 +18010,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-03-1",
-        "MH-MA07-03-2",
-        "MH-MA07-03-3"
+        "MH-MA07-03-2"
       ],
       "vector_q": {
         "MH-MA07-03-1": 1,
-        "MH-MA07-03-2": 1,
-        "MH-MA07-03-3": 1
+        "MH-MA07-03-2": 1
       },
       "enunciado": "Una botella contiene 1,5 litros de agua y se reparte en vasos de 0,25 litros cada uno. ¿Cuántos vasos completos se pueden llenar?",
       "respuesta_correcta": "6",
@@ -18136,13 +18144,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-04-1",
-        "MH-MA07-04-2",
-        "MH-MA07-04-3"
+        "MH-MA07-04-2"
       ],
       "vector_q": {
         "MH-MA07-04-1": 1,
-        "MH-MA07-04-2": 1,
-        "MH-MA07-04-3": 1
+        "MH-MA07-04-2": 1
       },
       "enunciado": "Una polera cuesta $200 y tiene 25 % de descuento. ¿De cuánto es el descuento en pesos?",
       "respuesta_correcta": "50",
@@ -18279,13 +18285,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-05-1",
-        "MH-MA07-05-2",
-        "MH-MA07-05-3"
+        "MH-MA07-05-2"
       ],
       "vector_q": {
         "MH-MA07-05-1": 1,
-        "MH-MA07-05-2": 1,
-        "MH-MA07-05-3": 1
+        "MH-MA07-05-2": 1
       },
       "enunciado": "Escribe el número 45 000 en notación científica (usa el formato a × 10^n, por ejemplo 3,2 × 10^5):",
       "respuesta_correcta": "4,5 × 10^4",
@@ -18417,13 +18421,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-06-1",
-        "MH-MA07-06-2",
-        "MH-MA07-06-3"
+        "MH-MA07-06-2"
       ],
       "vector_q": {
         "MH-MA07-06-1": 1,
-        "MH-MA07-06-2": 1,
-        "MH-MA07-06-3": 1
+        "MH-MA07-06-2": 1
       },
       "enunciado": "Evalúa la expresión algebraica 2x - 5 cuando x = -3. ¿Cuál es el resultado?",
       "respuesta_correcta": "-11",
@@ -18536,13 +18538,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-07-1",
-        "MH-MA07-07-2",
-        "MH-MA07-07-3"
+        "MH-MA07-07-2"
       ],
       "vector_q": {
         "MH-MA07-07-1": 1,
-        "MH-MA07-07-2": 1,
-        "MH-MA07-07-3": 1
+        "MH-MA07-07-2": 1
       },
       "enunciado": "Reduce la expresión algebraica: 4a - 7a + 2b - 5b.",
       "respuesta_correcta": "-3a - 3b",
@@ -18656,13 +18656,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-08-1",
-        "MH-MA07-08-2",
-        "MH-MA07-08-3"
+        "MH-MA07-08-2"
       ],
       "vector_q": {
         "MH-MA07-08-1": 1,
-        "MH-MA07-08-2": 1,
-        "MH-MA07-08-3": 1
+        "MH-MA07-08-2": 1
       },
       "enunciado": "Para pintar una sala, 4 trabajadores tardan 6 horas (proporcionalidad inversa). Al mismo ritmo, ¿cuántas horas tardarán 8 trabajadores?",
       "respuesta_correcta": "3",
@@ -18782,13 +18780,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-09-1",
-        "MH-MA07-09-2",
-        "MH-MA07-09-3"
+        "MH-MA07-09-2"
       ],
       "vector_q": {
         "MH-MA07-09-1": 1,
-        "MH-MA07-09-2": 1,
-        "MH-MA07-09-3": 1
+        "MH-MA07-09-2": 1
       },
       "enunciado": "Resuelve la ecuación: x/4 = 6. ¿Cuál es el valor de x?",
       "respuesta_correcta": "24",
@@ -18915,13 +18911,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-10-1",
-        "MH-MA07-10-2",
-        "MH-MA07-10-3"
+        "MH-MA07-10-2"
       ],
       "vector_q": {
         "MH-MA07-10-1": 1,
-        "MH-MA07-10-2": 1,
-        "MH-MA07-10-3": 1
+        "MH-MA07-10-2": 1
       },
       "enunciado": "La suma de los ángulos exteriores de cualquier polígono convexo es 360°. En un hexágono regular (6 lados y ángulos iguales), ¿cuántos grados mide cada ángulo exterior?",
       "respuesta_correcta": "60°",
@@ -19061,13 +19055,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-11-1",
-        "MH-MA07-11-2",
-        "MH-MA07-11-3"
+        "MH-MA07-11-2"
       ],
       "vector_q": {
         "MH-MA07-11-1": 1,
-        "MH-MA07-11-2": 1,
-        "MH-MA07-11-3": 1
+        "MH-MA07-11-2": 1
       },
       "enunciado": "Un plato circular tiene un radio de 3 cm. Usando π ≈ 3,14, ¿cuál es su área aproximada en cm²?",
       "respuesta_correcta": "28,26 cm²",
@@ -19195,13 +19187,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-12-1",
-        "MH-MA07-12-2",
-        "MH-MA07-12-3"
+        "MH-MA07-12-2"
       ],
       "vector_q": {
         "MH-MA07-12-1": 1,
-        "MH-MA07-12-2": 1,
-        "MH-MA07-12-3": 1
+        "MH-MA07-12-2": 1
       },
       "enunciado": "Si un ángulo mide 76° y trazas su bisectriz, ¿cuánto mide cada uno de los dos ángulos nuevos en grados? (escribe solo el número)",
       "respuesta_correcta": "38",
@@ -19329,13 +19319,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-13-1",
-        "MH-MA07-13-2",
-        "MH-MA07-13-3"
+        "MH-MA07-13-2"
       ],
       "vector_q": {
         "MH-MA07-13-1": 1,
-        "MH-MA07-13-2": 1,
-        "MH-MA07-13-3": 1
+        "MH-MA07-13-2": 1
       },
       "enunciado": "Un terreno triangular tiene un área de 30 m² y una base de 10 m. ¿Cuántos metros mide su altura?",
       "respuesta_correcta": "6 m",
@@ -19458,13 +19446,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-14-1",
-        "MH-MA07-14-2",
-        "MH-MA07-14-3"
+        "MH-MA07-14-2"
       ],
       "vector_q": {
         "MH-MA07-14-1": 1,
-        "MH-MA07-14-2": 1,
-        "MH-MA07-14-3": 1
+        "MH-MA07-14-2": 1
       },
       "enunciado": "¿Qué vector de desplazamiento (a, b) lleva el punto P(1, 4) hasta el punto Q(-2, 6)? (formato (a, b))",
       "respuesta_correcta": "(-3, 2)",
@@ -19586,13 +19572,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-15-1",
-        "MH-MA07-15-2",
-        "MH-MA07-15-3"
+        "MH-MA07-15-2"
       ],
       "vector_q": {
         "MH-MA07-15-1": 1,
-        "MH-MA07-15-2": 1,
-        "MH-MA07-15-3": 1
+        "MH-MA07-15-2": 1
       },
       "enunciado": "En una fábrica de 1 000 ampolletas se revisó una muestra aleatoria de 25 ampolletas y 1 salió defectuosa (4%). ¿Cuántas ampolletas defectuosas se estima que habrá en total en las 1 000?",
       "respuesta_correcta": "40",
@@ -19719,13 +19703,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-16-1",
-        "MH-MA07-16-2",
-        "MH-MA07-16-3"
+        "MH-MA07-16-2"
       ],
       "vector_q": {
         "MH-MA07-16-1": 1,
-        "MH-MA07-16-2": 1,
-        "MH-MA07-16-3": 1
+        "MH-MA07-16-2": 1
       },
       "enunciado": "Encuentra la mediana del siguiente conjunto de datos: 9, 3, 11, 5, 7.",
       "respuesta_correcta": "7",
@@ -19851,13 +19833,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-17-1",
-        "MH-MA07-17-2",
-        "MH-MA07-17-3"
+        "MH-MA07-17-2"
       ],
       "vector_q": {
         "MH-MA07-17-1": 1,
-        "MH-MA07-17-2": 1,
-        "MH-MA07-17-3": 1
+        "MH-MA07-17-2": 1
       },
       "enunciado": "En un taller las edades de 5 participantes son 12, 13, 13, 14 y 48 años, por lo que la media es 20 y la mediana es 13. ¿Cuál de estas dos medidas representa mejor la edad típica del grupo: media o mediana?",
       "respuesta_correcta": "mediana",
@@ -19964,13 +19944,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-18-1",
-        "MH-MA07-18-2",
-        "MH-MA07-18-3"
+        "MH-MA07-18-2"
       ],
       "vector_q": {
         "MH-MA07-18-1": 1,
-        "MH-MA07-18-2": 1,
-        "MH-MA07-18-3": 1
+        "MH-MA07-18-2": 1
       },
       "enunciado": "En un experimento se giró una ruleta 25 veces y salió el color azul 10 veces. ¿Cuál es la frecuencia relativa de azul expresada como número decimal?",
       "respuesta_correcta": "0,4",
@@ -20098,13 +20076,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA07-19-1",
-        "MH-MA07-19-2",
-        "MH-MA07-19-3"
+        "MH-MA07-19-2"
       ],
       "vector_q": {
         "MH-MA07-19-1": 1,
-        "MH-MA07-19-2": 1,
-        "MH-MA07-19-3": 1
+        "MH-MA07-19-2": 1
       },
       "enunciado": "Si lanzas dos monedas equilibradas a la vez (usando un diagrama de árbol), ¿cuál es la probabilidad teórica de obtener exactamente una Cara y un Sello? Responde como fracción irreducible.",
       "respuesta_correcta": "1/2",
@@ -20372,13 +20348,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-02-1",
-        "MH-MA08-02-2",
-        "MH-MA08-02-3"
+        "MH-MA08-02-2"
       ],
       "vector_q": {
         "MH-MA08-02-1": 1,
-        "MH-MA08-02-2": 1,
-        "MH-MA08-02-3": 1
+        "MH-MA08-02-2": 1
       },
       "enunciado": "La temperatura de una cámara de frío varió -4,5 °C de manera constante durante 1,5 horas. ¿Cuál fue la variación de temperatura por hora? (escribe el resultado con signo, por ejemplo: -2)",
       "respuesta_correcta": "-3",
@@ -20518,13 +20492,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-03-1",
-        "MH-MA08-03-2",
-        "MH-MA08-03-3"
+        "MH-MA08-03-2"
       ],
       "vector_q": {
         "MH-MA08-03-1": 1,
-        "MH-MA08-03-2": 1,
-        "MH-MA08-03-3": 1
+        "MH-MA08-03-2": 1
       },
       "enunciado": "Expresa como una sola potencia la expresión (3²)³ (escribe en formato a^n):",
       "respuesta_correcta": "3^6",
@@ -20662,13 +20634,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-04-1",
-        "MH-MA08-04-2",
-        "MH-MA08-04-3"
+        "MH-MA08-04-2"
       ],
       "vector_q": {
         "MH-MA08-04-1": 1,
-        "MH-MA08-04-2": 1,
-        "MH-MA08-04-3": 1
+        "MH-MA08-04-2": 1
       },
       "enunciado": "¿Entre qué dos números naturales consecutivos se encuentra √50? (escribe en formato a y b, por ejemplo: 3 y 4):",
       "respuesta_correcta": "7 y 8",
@@ -20810,13 +20780,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-05-1",
-        "MH-MA08-05-2",
-        "MH-MA08-05-3"
+        "MH-MA08-05-2"
       ],
       "vector_q": {
         "MH-MA08-05-1": 1,
-        "MH-MA08-05-2": 1,
-        "MH-MA08-05-3": 1
+        "MH-MA08-05-2": 1
       },
       "enunciado": "Una cuenta de ahorro parte con $50 000 y entrega un interés anual del 10%. ¿Cuánto dinero habrá en la cuenta al completar 1 año?",
       "respuesta_correcta": "$55 000",
@@ -20945,13 +20913,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-06-1",
-        "MH-MA08-06-2",
-        "MH-MA08-06-3"
+        "MH-MA08-06-2"
       ],
       "vector_q": {
         "MH-MA08-06-1": 1,
-        "MH-MA08-06-2": 1,
-        "MH-MA08-06-3": 1
+        "MH-MA08-06-2": 1
       },
       "enunciado": "Factoriza la expresión 4x + 12 sacando el máximo factor común.",
       "respuesta_correcta": "4(x + 3)",
@@ -21064,13 +21030,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-07-1",
-        "MH-MA08-07-2",
-        "MH-MA08-07-3"
+        "MH-MA08-07-2"
       ],
       "vector_q": {
         "MH-MA08-07-1": 1,
-        "MH-MA08-07-2": 1,
-        "MH-MA08-07-3": 1
+        "MH-MA08-07-2": 1
       },
       "enunciado": "Una máquina funcional lineal transforma cada entrada x en y según la tabla: (1 → 5), (2 → 10), (3 → 15). ¿Cuál es la entrada x si la salida es y = 35?",
       "respuesta_correcta": "7",
@@ -21189,13 +21153,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-08-1",
-        "MH-MA08-08-2",
-        "MH-MA08-08-3"
+        "MH-MA08-08-2"
       ],
       "vector_q": {
         "MH-MA08-08-1": 1,
-        "MH-MA08-08-2": 1,
-        "MH-MA08-08-3": 1
+        "MH-MA08-08-2": 1
       },
       "enunciado": "Resuelve la ecuación: 5x - 6 = 2x + 12. ¿Cuál es el valor de x?",
       "respuesta_correcta": "6",
@@ -21313,13 +21275,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-09-1",
-        "MH-MA08-09-2",
-        "MH-MA08-09-3"
+        "MH-MA08-09-2"
       ],
       "vector_q": {
         "MH-MA08-09-1": 1,
-        "MH-MA08-09-2": 1,
-        "MH-MA08-09-3": 1
+        "MH-MA08-09-2": 1
       },
       "enunciado": "Resuelve la inecuación: -2x > 10. ¿Cuál es el conjunto solución para x?",
       "respuesta_correcta": "x < -5",
@@ -21438,13 +21398,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-10-1",
-        "MH-MA08-10-2",
-        "MH-MA08-10-3"
+        "MH-MA08-10-2"
       ],
       "vector_q": {
         "MH-MA08-10-1": 1,
-        "MH-MA08-10-2": 1,
-        "MH-MA08-10-3": 1
+        "MH-MA08-10-2": 1
       },
       "enunciado": "Una función afín tiene la tabla: (0 → 2), (1 → 6), (2 → 10), (3 → 14). ¿Cuál es la expresión algebraica de f(x)?",
       "respuesta_correcta": "4x + 2",
@@ -21571,13 +21529,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-11-1",
-        "MH-MA08-11-2",
-        "MH-MA08-11-3"
+        "MH-MA08-11-2"
       ],
       "vector_q": {
         "MH-MA08-11-1": 1,
-        "MH-MA08-11-2": 1,
-        "MH-MA08-11-3": 1
+        "MH-MA08-11-2": 1
       },
       "enunciado": "Un tarro cilíndrico tiene un radio basal de 5 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen aproximado en cm³?",
       "respuesta_correcta": "785 cm³",
@@ -21717,13 +21673,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-12-1",
-        "MH-MA08-12-2",
-        "MH-MA08-12-3"
+        "MH-MA08-12-2"
       ],
       "vector_q": {
         "MH-MA08-12-1": 1,
-        "MH-MA08-12-2": 1,
-        "MH-MA08-12-3": 1
+        "MH-MA08-12-2": 1
       },
       "enunciado": "Una escalera de 13 m se apoya contra un muro vertical con su base a 5 m del muro. ¿A qué altura del muro llega la escalera en metros?",
       "respuesta_correcta": "12",
@@ -21845,13 +21799,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-13-1",
-        "MH-MA08-13-2",
-        "MH-MA08-13-3"
+        "MH-MA08-13-2"
       ],
       "vector_q": {
         "MH-MA08-13-1": 1,
-        "MH-MA08-13-2": 1,
-        "MH-MA08-13-3": 1
+        "MH-MA08-13-2": 1
       },
       "enunciado": "Si rotas el punto A(2, 5) en 180° alrededor del origen (0, 0), ¿cuáles son las coordenadas de su imagen A'? (formato (x, y))",
       "respuesta_correcta": "(-2, -5)",
@@ -21981,13 +21933,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-14-1",
-        "MH-MA08-14-2",
-        "MH-MA08-14-3"
+        "MH-MA08-14-2"
       ],
       "vector_q": {
         "MH-MA08-14-1": 1,
-        "MH-MA08-14-2": 1,
-        "MH-MA08-14-3": 1
+        "MH-MA08-14-2": 1
       },
       "enunciado": "Si al punto Q(3, 5) se le aplica primero una reflexión respecto del eje X y luego una reflexión respecto del eje Y, ¿cuáles son las coordenadas finales Q''? (formato (x, y))",
       "respuesta_correcta": "(-3, -5)",
@@ -22102,13 +22052,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-15-1",
-        "MH-MA08-15-2",
-        "MH-MA08-15-3"
+        "MH-MA08-15-2"
       ],
       "vector_q": {
         "MH-MA08-15-1": 1,
-        "MH-MA08-15-2": 1,
-        "MH-MA08-15-3": 1
+        "MH-MA08-15-2": 1
       },
       "enunciado": "En un diagrama de cajón, ¿qué porcentaje aproximado de los datos se concentra dentro de la caja (entre el primer cuartil Q1 y el tercer cuartil Q3)?",
       "respuesta_correcta": "50%",
@@ -22217,13 +22165,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-16-1",
-        "MH-MA08-16-2",
-        "MH-MA08-16-3"
+        "MH-MA08-16-2"
       ],
       "vector_q": {
         "MH-MA08-16-1": 1,
-        "MH-MA08-16-2": 1,
-        "MH-MA08-16-3": 1
+        "MH-MA08-16-2": 1
       },
       "enunciado": "Si quieres mostrar cómo cambió la temperatura promedio mensual de una ciudad desde Enero hasta Diciembre, ¿qué gráfico es más apropiado: gráfico de línea o gráfico circular?",
       "respuesta_correcta": "gráfico de línea",
@@ -22340,13 +22286,11 @@
       "nivel_complejidad": 3,
       "microhabilidades_requeridas": [
         "MH-MA08-17-1",
-        "MH-MA08-17-2",
-        "MH-MA08-17-3"
+        "MH-MA08-17-2"
       ],
       "vector_q": {
         "MH-MA08-17-1": 1,
-        "MH-MA08-17-2": 1,
-        "MH-MA08-17-3": 1
+        "MH-MA08-17-2": 1
       },
       "enunciado": "Se lanza una moneda equilibrada (2 resultados) y un dado común (6 resultados). ¿Cuál es la probabilidad de obtener Cara y el número 5? Responde como fracción irreducible.",
       "respuesta_correcta": "1/12",

@@ -508,7 +508,7 @@ def _generar_recomendaciones_individuales(
             f"Planificar sesiones cortas de acompañamiento en {primera.get('familia_nombre') or 'el área con brecha'} "
             f"({primera.get('oa') or primera.get('microhabilidad')}) con retroalimentación inmediata."
         )
-    else:
+    elif fortalezas:
         recomendaciones.append(
             "Proponer desafíos de profundización, resolución de problemas abiertos y transferencia "
             "a contextos nuevos en las familias matemáticas consolidadas."
@@ -524,10 +524,15 @@ def _generar_recomendaciones_individuales(
 
     # 3. Manejo de omisiones, 'no sé' o evidencia insuficiente.
     evidencia_insuf = micros_por_estado["resumen"].get("evidencia_insuficiente", 0)
-    if total_omisiones > 0 or evidencia_insuf > 0:
+    if total_omisiones > 0:
         recomendaciones.append(
             "Realizar una verificación breve sin presión evaluativa (oral o con material concreto) "
             "en los ítems omitidos o con respuesta 'no sé' para distinguir falta de exposición de brecha conceptual."
+        )
+    elif evidencia_insuf > 0:
+        recomendaciones.append(
+            "Complementar con una breve actividad formativa las microhabilidades con evidencia insuficiente "
+            "(evaluadas en una sola oportunidad) para confirmar su nivel de consolidación."
         )
 
     # 4. Consolidación de aprendizajes en desarrollo.
