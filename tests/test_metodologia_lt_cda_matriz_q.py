@@ -715,6 +715,15 @@ def test_interfaz_estudiantil_renovada_sesiones_progreso_y_colores_pizarra(clien
     ):
         assert marcador in html, f"Falta el elemento '{marcador}' en la interfaz web."
 
+    # Pizarra de resolución como único espacio de desarrollo, layout de 2 columnas.
+    assert "desarrollo-escrito" not in html
+    for marcador in ("pizarra-desarrollo", "btn-pizarra-lapiz", "btn-pizarra-borrador", "btn-pizarra-limpiar"):
+        assert marcador in html, f"Falta '{marcador}'."
+    assert "Pizarra de resolución" in html
+    assert "eval-grid" in html
+    assert "860px" in html
+    assert not re.search(r"pizarra[^\n]{0,80}opcional", html, flags=re.IGNORECASE)
+
     # Verificar que modalidad-diagnostico ofrece explícitamente la opción 30.
     match_modalidad = re.search(
         r'<select[^>]*id="modalidad-diagnostico"[^>]*>(.*?)</select>',

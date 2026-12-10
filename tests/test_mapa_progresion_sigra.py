@@ -588,7 +588,14 @@ def test_interfaz_contiene_pizarra_desarrollo_y_sin_frase_no_escribas_tu_nombre(
     assert "btn-pizarra-lapiz" in html
     assert "btn-pizarra-borrador" in html
     assert "btn-pizarra-limpiar" in html
-    assert "desarrollo-escrito" in html
+    assert "desarrollo-escrito" not in html
+    assert "desarrollo_escrito" not in html
+    for marcador in ("btn-color-azul", "btn-color-rojo", "btn-color-verde"):
+        assert marcador in html
+    assert "Pizarra de resolución" in html
+    assert "eval-grid" in html
+    assert "860px" in html
+    assert "Tu desarrollo (opcional)" not in html
     assert "no escribas tu nombre" not in html.lower()
 
 

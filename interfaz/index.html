@@ -53,7 +53,7 @@
     }
 
     .contenedor {
-      max-width: 940px;
+      max-width: 1180px;
       margin: 1.8rem auto 2.6rem;
       padding: 0 1.1rem;
     }
@@ -532,10 +532,27 @@
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
+    #panel-evaluacion .eval-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    #panel-evaluacion .eval-col-pizarra .bloque-desarrollo {
+      margin-top: 0;
+    }
+
+    @media (max-width: 860px) {
+      #panel-evaluacion .eval-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     #pizarra-desarrollo {
       display: block;
       width: 100%;
-      height: 230px;
+      height: 360px;
       background: #ffffff;
       cursor: crosshair;
       touch-action: none;
@@ -992,6 +1009,8 @@
           </div>
         </div>
 
+        <div class="eval-grid">
+        <div class="eval-col-pregunta">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
           <h2 id="titulo-pregunta" style="margin:0;">Pregunta diagnóstica</h2>
         </div>
@@ -1004,10 +1023,18 @@
             <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
           </div>
 
-          <!-- Sección opcional de desarrollo con pizarra táctil/mouse y cuadro de texto -->
+          <div class="acciones-respuesta">
+            <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
+            <button id="btn-no-se" type="button" class="btn-omitir btn-grande">No sé / Omitir</button>
+          </div>
+        </form>
+        <div id="feedback-ultimo" class="meta" style="margin-top:0.85rem;"></div>
+        </div>
+
+        <div class="eval-col-pizarra">
           <div class="bloque-desarrollo">
-            <h3>Tu desarrollo (opcional)</h3>
-            <p class="meta" style="margin:0 0 0.5rem;">Usa la pizarra o el cuadro de texto para anotar o dibujar cómo resolviste el ejercicio.</p>
+            <h3>Pizarra de resolución</h3>
+            <p class="meta" style="margin:0 0 0.5rem;">Haz tus cálculos y pasos aquí antes de escribir tu respuesta final.</p>
 
             <div class="controles-pizarra">
               <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
@@ -1022,19 +1049,11 @@
             </div>
 
             <div class="marco-pizarra">
-              <canvas id="pizarra-desarrollo" width="680" height="230" aria-label="Pizarra de desarrollo matemático"></canvas>
+              <canvas id="pizarra-desarrollo" width="680" height="360" aria-label="Pizarra de resolución matemática"></canvas>
             </div>
-
-            <label for="desarrollo-escrito">Desarrollo escrito (opcional)</label>
-            <textarea id="desarrollo-escrito" rows="2" placeholder="Ej: Dividí 600 entre 6 y luego 18 entre 6..."></textarea>
           </div>
-
-          <div class="acciones-respuesta">
-            <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
-            <button id="btn-no-se" type="button" class="btn-omitir btn-grande">No sé / Omitir</button>
-          </div>
-        </form>
-        <div id="feedback-ultimo" class="meta" style="margin-top:0.85rem;"></div>
+        </div>
+        </div>
       </section>
 
       <section id="panel-cierre-estudiante" class="tarjeta panel-cierre-estudiante oculto">
@@ -1155,7 +1174,6 @@
     const metaOa = document.getElementById("meta-oa");
     const textoEnunciado = document.getElementById("texto-enunciado");
     const inputRespuesta = document.getElementById("input-respuesta");
-    const textareaDesarrollo = document.getElementById("desarrollo-escrito");
     const pizarraCanvas = document.getElementById("pizarra-desarrollo");
     const pizarraCtx = pizarraCanvas.getContext("2d");
     const btnPizarraLapiz = document.getElementById("btn-pizarra-lapiz");
@@ -1377,10 +1395,27 @@
       pizarraDibujando = false;
     }
 
-    function limpiarPizarraYDesarrollo() {
-      limpiarPizarra();
-      textareaDesarrollo.value = "";
+    // Ajusta la resolución interna del canvas a su tamaño CSS (conserva trazos si ya existían)
+    function ajustarResolucionPizarra() {
+      const w = Math.round(pizarraCanvas.clientWidth);
+      const h = Math.round(pizarraCanvas.clientHeight);
+      if (!w || !h || (w === pizarraCanvas.width && h === pizarraCanvas.height)) return;
+      const copia = document.createElement("canvas");
+      copia.width = pizarraCanvas.width;
+      copia.height = pizarraCanvas.height;
+      copia.getContext("2d").drawImage(pizarraCanvas, 0, 0);
+      pizarraCanvas.width = w;
+      pizarraCanvas.height = h;
+      rellenarFondoBlancoPizarra();
+      pizarraCtx.drawImage(copia, 0, 0);
     }
+
+    function limpiarPizarraYDesarrollo() {
+      ajustarResolucionPizarra();
+      limpiarPizarra();
+    }
+
+    window.addEventListener("resize", ajustarResolucionPizarra);
 
     function seleccionarModoPizarra(modo) {
       pizarraModo = modo === "borrador" ? "borrador" : "lapiz";
@@ -1469,7 +1504,7 @@
     limpiarPizarra();
 
     // --- Gestión local de desarrollos por pregunta y por OA ---
-    function guardarDesarrolloLocal(preguntaInfo, evaluacionInfo, desarrolloEscrito, imagenBase64) {
+    function guardarDesarrolloLocal(preguntaInfo, evaluacionInfo, imagenBase64) {
       const preguntaId = evaluacionInfo?.pregunta_id || preguntaInfo?.pregunta_id || preguntaInfo?.id || null;
       const oa = evaluacionInfo?.oa || preguntaInfo?.oa || "";
       const variante = evaluacionInfo?.variante || preguntaInfo?.variante || "";
@@ -1478,7 +1513,6 @@
         oa,
         variante,
         es_correcta: typeof evaluacionInfo?.es_correcta === "boolean" ? evaluacionInfo.es_correcta : null,
-        desarrollo_escrito: desarrolloEscrito || "",
         imagen_pizarra_base64: imagenBase64 || ""
       };
 
@@ -1519,27 +1553,19 @@
 
     function construirCeldaDesarrolloHtml(evidencia, indice) {
       const reg = buscarDesarrolloParaEvidencia(evidencia, indice);
-      const texto = reg?.desarrollo_escrito || evidencia.desarrollo_escrito || "";
       const imagen = reg?.imagen_pizarra_base64 || "";
       const esImagenValida = typeof imagen === "string" && imagen.startsWith("data:image/png;base64,");
 
-      if (!texto && !esImagenValida) {
+      if (!esImagenValida) {
         return "<span class=\"meta\">—</span>";
       }
 
-      const bloqueTexto = texto
-        ? `<div class="desarrollo-celda-texto">${escaparHtml(texto)}</div>`
-        : "";
-      const bloqueImagen = esImagenValida
-        ? `<img src="${imagen}" alt="Desarrollo en pizarra del estudiante" class="img-pizarra-informe" />`
-        : "";
-
-      return `${bloqueTexto}${bloqueImagen}`;
+      return `<img src="${imagen}" alt="Pizarra de resolución del estudiante" class="img-pizarra-informe" />`;
     }
 
     function obtenerDesarrolloParaExplicacion() {
       const almacen = desarrollosDocenteActivo || desarrollosLocalesPorPregunta;
-      const tieneContenido = (reg) => Boolean(reg && (reg.desarrollo_escrito || reg.imagen_pizarra_base64));
+      const tieneContenido = (reg) => Boolean(reg && reg.imagen_pizarra_base64);
       const oaObjetivo = ultimoResultado?.punto_partida_sugerido?.oa || "";
       let elegido = null;
 
@@ -1570,9 +1596,6 @@
       }
 
       const payload = {};
-      if (elegido.desarrollo_escrito) {
-        payload.desarrollo_escrito = elegido.desarrollo_escrito;
-      }
       if (elegido.imagen_pizarra_base64) {
         payload.imagen_pizarra_base64 = elegido.imagen_pizarra_base64;
       }
@@ -2026,7 +2049,7 @@
         ${construirLeyendaEstadosOaHtml()}
         <table><thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead><tbody>${filasOas}</tbody></table>
         <h3>Respuestas y evidencias</h3>
-        <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead><tbody>${filasEv}</tbody></table>
+        <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Pizarra del estudiante</th></tr></thead><tbody>${filasEv}</tbody></table>
         <div class="aviso">${escaparHtml(res.nota_orientadora)}</div>
       `;
 
@@ -2204,7 +2227,7 @@
   </table>
   <h2>Respuestas y evidencias</h2>
   <table>
-    <thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead>
+    <thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Pizarra del estudiante</th></tr></thead>
     <tbody>${filasEv}</tbody>
   </table>
   ${ragHtml}
@@ -2227,7 +2250,7 @@
 
       salida.innerHTML = "<p class='meta'>Consultando explicación pedagógica respaldada por fuentes...</p>";
       try {
-        // Envía de forma anónima el desarrollo escrito y/o dibujo en pizarra del OA prioritario (si existen)
+        // Envía de forma anónima el dibujo en pizarra del OA prioritario (si existen)
         const cuerpoAnonimo = obtenerDesarrolloParaExplicacion();
         const r = await fetch(`/api/diagnosticos/${sesionIdConsulta}/explicacion`, {
           method: "POST",
@@ -2351,15 +2374,13 @@
       if (!sesionId) return;
       if (!tipoRespuesta && !respuestaTexto) return;
 
-      const desarrollo = textareaDesarrollo.value.trim();
       const imagenPizarra = pizarraTieneTrazos ? pizarraCanvas.toDataURL("image/png") : "";
       const preguntaRespondida = preguntaActual;
 
       // Nunca se envía el nombre del estudiante al backend
       const payloadRespuesta = {
         respuesta: respuestaTexto,
-        ...(tipoRespuesta ? { tipo_respuesta: tipoRespuesta } : {}),
-        ...(desarrollo ? { desarrollo_escrito: desarrollo } : {})
+        ...(tipoRespuesta ? { tipo_respuesta: tipoRespuesta } : {})
       };
 
       const r = await fetch(`/api/diagnosticos/${sesionId}/responder`, {
@@ -2374,8 +2395,8 @@
       }
 
       const u = d.ultima_evaluacion;
-      // Guarda desarrollo escrito y dibujo PNG en memoria local para el informe docente y el mini-plan
-      guardarDesarrolloLocal(preguntaRespondida, u, desarrollo, imagenPizarra);
+      // Guarda el dibujo PNG de la pizarra en memoria local para el informe docente y el mini-plan
+      guardarDesarrolloLocal(preguntaRespondida, u, imagenPizarra);
       limpiarPizarraYDesarrollo();
 
       if (u) {
