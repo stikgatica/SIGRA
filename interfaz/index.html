@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIGRA 2.0 — Evaluación Diagnóstica Adaptativa de Matemática</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f0f6ff;
@@ -741,6 +743,128 @@
       flex-wrap: wrap;
     }
 
+    /* Renderizado matemático nativo (respaldo offline de KaTeX) */
+    .frac-math {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      line-height: 1.05;
+      font-size: 0.92em;
+    }
+
+    .frac-math .num {
+      padding: 0 0.2em 0.08em;
+      border-bottom: 1.4px solid currentColor;
+    }
+
+    .frac-math .den {
+      padding: 0.08em 0.2em 0;
+    }
+
+    .mixto-math {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.14em;
+      vertical-align: middle;
+    }
+
+    .raiz-math {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .raiz-math .radicando {
+      border-top: 1.4px solid currentColor;
+      padding: 0 0.16em;
+      margin-left: -0.05em;
+    }
+
+    /* Tabla detallada de microhabilidades evaluadas */
+    .tabla-microhabilidades-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0.9rem;
+    }
+
+    .tabla-microhabilidades-cda {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+
+    .tabla-microhabilidades-cda th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .badge-cda,
+    .badge-estado-oa {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-cda-logrado,
+    .badge-oa-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-cda-desarrollo,
+    .badge-oa-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fde68a;
+    }
+
+    .badge-cda-reforzamiento,
+    .badge-oa-err {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid #fecaca;
+    }
+
+    .badge-cda-insuficiente,
+    .badge-oa-neutro {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .leyenda-estados-oa {
+      margin: 0.55rem 0 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-docente);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .leyenda-estados-oa summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .leyenda-estados-oa ul {
+      margin: 0.5rem 0 0.15rem;
+      padding-left: 1.2rem;
+    }
+
+    .leyenda-estados-oa li {
+      margin-bottom: 0.25rem;
+    }
+
     @media (max-width: 640px) {
       .tarjeta { padding: 1.2rem 1.1rem; }
       .encabezado-hero { padding: 1.25rem 1.2rem; }
@@ -1099,6 +1223,146 @@
         .replace(/'/g, "&#39;");
     }
 
+    /**
+     * Formatea expresiones matemáticas comunes (números mixtos, fracciones numéricas,
+     * potencias, unidades cuadradas/cúbicas y raíces cuadradas) de forma segura:
+     * 1. Escapa primero todo el texto con escaparHtml() para evitar inyección XSS.
+     * 2. Usa KaTeX cuando está disponible y opciones.usarKatex !== false; en modo offline
+     *    o en el informe HTML descargable usa respaldo CSS nativo (.frac-math, .mixto-math, .raiz-math).
+     * 3. Protege URLs, fechas (dd-mm-yyyy / dd/mm/yyyy) y expresiones literales como "a/b".
+     */
+    function formatearMatematicaHtml(texto, opciones = {}) {
+      const usarKatex = opciones.usarKatex !== false;
+      const katexDisponible = usarKatex
+        && typeof window !== "undefined"
+        && window.katex
+        && typeof window.katex.renderToString === "function";
+
+      const renderizarExpresion = (latex, htmlRespaldo) => {
+        if (katexDisponible) {
+          try {
+            return window.katex.renderToString(latex, {
+              throwOnError: false,
+              displayMode: false
+            });
+          } catch (_) {
+            return htmlRespaldo;
+          }
+        }
+        return htmlRespaldo;
+      };
+
+      const marcadores = [];
+      const reservar = (htmlFragmento) => {
+        const idx = marcadores.length;
+        marcadores.push(htmlFragmento);
+        return `\u0000MATH_${idx}\u0000`;
+      };
+
+      let seguro = escaparHtml(texto);
+
+      // Protege URLs y fechas con barras (ej. 12/05/2026) o guiones (ej. 12-05-2026)
+      seguro = seguro.replace(/https?:\/\/[^\s<]+/gi, (m) => reservar(m));
+      seguro = seguro.replace(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/g, (m) => reservar(m));
+      seguro = seguro.replace(/\b\d{1,2}-\d{1,2}-\d{2,4}\b/g, (m) => reservar(m));
+
+      // 1. Números mixtos (ej. "2 1/3", "1 3/4")
+      seguro = seguro.replace(/(?<![\w/.-])(\d{1,2})\s+(\d{1,3})\/(\d{1,3})(?![\w/.-])/g, (_, entero, num, den) => {
+        const respaldo = `<span class="mixto-math"><span>${entero}</span><span class="frac-math"><span class="num">${num}</span><span class="den">${den}</span></span></span>`;
+        return reservar(renderizarExpresion(`${entero}\\frac{${num}}{${den}}`, respaldo));
+      });
+
+      // 2. Fracciones numéricas simples (ej. "7/4", "1/2", "5/8"); no altera "a/b"
+      seguro = seguro.replace(/(?<![\w/.-])(\d{1,4})\/(\d{1,4})(?![\w/.-])/g, (_, num, den) => {
+        const respaldo = `<span class="frac-math"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        return reservar(renderizarExpresion(`\\frac{${num}}{${den}}`, respaldo));
+      });
+
+      // 3. Raíces cuadradas (ej. "√25", "√16")
+      seguro = seguro.replace(/√(\d{1,6})/g, (_, rad) => {
+        const respaldo = `<span class="raiz-math">√<span class="radicando">${rad}</span></span>`;
+        return reservar(renderizarExpresion(`\\sqrt{${rad}}`, respaldo));
+      });
+
+      // 4. Potencias con acento circunflejo (ej. "10^3", "2^4", "x^2")
+      seguro = seguro.replace(/(?<![\w])(\d{1,4}|[a-zA-Z])\^(\d{1,3})(?![\w])/g, (_, base, exp) => {
+        const respaldo = `${base}<sup>${exp}</sup>`;
+        return reservar(renderizarExpresion(`${base}^{${exp}}`, respaldo));
+      });
+
+      // 5. Unidades con superíndices Unicode (ej. "cm²", "m²", "cm³", "m³")
+      seguro = seguro.replace(/\b(cm|mm|km|dm|m)([²³])/g, (_, unidad, sup) => {
+        const exp = sup === "²" ? "2" : "3";
+        return reservar(`${unidad}<sup>${exp}</sup>`);
+      });
+
+      return seguro.replace(/\u0000MATH_(\d+)\u0000/g, (_, idx) => marcadores[Number(idx)] ?? "");
+    }
+
+    function etiquetaEstadoOa(estado) {
+      const mapa = {
+        logrado_en_diagnostico: "Dominado a la primera",
+        en_desarrollo_requiere_verificacion: "En desarrollo (verificar)",
+        recuperado_en_reforzamiento: "Base previa consolidada",
+        recuperado_tras_reforzamiento: "Superado tras reforzamiento",
+        requiere_apoyo: "Requiere apoyo",
+        evidencia_insuficiente: "Evidencia insuficiente"
+      };
+      return mapa[estado] || String(estado || "—");
+    }
+
+    function claseBadgeEstadoOa(estado) {
+      if (
+        estado === "logrado_en_diagnostico"
+        || estado === "recuperado_en_reforzamiento"
+        || estado === "recuperado_tras_reforzamiento"
+      ) {
+        return "badge-oa-ok";
+      }
+      if (estado === "en_desarrollo_requiere_verificacion") {
+        return "badge-oa-warn";
+      }
+      if (estado === "requiere_apoyo") {
+        return "badge-oa-err";
+      }
+      return "badge-oa-neutro";
+    }
+
+    function construirLeyendaEstadosOaHtml() {
+      return `
+        <details class="leyenda-estados-oa">
+          <summary>¿Qué significa cada estado de OA?</summary>
+          <ul>
+            <li><strong>Dominado a la primera:</strong> el estudiante resolvió correctamente el OA en el diagnóstico inicial.</li>
+            <li><strong>En desarrollo (verificar):</strong> mostró avance parcial; conviene confirmar con un ejercicio adicional en aula.</li>
+            <li><strong>Base previa consolidada:</strong> dominó el contenido de un curso anterior al descender en la ruta adaptativa.</li>
+            <li><strong>Superado tras reforzamiento:</strong> logró responder correctamente después de una instancia de apoyo o reevaluación.</li>
+            <li><strong>Requiere apoyo:</strong> presenta dificultad persistente y se sugiere priorizar este OA en el reforzamiento.</li>
+            <li><strong>Evidencia insuficiente:</strong> no se registraron intentos suficientes para emitir un juicio concluyente.</li>
+          </ul>
+        </details>`;
+    }
+
+    function etiquetaEstadoMicrohabilidad(estado) {
+      const mapa = {
+        logrado: { texto: "Logrado", clase: "badge-cda-logrado" },
+        en_desarrollo: { texto: "En desarrollo", clase: "badge-cda-desarrollo" },
+        requiere_reforzamiento: { texto: "Requiere reforzamiento", clase: "badge-cda-reforzamiento" },
+        evidencia_insuficiente: { texto: "Evidencia insuficiente", clase: "badge-cda-insuficiente" }
+      };
+      return mapa[estado] || { texto: String(estado || "—"), clase: "badge-cda-insuficiente" };
+    }
+
+    function etiquetaTipoMicrohabilidad(tipo) {
+      const clave = String(tipo || "").toLowerCase().trim();
+      if (clave === "conceptual") return "Conceptual";
+      if (clave === "procedimental") return "Procedimental";
+      if (clave === "resolucion_problemas" || clave === "resolución de problemas" || clave === "resolucion de problemas") {
+        return "Resolución de problemas";
+      }
+      return tipo ? String(tipo) : "—";
+    }
+
     // --- Lógica de la pizarra de desarrollo (mouse y pantalla táctil) ---
     function rellenarFondoBlancoPizarra() {
       pizarraCtx.save();
@@ -1438,7 +1702,7 @@
         ? ` | [Descenso a ${p.curso_oa}.º básico]`
         : "";
       metaOa.textContent = `${p.oa} (${p.curso_oa}.º básico — ${p.eje_mineduc || p.eje})${familiaTxt}${avisoDescenso} | Variante ${p.variante}${badgeVal} — Habilidad: ${p.habilidad}`;
-      textoEnunciado.textContent = p.enunciado;
+      textoEnunciado.innerHTML = formatearMatematicaHtml(p.enunciado);
       inputRespuesta.value = "";
       limpiarPizarraYDesarrollo();
       seleccionarModoPizarra("lapiz");
@@ -1482,6 +1746,44 @@
           </div>
         </div>` : "";
 
+      const microhabilidades = Array.isArray(diag.microhabilidades) ? diag.microhabilidades : [];
+      const microhabilidadesEvaluadas = microhabilidades.filter(m => m && m.estado !== "no_evaluado");
+
+      let tablaMicrohabilidadesHtml = "";
+      if (microhabilidadesEvaluadas.length > 0) {
+        const filasMicro = microhabilidadesEvaluadas.map(m => {
+          const infoEstado = etiquetaEstadoMicrohabilidad(m.estado);
+          const cursoTxt = m.curso !== null && m.curso !== undefined && m.curso !== ""
+            ? ` (${escaparHtml(m.curso)}.º)`
+            : "";
+          return `
+            <tr>
+              <td><code>${escaparHtml(m.id)}</code><br /><small>${escaparHtml(m.descripcion || "—")}</small></td>
+              <td><strong>${escaparHtml(m.oa || "—")}</strong>${cursoTxt}</td>
+              <td>${escaparHtml(etiquetaTipoMicrohabilidad(m.tipo_habilidad || m.tipo))}</td>
+              <td>${escaparHtml(m.aciertos ?? 0)} / ${escaparHtml(m.intentos ?? 0)}</td>
+              <td><span class="badge-cda ${infoEstado.clase}">${escaparHtml(infoEstado.texto)}</span></td>
+            </tr>`;
+        }).join("");
+        tablaMicrohabilidadesHtml = `
+          <div class="tabla-microhabilidades-wrap">
+            <table class="tabla-microhabilidades-cda">
+              <thead>
+                <tr>
+                  <th>Microhabilidad</th>
+                  <th>OA y curso</th>
+                  <th>Tipo</th>
+                  <th>Evidencia</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>${filasMicro}</tbody>
+            </table>
+          </div>`;
+      } else if (microhabilidades.length > 0) {
+        tablaMicrohabilidadesHtml = `<p class="meta">Todas las microhabilidades figuran como no evaluadas en esta sesión (sin evidencia directa aún).</p>`;
+      }
+
       const fortalezasHtml = fortalezas.length
         ? `<p style="margin:0.5rem 0 0.25rem;"><strong>Fortalezas identificadas:</strong></p>
            <ul style="margin:0.2rem 0 0.6rem; padding-left:1.25rem;">
@@ -1504,6 +1806,7 @@
         <div class="bloque-cda">
           <${nivelTitulo}>Diagnóstico por microhabilidades (CDA) y recomendaciones docentes</${nivelTitulo}>
           ${tarjetasEstados}
+          ${tablaMicrohabilidadesHtml}
           ${fortalezasHtml}
           ${recomendacionesHtml}
           <div class="nota-no-degradacion">
@@ -1638,16 +1941,16 @@
           <td><strong>${escaparHtml(o.oa)}</strong> (${escaparHtml(o.curso_oa)}.º)</td>
           <td>${escaparHtml(o.habilidad)}</td>
           <td>${escaparHtml(o.aciertos)} / ${escaparHtml(o.aciertos + o.errores)}</td>
-          <td><code>${escaparHtml(o.estado)}</code></td>
+          <td><span class="badge-estado-oa ${claseBadgeEstadoOa(o.estado)}">${escaparHtml(etiquetaEstadoOa(o.estado))}</span></td>
           <td><small>${escaparHtml(o.estado_validacion)}</small></td>
         </tr>`).join("");
 
       const filasEv = res.evidencias.map((e, idx) => `
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
-          <td>${escaparHtml(e.enunciado)}</td>
+          <td>${formatearMatematicaHtml(e.enunciado)}</td>
           <td><code>${escaparHtml(e.respuesta_recibida || (e.tipo_respuesta === "omision" ? "(omitida)" : ""))}</code></td>
-          <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
+          <td>${formatearMatematicaHtml(e.respuesta_esperada)}</td>
           <td>${escaparHtml(etiquetaResultadoEvidencia(e))}</td>
           <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
@@ -1671,7 +1974,7 @@
         <tr>
           <td><strong>${escaparHtml(c.codigo)}</strong> (${escaparHtml(c.curso_contenido)}.º)<br /><small>${escaparHtml(c.eje_mineduc || "")}</small></td>
           <td>${escaparHtml(c.familia_nombre || c.familia_principal || "—")}<br /><small>${escaparHtml(c.subcampo || "—")}</small></td>
-          <td><code>${escaparHtml(c.estado)}</code></td>
+          <td><span class="badge-estado-oa ${claseBadgeEstadoOa(c.estado)}">${escaparHtml(etiquetaEstadoOa(c.estado))}</span></td>
           <td>${escaparHtml(c.dificultad_detectada || "Sin dificultad registrada")}${ingresoTxt}</td>
           <td><small><strong>Transversales:</strong> ${escaparHtml((c.habilidades_transversales || []).join(", ") || "—")}<br />${escaparHtml((c.subhabilidades_evaluables || []).join(" · ") || "—")}</small></td>
           <td><small>${escaparHtml(c.estado_validacion)}</small></td>
@@ -1720,6 +2023,7 @@
         ${seccionFamiliaHtml}
         ${seccionContenidoHtml}
         <h3>OA evaluados</h3>
+        ${construirLeyendaEstadosOaHtml()}
         <table><thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead><tbody>${filasOas}</tbody></table>
         <h3>Respuestas y evidencias</h3>
         <table><thead><tr><th>OA</th><th>Pregunta</th><th>Respuesta</th><th>Esperada</th><th>Resultado</th><th>Desarrollo del estudiante</th></tr></thead><tbody>${filasEv}</tbody></table>
@@ -1747,16 +2051,16 @@
           <td><strong>${escaparHtml(o.oa)}</strong> (${escaparHtml(o.curso_oa)}.º)</td>
           <td>${escaparHtml(o.habilidad)}</td>
           <td>${escaparHtml(o.aciertos)} / ${escaparHtml(o.aciertos + o.errores)}</td>
-          <td><code>${escaparHtml(o.estado)}</code></td>
+          <td><span class="badge-estado-oa ${claseBadgeEstadoOa(o.estado)}">${escaparHtml(etiquetaEstadoOa(o.estado))}</span></td>
           <td>${escaparHtml(o.estado_validacion)}</td>
         </tr>`).join("");
 
       const filasEv = res.evidencias.map((e, idx) => `
         <tr>
           <td>${escaparHtml(e.oa)} (${escaparHtml(e.variante)})</td>
-          <td>${escaparHtml(e.enunciado)}</td>
+          <td>${formatearMatematicaHtml(e.enunciado, { usarKatex: false })}</td>
           <td><code>${escaparHtml(e.respuesta_recibida || (e.tipo_respuesta === "omision" ? "(omitida)" : ""))}</code></td>
-          <td><code>${escaparHtml(e.respuesta_esperada)}</code></td>
+          <td>${formatearMatematicaHtml(e.respuesta_esperada, { usarKatex: false })}</td>
           <td>${escaparHtml(etiquetaResultadoEvidencia(e))}</td>
           <td>${construirCeldaDesarrolloHtml(e, idx)}</td>
         </tr>`).join("");
@@ -1780,7 +2084,7 @@
         <tr>
           <td><strong>${escaparHtml(c.codigo)}</strong> (${escaparHtml(c.curso_contenido)}.º)<br /><small>${escaparHtml(c.eje_mineduc || "")}</small></td>
           <td>${escaparHtml(c.familia_nombre || c.familia_principal || "—")}<br /><small>${escaparHtml(c.subcampo || "—")}</small></td>
-          <td><code>${escaparHtml(c.estado)}</code></td>
+          <td><span class="badge-estado-oa ${claseBadgeEstadoOa(c.estado)}">${escaparHtml(etiquetaEstadoOa(c.estado))}</span></td>
           <td>${escaparHtml(c.dificultad_detectada || "Sin dificultad registrada")}${ingresoTxt}</td>
           <td><small><strong>Transversales:</strong> ${escaparHtml((c.habilidades_transversales || []).join(", ") || "—")}<br />${escaparHtml((c.subhabilidades_evaluables || []).join(" · ") || "—")}</small></td>
           <td>${escaparHtml(c.estado_validacion)}</td>
@@ -1858,6 +2162,23 @@
     table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.9rem; }
     th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
     th { background: #f9fafb; }
+    .frac-math { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.14em; line-height: 1.05; font-size: 0.92em; }
+    .frac-math .num { padding: 0 0.2em 0.08em; border-bottom: 1.4px solid currentColor; }
+    .frac-math .den { padding: 0.08em 0.2em 0; }
+    .mixto-math { display: inline-flex; align-items: center; gap: 0.14em; vertical-align: middle; }
+    .raiz-math { display: inline-flex; align-items: baseline; white-space: nowrap; }
+    .raiz-math .radicando { border-top: 1.4px solid currentColor; padding: 0 0.16em; margin-left: -0.05em; }
+    .tabla-microhabilidades-wrap { overflow-x: auto; margin: 0.75rem 0 0.9rem; }
+    .tabla-microhabilidades-cda { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #ffffff; }
+    .tabla-microhabilidades-cda th { background: #f1f5f9; }
+    .badge-cda, .badge-estado-oa { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+    .badge-cda-logrado, .badge-oa-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-cda-desarrollo, .badge-oa-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-cda-reforzamiento, .badge-oa-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .badge-cda-insuficiente, .badge-oa-neutro { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .leyenda-estados-oa { margin: 0.55rem 0 0.9rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.55rem 0.85rem; font-size: 0.86rem; }
+    .leyenda-estados-oa summary { cursor: pointer; font-weight: 700; }
+    .leyenda-estados-oa ul { margin: 0.45rem 0 0.15rem; padding-left: 1.2rem; }
   </style>
 </head>
 <body>
@@ -1876,6 +2197,7 @@
   ${seccionFamiliaLocalHtml}
   ${seccionContenidoLocalHtml}
   <h2>OA evaluados</h2>
+  ${construirLeyendaEstadosOaHtml()}
   <table>
     <thead><tr><th>OA</th><th>Habilidad</th><th>Aciertos</th><th>Estado</th><th>Validación</th></tr></thead>
     <tbody>${filasOas}</tbody>
@@ -2060,7 +2382,10 @@
         const estadoTxt = u.es_correcta
           ? "Acierto"
           : (u.tipo_respuesta === "no_se" ? "No sé / Omitida" : (u.tipo_respuesta === "omision" ? "Omitida" : "Error"));
-        feedbackUltimo.textContent = `Última pregunta (${u.oa}): ${estadoTxt} (esperada: ${u.respuesta_esperada}).`;
+        const pistaHtml = u.pista
+          ? ` — Pista: ${formatearMatematicaHtml(u.pista)}`
+          : "";
+        feedbackUltimo.innerHTML = `Última pregunta (${escaparHtml(u.oa)}): ${escaparHtml(estadoTxt)} (esperada: ${formatearMatematicaHtml(u.respuesta_esperada)}).${pistaHtml}`;
       } else {
         feedbackUltimo.textContent = "";
       }

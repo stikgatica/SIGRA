@@ -729,3 +729,25 @@ def test_interfaz_estudiantil_renovada_sesiones_progreso_y_colores_pizarra(clien
     assert len(llamadas_fetch) >= 1, "No se detectaron llamadas fetch() en la interfaz."
     for llamada in llamadas_fetch:
         assert "nombre_local" not in llamada, f"Se detectó 'nombre_local' dentro de fetch(): {llamada}"
+
+
+def test_interfaz_incluye_tabla_cda_katex_y_etiquetas_legibles(cliente_interfaz):
+    r_home = cliente_interfaz.get("/")
+    assert r_home.status_code == 200
+    html = r_home.text
+
+    for marcador in (
+        "tabla-microhabilidades-cda",
+        "katex@0.16.11",
+        "formatearMatematicaHtml",
+        ".frac-math",
+        ".mixto-math",
+        ".raiz-math",
+        "etiquetaEstadoOa",
+        "Dominado a la primera",
+        "Base previa consolidada",
+        "Superado tras reforzamiento",
+        "leyenda-estados-oa",
+    ):
+        assert marcador in html, f"Falta el marcador '{marcador}' en la interfaz web."
+
