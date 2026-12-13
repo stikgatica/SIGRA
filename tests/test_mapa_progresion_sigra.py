@@ -443,9 +443,9 @@ def test_explicacion_mini_plan_sin_cuerpo_y_con_desarrollo_y_pizarra_png(cliente
     assert exp_sin["tiene_pizarra"] is False
     assert exp_sin["sin_respaldo"] is False
     assert len(exp_sin["fuentes"]) >= 1
-    assert "1. Análisis de tu desarrollo" in exp_sin["respuesta"]
-    assert "2. Explicación paso a paso" in exp_sin["respuesta"]
-    assert "3. Estrategia de práctica" in exp_sin["respuesta"]
+    assert "1. Diagnóstico de errores y análisis de pizarras" in exp_sin["respuesta"]
+    assert "2. Prioridades de nivelación curricular" in exp_sin["respuesta"]
+    assert "3. Acciones concretas para el aula" in exp_sin["respuesta"]
 
     # 2) Llamada con desarrollo escrito e imagen PNG 1x1 válida en base64
     r_con = cliente_api.post(
@@ -461,9 +461,9 @@ def test_explicacion_mini_plan_sin_cuerpo_y_con_desarrollo_y_pizarra_png(cliente
     assert exp_con["tiene_pizarra"] is True
     assert exp_con["sin_respaldo"] is False
     assert len(exp_con["fuentes"]) >= 1
-    assert "1. Análisis de tu desarrollo" in exp_con["respuesta"]
-    assert "2. Explicación paso a paso" in exp_con["respuesta"]
-    assert "3. Estrategia de práctica" in exp_con["respuesta"]
+    assert "1. Diagnóstico de errores y análisis de pizarras" in exp_con["respuesta"]
+    assert "2. Prioridades de nivelación curricular" in exp_con["respuesta"]
+    assert "3. Acciones concretas para el aula" in exp_con["respuesta"]
 
 
 @pytest.mark.parametrize(
@@ -719,7 +719,9 @@ def test_explicacion_local_sin_sesion_y_rechazo_datos_personales(cliente_api):
     assert datos["tiene_pizarra"] is True
     assert datos["sin_respaldo"] is False
     assert len(datos["fuentes"]) >= 1
-    assert "1. Análisis de tu desarrollo" in datos["respuesta"]
+    assert "1. Diagnóstico de errores y análisis de pizarras" in datos["respuesta"]
+    assert "2. Prioridades de nivelación curricular" in datos["respuesta"]
+    assert "3. Acciones concretas para el aula" in datos["respuesta"]
 
     r_422 = cliente_api.post(
         "/diagnosticos/explicacion-local",
@@ -731,5 +733,79 @@ def test_explicacion_local_sin_sesion_y_rechazo_datos_personales(cliente_api):
         },
     )
     assert r_422.status_code == 422
+
+
+def test_explicacion_local_con_multiples_evidencias_y_pizarra_etiquetada(cliente_api):
+    """POST /diagnosticos/explicacion-local recibe varias evidencias con error/'No sé'
+    y asocia la pizarra únicamente a la pregunta que la tiene, rechazando campos extra."""
+    r_ok = cliente_api.post(
+        "/diagnosticos/explicacion-local",
+        json={
+            "curso": 5,
+            "oa": "MA04 OA 18",
+            "habilidad": "Representar",
+            "dificultad_detectada": "Errores en división y omisión en traslación/reflexión.",
+            "evidencias_errores": [
+                {
+                    "oa": "MA04 OA 06",
+                    "variante": "B",
+                    "enunciado": "Si se reparten 96 semillas en 3 maceteros, ¿cuántas van en cada uno?",
+                    "respuesta_estudiante": "288",
+                    "respuesta_esperada": "32",
+                    "resultado": "Error",
+                    "imagen_pizarra_base64": _PNG_1X1_DATA_URL,
+                },
+                {
+                    "oa": "MA04 OA 18",
+                    "variante": "A",
+                    "enunciado": "Traslada el triángulo 4 unidades a la derecha.",
+                    "respuesta_estudiante": "No sé",
+                    "respuesta_esperada": "6",
+                    "resultado": "No sé",
+                    "imagen_pizarra_base64": None,
+                },
+            ],
+        },
+    )
+    assert r_ok.status_code == 200
+    datos = r_ok.json()
+    assert datos["formato"] == "mini_plan"
+    assert datos["tiene_pizarra"] is True
+    assert datos["sin_respaldo"] is False
+    assert len(datos["fuentes"]) >= 1
+    assert "1. Diagnóstico de errores y análisis de pizarras" in datos["respuesta"]
+    assert "MA04 OA 06" in datos["respuesta"]
+    assert "MA04 OA 18" in datos["respuesta"]
+
+    r_422_item = cliente_api.post(
+        "/diagnosticos/explicacion-local",
+        json={
+            "curso": 5,
+            "oa": "MA04 OA 18",
+            "habilidad": "Representar",
+            "evidencias_errores": [
+                {
+                    "oa": "MA04 OA 06",
+                    "enunciado": "Repartir 96 en 3",
+                    "resultado": "Error",
+                    "nombre": "Ana",
+                }
+            ],
+        },
+    )
+    assert r_422_item.status_code == 422
+
+
+def test_interfaz_analisis_docente_y_renderizador_seguro():
+    """Verifica el botón docente, el emparejamiento de evidencias y el renderizado seguro."""
+    from pathlib import Path
+
+    html = (Path(__file__).resolve().parent.parent / "interfaz" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert "Generar análisis pedagógico para el docente (Gemini + RAG)" in html
+    assert "construirEvidenciasErroresParaDocente" in html
+    assert "renderizarTextoAnalisisDocente" in html
+    assert "obtenerDesarrolloParaExplicacion" not in html
 
 

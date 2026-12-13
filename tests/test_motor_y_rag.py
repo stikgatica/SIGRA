@@ -109,3 +109,29 @@ def test_modo_real_respalda_recuperacion_local_si_falla_chroma(monkeypatch):
     assert res["sin_respaldo"] is False
     assert len(res["fuentes"]) >= 1
     assert "Explicación real con respaldo local [1]." in res["respuesta"]
+
+
+def test_construir_mensaje_humano_multimodal_etiqueta_multiples_pizarras():
+    """Verifica que cada imagen PNG quede precedida por su etiqueta de OA exacta."""
+    from sigra.motor import construir_mensaje_humano_multimodal
+
+    bloques = construir_mensaje_humano_multimodal(
+        "CONTEXTO Y EVIDENCIAS",
+        imagenes_etiquetadas=[
+            {
+                "etiqueta": "PIZARRA ADJUNTA DE MA04 OA 06 (B) — Respuesta: 288 | Esperada: 32",
+                "url": "data:image/png;base64,iVBORw0KGgo=",
+            },
+            {
+                "etiqueta": "PIZARRA ADJUNTA DE MA04 OA 08 (B) — Respuesta: 1/2 | Esperada: 1/2",
+                "url": "data:image/png;base64,iVBORw0KGgo=",
+            },
+        ],
+    )
+    assert isinstance(bloques, list)
+    assert len(bloques) == 5
+    assert bloques[0]["type"] == "text"
+    assert "MA04 OA 06" in bloques[1]["text"]
+    assert bloques[2]["type"] == "image_url"
+    assert "MA04 OA 08" in bloques[3]["text"]
+    assert bloques[4]["type"] == "image_url"

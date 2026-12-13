@@ -439,6 +439,21 @@
       border: 1px solid var(--border-docente);
     }
 
+    .respuesta-rag p {
+      margin: 0 0 0.65rem;
+    }
+
+    .respuesta-rag p:last-child {
+      margin-bottom: 0;
+    }
+
+    .respuesta-rag code {
+      background: #e2e8f0;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
     /* Pizarra mejorada */
     .bloque-desarrollo {
       margin: 1.1rem 0;
@@ -1387,6 +1402,92 @@
       return seguro.replace(/\u0000MATH_(\d+)\u0000/g, (_, idx) => marcadores[Number(idx)] ?? "");
     }
 
+    function renderizarTextoAnalisisDocente(texto, opciones = {}) {
+      const usarKatex = opciones.usarKatex !== false;
+      const katexDisponible = usarKatex
+        && typeof window !== "undefined"
+        && window.katex
+        && typeof window.katex.renderToString === "function";
+
+      const marcadores = [];
+      const reservar = (htmlFragmento) => {
+        const idx = marcadores.length;
+        marcadores.push(htmlFragmento);
+        return `\u0000DOC_${idx}\u0000`;
+      };
+
+      const desescaparLatex = (s) => s
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&")
+        .replace(/&#39;/g, "'")
+        .replace(/&quot;/g, "\"");
+
+      const renderizarLatex = (exprEscapada, displayMode) => {
+        const limpia = exprEscapada.trim();
+        if (!limpia) return "";
+        if (katexDisponible) {
+          try {
+            return window.katex.renderToString(desescaparLatex(limpia), {
+              throwOnError: false,
+              displayMode,
+              strict: false,
+              trust: false
+            });
+          } catch (_) {
+            // Respaldo seguro ya escapado
+          }
+        }
+        return displayMode
+          ? `<span class="formula-docente-bloque" style="display:block; margin:0.4rem 0;">${limpia}</span>`
+          : `<span class="formula-docente">${limpia}</span>`;
+      };
+
+      // 1. Escapa el HTML primero para prevenir XSS por completo
+      let seguro = escaparHtml(texto).replace(/\r\n?/g, "\n");
+
+      // 2. Código en línea (`codigo`)
+      seguro = seguro.replace(/`([^`\n]+)`/g, (_, codigo) => reservar(`<code>${codigo}</code>`));
+
+      // 3. Fórmulas matemáticas delimitadas ($$...$$, \[...\], \(...\), $...$)
+      seguro = seguro.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => reservar(renderizarLatex(expr, true)));
+      seguro = seguro.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => reservar(renderizarLatex(expr, true)));
+      seguro = seguro.replace(/\\\(([^\n]+?)\\\)/g, (_, expr) => reservar(renderizarLatex(expr, false)));
+      seguro = seguro.replace(/(?<!\\)\$(?!\s)([^$\n]*?[^\s\\])\$(?!\d)/g, (_, expr) => reservar(renderizarLatex(expr, false)));
+
+      // 4. Negritas (**texto**)
+      seguro = seguro.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+
+      // 5. Párrafos y saltos de línea preservados
+      const parrafos = seguro
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter((p) => p.length > 0)
+        .map((p) => `<p>${p.replace(/\n/g, "<br />")}</p>`)
+        .join("");
+
+      return parrafos.replace(/\u0000DOC_(\d+)\u0000/g, (_, idx) => marcadores[Number(idx)] ?? "");
+    }
+
+    function aplicarRenderMatematicoContenedor(contenedor) {
+      if (!contenedor) return;
+      if (typeof window !== "undefined" && typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(contenedor, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (_) {
+          // Sin acción si auto-render no está disponible
+        }
+      }
+    }
+
     function etiquetaEstadoOa(estado) {
       const mapa = {
         logrado_en_diagnostico: "Dominado a la primera",
@@ -1633,43 +1734,43 @@
       return `<img src="${imagen}" alt="Pizarra de resolución del estudiante" class="img-pizarra-informe" />`;
     }
 
-    function obtenerDesarrolloParaExplicacion() {
-      const almacen = desarrollosDocenteActivo || desarrollosLocalesPorPregunta;
-      const tieneContenido = (reg) => Boolean(reg && reg.imagen_pizarra_base64);
-      const oaObjetivo = ultimoResultado?.punto_partida_sugerido?.oa || "";
-      let elegido = null;
+    function construirEvidenciasErroresParaDocente() {
+      const evidencias = Array.isArray(ultimoResultado?.evidencias) ? ultimoResultado.evidencias : [];
+      const evidenciasErrores = [];
+      let imagenesIncluidas = 0;
+      const MAX_EVIDENCIAS = 12;
+      const MAX_IMAGENES = 4;
 
-      // 1. Prioriza el último registro con desarrollo del OA sugerido como punto de partida
-      if (oaObjetivo && almacen.porOa[oaObjetivo]) {
-        const listaOa = almacen.porOa[oaObjetivo];
-        for (let i = listaOa.length - 1; i >= 0; i--) {
-          if (tieneContenido(listaOa[i])) {
-            elegido = listaOa[i];
-            break;
-          }
+      for (let idx = 0; idx < evidencias.length; idx++) {
+        if (evidenciasErrores.length >= MAX_EVIDENCIAS) {
+          break;
         }
-      }
-
-      // 2. Si no hubo desarrollo en ese OA, busca el último OA con error que sí tenga desarrollo
-      if (!elegido) {
-        const historial = almacen.historial;
-        for (let i = historial.length - 1; i >= 0; i--) {
-          if (historial[i].es_correcta === false && tieneContenido(historial[i])) {
-            elegido = historial[i];
-            break;
-          }
+        const ev = evidencias[idx];
+        if (!ev || ev.es_correcta) {
+          continue;
         }
+
+        const reg = buscarDesarrolloParaEvidencia(ev, idx);
+        const imagenCruda = reg?.imagen_pizarra_base64 || "";
+        const esImagenValida = typeof imagenCruda === "string" && imagenCruda.startsWith("data:image/");
+        let imagenPizarra = null;
+        if (esImagenValida && imagenesIncluidas < MAX_IMAGENES) {
+          imagenPizarra = imagenCruda;
+          imagenesIncluidas += 1;
+        }
+
+        evidenciasErrores.push({
+          oa: String(ev.oa || ""),
+          variante: ev.variante ? String(ev.variante) : null,
+          enunciado: String(ev.enunciado || ""),
+          respuesta_estudiante: String(ev.respuesta_estudiante ?? ev.respuesta_recibida ?? ""),
+          respuesta_esperada: String(ev.respuesta_esperada ?? ""),
+          resultado: ev.tipo_respuesta === "no_se" ? "No sé" : (ev.tipo_respuesta === "omision" ? "Omisión" : "Error"),
+          imagen_pizarra_base64: imagenPizarra
+        });
       }
 
-      if (!elegido) {
-        return {};
-      }
-
-      const payload = {};
-      if (elegido.imagen_pizarra_base64) {
-        payload.imagen_pizarra_base64 = elegido.imagen_pizarra_base64;
-      }
-      return payload;
+      return evidenciasErrores;
     }
 
     // Estudiante: solo un aviso amable y genérico si la API falla (sin detalles técnicos).
@@ -2133,7 +2234,7 @@
       actualizarIndicadorGrupoAnonimo();
 
       if (res.punto_partida_sugerido) {
-        bloqueRag.innerHTML = `<button id="btn-rag" type="button">Ver explicación pedagógica de apoyo (RAG con fuentes)</button><div id="salida-rag"></div>`;
+        bloqueRag.innerHTML = `<button id="btn-rag" type="button">Generar análisis pedagógico para el docente (Gemini + RAG)</button><div id="salida-rag"></div>`;
         document.getElementById("btn-rag").addEventListener("click", cargarExplicacionRag);
       }
     }
@@ -2218,8 +2319,8 @@
 
       const ragHtml = ultimaExplicacionRag
         ? `<section>
-            <h2>Explicación pedagógica de apoyo (RAG con fuentes)</h2>
-            <div class="respuesta-rag">${escaparHtml(ultimaExplicacionRag.respuesta)}</div>
+            <h2>Análisis pedagógico para el docente (Gemini + RAG)</h2>
+            <div class="respuesta-rag">${renderizarTextoAnalisisDocente(ultimaExplicacionRag.respuesta, { usarKatex: false })}</div>
             <p class="meta">Modo RAG: <strong>${escaparHtml(ultimaExplicacionRag.modo)}</strong> | Fuentes: ${escaparHtml((ultimaExplicacionRag.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(ultimaExplicacionRag.trace_id)}</code></p>
           </section>`
         : "";
@@ -2255,6 +2356,9 @@
     .tarjeta-estado-cda .conteo { display: block; font-size: 1.2rem; font-weight: 700; color: #1d4ed8; }
     .nota-no-degradacion { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.88rem; margin-top: 0.8rem; }
     .respuesta-rag { white-space: pre-line; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 0.9rem; }
+    .respuesta-rag p { margin: 0 0 0.65rem; }
+    .respuesta-rag p:last-child { margin-bottom: 0; }
+    .respuesta-rag code { background: #e5e7eb; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
     .desarrollo-celda-texto { white-space: pre-line; font-size: 0.86rem; margin-bottom: 0.35rem; }
     .img-pizarra-informe { display: block; max-width: 240px; max-height: 120px; border: 1px solid #d1d5db; border-radius: 6px; background: #ffffff; margin-top: 0.25rem; }
     .aviso { background: #fef3c7; color: #92400e; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1.2rem; font-size: 0.92rem; }
@@ -2321,14 +2425,15 @@
       const sesionIdConsulta = paqueteActivo?.sesion_id || ultimoResultado?.sesion_id || sesionId;
 
       if (!sesionIdConsulta && !ultimoResultado?.punto_partida_sugerido) {
-        salida.innerHTML = `<div class="aviso"><strong>Explicación en vivo no disponible:</strong> este resultado no tiene un punto de partida con brecha para explicar.</div>`;
+        salida.innerHTML = `<div class="aviso"><strong>Análisis pedagógico no disponible:</strong> este resultado no tiene un punto de partida con brecha para analizar.</div>`;
         return;
       }
 
-      salida.innerHTML = "<p class='meta'>Consultando explicación pedagógica respaldada por fuentes...</p>";
+      salida.innerHTML = "<p class='meta'>Generando análisis pedagógico para el docente (Gemini + RAG)...</p>";
       try {
-        // Envía de forma anónima el dibujo en pizarra del OA prioritario (si existen)
-        const cuerpoAnonimo = obtenerDesarrolloParaExplicacion();
+        // Envía de forma anónima las evidencias con error y su pizarra exacta (nunca nombre_local ni datos personales)
+        const evidenciasErrores = construirEvidenciasErroresParaDocente();
+        const cuerpoAnonimo = { evidencias_errores: evidenciasErrores };
         let r = null;
         let d = null;
 
@@ -2346,7 +2451,7 @@
         if (!r || r.status === 404) {
           const pp = ultimoResultado?.punto_partida_sugerido;
           if (!pp) {
-            salida.innerHTML = `<div class="aviso"><strong>Sin brecha para explicar:</strong> este informe no registra un punto de partida pendiente.</div>`;
+            salida.innerHTML = `<div class="aviso"><strong>Sin brecha para analizar:</strong> este informe no registra un punto de partida pendiente.</div>`;
             return;
           }
           const contenidoOa = (ultimoResultado?.nivel_por_contenido || []).find((item) => item.codigo === pp.oa);
@@ -2355,7 +2460,7 @@
             oa: String(pp.oa || ""),
             habilidad: String(pp.habilidad || "Resolver problemas"),
             dificultad_detectada: contenidoOa?.dificultad_detectada || pp.motivo || null,
-            ...cuerpoAnonimo
+            evidencias_errores: evidenciasErrores
           };
           r = await fetch("/api/diagnosticos/explicacion-local", {
             method: "POST",
@@ -2371,12 +2476,12 @@
         }
         ultimaExplicacionRag = d;
         salida.innerHTML = `
-          <div class="respuesta-rag"></div>
+          <div class="respuesta-rag">${renderizarTextoAnalisisDocente(d.respuesta, { usarKatex: true })}</div>
           <p class="meta">Modo RAG: <strong>${escaparHtml(d.modo)}</strong> | Fuentes: ${escaparHtml((d.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(d.trace_id)}</code></p>
         `;
-        salida.querySelector(".respuesta-rag").textContent = d.respuesta;
+        aplicarRenderMatematicoContenedor(salida.querySelector(".respuesta-rag"));
       } catch {
-        salida.innerHTML = "<div class='aviso'>Error de red al solicitar la explicación de apoyo.</div>";
+        salida.innerHTML = "<div class='aviso'>Error de red al solicitar el análisis pedagógico de apoyo.</div>";
       }
     }
 

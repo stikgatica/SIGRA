@@ -10,6 +10,36 @@ PREFIJO_PNG_DATA_URL = "data:image/png;base64,"
 FIRMA_MAGICA_PNG = b"\x89PNG\r\n\x1a\n"
 
 
+def _normalizar_imagen_pizarra(valor: object) -> object:
+    """Limpia espacios y normaliza cadenas vacías de una imagen base64 a None."""
+    if valor is None:
+        return None
+    if not isinstance(valor, str):
+        raise ValueError("La imagen de la pizarra debe enviarse como texto base64.")
+    limpio = valor.strip()
+    return limpio if limpio else None
+
+
+def _validar_png_data_url(valor: str | None) -> str | None:
+    """Verifica que la imagen adjunta sea un data URL PNG válido en base64."""
+    if valor is None:
+        return None
+    if not valor.startswith(PREFIJO_PNG_DATA_URL):
+        raise ValueError(
+            "La imagen de la pizarra debe comenzar con 'data:image/png;base64,'."
+        )
+    datos_b64 = valor[len(PREFIJO_PNG_DATA_URL) :]
+    if not datos_b64:
+        raise ValueError("La imagen PNG en base64 no puede estar vacía.")
+    try:
+        contenido_binario = base64.b64decode(datos_b64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("La imagen de la pizarra no contiene base64 válido.") from exc
+    if not contenido_binario.startswith(FIRMA_MAGICA_PNG):
+        raise ValueError("La imagen adjunta no corresponde a un archivo PNG válido.")
+    return valor
+
+
 class InicioDiagnosticoEntrada(BaseModel):
     """Contrato para iniciar una evaluación diagnóstica adaptativa por curso."""
 
@@ -157,6 +187,89 @@ class InformeGrupalEntrada(BaseModel):
     )
 
 
+class EvidenciaErrorItem(BaseModel):
+    """Evidencia individual de error, omisión o 'No sé' con su pizarra opcional."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    oa: str = Field(
+        ...,
+        min_length=4,
+        max_length=32,
+        description="Código oficial del OA evaluado en el ítem con error.",
+    )
+    variante: str | None = Field(
+        default=None,
+        max_length=8,
+        description="Variante de la pregunta (ej. 'A' o 'B').",
+    )
+    enunciado: str = Field(
+        ...,
+        min_length=3,
+        max_length=500,
+        description="Enunciado del ítem donde ocurrió el error o la omisión.",
+    )
+    respuesta_estudiante: str = Field(
+        default="",
+        max_length=200,
+        description="Respuesta entregada por el estudiante (vacía si omitió).",
+    )
+    respuesta_esperada: str = Field(
+        default="",
+        max_length=200,
+        description="Respuesta modelo esperada para el ítem.",
+    )
+    resultado: str = Field(
+        ...,
+        min_length=2,
+        max_length=40,
+        description="Resultado clasificado del ítem (ej. 'Error', 'No sé', 'Omisión').",
+    )
+    imagen_pizarra_base64: str | None = Field(
+        default=None,
+        max_length=450000,
+        description="Imagen PNG opcional de la pizarra asociada a este ítem en data URL base64.",
+    )
+
+    @field_validator("oa", "enunciado", "resultado", mode="before")
+    @classmethod
+    def limpiar_campos_obligatorios(cls, valor: object) -> object:
+        if not isinstance(valor, str):
+            raise ValueError("El campo debe ser una cadena de texto.")
+        return valor.strip()
+
+    @field_validator("variante", mode="before")
+    @classmethod
+    def normalizar_variante(cls, valor: object) -> object:
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("La variante debe ser una cadena de texto.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+    @field_validator("respuesta_estudiante", "respuesta_esperada", mode="before")
+    @classmethod
+    def normalizar_respuestas(cls, valor: object) -> object:
+        if valor is None:
+            return ""
+        if not isinstance(valor, str):
+            raise ValueError("La respuesta debe ser una cadena de texto.")
+        return valor.strip()
+
+    @field_validator("imagen_pizarra_base64", mode="before")
+    @classmethod
+    def normalizar_imagen_pizarra(cls, valor: object) -> object:
+        """Limpia espacios y normaliza cadenas vacías de la imagen a None."""
+        return _normalizar_imagen_pizarra(valor)
+
+    @field_validator("imagen_pizarra_base64", mode="after")
+    @classmethod
+    def validar_png_base64(cls, valor: str | None) -> str | None:
+        """Verifica que la imagen adjunta sea un data URL PNG válido en base64."""
+        return _validar_png_data_url(valor)
+
+
 class ExplicacionDiagnosticoEntrada(BaseModel):
     """Contrato opcional para solicitar el mini-plan pedagógico con desarrollo y pizarra."""
 
@@ -171,6 +284,11 @@ class ExplicacionDiagnosticoEntrada(BaseModel):
         default=None,
         max_length=450000,
         description="Imagen PNG de la pizarra en formato data URL base64.",
+    )
+    evidencias_errores: list[EvidenciaErrorItem] = Field(
+        default_factory=list,
+        max_length=12,
+        description="Lista opcional de ítems con error, 'No sé' u omisión (con o sin pizarra).",
     )
 
     @field_validator("desarrollo_escrito", mode="before")
@@ -188,33 +306,13 @@ class ExplicacionDiagnosticoEntrada(BaseModel):
     @classmethod
     def normalizar_imagen_pizarra(cls, valor: object) -> object:
         """Limpia espacios y normaliza cadenas vacías de la imagen a None."""
-        if valor is None:
-            return None
-        if not isinstance(valor, str):
-            raise ValueError("La imagen de la pizarra debe enviarse como texto base64.")
-        limpio = valor.strip()
-        return limpio if limpio else None
+        return _normalizar_imagen_pizarra(valor)
 
     @field_validator("imagen_pizarra_base64", mode="after")
     @classmethod
     def validar_png_base64(cls, valor: str | None) -> str | None:
         """Verifica que la imagen adjunta sea un data URL PNG válido en base64."""
-        if valor is None:
-            return None
-        if not valor.startswith(PREFIJO_PNG_DATA_URL):
-            raise ValueError(
-                "La imagen de la pizarra debe comenzar con 'data:image/png;base64,'."
-            )
-        datos_b64 = valor[len(PREFIJO_PNG_DATA_URL) :]
-        if not datos_b64:
-            raise ValueError("La imagen PNG en base64 no puede estar vacía.")
-        try:
-            contenido_binario = base64.b64decode(datos_b64, validate=True)
-        except (binascii.Error, ValueError) as exc:
-            raise ValueError("La imagen de la pizarra no contiene base64 válido.") from exc
-        if not contenido_binario.startswith(FIRMA_MAGICA_PNG):
-            raise ValueError("La imagen adjunta no corresponde a un archivo PNG válido.")
-        return valor
+        return _validar_png_data_url(valor)
 
 
 class ExplicacionLocalEntrada(ExplicacionDiagnosticoEntrada):

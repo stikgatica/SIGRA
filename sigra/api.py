@@ -260,6 +260,33 @@ def _obtener_dificultad_detectada(
     return None
 
 
+def _extraer_evidencias_errores_sesion(evidencias: list[dict]) -> list[dict]:
+    """Construye la lista de evidencias con error, 'No sé' u omisión a partir de la sesión."""
+    etiquetas_resultado = {
+        "no_se": "No sé",
+        "omision": "Omisión",
+    }
+    errores: list[dict] = []
+    for ev in evidencias:
+        if ev.get("es_correcta"):
+            continue
+        tipo_resp = ev.get("tipo_respuesta")
+        errores.append(
+            {
+                "oa": str(ev.get("oa") or ""),
+                "variante": ev.get("variante"),
+                "enunciado": str(ev.get("enunciado") or ""),
+                "respuesta_estudiante": str(ev.get("respuesta_recibida") or ""),
+                "respuesta_esperada": str(ev.get("respuesta_esperada") or ""),
+                "resultado": etiquetas_resultado.get(tipo_resp, "Error"),
+                "imagen_pizarra_base64": None,
+            }
+        )
+        if len(errores) >= 12:
+            break
+    return errores
+
+
 @app.post("/diagnosticos/{sesion_id}/explicacion", response_model=RespuestaConsulta)
 def explicacion_post_diagnostico(
     sesion_id: str,
@@ -267,7 +294,7 @@ def explicacion_post_diagnostico(
 ):
     """Genera un mini-plan pedagógico posterior con RAG/Gemini para el punto de partida sugerido.
 
-    Acepta opcionalmente desarrollo escrito y/o imagen PNG de pizarra en base64.
+    Acepta opcionalmente desarrollo escrito, imagen PNG de pizarra y/o evidencias de errores.
     Importante: este endpoint NO altera la decisión diagnóstica ni el nivel calculado por reglas.
     """
     try:
@@ -296,6 +323,16 @@ def explicacion_post_diagnostico(
             oa_objetivo,
         )
     imagen_pizarra_base64 = entrada.imagen_pizarra_base64 if entrada is not None else None
+    # Si no se enviaron evidencias explícitas, se reconstruyen desde los errores de la sesión.
+    evidencias_errores = (
+        [ev.model_dump() for ev in entrada.evidencias_errores]
+        if entrada is not None
+        else []
+    )
+    if not evidencias_errores:
+        evidencias_errores = _extraer_evidencias_errores_sesion(
+            resultado.get("evidencias", [])
+        )
     dificultad_detectada = _obtener_dificultad_detectada(
         resultado.get("nivel_por_contenido", []),
         oa_objetivo,
@@ -311,6 +348,7 @@ def explicacion_post_diagnostico(
         desarrollo_escrito=desarrollo_escrito,
         imagen_pizarra_base64=imagen_pizarra_base64,
         dificultad_detectada=dificultad_detectada,
+        evidencias_errores=evidencias_errores,
     )
     return RespuestaConsulta(**respuesta_rag)
 
@@ -322,6 +360,7 @@ def explicacion_desde_informe_local(entrada: ExplicacionLocalEntrada):
     No requiere que la sesión siga en memoria RAM del servidor (ideal para archivos .json
     recopilados desde otros PCs del colegio). Solo recibe datos pedagógicos anónimos.
     """
+    evidencias_errores = [ev.model_dump() for ev in entrada.evidencias_errores]
     pregunta_apoyo = f"Explica paso a paso cómo reforzar {entrada.oa}: {entrada.habilidad}"
     respuesta_rag = motor_por_defecto.consultar(
         pregunta=pregunta_apoyo,
@@ -332,6 +371,7 @@ def explicacion_desde_informe_local(entrada: ExplicacionLocalEntrada):
         desarrollo_escrito=entrada.desarrollo_escrito,
         imagen_pizarra_base64=entrada.imagen_pizarra_base64,
         dificultad_detectada=entrada.dificultad_detectada,
+        evidencias_errores=evidencias_errores,
     )
     return RespuestaConsulta(**respuesta_rag)
 
