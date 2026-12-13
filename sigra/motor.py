@@ -138,7 +138,7 @@ def construir_mensaje_humano_multimodal(
         bloques: list[dict] = [{"type": "text", "text": texto_usuario}]
         agregadas = 0
         for item in imagenes_etiquetadas:
-            if agregadas >= 4:
+            if agregadas >= 8:
                 break
             if not isinstance(item, dict):
                 continue
@@ -576,7 +576,7 @@ class MotorSIGRA:
                 if ev["enunciado"]:
                     enunciado_por_oa[oa_ev] = ev["enunciado"]
             pizarra_adjuntada = False
-            if ev["imagen_pizarra_base64"] and len(imagenes_etiquetadas) < 4:
+            if ev["imagen_pizarra_base64"] and len(imagenes_etiquetadas) < 8:
                 etiqueta = (
                     f"PIZARRA ADJUNTA DE {ev['oa']} ({ev['variante']}) — "
                     f"Enunciado: {ev['enunciado']} | "
