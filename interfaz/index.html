@@ -1159,6 +1159,8 @@
     let ultimaExplicacionRag = null;
     let fechaUltimoInforme = "";
     let preguntaActual = null;
+    // Controla el recordatorio suave de pizarra (máximo 1 vez por pregunta, sin bloquear el envío).
+    let avisoPizarraMostradoEnPregunta = false;
     // Acumulador anónimo en memoria local: solo guarda sesion_id, curso, resultado y etiqueta ("Estudiante 1", etc.), jamás nombres reales.
     let sesionesGrupoAnonimo = [];
     // Lista local en memoria del navegador con paquetes terminados o cargados (.json) para el Panel Docente.
@@ -1582,6 +1584,7 @@
     }
 
     function limpiarPizarraYDesarrollo() {
+      avisoPizarraMostradoEnPregunta = false;
       ajustarResolucionPizarra();
       limpiarPizarra();
     }
@@ -2617,6 +2620,12 @@
       e.preventDefault();
       const respuesta = inputRespuesta.value.trim();
       if (!respuesta || !sesionId) return;
+      // Recordatorio suave (1 vez por pregunta) si la pizarra está en blanco; no bloquea el envío.
+      if (!pizarraTieneTrazos && !avisoPizarraMostradoEnPregunta) {
+        avisoPizarraMostradoEnPregunta = true;
+        feedbackUltimo.innerHTML = `<div class="aviso"><strong>¿Hiciste algún cálculo o dibujo?</strong> Anótalo en la pizarra para ayudar a tu profesor. Si lo resolviste mentalmente, presiona <strong>Enviar respuesta</strong> de nuevo para continuar.</div>`;
+        return;
+      }
       await enviarRespuestaDiagnostico(respuesta, null);
     });
 
