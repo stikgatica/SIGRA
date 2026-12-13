@@ -1872,41 +1872,82 @@
 
     function construirEvidenciasErroresParaDocente() {
       const evidencias = Array.isArray(ultimoResultado?.evidencias) ? ultimoResultado.evidencias : [];
-      const evidenciasErrores = [];
-      let imagenesIncluidas = 0;
+      const oaPuntoPartida = String(ultimoResultado?.punto_partida_sugerido?.oa || "");
       const MAX_EVIDENCIAS = 12;
       const MAX_IMAGENES = 8;
 
+      // 1. Recolectamos todas las evidencias con error / "No sé" / omisión emparejadas con su pizarra exacta.
+      const candidatos = [];
       for (let idx = 0; idx < evidencias.length; idx++) {
-        if (evidenciasErrores.length >= MAX_EVIDENCIAS) {
-          break;
-        }
         const ev = evidencias[idx];
-        if (!ev || ev.es_correcta) {
-          continue;
-        }
+        if (!ev || ev.es_correcta) continue;
 
         const reg = buscarDesarrolloParaEvidencia(ev, idx);
         const imagenCruda = reg?.imagen_pizarra_base64 || "";
         const esImagenValida = typeof imagenCruda === "string" && imagenCruda.startsWith("data:image/");
+        const oaEv = String(ev.oa || "");
+
+        candidatos.push({
+          idx,
+          oa: oaEv,
+          esPuntoPartida: Boolean(oaPuntoPartida && oaEv === oaPuntoPartida),
+          cursoContenido: Number(ev.curso_contenido || 99),
+          tieneImagen: esImagenValida,
+          imagenCruda: esImagenValida ? imagenCruda : null,
+          ev
+        });
+      }
+
+      // 2. Priorizamos: (a) OA punto de partida raíz, (b) curso más bajo / descenso más profundo,
+      //    (c) si tiene pizarra dibujada y (d) error más reciente dentro de la rama (mayor idx).
+      candidatos.sort((a, b) => {
+        if (a.esPuntoPartida !== b.esPuntoPartida) return a.esPuntoPartida ? -1 : 1;
+        if (a.cursoContenido !== b.cursoContenido) return a.cursoContenido - b.cursoContenido;
+        if (a.tieneImagen !== b.tieneImagen) return a.tieneImagen ? -1 : 1;
+        return b.idx - a.idx;
+      });
+
+      // 3. Primera pasada: al menos 1 error por cada OA distinto (diversidad de familias/brechas).
+      //    Segunda pasada: completar cupos restantes hasta MAX_EVIDENCIAS.
+      const elegidos = [];
+      const indicesUsados = new Set();
+      const oasCubiertos = new Set();
+
+      for (const item of candidatos) {
+        if (elegidos.length >= MAX_EVIDENCIAS) break;
+        if (!oasCubiertos.has(item.oa)) {
+          oasCubiertos.add(item.oa);
+          indicesUsados.add(item.idx);
+          elegidos.push(item);
+        }
+      }
+      for (const item of candidatos) {
+        if (elegidos.length >= MAX_EVIDENCIAS) break;
+        if (!indicesUsados.has(item.idx)) {
+          indicesUsados.add(item.idx);
+          elegidos.push(item);
+        }
+      }
+
+      // 4. Armamos el payload anónimo respetando el tope MAX_IMAGENES (8 pizarras).
+      let imagenesIncluidas = 0;
+      return elegidos.map((item) => {
         let imagenPizarra = null;
-        if (esImagenValida && imagenesIncluidas < MAX_IMAGENES) {
-          imagenPizarra = imagenCruda;
+        if (item.imagenCruda && imagenesIncluidas < MAX_IMAGENES) {
+          imagenPizarra = item.imagenCruda;
           imagenesIncluidas += 1;
         }
-
-        evidenciasErrores.push({
-          oa: String(ev.oa || ""),
+        const ev = item.ev;
+        return {
+          oa: item.oa,
           variante: ev.variante ? String(ev.variante) : null,
           enunciado: String(ev.enunciado || ""),
           respuesta_estudiante: String(ev.respuesta_estudiante ?? ev.respuesta_recibida ?? ""),
           respuesta_esperada: String(ev.respuesta_esperada ?? ""),
           resultado: ev.tipo_respuesta === "no_se" ? "No sé" : (ev.tipo_respuesta === "omision" ? "Omisión" : "Error"),
           imagen_pizarra_base64: imagenPizarra
-        });
-      }
-
-      return evidenciasErrores;
+        };
+      });
     }
 
     // Estudiante: solo un aviso amable y genérico si la API falla (sin detalles técnicos).
