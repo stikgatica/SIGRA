@@ -111,7 +111,7 @@ def obtener_pregunta_retorno_oa(oa: str, preguntas_usadas: set[str]) -> dict | N
             "oa": oa,
             "curso_oa": ficha["curso"],
             "variante": f"R{idx}",
-            "enunciado": f"[Verificación de retorno al OA] {ej['enunciado']}",
+            "enunciado": ej["enunciado"],
             "respuestas_validas": validas,
             "respuesta_modelo": modelo,
             "pista": str(ej.get("pista", "Aplica lo reforzado en el paso anterior.")),

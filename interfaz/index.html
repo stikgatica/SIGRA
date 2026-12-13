@@ -2603,17 +2603,8 @@
       guardarDesarrolloLocal(preguntaRespondida, u, imagenPizarra);
       limpiarPizarraYDesarrollo();
 
-      if (u) {
-        const estadoTxt = u.es_correcta
-          ? "Acierto"
-          : (u.tipo_respuesta === "no_se" ? "No sé / Omitida" : (u.tipo_respuesta === "omision" ? "Omitida" : "Error"));
-        const pistaHtml = u.pista
-          ? ` — Pista: ${formatearMatematicaHtml(u.pista)}`
-          : "";
-        feedbackUltimo.innerHTML = `Última pregunta (${escaparHtml(u.oa)}): ${escaparHtml(estadoTxt)} (esperada: ${formatearMatematicaHtml(u.respuesta_esperada)}).${pistaHtml}`;
-      } else {
-        feedbackUltimo.textContent = "";
-      }
+      // Modo diagnóstico limpio para el estudiante: no mostrar si acertó, el OA ni la respuesta esperada.
+      feedbackUltimo.textContent = "";
       if (d.finalizada) {
         preguntaActual = null;
         finalizarDiagnosticoEstudiante(d.resultado);
