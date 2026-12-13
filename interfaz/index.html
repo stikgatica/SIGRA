@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,7 +34,9 @@
       --shadow-soft: 0 4px 14px rgba(37, 99, 235, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -145,10 +148,30 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    h1 { margin: 0 0 0.25rem; font-size: 1.65rem; color: var(--primary); }
-    h2 { margin: 0 0 0.75rem; font-size: 1.28rem; color: var(--text); letter-spacing: -0.01em; }
-    h3 { margin: 1rem 0 0.55rem; font-size: 1.08rem; color: var(--text); }
-    .subtitulo { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.28rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 1rem 0 0.55rem;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .subtitulo {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
     .insignia {
       display: inline-flex;
@@ -161,10 +184,26 @@
       font-size: 0.82rem;
       font-weight: 700;
     }
-    .ok { background: var(--ok-bg); color: var(--ok-text); }
-    .warn { background: var(--warn-bg); color: var(--warn-text); }
-    .err { background: var(--err-bg); color: var(--err-text); }
-    .info-pill { background: #e0f2fe; color: #075985; }
+
+    .ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .info-pill {
+      background: #e0f2fe;
+      color: #075985;
+    }
 
     /* Pestañas tipo píldora bien diferenciadas */
     .barra-vistas {
@@ -234,7 +273,9 @@
       color: var(--text-soft);
     }
 
-    select, input[type="text"], textarea {
+    select,
+    input[type="text"],
+    textarea {
       padding: 0.72rem 0.95rem;
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -245,14 +286,22 @@
       width: 100%;
     }
 
-    select:focus, input[type="text"]:focus, textarea:focus {
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
 
-    input[type="text"] { max-width: 440px; }
-    textarea { min-height: 76px; resize: vertical; }
+    input[type="text"] {
+      max-width: 440px;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
 
     button {
       background: linear-gradient(135deg, #2563eb, #4f46e5);
@@ -308,7 +357,9 @@
       box-shadow: 0 8px 20px rgba(13, 148, 136, 0.32);
     }
 
-    .oculto { display: none !important; }
+    .oculto {
+      display: none !important;
+    }
 
     /* Barra de progreso animada en evaluación */
     .contenedor-progreso {
@@ -364,7 +415,10 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
-    .meta { color: var(--muted); font-size: 0.88rem; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
 
     table {
       width: 100%;
@@ -373,7 +427,8 @@
       font-size: 0.89rem;
     }
 
-    th, td {
+    th,
+    td {
       border: 1px solid var(--border-docente);
       padding: 0.55rem 0.65rem;
       text-align: left;
@@ -589,7 +644,9 @@
       margin-top: 0.25rem;
     }
 
-    .campo-grupo { margin-bottom: 1rem; }
+    .campo-grupo {
+      margin-bottom: 1rem;
+    }
 
     .aviso-privacidad {
       background: #eff6ff;
@@ -650,7 +707,10 @@
       margin: 1rem 0;
     }
 
-    .bloque-cda h3, .bloque-cda h2 { margin-top: 0; }
+    .bloque-cda h3,
+    .bloque-cda h2 {
+      margin-top: 0;
+    }
 
     .grid-estados-cda {
       display: grid;
@@ -898,45 +958,97 @@
     }
 
     @media (max-width: 640px) {
-      .tarjeta { padding: 1.2rem 1.1rem; }
-      .encabezado-hero { padding: 1.25rem 1.2rem; }
-      .encabezado-hero h1 { font-size: 1.45rem; }
-      .enunciado { font-size: 1.06rem; }
+      .tarjeta {
+        padding: 1.2rem 1.1rem;
+      }
+
+      .encabezado-hero {
+        padding: 1.25rem 1.2rem;
+      }
+
+      .encabezado-hero h1 {
+        font-size: 1.45rem;
+      }
+
+      .enunciado {
+        font-size: 1.06rem;
+      }
     }
 
     @media print {
-      body { background: #ffffff !important; }
-      .contenedor { margin: 0; max-width: 100%; padding: 0; }
-      .tarjeta { border: none; box-shadow: none; padding: 0.4rem 0; }
-      .encabezado-hero { background: none; color: #0f172a; box-shadow: none; padding: 0 0 0.5rem; }
-      .encabezado-hero h1 { color: #1d4ed8; }
-      .encabezado-hero .subtitulo { color: #475569; }
-      button, .no-imprimir, .barra-vistas, #estado-api, #vista-estudiante, #panel-inicio, #panel-evaluacion, #panel-cierre-estudiante, #panel-carga-docente { display: none !important; }
+      body {
+        background: #ffffff !important;
+      }
+
+      .contenedor {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .tarjeta {
+        border: none;
+        box-shadow: none;
+        padding: 0.4rem 0;
+      }
+
+      .encabezado-hero {
+        background: none;
+        color: #0f172a;
+        box-shadow: none;
+        padding: 0 0 0.5rem;
+      }
+
+      .encabezado-hero h1 {
+        color: #1d4ed8;
+      }
+
+      .encabezado-hero .subtitulo {
+        color: #475569;
+      }
+
+      button,
+      .no-imprimir,
+      .barra-vistas,
+      #estado-api,
+      #vista-estudiante,
+      #panel-inicio,
+      #panel-evaluacion,
+      #panel-cierre-estudiante,
+      #panel-carga-docente {
+        display: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="contenedor">
     <header class="encabezado-hero">
       <div class="hero-contenido">
         <div class="hero-icono" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="3" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
-            <path d="M9.5 6.5V12.5M6.5 9.5H12.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-            <rect x="20" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
-            <path d="M23.5 9.5H29.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-            <rect x="3" y="20" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2"/>
-            <path d="M7 24L12 29M12 24L7 29" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-            <rect x="20" y="20" width="13" height="13" rx="3.5" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-            <path d="M23.5 26.5H29.5" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="26.5" cy="23.3" r="1.25" fill="#1e293b"/>
-            <circle cx="26.5" cy="29.7" r="1.25" fill="#1e293b"/>
+            <rect x="3" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff"
+              stroke-width="2" />
+            <path d="M9.5 6.5V12.5M6.5 9.5H12.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="20" y="3" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff"
+              stroke-width="2" />
+            <path d="M23.5 9.5H29.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="3" y="20" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff"
+              stroke-width="2" />
+            <path d="M7 24L12 29M12 24L7 29" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="20" y="20" width="13" height="13" rx="3.5" fill="#fde047" stroke="#ffffff" stroke-width="2" />
+            <path d="M23.5 26.5H29.5" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="26.5" cy="23.3" r="1.25" fill="#1e293b" />
+            <circle cx="26.5" cy="29.7" r="1.25" fill="#1e293b" />
           </svg>
         </div>
         <div class="hero-texto">
           <h1>SIGRA 2.0</h1>
-          <p class="subtitulo">Sistema Inteligente de Generación de Rutas de Aprendizaje — Evaluación diagnóstica adaptativa de Matemática (1.º a 8.º básico).</p>
-          <div id="aviso-conexion" class="insignia err oculto" role="alert">No se pudo conectar. Avisa a tu profesor/a.</div>
+          <p class="subtitulo">Sistema Inteligente de Generación de Rutas de Aprendizaje — Evaluación diagnóstica
+            adaptativa de Matemática (1.º a 8.º básico).</p>
+          <div id="aviso-conexion" class="insignia err oculto" role="alert">No se pudo conectar. Avisa a tu profesor/a.
+          </div>
         </div>
       </div>
     </header>
@@ -944,15 +1056,16 @@
     <nav class="barra-vistas no-imprimir" aria-label="Navegación principal de vistas">
       <button id="btn-vista-estudiante" type="button" class="btn-vista activo">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M6 11V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M6 11V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V11" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" />
         </svg>
         Vista Estudiante
       </button>
       <button id="btn-vista-docente" type="button" class="btn-vista">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/>
-          <path d="M8 21H16M12 18V21M7 9H17M7 13H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="3" y="4" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
+          <path d="M8 21H16M12 18V21M7 9H17M7 13H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
         Panel Docente
       </button>
@@ -961,13 +1074,16 @@
     <div id="vista-estudiante">
       <section id="panel-inicio" class="tarjeta">
         <h2>1. Prepara tu diagnóstico de Matemática</h2>
-        <p class="meta">Esta actividad nos ayuda a descubrir tus fortalezas y cómo acompañarte mejor este año. No lleva nota ni registra tus datos personales en la API.</p>
+        <p class="meta">Esta actividad nos ayuda a descubrir tus fortalezas y cómo acompañarte mejor este año. No lleva
+          nota ni registra tus datos personales en la API.</p>
 
         <div class="campo-grupo">
-          <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a internet)</label>
+          <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a
+            internet)</label>
           <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
           <div class="aviso-privacidad">
-            Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe descargable o impreso y jamás se transmite al servidor ni a internet.
+            Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe
+            descargable o impreso y jamás se transmite al servidor ni a internet.
           </div>
           <div id="error-nombre" class="error-campo oculto"></div>
         </div>
@@ -1019,70 +1135,83 @@
             <span id="texto-progreso-eval">Pregunta 1</span>
             <span id="progreso" class="insignia ok" style="margin:0;"></span>
           </div>
-          <div id="barra-progreso-eval" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de la evaluación">
+          <div id="barra-progreso-eval" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+            aria-label="Progreso de la evaluación">
             <div id="barra-progreso-relleno"></div>
           </div>
         </div>
 
         <div class="eval-grid">
-        <div class="eval-col-pregunta">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 id="titulo-pregunta" style="margin:0;">Pregunta diagnóstica</h2>
-        </div>
-        <div id="meta-oa" class="meta" style="margin-top:0.35rem;"></div>
-        <div id="texto-enunciado" class="enunciado"></div>
+          <div class="eval-col-pregunta">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h2 id="titulo-pregunta" style="margin:0;">Pregunta diagnóstica</h2>
+            </div>
+            <div id="meta-oa" class="meta" style="margin-top:0.35rem;"></div>
+            <div id="texto-enunciado" class="enunciado"></div>
 
-        <form id="form-respuesta">
-          <div class="campo-grupo">
-            <label for="input-respuesta">Tu respuesta matemática</label>
-            <input id="input-respuesta" type="text" required autocomplete="off" placeholder="Ejemplo: 3/4, 25%, -4, 42" />
-          </div>
-
-          <div class="acciones-respuesta">
-            <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
-            <button id="btn-no-se" type="button" class="btn-omitir btn-grande">No sé / Omitir</button>
-          </div>
-        </form>
-        <div id="feedback-ultimo" class="meta" style="margin-top:0.85rem;"></div>
-        </div>
-
-        <div class="eval-col-pizarra">
-          <div class="bloque-desarrollo">
-            <h3>Pizarra de resolución</h3>
-            <p class="meta" style="margin:0 0 0.5rem;">Haz tus cálculos y pasos aquí antes de escribir tu respuesta final.</p>
-
-            <div class="controles-pizarra">
-              <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
-              <div class="grupo-colores-pizarra" role="group" aria-label="Color del lápiz">
-                <button id="btn-color-azul" type="button" class="btn-color-lapiz activo" data-color="#1e3a8a" style="background:#1e3a8a;" title="Azul oscuro" aria-label="Lápiz azul oscuro"></button>
-                <button id="btn-color-rojo" type="button" class="btn-color-lapiz" data-color="#dc2626" style="background:#dc2626;" title="Rojo" aria-label="Lápiz rojo"></button>
-                <button id="btn-color-verde" type="button" class="btn-color-lapiz" data-color="#059669" style="background:#059669;" title="Verde" aria-label="Lápiz verde"></button>
+            <form id="form-respuesta">
+              <div class="campo-grupo">
+                <label for="input-respuesta">Tu respuesta matemática</label>
+                <input id="input-respuesta" type="text" required autocomplete="off"
+                  placeholder="Ejemplo: 3/4, 25%, -4, 42" />
               </div>
-              <span class="separador-pizarra" aria-hidden="true"></span>
-              <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
-              <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
-            </div>
 
-            <div class="marco-pizarra">
-              <canvas id="pizarra-desarrollo" width="680" height="360" aria-label="Pizarra de resolución matemática"></canvas>
+              <div class="acciones-respuesta">
+                <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
+                <button id="btn-no-se" type="button" class="btn-omitir btn-grande">No sé / Omitir</button>
+              </div>
+            </form>
+            <div id="feedback-ultimo" class="meta" style="margin-top:0.85rem;"></div>
+          </div>
+
+          <div class="eval-col-pizarra">
+            <div class="bloque-desarrollo">
+              <h3>Pizarra de resolución</h3>
+              <p class="meta" style="margin:0 0 0.5rem;">Haz tus cálculos y pasos aquí antes de escribir tu respuesta
+                final.</p>
+
+              <div class="controles-pizarra">
+                <button id="btn-pizarra-lapiz" type="button" class="btn-pizarra activo">Lápiz</button>
+                <div class="grupo-colores-pizarra" role="group" aria-label="Color del lápiz">
+                  <button id="btn-color-azul" type="button" class="btn-color-lapiz activo" data-color="#1e3a8a"
+                    style="background:#1e3a8a;" title="Azul oscuro" aria-label="Lápiz azul oscuro"></button>
+                  <button id="btn-color-rojo" type="button" class="btn-color-lapiz" data-color="#dc2626"
+                    style="background:#dc2626;" title="Rojo" aria-label="Lápiz rojo"></button>
+                  <button id="btn-color-verde" type="button" class="btn-color-lapiz" data-color="#059669"
+                    style="background:#059669;" title="Verde" aria-label="Lápiz verde"></button>
+                </div>
+                <span class="separador-pizarra" aria-hidden="true"></span>
+                <button id="btn-pizarra-borrador" type="button" class="btn-pizarra">Borrador</button>
+                <button id="btn-pizarra-limpiar" type="button" class="btn-pizarra">Limpiar</button>
+              </div>
+
+              <div class="marco-pizarra">
+                <canvas id="pizarra-desarrollo" width="680" height="360"
+                  aria-label="Pizarra de resolución matemática"></canvas>
+              </div>
             </div>
           </div>
-        </div>
         </div>
       </section>
 
       <section id="panel-cierre-estudiante" class="tarjeta panel-cierre-estudiante oculto">
         <div class="insignia-celebracion" aria-hidden="true">
           <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"
+              fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round" />
           </svg>
         </div>
         <h2>¡Excelente trabajo! Completaste tu diagnóstico</h2>
-        <p id="mensaje-cierre-estudiante">¡Muchas gracias por tu esfuerzo! Tu archivo de resultados ya está listo para entregárselo a tu profesor o profesora. Recuerda que esta actividad es solo para ayudarte a aprender mejor y no lleva nota.</p>
-        <p class="meta">Tus respuestas y dibujos se guardan únicamente en el archivo que descargues en este computador.</p>
+        <p id="mensaje-cierre-estudiante">¡Muchas gracias por tu esfuerzo! Tu archivo de resultados ya está listo para
+          entregárselo a tu profesor o profesora. Recuerda que esta actividad es solo para ayudarte a aprender mejor y
+          no lleva nota.</p>
+        <p class="meta">Tus respuestas y dibujos se guardan únicamente en el archivo que descargues en este computador.
+        </p>
         <div class="acciones-cierre">
-          <button id="btn-descargar-paquete-docente" type="button" class="btn-grande btn-verde">Guardar archivo para mi profesor (.json)</button>
-          <button id="btn-nuevo-estudiante" type="button" class="btn-secundario btn-grande">Iniciar otro diagnóstico</button>
+          <button id="btn-descargar-paquete-docente" type="button" class="btn-grande btn-verde">Guardar archivo para mi
+            profesor (.json)</button>
+          <button id="btn-nuevo-estudiante" type="button" class="btn-secundario btn-grande">Iniciar otro
+            diagnóstico</button>
         </div>
       </section>
     </div>
@@ -1105,7 +1234,8 @@
       </div>
       <section id="panel-carga-docente" class="tarjeta no-imprimir">
         <h2>1. Cargar resultados de estudiantes (uno o varios PCs)</h2>
-        <p class="meta">Sube uno o varios archivos <code>.json</code> entregados por tus estudiantes desde distintos computadores. Los nombres se muestran únicamente en tu navegador local y jamás se envían al servidor.</p>
+        <p class="meta">Sube uno o varios archivos <code>.json</code> entregados por tus estudiantes desde distintos
+          computadores. Los nombres se muestran únicamente en tu navegador local y jamás se envían al servidor.</p>
         <div class="zona-archivo-docente">
           <div>
             <label for="input-archivos-docente">Seleccionar archivos de resultados (.json)</label>
@@ -1125,7 +1255,8 @@
       </section>
 
       <section id="estado-vacio-docente" class="tarjeta estado-vacio-docente no-imprimir">
-        Aún no hay resultados cargados en el Panel Docente. Completa un diagnóstico en <strong>Vista Estudiante</strong> o sube uno o varios archivos <code>.json</code> en la sección superior.
+        Aún no hay resultados cargados en el Panel Docente. Completa un diagnóstico en <strong>Vista Estudiante</strong>
+        o sube uno o varios archivos <code>.json</code> en la sección superior.
       </section>
 
       <section id="panel-resultado" class="tarjeta oculto">
@@ -1142,9 +1273,12 @@
 
       <section id="seccion-informe-grupal" class="tarjeta">
         <h2>3. Informe Grupal del Curso</h2>
-        <p class="meta">Genera agrupamientos flexibles del curso usando todos los resultados cargados del mismo curso. Solo se envían etiquetas anónimas (<code>Estudiante 1</code>, <code>Estudiante 2</code>, …) y resultados académicos; jamás nombres reales.</p>
+        <p class="meta">Genera agrupamientos flexibles del curso usando todos los resultados cargados del mismo curso.
+          Solo se envían etiquetas anónimas (<code>Estudiante 1</code>, <code>Estudiante 2</code>, …) y resultados
+          académicos; jamás nombres reales.</p>
         <div class="acciones-informe no-imprimir" style="margin-top:0.5rem;">
-          <button id="btn-informe-grupal" type="button" class="btn-secundario">Ver agrupamientos flexibles del curso</button>
+          <button id="btn-informe-grupal" type="button" class="btn-secundario">Ver agrupamientos flexibles del
+            curso</button>
         </div>
         <div id="estado-grupo-anonimo" class="meta no-imprimir" style="margin-top:0.6rem;"></div>
         <div id="panel-informe-grupal" class="panel-grupal oculto"></div>
@@ -1630,7 +1764,7 @@
     pizarraCanvas.addEventListener("pointerdown", (e) => {
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
       e.preventDefault();
-      try { pizarraCanvas.setPointerCapture(e.pointerId); } catch {}
+      try { pizarraCanvas.setPointerCapture(e.pointerId); } catch { }
       pizarraDibujando = true;
       const punto = obtenerCoordenadasPizarra(e);
       configurarTrazoActual();
@@ -1660,7 +1794,7 @@
       pizarraDibujando = false;
       pizarraCtx.closePath();
       if (e && e.pointerId !== undefined) {
-        try { pizarraCanvas.releasePointerCapture(e.pointerId); } catch {}
+        try { pizarraCanvas.releasePointerCapture(e.pointerId); } catch { }
       }
     }
 
@@ -2623,7 +2757,7 @@
       // Recordatorio suave (1 vez por pregunta) si la pizarra está en blanco; no bloquea el envío.
       if (!pizarraTieneTrazos && !avisoPizarraMostradoEnPregunta) {
         avisoPizarraMostradoEnPregunta = true;
-        feedbackUltimo.innerHTML = `<div class="aviso"><strong>¿Hiciste algún cálculo o dibujo?</strong> Anótalo en la pizarra para ayudar a tu profesor. Si lo resolviste mentalmente, presiona <strong>Enviar respuesta</strong> de nuevo para continuar.</div>`;
+        feedbackUltimo.innerHTML = `<div class="aviso"><strong>¿Hiciste algún cálculo o dibujo?</strong> Anótalo en la pizarra para ayudar a tu profesor/a. Si lo resolviste mentalmente, presiona <strong>Enviar respuesta</strong> de nuevo para continuar.</div>`;
         return;
       }
       await enviarRespuestaDiagnostico(respuesta, null);
@@ -2731,10 +2865,10 @@
       const cursoObjetivo = paqueteActivo
         ? Number(paqueteActivo.curso_evaluado || paqueteActivo.resultado?.curso_evaluado)
         : (ultimoResultado
-            ? Number(ultimoResultado.curso_evaluado)
-            : (paquetesDocenteLocal.length
-                ? Number(paquetesDocenteLocal[0].curso_evaluado || paquetesDocenteLocal[0].resultado?.curso_evaluado)
-                : Number(selCurso.value)));
+          ? Number(ultimoResultado.curso_evaluado)
+          : (paquetesDocenteLocal.length
+            ? Number(paquetesDocenteLocal[0].curso_evaluado || paquetesDocenteLocal[0].resultado?.curso_evaluado)
+            : Number(selCurso.value)));
 
       // Reúne todos los resultados cargados del curso objetivo sin duplicar
       const sesionesParaCurso = [];
@@ -2882,4 +3016,5 @@
     cargarSaludYMapa();
   </script>
 </body>
+
 </html>
