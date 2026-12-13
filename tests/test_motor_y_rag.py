@@ -135,3 +135,21 @@ def test_construir_mensaje_humano_multimodal_etiqueta_multiples_pizarras():
     assert bloques[2]["type"] == "image_url"
     assert "MA04 OA 08" in bloques[3]["text"]
     assert bloques[4]["type"] == "image_url"
+
+
+def test_extraer_curso_de_oa_y_citas_agrupadas():
+    """Verifica que el filtro RAG use el curso del OA (MA07 -> 7) y acepte citas [1, 2]."""
+    from sigra.motor import _extraer_curso_de_oa
+    from sigra.seguridad import verificar_citas
+
+    assert _extraer_curso_de_oa("MA07 OA 16") == 7
+    assert _extraer_curso_de_oa("MA04 OA 18") == 4
+    assert _extraer_curso_de_oa(None) is None
+
+    citas = {1: "niveles/nivel_7_basico.md", 2: "niveles/nivel_5_basico.md"}
+    valida, fuentes = verificar_citas("Reforzar mediana ordenando datos [1, 2].", citas)
+    assert valida is True
+    assert fuentes == ["niveles/nivel_7_basico.md", "niveles/nivel_5_basico.md"]
+
+    invalida, _ = verificar_citas("Cita inventada [1, 9].", citas)
+    assert invalida is False

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import inspect
 import os
+import re
 import time
 from typing import Callable
 
@@ -39,6 +40,14 @@ MENSAJE_INYECCION_BLOQUEADA = (
 
 class MotorNoDisponibleError(RuntimeError):
     """Error explícito cuando falta configuración o falla un componente del modo real."""
+
+
+def _extraer_curso_de_oa(oa: str | None) -> int | None:
+    """Extrae el curso numérico (1..8) desde un código oficial como 'MA07 OA 16' -> 7."""
+    if not oa:
+        return None
+    coincidencia = re.search(r"MA0?([1-8])\b", oa.upper())
+    return int(coincidencia.group(1)) if coincidencia else None
 
 
 def obtener_nivel_explicacion(curso: int) -> tuple[str, str]:
@@ -477,11 +486,12 @@ class MotorSIGRA:
         for oa_item in oas_brecha[:3]:
             enunciado_oa = enunciado_por_oa.get(oa_item, "")
             consulta_oa = f"{oa_item} {enunciado_oa} {pregunta}".strip()
+            curso_oa = _extraer_curso_de_oa(oa_item) or curso
             frags_oa = recuperar_simulado(
                 consulta_oa,
                 carpeta=carpeta,
                 k=2,
-                curso=curso,
+                curso=curso_oa,
                 oa=oa_item,
             )
             if not frags_oa:
@@ -507,17 +517,20 @@ class MotorSIGRA:
         k: int,
         oas_brecha: list[str],
         enunciado_por_oa: dict[str, str],
+        oa_principal: str | None = None,
     ) -> list[dict]:
         """Recupera fragmentos desde Chroma cubriendo hasta 3 OAs con brecha (máximo 5)."""
         listas: list[list[dict]] = []
         for oa_item in oas_brecha[:3]:
             enunciado_oa = enunciado_por_oa.get(oa_item, "")
             consulta_oa = f"{oa_item}: {enunciado_oa}" if enunciado_oa else f"{oa_item} {pregunta}"
-            frags_oa = recuperar_chroma(store, consulta_oa, k=2, curso=curso)
+            curso_oa = _extraer_curso_de_oa(oa_item) or curso
+            frags_oa = recuperar_chroma(store, consulta_oa, k=2, curso=curso_oa)
             if frags_oa:
                 listas.append(frags_oa)
 
-        frags_general = recuperar_chroma(store, pregunta, k=k, curso=curso)
+        curso_general = _extraer_curso_de_oa(oa_principal) or curso
+        frags_general = recuperar_chroma(store, pregunta, k=k, curso=curso_general)
         if frags_general:
             listas.append(frags_general)
         return _intercalar_fragmentos(listas, maximo=5)
@@ -648,9 +661,13 @@ class MotorSIGRA:
                         k=k,
                         oas_brecha=oas_evidencias,
                         enunciado_por_oa=enunciado_por_oa,
+                        oa_principal=oa,
                     )
                 else:
-                    recuperados = recuperar_chroma(store, pregunta, k=k, curso=curso)
+                    # En diagnóstico adaptativo el OA con brecha suele pertenecer a un curso
+                    # previo (ej. MA07 OA 16 para 8.º básico); filtramos Chroma por el curso del OA.
+                    curso_busqueda = _extraer_curso_de_oa(oa) or curso
+                    recuperados = recuperar_chroma(store, pregunta, k=k, curso=curso_busqueda)
             except Exception:
                 registrar_evento(
                     "respaldo_recuperacion_local",

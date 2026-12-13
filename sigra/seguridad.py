@@ -27,7 +27,7 @@ PATRONES_SECRETOS = [
     re.compile(r"-----BEGIN\s+[A-Z ]*PRIVATE KEY-----"),
 ]
 
-PATRON_CITA = re.compile(r"\[(\d+)\]")
+PATRON_CITA = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 
 def detectar_inyeccion(texto: str) -> bool:
@@ -73,7 +73,10 @@ def verificar_citas(respuesta: str, citas_disponibles: dict[int, str]) -> tuple[
 
     Retorna (es_valida, fuentes_citadas_en_orden).
     """
-    encontradas = [int(num) for num in PATRON_CITA.findall(respuesta or "")]
+    encontradas: list[int] = []
+    for grupo in PATRON_CITA.findall(respuesta or ""):
+        for parte in grupo.split(","):
+            encontradas.append(int(parte.strip()))
     if not encontradas:
         return False, []
 
