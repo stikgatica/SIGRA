@@ -9,7 +9,7 @@ services:
     environment:
       SIGRA_MODO: "${SIGRA_MODO:-simulado}"
       GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
-      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash-lite}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.5-flash-lite}"
       GEMINI_EMBEDDING_MODEL: "${GEMINI_EMBEDDING_MODEL:-models/gemini-embedding-001}"
       SIGRA_CORPUS_DIR: "/app/data/corpus"
       SIGRA_INDICE_DIR: "/app/vectorstore"

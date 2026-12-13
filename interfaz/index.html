@@ -2320,8 +2320,8 @@
       const paqueteActivo = indicePaqueteDocenteActivo >= 0 ? paquetesDocenteLocal[indicePaqueteDocenteActivo] : null;
       const sesionIdConsulta = paqueteActivo?.sesion_id || ultimoResultado?.sesion_id || sesionId;
 
-      if (!sesionIdConsulta) {
-        salida.innerHTML = `<div class="aviso"><strong>Explicación en vivo no disponible:</strong> este resultado no tiene un identificador de sesión activa en este servidor. La explicación pedagógica en vivo con Gemini + RAG está disponible para las sesiones realizadas en esta instancia del servidor.</div>`;
+      if (!sesionIdConsulta && !ultimoResultado?.punto_partida_sugerido) {
+        salida.innerHTML = `<div class="aviso"><strong>Explicación en vivo no disponible:</strong> este resultado no tiene un punto de partida con brecha para explicar.</div>`;
         return;
       }
 
@@ -2329,20 +2329,42 @@
       try {
         // Envía de forma anónima el dibujo en pizarra del OA prioritario (si existen)
         const cuerpoAnonimo = obtenerDesarrolloParaExplicacion();
-        const r = await fetch(`/api/diagnosticos/${sesionIdConsulta}/explicacion`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(cuerpoAnonimo)
-        });
-        const d = await r.json();
-        if (r.status === 404) {
-          const pp = ultimoResultado?.punto_partida_sugerido;
-          const resumenLocal = pp
-            ? `<br /><strong>Punto de partida en el informe local:</strong> ${escaparHtml(pp.oa)} (${escaparHtml(pp.curso_oa)}.º básico) — ${escaparHtml(pp.habilidad)}. ${escaparHtml(pp.motivo || "")}`
-            : "";
-          salida.innerHTML = `<div class="aviso"><strong>Sesión no activa en este servidor (404):</strong> la explicación pedagógica en vivo con Gemini + RAG requiere una sesión activa en la memoria de este servidor (si el archivo <code>.json</code> fue traído desde otro PC o tras reiniciar el servidor, puedes usar igualmente el informe completo y las recomendaciones docentes locales).${resumenLocal}</div>`;
-          return;
+        let r = null;
+        let d = null;
+
+        if (sesionIdConsulta) {
+          r = await fetch(`/api/diagnosticos/${sesionIdConsulta}/explicacion`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cuerpoAnonimo)
+          });
+          d = await r.json();
         }
+
+        // Si la sesión ya no está en memoria del servidor (404, ej. .json de otro PC o reinicio),
+        // consultamos el endpoint anónimo sin estado usando el punto de partida del informe local.
+        if (!r || r.status === 404) {
+          const pp = ultimoResultado?.punto_partida_sugerido;
+          if (!pp) {
+            salida.innerHTML = `<div class="aviso"><strong>Sin brecha para explicar:</strong> este informe no registra un punto de partida pendiente.</div>`;
+            return;
+          }
+          const contenidoOa = (ultimoResultado?.nivel_por_contenido || []).find((item) => item.codigo === pp.oa);
+          const cuerpoLocal = {
+            curso: Number(ultimoResultado?.curso_evaluado || pp.curso_oa || 6),
+            oa: String(pp.oa || ""),
+            habilidad: String(pp.habilidad || "Resolver problemas"),
+            dificultad_detectada: contenidoOa?.dificultad_detectada || pp.motivo || null,
+            ...cuerpoAnonimo
+          };
+          r = await fetch("/api/diagnosticos/explicacion-local", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cuerpoLocal)
+          });
+          d = await r.json();
+        }
+
         if (!r.ok) {
           salida.innerHTML = `<div class="aviso"><strong>Apoyo RAG no disponible (${escaparHtml(d.codigo || r.status)}):</strong> ${escaparHtml(d.mensaje)}</div>`;
           return;

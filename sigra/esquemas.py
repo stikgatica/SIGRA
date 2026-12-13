@@ -217,6 +217,58 @@ class ExplicacionDiagnosticoEntrada(BaseModel):
         return valor
 
 
+class ExplicacionLocalEntrada(ExplicacionDiagnosticoEntrada):
+    """Contrato anónimo para pedir mini-plan con Gemini + RAG desde un informe .json local.
+
+    Permite analizar archivos traídos desde otros computadores o tras reiniciar el servidor,
+    sin requerir sesión activa en memoria y rechazando cualquier dato personal (extra='forbid').
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    curso: int = Field(
+        ...,
+        ge=1,
+        le=8,
+        strict=True,
+        description="Curso escolar del estudiante evaluado (1.º a 8.º básico).",
+    )
+    oa: str = Field(
+        ...,
+        min_length=4,
+        max_length=32,
+        description="Código oficial del OA sugerido como punto de partida (ej. 'MA04 OA 18').",
+    )
+    habilidad: str = Field(
+        ...,
+        min_length=2,
+        max_length=200,
+        description="Habilidad matemática asociada al OA sugerido.",
+    )
+    dificultad_detectada: str | None = Field(
+        default=None,
+        max_length=400,
+        description="Dificultad o error frecuente observado en el informe local.",
+    )
+
+    @field_validator("oa", "habilidad", mode="before")
+    @classmethod
+    def limpiar_campos_obligatorios(cls, valor: object) -> object:
+        if not isinstance(valor, str):
+            raise ValueError("El campo debe ser una cadena de texto.")
+        return valor.strip()
+
+    @field_validator("dificultad_detectada", mode="before")
+    @classmethod
+    def limpiar_dificultad(cls, valor: object) -> object:
+        if valor is None:
+            return None
+        if not isinstance(valor, str):
+            raise ValueError("La dificultad detectada debe ser una cadena de texto.")
+        limpio = valor.strip()
+        return limpio if limpio else None
+
+
 class ConsultaEntrada(BaseModel):
     """Contrato auxiliar para explicaciones pedagógicas posteriores con RAG."""
 

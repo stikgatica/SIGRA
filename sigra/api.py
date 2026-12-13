@@ -10,6 +10,7 @@ from sigra.esquemas import (
     ConsultaEntrada,
     ErrorRespuesta,
     ExplicacionDiagnosticoEntrada,
+    ExplicacionLocalEntrada,
     InformeGrupalEntrada,
     InicioDiagnosticoEntrada,
     RespuestaConsulta,
@@ -310,6 +311,27 @@ def explicacion_post_diagnostico(
         desarrollo_escrito=desarrollo_escrito,
         imagen_pizarra_base64=imagen_pizarra_base64,
         dificultad_detectada=dificultad_detectada,
+    )
+    return RespuestaConsulta(**respuesta_rag)
+
+
+@app.post("/diagnosticos/explicacion-local", response_model=RespuestaConsulta)
+def explicacion_desde_informe_local(entrada: ExplicacionLocalEntrada):
+    """Genera el mini-plan pedagógico con RAG/Gemini a partir de un informe .json local.
+
+    No requiere que la sesión siga en memoria RAM del servidor (ideal para archivos .json
+    recopilados desde otros PCs del colegio). Solo recibe datos pedagógicos anónimos.
+    """
+    pregunta_apoyo = f"Explica paso a paso cómo reforzar {entrada.oa}: {entrada.habilidad}"
+    respuesta_rag = motor_por_defecto.consultar(
+        pregunta=pregunta_apoyo,
+        curso=entrada.curso,
+        k=3,
+        formato="mini_plan",
+        oa=entrada.oa,
+        desarrollo_escrito=entrada.desarrollo_escrito,
+        imagen_pizarra_base64=entrada.imagen_pizarra_base64,
+        dificultad_detectada=entrada.dificultad_detectada,
     )
     return RespuestaConsulta(**respuesta_rag)
 

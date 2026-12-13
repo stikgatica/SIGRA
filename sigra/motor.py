@@ -174,13 +174,13 @@ class MotorSIGRA:
             try:
                 from langchain_google_genai import ChatGoogleGenerativeAI
 
-                nombre_modelo = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+                nombre_modelo = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
                 api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-                self._modelo = ChatGoogleGenerativeAI(
-                    model=nombre_modelo,
-                    google_api_key=api_key,
-                    temperature=0,
-                )
+                # Los modelos gemini-3.5-* no usan temperature fijo; evitamos avisos innecesarios.
+                kwargs_modelo = {"model": nombre_modelo, "google_api_key": api_key}
+                if not nombre_modelo.startswith("gemini-3.5"):
+                    kwargs_modelo["temperature"] = 0
+                self._modelo = ChatGoogleGenerativeAI(**kwargs_modelo)
             except Exception as exc:
                 raise MotorNoDisponibleError(
                     "No se pudo inicializar el modelo Gemini en modo real."
@@ -376,8 +376,25 @@ class MotorSIGRA:
         if self._recuperador_custom is not None:
             recuperados = self._recuperador_custom(pregunta, k)
         elif modo == "real":
-            store = self._obtener_store_real()
-            recuperados = recuperar_chroma(store, pregunta, k=k, curso=curso)
+            # Intentamos recuperar con Chroma + embeddings; si hay un límite temporal
+            # de cuota (429) o error al indexar, usamos recuperación local del mismo
+            # corpus para que Gemini siga generando la explicación con citas reales.
+            try:
+                store = self._obtener_store_real()
+                recuperados = recuperar_chroma(store, pregunta, k=k, curso=curso)
+            except Exception:
+                registrar_evento(
+                    "respaldo_recuperacion_local",
+                    modo=modo,
+                    curso=curso,
+                    oa=oa or "",
+                )
+                recuperados = recuperar_simulado(
+                    pregunta,
+                    carpeta=obtener_carpeta_corpus(),
+                    k=k,
+                    oa=oa,
+                )
         else:
             recuperados = recuperar_simulado(
                 pregunta,

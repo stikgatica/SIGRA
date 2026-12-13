@@ -88,3 +88,24 @@ def test_modo_real_sin_clave_lanza_error_explicito(monkeypatch):
         motor.consultar("¿Qué es el promedio?", curso=6)
 
     assert "GEMINI_API_KEY" in str(exc_info.value)
+
+
+def test_modo_real_respalda_recuperacion_local_si_falla_chroma(monkeypatch):
+    """Si Chroma/embeddings falla (ej. límite 429), usa el corpus local y sigue llamando al LLM."""
+    monkeypatch.setenv("SIGRA_MODO", "real")
+
+    def fallo_store():
+        raise MotorNoDisponibleError("Límite temporal de embeddings")
+
+    def fake_llm(prompt_sistema: str, prompt_usuario: str):
+        assert "CONTEXTO:" in prompt_usuario
+        return "Explicación real con respaldo local [1].", {"input_tokens": 25, "output_tokens": 10}
+
+    motor = MotorSIGRA(invocador_llm_custom=fake_llm)
+    monkeypatch.setattr(motor, "_obtener_store_real", fallo_store)
+
+    res = motor.consultar("¿Cómo calcular fracciones equivalentes?", curso=5)
+    assert res["modo"] == "real"
+    assert res["sin_respaldo"] is False
+    assert len(res["fuentes"]) >= 1
+    assert "Explicación real con respaldo local [1]." in res["respuesta"]

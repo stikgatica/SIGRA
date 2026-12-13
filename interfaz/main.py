@@ -204,6 +204,20 @@ async def proxy_informe_grupal(request: Request):
     return JSONResponse(status_code=codigo, content=datos)
 
 
+@app.post("/api/diagnosticos/explicacion-local")
+async def proxy_explicacion_local(request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
+    # Reenvía datos pedagógicos anónimos (curso, OA, habilidad, dificultad e imagen PNG) sin requerir sesión en RAM.
+    cuerpo = await request.body()
+    codigo, datos = _reenviar_json(
+        "/diagnosticos/explicacion-local",
+        metodo="POST",
+        cuerpo=cuerpo if cuerpo else b"{}",
+    )
+    return JSONResponse(status_code=codigo, content=datos)
+
+
 @app.post("/api/diagnosticos/{sesion_id}/explicacion")
 async def proxy_explicacion(sesion_id: str, request: Request):
     if not _hay_sesion_docente(request):

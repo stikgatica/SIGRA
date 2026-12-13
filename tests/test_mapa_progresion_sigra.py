@@ -699,3 +699,37 @@ def test_ausencia_de_spoilers_en_ejemplos_de_formato_ma05_y_ma06():
             assert resp_valida.lower() not in bloque_ejemplo
             assert resp_valida.lower() not in enunciado.lower()
 
+
+def test_explicacion_local_sin_sesion_y_rechazo_datos_personales(cliente_api):
+    """POST /diagnosticos/explicacion-local funciona para archivos .json de otros PCs
+    sin sesión en RAM y rechaza HTTP 422 si se intenta enviar algún dato personal."""
+    r_ok = cliente_api.post(
+        "/diagnosticos/explicacion-local",
+        json={
+            "curso": 5,
+            "oa": "MA04 OA 18",
+            "habilidad": "Representar",
+            "dificultad_detectada": "Errores reiterados en traslación y reflexión.",
+            "imagen_pizarra_base64": _PNG_1X1_DATA_URL,
+        },
+    )
+    assert r_ok.status_code == 200
+    datos = r_ok.json()
+    assert datos["formato"] == "mini_plan"
+    assert datos["tiene_pizarra"] is True
+    assert datos["sin_respaldo"] is False
+    assert len(datos["fuentes"]) >= 1
+    assert "1. Análisis de tu desarrollo" in datos["respuesta"]
+
+    r_422 = cliente_api.post(
+        "/diagnosticos/explicacion-local",
+        json={
+            "curso": 5,
+            "oa": "MA04 OA 18",
+            "habilidad": "Representar",
+            "nombre": "Ana",
+        },
+    )
+    assert r_422.status_code == 422
+
+

@@ -144,7 +144,7 @@ def cargar_documentos_corpus(carpeta: Path | None = None, incluir_niveles: bool 
     return documentos
 
 
-def dividir_texto_simple(texto: str, tamano: int = 450, solape: int = 60) -> list[str]:
+def dividir_texto_simple(texto: str, tamano: int = 900, solape: int = 100) -> list[str]:
     """Divide un documento en fragmentos manejables respetando párrafos cuando es posible."""
     parrafos = [p.strip() for p in re.split(r"\n\s*\n", texto) if p.strip()]
     fragmentos: list[str] = []
@@ -296,7 +296,14 @@ def asegurar_indice(
             )
             for c in chunks_nuevos
         ]
-        store.add_documents(documents=documentos_lc, ids=[c["id"] for c in chunks_nuevos])
+        # Insertamos en lotes pequeños para evitar ráfagas contra el límite por minuto de embeddings.
+        tamano_lote = 50
+        ids_nuevos = [c["id"] for c in chunks_nuevos]
+        for inicio_lote in range(0, len(documentos_lc), tamano_lote):
+            store.add_documents(
+                documents=documentos_lc[inicio_lote : inicio_lote + tamano_lote],
+                ids=ids_nuevos[inicio_lote : inicio_lote + tamano_lote],
+            )
 
     return store
 
