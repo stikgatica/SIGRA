@@ -312,3 +312,137 @@ def verificar_grafo_sin_ciclos() -> bool:
         return True
 
     return all(_dfs(oa) for oa in MAPA_CURRICULAR)
+
+
+def _recortar_descripcion(texto: str, max_len: int = 180) -> str:
+    """Recorta una descripción oficial a un máximo de caracteres sin partir palabras."""
+    limpio = " ".join(str(texto or "").split())
+    if len(limpio) <= max_len:
+        return limpio
+    corte = limpio[: max_len - 3].rstrip()
+    ultimo_espacio = corte.rfind(" ")
+    if ultimo_espacio >= int((max_len - 3) * 0.6):
+        corte = corte[:ultimo_espacio].rstrip(" ,;:")
+    return f"{corte}..."
+
+
+def _extraer_codigo_conexion(item: str | dict) -> str | None:
+    """Obtiene el código de OA destino desde un texto o diccionario de conexión."""
+    if isinstance(item, str):
+        return item.strip() or None
+    if isinstance(item, dict):
+        for clave in ("oa_destino", "destino", "codigo", "oa"):
+            valor = item.get(clave)
+            if isinstance(valor, str) and valor.strip():
+                return valor.strip()
+    return None
+
+
+def construir_grafo_visual_sigra() -> dict:
+    """Construye una representación liviana del grafo curricular SIGRA para visualización docente.
+
+    Reúne las 6 Familias Diagnósticas ordenadas, los 182 OA con sus metadatos esenciales
+    y las aristas deduplicadas (retroceso principal, alternativas y transversales) validando
+    que todos los extremos existan en `MAPA_CURRICULAR`.
+    """
+    # 1. Lista ordenada de las 6 Familias Diagnósticas SIGRA (orden 1..6).
+    familias: list[dict] = [
+        {
+            "id": fam_id,
+            "nombre": str(datos.get("nombre") or fam_id),
+            "orden": indice,
+        }
+        for indice, (fam_id, datos) in enumerate(FAMILIAS_SIGRA.items(), start=1)
+    ]
+
+    # 2. Nodos ordenados por curso y código oficial del OA.
+    codigos_ordenados = sorted(
+        MAPA_CURRICULAR.keys(),
+        key=lambda cod: (int(MAPA_CURRICULAR[cod].get("curso", 0)), str(cod)),
+    )
+
+    nodos: list[dict] = []
+    familia_por_oa: dict[str, str] = {}
+
+    for codigo in codigos_ordenados:
+        ficha = MAPA_CURRICULAR[codigo]
+        familia_id = obtener_familia_principal(codigo)
+        familia_por_oa[codigo] = familia_id
+        retroceso_principal = obtener_retroceso_principal(codigo)
+        retrocesos_alternativos = obtener_retrocesos_alternativos(codigo)
+
+        # Filtramos los OA de avance para garantizar referencias válidas y sin duplicados.
+        oa_avance: list[str] = []
+        for dest in ficha.get("oa_avance") or ficha.get("oa_posteriores") or []:
+            cod_dest = str(dest)
+            if cod_dest in MAPA_CURRICULAR and cod_dest != codigo and cod_dest not in oa_avance:
+                oa_avance.append(cod_dest)
+
+        nodos.append(
+            {
+                "codigo": codigo,
+                "curso": int(ficha.get("curso", 0)),
+                "familia_principal": familia_id,
+                "familia_nombre": obtener_nombre_familia(familia_id),
+                "subcampo": obtener_subcampo(codigo),
+                "eje_mineduc": str(ficha.get("eje_mineduc") or ficha.get("eje") or ""),
+                "habilidad": str(ficha.get("habilidad") or ""),
+                "descripcion_corta": _recortar_descripcion(
+                    str(ficha.get("descripcion_oficial") or ""), max_len=180
+                ),
+                "oa_retroceso_principal": retroceso_principal,
+                "oa_retroceso_alternativos": retrocesos_alternativos,
+                "oa_avance": oa_avance,
+                "es_fundacional": retroceso_principal is None,
+            }
+        )
+
+    # 3. Aristas deduplicadas por par (origen, destino), validando existencia en MAPA_CURRICULAR.
+    aristas: list[dict] = []
+    pares_vistos: set[tuple[str, str]] = set()
+
+    def _agregar_arista(origen: str, destino: str | None, tipo: str) -> None:
+        if not destino or origen not in MAPA_CURRICULAR or destino not in MAPA_CURRICULAR:
+            return
+        if origen == destino:
+            return
+        par = (origen, destino)
+        if par in pares_vistos:
+            return
+        pares_vistos.add(par)
+        aristas.append({"origen": origen, "destino": destino, "tipo": tipo})
+
+    for codigo in codigos_ordenados:
+        ficha = MAPA_CURRICULAR[codigo]
+        fam_origen = familia_por_oa[codigo]
+
+        # Retroceso principal: pasa a transversal si cruza de familia diagnóstica.
+        principal = obtener_retroceso_principal(codigo)
+        if principal:
+            tipo_principal = (
+                "transversal"
+                if familia_por_oa.get(principal) != fam_origen
+                else "retroceso_principal"
+            )
+            _agregar_arista(codigo, principal, tipo_principal)
+
+        # Retrocesos alternativos: pasan a transversal si cruzan de familia diagnóstica.
+        for alt in obtener_retrocesos_alternativos(codigo):
+            tipo_alt = (
+                "transversal" if familia_por_oa.get(alt) != fam_origen else "alternativo"
+            )
+            _agregar_arista(codigo, alt, tipo_alt)
+
+        # Conexiones transversales declaradas explícitamente en la ficha del OA.
+        for campo_conex in ("conexiones_transversales", "conexiones_otros_campos"):
+            for item in ficha.get(campo_conex) or []:
+                destino = _extraer_codigo_conexion(item)
+                _agregar_arista(codigo, destino, "transversal")
+
+    return {
+        "familias": familias,
+        "nodos": nodos,
+        "aristas": aristas,
+        "total_nodos": len(nodos),
+        "total_aristas": len(aristas),
+    }

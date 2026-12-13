@@ -1036,6 +1036,280 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Visor interactivo Esfera 3D del Mapa Curricular SIGRA */
+    .esfera-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .esfera-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+      margin: 1rem 0 0.9rem;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-docente);
+      border-radius: 12px;
+    }
+
+    .esfera-campo-select {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 175px;
+      flex: 1 1 180px;
+      max-width: 260px;
+    }
+
+    .esfera-campo-select label {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .esfera-campo-select select {
+      padding: 0.48rem 0.7rem;
+      font-size: 0.88rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-docente);
+    }
+
+    .esfera-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      align-items: center;
+      flex: 2 1 320px;
+    }
+
+    .esfera-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .esfera-check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-esfera-reset {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.86rem;
+      border-radius: 9px;
+    }
+
+    .esfera-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .esfera-layout {
+        grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+      }
+    }
+
+    .esfera-canvas-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0f172a 68%, #020617 100%);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+
+    #canvas-esfera-3d {
+      display: block;
+      width: 100%;
+      height: clamp(480px, 56vh, 540px);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #canvas-esfera-3d.arrastrando {
+      cursor: grabbing;
+    }
+
+    .esfera-ayuda-canvas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      font-size: 0.79rem;
+    }
+
+    .esfera-panel-lateral {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .esfera-caja-lateral {
+      background: #f8fafc;
+      border: 1px solid var(--border-docente);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .esfera-caja-lateral h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .esfera-leyenda-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .esfera-leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      padding: 0.28rem 0.45rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .esfera-leyenda-item:hover {
+      background: #e2e8f0;
+    }
+
+    .esfera-leyenda-item.activa {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .esfera-punto-color {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .esfera-leyenda-estudiante {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .esfera-ficha-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .esfera-ficha-tag {
+      display: inline-block;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .esfera-ficha-desc {
+      margin: 0.45rem 0 0.7rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .esfera-ficha-conexiones {
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.83rem;
+    }
+
+    .esfera-ficha-conexiones-grupo {
+      margin-bottom: 0.5rem;
+    }
+
+    .esfera-ficha-conexiones-grupo:last-child {
+      margin-bottom: 0;
+    }
+
+    .esfera-ficha-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .btn-nodo-salto {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .btn-nodo-salto:hover {
+      background: #dbeafe;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-nodo-salto.retroceso {
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .btn-nodo-salto.retroceso:hover {
+      background: #fee2e2;
+    }
+
+    .btn-nodo-salto.avance {
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .btn-nodo-salto.avance:hover {
+      background: #dcfce7;
+    }
+
     @media (max-width: 640px) {
       .tarjeta {
         padding: 1.2rem 1.1rem;
@@ -1360,6 +1634,94 @@
         </div>
         <div id="estado-grupo-anonimo" class="meta no-imprimir" style="margin-top:0.6rem;"></div>
         <div id="panel-informe-grupal" class="panel-grupal oculto"></div>
+      </section>
+
+      <section id="seccion-esfera-3d" class="tarjeta no-imprimir">
+        <div class="esfera-cabecera">
+          <div style="flex:1; min-width:260px;">
+            <h2>4. Mapa Curricular SIGRA en Esfera 3D</h2>
+            <p class="meta" style="margin:0;">Visualiza los 182 Objetivos de Aprendizaje (OA) de 1.º a 8.º básico
+              organizados por Familia Diagnóstica (6 sectores de color) y por curso (de sur a norte), junto con sus
+              conexiones de prerrequisitos, avance y relaciones transversales.</p>
+          </div>
+          <button id="btn-toggle-esfera-3d" type="button" aria-expanded="false"
+            aria-controls="contenedor-esfera-3d">Explorar Mapa Curricular en Esfera 3D</button>
+        </div>
+
+        <div id="contenedor-esfera-3d" class="oculto">
+          <div class="esfera-controles">
+            <div class="esfera-campo-select">
+              <label for="esfera-filtro-familia">Familia Diagnóstica</label>
+              <select id="esfera-filtro-familia">
+                <option value="">Todas las familias (6)</option>
+              </select>
+            </div>
+            <div class="esfera-campo-select">
+              <label for="esfera-filtro-curso">Curso</label>
+              <select id="esfera-filtro-curso">
+                <option value="">Todos los cursos (1.º a 8.º)</option>
+                <option value="1">1.º básico</option>
+                <option value="2">2.º básico</option>
+                <option value="3">3.º básico</option>
+                <option value="4">4.º básico</option>
+                <option value="5">5.º básico</option>
+                <option value="6">6.º básico</option>
+                <option value="7">7.º básico</option>
+                <option value="8">8.º básico</option>
+              </select>
+            </div>
+            <div class="esfera-checks">
+              <label class="esfera-check-label" for="esfera-mostrar-transversales">
+                <input id="esfera-mostrar-transversales" type="checkbox" checked />
+                Conexiones transversales
+              </label>
+              <label class="esfera-check-label" for="esfera-autorotar">
+                <input id="esfera-autorotar" type="checkbox" checked />
+                Rotación automática
+              </label>
+              <label class="esfera-check-label" for="esfera-resaltar-estudiante">
+                <input id="esfera-resaltar-estudiante" type="checkbox" />
+                Resaltar ruta del estudiante activo
+              </label>
+            </div>
+            <button id="esfera-reset-vista" type="button" class="btn-secundario btn-esfera-reset">Restablecer
+              vista</button>
+          </div>
+
+          <div id="estado-esfera-3d" class="meta" style="margin-bottom:0.65rem;"></div>
+
+          <div class="esfera-layout">
+            <div class="esfera-canvas-wrap">
+              <canvas id="canvas-esfera-3d" width="840" height="520"
+                aria-label="Mapa Curricular SIGRA en Esfera 3D interactiva"></canvas>
+              <div class="esfera-ayuda-canvas">
+                <span>Arrastra para rotar · Rueda del mouse para zoom · Clic en un OA para inspeccionar</span>
+                <span>Polo Sur: 1.º básico → Polo Norte: 8.º básico</span>
+              </div>
+            </div>
+
+            <aside class="esfera-panel-lateral">
+              <div class="esfera-caja-lateral">
+                <h3>Familias Diagnósticas (sectores)</h3>
+                <ul id="leyenda-familias-esfera" class="esfera-leyenda-lista"></ul>
+                <div id="leyenda-estudiante-esfera" class="esfera-leyenda-estudiante oculto">
+                  <span><strong style="color:#16a34a;">●</strong> Logrado / recuperado</span>
+                  <span><strong style="color:#d97706;">●</strong> En desarrollo</span>
+                  <span><strong style="color:#dc2626;">●</strong> Requiere apoyo / brecha</span>
+                  <span><strong style="color:#ef4444;">╌</strong> Descenso detectado</span>
+                </div>
+              </div>
+
+              <div class="esfera-caja-lateral">
+                <h3>Ficha del OA seleccionado</h3>
+                <div id="ficha-nodo-esfera">
+                  <p class="meta" style="margin:0;">Haz clic sobre cualquier nodo de la esfera para ver su detalle
+                    curricular, prerrequisitos de retroceso y ruta de avance.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -2495,6 +2857,9 @@
         bloqueRag.innerHTML = `<button id="btn-rag" type="button">Generar análisis pedagógico para el docente (Gemini + RAG)</button><div id="salida-rag"></div>`;
         document.getElementById("btn-rag").addEventListener("click", cargarExplicacionRag);
       }
+      if (typeof actualizarDatosEstudianteEsfera === "function") {
+        actualizarDatosEstudianteEsfera();
+      }
     }
 
     function generarHtmlInformeLocal() {
@@ -3406,6 +3771,825 @@
       reiniciarFlujoEstudiante();
       cambiarVista("estudiante");
     });
+
+    // =========================================================================
+    // Visor Interactivo: Mapa Curricular SIGRA en Esfera 3D (Canvas 2D nativo)
+    // =========================================================================
+    const PALETA_FAMILIAS_ESFERA = [
+      "#38bdf8",
+      "#a78bfa",
+      "#f472b6",
+      "#34d399",
+      "#fbbf24",
+      "#fb7185"
+    ];
+
+    const esferaDom = {
+      btnToggle: document.getElementById("btn-toggle-esfera-3d"),
+      contenedor: document.getElementById("contenedor-esfera-3d"),
+      canvas: document.getElementById("canvas-esfera-3d"),
+      selFamilia: document.getElementById("esfera-filtro-familia"),
+      selCurso: document.getElementById("esfera-filtro-curso"),
+      chkTransversales: document.getElementById("esfera-mostrar-transversales"),
+      chkAutorotar: document.getElementById("esfera-autorotar"),
+      chkResaltarEst: document.getElementById("esfera-resaltar-estudiante"),
+      btnReset: document.getElementById("esfera-reset-vista"),
+      estado: document.getElementById("estado-esfera-3d"),
+      leyendaFamilias: document.getElementById("leyenda-familias-esfera"),
+      leyendaEstudiante: document.getElementById("leyenda-estudiante-esfera"),
+      fichaNodo: document.getElementById("ficha-nodo-esfera")
+    };
+
+    const esferaEstado = {
+      abierta: false,
+      cargada: false,
+      cargando: false,
+      familias: [],
+      colorPorFamilia: {},
+      nodos: [],
+      nodoPorCodigo: {},
+      aristas: [],
+      rotY: 0.45,
+      rotX: -0.22,
+      rotYObjetivo: null,
+      rotXObjetivo: null,
+      zoom: 1.0,
+      arrastrando: false,
+      arrastreMovido: false,
+      ultimoX: 0,
+      ultimoY: 0,
+      inicioX: 0,
+      inicioY: 0,
+      hoverCodigo: null,
+      seleccionadoCodigo: null,
+      proyectados: [],
+      estadosEstudiante: {},
+      aristasDescenso: [],
+      rafId: null,
+      ultimoTiempo: 0
+    };
+
+    function clasificarEstadoEstudianteEsfera(estadoOa) {
+      if (
+        estadoOa === "logrado_en_diagnostico"
+        || estadoOa === "recuperado_en_reforzamiento"
+        || estadoOa === "recuperado_tras_reforzamiento"
+      ) {
+        return { categoria: "ok", color: "#22c55e", etiqueta: etiquetaEstadoOa(estadoOa) };
+      }
+      if (estadoOa === "en_desarrollo_requiere_verificacion") {
+        return { categoria: "warn", color: "#f59e0b", etiqueta: etiquetaEstadoOa(estadoOa) };
+      }
+      if (estadoOa === "requiere_apoyo") {
+        return { categoria: "err", color: "#ef4444", etiqueta: etiquetaEstadoOa(estadoOa) };
+      }
+      return null;
+    }
+
+    function actualizarDatosEstudianteEsfera() {
+      const mapaEstados = {};
+      const oasEval = Array.isArray(ultimoResultado?.oas_evaluados) ? ultimoResultado.oas_evaluados : [];
+      oasEval.forEach((item) => {
+        if (!item || !item.oa) return;
+        const info = clasificarEstadoEstudianteEsfera(item.estado);
+        if (info) {
+          mapaEstados[item.oa] = { ...info, aciertos: item.aciertos, errores: item.errores, estado: item.estado };
+        }
+      });
+      esferaEstado.estadosEstudiante = mapaEstados;
+
+      const descensos = Array.isArray(ultimoResultado?.descensos_detectados) ? ultimoResultado.descensos_detectados : [];
+      esferaEstado.aristasDescenso = descensos
+        .filter((d) => d && d.desde_oa && d.hacia_oa)
+        .map((d) => ({ origen: d.desde_oa, destino: d.hacia_oa, motivo: d.motivo || "" }));
+
+      if (esferaDom.leyendaEstudiante) {
+        esferaDom.leyendaEstudiante.classList.toggle("oculto", !esferaDom.chkResaltarEst?.checked);
+      }
+      if (esferaEstado.seleccionadoCodigo && esferaEstado.nodoPorCodigo[esferaEstado.seleccionadoCodigo]) {
+        renderizarFichaNodoEsfera(esferaEstado.nodoPorCodigo[esferaEstado.seleccionadoCodigo]);
+      }
+    }
+
+    function construirCoordenadasEsfera(familias, nodosCrudos) {
+      const familiasOrdenadas = [...familias].sort((a, b) => Number(a.orden || 0) - Number(b.orden || 0));
+      const sectorPorFamilia = {};
+      const colorPorFamilia = {};
+      familiasOrdenadas.forEach((fam, idx) => {
+        sectorPorFamilia[fam.id] = idx;
+        colorPorFamilia[fam.id] = PALETA_FAMILIAS_ESFERA[idx % PALETA_FAMILIAS_ESFERA.length];
+      });
+      esferaEstado.familias = familiasOrdenadas;
+      esferaEstado.colorPorFamilia = colorPorFamilia;
+
+      // Agrupamos por (familia, curso) para distribuir ordenadamente sin solapamientos
+      const grupos = {};
+      nodosCrudos.forEach((n) => {
+        const clave = `${n.familia_principal}__${n.curso}`;
+        if (!grupos[clave]) grupos[clave] = [];
+        grupos[clave].push(n);
+      });
+
+      const radioEsfera = 1.0;
+      const phiMin = (-68 * Math.PI) / 180;
+      const phiMax = (68 * Math.PI) / 180;
+      const anchoSector = (2 * Math.PI) / Math.max(1, familiasOrdenadas.length);
+      const nodosConCoords = [];
+      const nodoPorCodigo = {};
+
+      Object.values(grupos).forEach((lista) => {
+        lista.sort((a, b) => String(a.codigo).localeCompare(String(b.codigo)));
+        const totalGrupo = lista.length;
+        const maxPorFila = 4;
+        const filas = Math.ceil(totalGrupo / maxPorFila);
+
+        lista.forEach((n, idx) => {
+          const cursoNum = Math.min(8, Math.max(1, Number(n.curso || 1)));
+          const tCurso = (cursoNum - 1) / 7;
+          const phiBase = phiMin + tCurso * (phiMax - phiMin);
+
+          const fila = Math.floor(idx / maxPorFila);
+          const col = idx % maxPorFila;
+          const colsEnFila = Math.min(maxPorFila, totalGrupo - fila * maxPorFila);
+
+          const offsetPhi = filas > 1
+            ? ((fila - (filas - 1) / 2) * 5.2 * Math.PI) / 180
+            : 0;
+          const phi = Math.max(-1.32, Math.min(1.32, phiBase + offsetPhi));
+
+          const sectorIdx = sectorPorFamilia[n.familia_principal] ?? 0;
+          const thetaCentro = sectorIdx * anchoSector + anchoSector * 0.5;
+          const margenUtil = anchoSector * 0.76;
+          const fracCol = colsEnFila > 1 ? (col / (colsEnFila - 1)) - 0.5 : 0;
+          const desplazamientoFila = filas > 1 && fila % 2 === 1 ? (margenUtil / (maxPorFila * 3.2)) : 0;
+          const theta = thetaCentro + fracCol * margenUtil + desplazamientoFila;
+
+          const cosPhi = Math.cos(phi);
+          const x = radioEsfera * cosPhi * Math.sin(theta);
+          const y = radioEsfera * Math.sin(phi);
+          const z = radioEsfera * cosPhi * Math.cos(theta);
+
+          const nodoCompleto = {
+            ...n,
+            phi,
+            theta,
+            x,
+            y,
+            z,
+            color: colorPorFamilia[n.familia_principal] || "#38bdf8"
+          };
+          nodosConCoords.push(nodoCompleto);
+          nodoPorCodigo[n.codigo] = nodoCompleto;
+        });
+      });
+
+      esferaEstado.nodos = nodosConCoords;
+      esferaEstado.nodoPorCodigo = nodoPorCodigo;
+    }
+
+    function poblarControlesYLeyendaEsfera() {
+      const sel = esferaDom.selFamilia;
+      if (sel) {
+        const valorActual = sel.value;
+        sel.innerHTML = `<option value="">Todas las familias (${esferaEstado.familias.length})</option>`
+          + esferaEstado.familias.map((f) =>
+            `<option value="${escaparHtml(f.id)}">${escaparHtml(f.nombre)}</option>`
+          ).join("");
+        sel.value = valorActual;
+      }
+
+      if (esferaDom.leyendaFamilias) {
+        const famActiva = esferaDom.selFamilia?.value || "";
+        esferaDom.leyendaFamilias.innerHTML = esferaEstado.familias.map((f) => {
+          const color = esferaEstado.colorPorFamilia[f.id] || "#38bdf8";
+          const activa = famActiva === f.id ? " activa" : "";
+          return `
+            <li class="esfera-leyenda-item${activa}" data-familia-id="${escaparHtml(f.id)}" title="Filtrar por ${escaparHtml(f.nombre)}">
+              <span class="esfera-punto-color" style="background:${color};"></span>
+              <span>${escaparHtml(f.nombre)}</span>
+            </li>`;
+        }).join("");
+
+        esferaDom.leyendaFamilias.querySelectorAll(".esfera-leyenda-item").forEach((li) => {
+          li.addEventListener("click", () => {
+            const fid = li.dataset.familiaId || "";
+            if (!esferaDom.selFamilia) return;
+            esferaDom.selFamilia.value = esferaDom.selFamilia.value === fid ? "" : fid;
+            poblarControlesYLeyendaEsfera();
+          });
+        });
+      }
+    }
+
+    function rotarPunto3D(x, y, z, rotY, rotX) {
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const x1 = x * cosY + z * sinY;
+      const z1 = -x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      return { x: x1, y: y2, z: z2 };
+    }
+
+    function proyectarPunto3D(p3, cx, cy, radioPx, fov) {
+      // Cámara situada en +Z mirando al origen (z positiva = más cerca del observador)
+      const dist = fov - p3.z;
+      const escala = fov / Math.max(0.45, dist);
+      return {
+        sx: cx + p3.x * radioPx * escala,
+        sy: cy - p3.y * radioPx * escala,
+        z: p3.z,
+        escala
+      };
+    }
+
+    function nodoPasaFiltroEsfera(nodo) {
+      const famFiltro = esferaDom.selFamilia?.value || "";
+      const cursoFiltro = esferaDom.selCurso?.value ? Number(esferaDom.selCurso.value) : 0;
+      if (famFiltro && nodo.familia_principal !== famFiltro) return false;
+      if (cursoFiltro && Number(nodo.curso) !== cursoFiltro) return false;
+      return true;
+    }
+
+    function obtenerVecinosSeleccionadosEsfera() {
+      const sel = esferaEstado.seleccionadoCodigo;
+      const conjunto = new Set();
+      if (!sel) return conjunto;
+      conjunto.add(sel);
+      const nodo = esferaEstado.nodoPorCodigo[sel];
+      if (!nodo) return conjunto;
+      if (nodo.oa_retroceso_principal) conjunto.add(nodo.oa_retroceso_principal);
+      (nodo.oa_retroceso_alternativos || []).forEach((c) => conjunto.add(c));
+      (nodo.oa_avance || []).forEach((c) => conjunto.add(c));
+      return conjunto;
+    }
+
+    function enfocarNodoEnEsfera(codigo) {
+      const nodo = esferaEstado.nodoPorCodigo[codigo];
+      if (!nodo) return;
+      esferaEstado.seleccionadoCodigo = codigo;
+      // Rota suavemente para traer el nodo al frente (+Z)
+      esferaEstado.rotYObjetivo = -nodo.theta;
+      esferaEstado.rotXObjetivo = -nodo.phi * 0.72;
+      renderizarFichaNodoEsfera(nodo);
+    }
+
+    function renderizarFichaNodoEsfera(nodo) {
+      if (!esferaDom.fichaNodo) return;
+      if (!nodo) {
+        esferaDom.fichaNodo.innerHTML = `<p class="meta" style="margin:0;">Haz clic sobre cualquier nodo de la esfera para ver su detalle curricular, prerrequisitos de retroceso y ruta de avance.</p>`;
+        return;
+      }
+
+      const colorFam = nodo.color || "#38bdf8";
+      const estInfo = esferaDom.chkResaltarEst?.checked ? esferaEstado.estadosEstudiante[nodo.codigo] : null;
+      const badgeEst = estInfo
+        ? `<span class="esfera-ficha-tag" style="background:${estInfo.color}22; color:${estInfo.color}; border:1px solid ${estInfo.color}66;">Estudiante: ${escaparHtml(estInfo.etiqueta)} (${escaparHtml(estInfo.aciertos)}/${escaparHtml((estInfo.aciertos || 0) + (estInfo.errores || 0))})</span>`
+        : "";
+      const badgeFund = nodo.es_fundacional
+        ? `<span class="esfera-ficha-tag" style="background:#fef3c7; color:#92400e;">OA fundacional</span>`
+        : "";
+
+      const crearBotonesSalto = (codigos, clase) => {
+        const validos = (codigos || []).filter((c) => Boolean(c && esferaEstado.nodoPorCodigo[c]));
+        if (!validos.length) return `<span class="meta">Ninguno</span>`;
+        return `<div class="esfera-ficha-botones">${validos.map((c) => {
+          const destino = esferaEstado.nodoPorCodigo[c];
+          return `<button type="button" class="btn-nodo-salto ${clase}" data-salto-oa="${escaparHtml(c)}">${escaparHtml(c)} (${escaparHtml(destino.curso)}.º)</button>`;
+        }).join("")}</div>`;
+      };
+
+      const retroPrincipalLista = nodo.oa_retroceso_principal ? [nodo.oa_retroceso_principal] : [];
+      const retroAltsLista = Array.isArray(nodo.oa_retroceso_alternativos) ? nodo.oa_retroceso_alternativos : [];
+      const avanceLista = Array.isArray(nodo.oa_avance) ? nodo.oa_avance : [];
+
+      esferaDom.fichaNodo.innerHTML = `
+        <div style="display:flex; align-items:center; gap:0.45rem; margin-bottom:0.45rem;">
+          <span class="esfera-punto-color" style="background:${colorFam}; width:13px; height:13px;"></span>
+          <strong style="font-size:1.02rem;">${escaparHtml(nodo.codigo)}</strong>
+          <span class="esfera-ficha-tag">${escaparHtml(nodo.curso)}.º básico</span>
+        </div>
+        <div class="esfera-ficha-meta">
+          <span class="esfera-ficha-tag" style="background:${colorFam}26; color:#0f172a;">${escaparHtml(nodo.familia_nombre || nodo.familia_principal)}</span>
+          ${nodo.eje_mineduc ? `<span class="esfera-ficha-tag">${escaparHtml(nodo.eje_mineduc)}</span>` : ""}
+          ${nodo.habilidad ? `<span class="esfera-ficha-tag">${escaparHtml(nodo.habilidad)}</span>` : ""}
+          ${badgeFund}
+          ${badgeEst}
+        </div>
+        <p class="esfera-ficha-desc">${escaparHtml(nodo.descripcion_corta || "Objetivo de Aprendizaje del Mapa Curricular SIGRA.")}</p>
+        <div class="esfera-ficha-conexiones">
+          <div class="esfera-ficha-conexiones-grupo">
+            <strong>Prerrequisito principal (retroceso):</strong>
+            ${crearBotonesSalto(retroPrincipalLista, "retroceso")}
+          </div>
+          <div class="esfera-ficha-conexiones-grupo">
+            <strong>Prerrequisitos alternativos:</strong>
+            ${crearBotonesSalto(retroAltsLista, "retroceso")}
+          </div>
+          <div class="esfera-ficha-conexiones-grupo">
+            <strong>Progresión / avance sugerido:</strong>
+            ${crearBotonesSalto(avanceLista, "avance")}
+          </div>
+        </div>
+      `;
+
+      esferaDom.fichaNodo.querySelectorAll("[data-salto-oa]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const destino = btn.dataset.saltoOa;
+          if (destino) enfocarNodoEnEsfera(destino);
+        });
+      });
+    }
+
+    function ajustarResolucionCanvasEsfera() {
+      const canvas = esferaDom.canvas;
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.round(canvas.clientWidth));
+      const h = Math.max(360, Math.round(canvas.clientHeight));
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+
+    function dibujarEsfera3D() {
+      const canvas = esferaDom.canvas;
+      if (!canvas || !esferaEstado.abierta) return;
+      ajustarResolucionCanvasEsfera();
+
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = canvas.width / dpr;
+      const H = canvas.height / dpr;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // 1. Fondo oscuro elegante con degradado radial sutil
+      const gradFondo = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.65);
+      gradFondo.addColorStop(0, "#1e293b");
+      gradFondo.addColorStop(0.6, "#0f172a");
+      gradFondo.addColorStop(1, "#020617");
+      ctx.fillStyle = gradFondo;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const radioPx = Math.min(W, H) * 0.37 * esferaEstado.zoom;
+      const fov = 3.2;
+
+      // Halo atmosférico suave detrás de la esfera
+      const gradHalo = ctx.createRadialGradient(cx, cy, radioPx * 0.65, cx, cy, radioPx * 1.18);
+      gradHalo.addColorStop(0, "rgba(56, 189, 248, 0.08)");
+      gradHalo.addColorStop(0.75, "rgba(99, 102, 241, 0.04)");
+      gradHalo.addColorStop(1, "rgba(15, 23, 42, 0)");
+      ctx.fillStyle = gradHalo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radioPx * 1.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Meridianos (6 sectores) y paralelos (8 cursos) sutiles
+      ctx.lineWidth = 0.85;
+      const phiMin = (-68 * Math.PI) / 180;
+      const phiMax = (68 * Math.PI) / 180;
+
+      // Paralelos por curso (1.º a 8.º)
+      for (let curso = 1; curso <= 8; curso++) {
+        const phi = phiMin + ((curso - 1) / 7) * (phiMax - phiMin);
+        const cosP = Math.cos(phi);
+        const sinP = Math.sin(phi);
+        ctx.beginPath();
+        const pasos = 56;
+        for (let i = 0; i <= pasos; i++) {
+          const th = (i / pasos) * Math.PI * 2;
+          const r3 = rotarPunto3D(cosP * Math.sin(th), sinP, cosP * Math.cos(th), esferaEstado.rotY, esferaEstado.rotX);
+          const pr = proyectarPunto3D(r3, cx, cy, radioPx, fov);
+          if (i === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+        ctx.stroke();
+      }
+
+      // Meridianos separadores de las 6 familias
+      const numSectores = Math.max(6, esferaEstado.familias.length);
+      for (let s = 0; s < numSectores; s++) {
+        const th = (s / numSectores) * Math.PI * 2;
+        ctx.beginPath();
+        const pasos = 36;
+        for (let i = 0; i <= pasos; i++) {
+          const ph = (-82 + (i / pasos) * 164) * (Math.PI / 180);
+          const r3 = rotarPunto3D(Math.cos(ph) * Math.sin(th), Math.sin(ph), Math.cos(ph) * Math.cos(th), esferaEstado.rotY, esferaEstado.rotX);
+          const pr = proyectarPunto3D(r3, cx, cy, radioPx, fov);
+          if (i === 0) ctx.moveTo(pr.sx, pr.sy);
+          else ctx.lineTo(pr.sx, pr.sy);
+        }
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.stroke();
+      }
+
+      // 3. Proyección de todos los nodos
+      const proyectadoPorCodigo = {};
+      const listaProyectada = [];
+      const hayFiltro = Boolean(esferaDom.selFamilia?.value || esferaDom.selCurso?.value);
+      const resaltarEst = Boolean(esferaDom.chkResaltarEst?.checked);
+      const vecinosSel = obtenerVecinosSeleccionadosEsfera();
+
+      for (const nodo of esferaEstado.nodos) {
+        const r3 = rotarPunto3D(nodo.x, nodo.y, nodo.z, esferaEstado.rotY, esferaEstado.rotX);
+        const pr = proyectarPunto3D(r3, cx, cy, radioPx, fov);
+        const pasaFiltro = nodoPasaFiltroEsfera(nodo);
+        const infoEst = resaltarEst ? esferaEstado.estadosEstudiante[nodo.codigo] : null;
+        const item = {
+          nodo,
+          sx: pr.sx,
+          sy: pr.sy,
+          z: pr.z,
+          escala: pr.escala,
+          pasaFiltro,
+          infoEst
+        };
+        proyectadoPorCodigo[nodo.codigo] = item;
+        listaProyectada.push(item);
+      }
+
+      // 4. Dibujo de aristas del grafo curricular
+      const mostrarTransversales = Boolean(esferaDom.chkTransversales?.checked);
+      const selCodigo = esferaEstado.seleccionadoCodigo;
+
+      for (const arista of esferaEstado.aristas) {
+        if (arista.tipo === "transversal" && !mostrarTransversales) continue;
+        const pA = proyectadoPorCodigo[arista.origen];
+        const pB = proyectadoPorCodigo[arista.destino];
+        if (!pA || !pB) continue;
+
+        const conectadaASel = Boolean(selCodigo && (arista.origen === selCodigo || arista.destino === selCodigo));
+        const ambosVisibles = pA.pasaFiltro && pB.pasaFiltro;
+        if (hayFiltro && !ambosVisibles && !conectadaASel) continue;
+
+        const profundidad = (pA.z + pB.z) * 0.5;
+        const factorProf = Math.max(0.08, Math.min(1, (profundidad + 1.15) / 2.15));
+
+        ctx.beginPath();
+        ctx.moveTo(pA.sx, pA.sy);
+        ctx.lineTo(pB.sx, pB.sy);
+
+        if (conectadaASel) {
+          ctx.setLineDash(arista.tipo === "transversal" ? [4, 4] : []);
+          ctx.lineWidth = arista.tipo === "retroceso_principal" ? 2.4 : 1.7;
+          ctx.strokeStyle = arista.tipo === "retroceso_principal"
+            ? "rgba(250, 204, 21, 0.92)"
+            : (arista.tipo === "alternativo" ? "rgba(56, 189, 248, 0.85)" : "rgba(192, 132, 252, 0.8)");
+        } else {
+          ctx.setLineDash([]);
+          const opacidadBase = arista.tipo === "retroceso_principal" ? 0.24 : (arista.tipo === "alternativo" ? 0.14 : 0.10);
+          const alpha = opacidadBase * factorProf * (selCodigo ? 0.45 : 1.0);
+          ctx.lineWidth = arista.tipo === "retroceso_principal" ? 1.05 : 0.75;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // 4b. Aristas de descensos detectados del estudiante (rojo brillante discontinuo)
+      if (resaltarEst && esferaEstado.aristasDescenso.length > 0) {
+        ctx.save();
+        ctx.setLineDash([7, 4]);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.95)";
+        for (const desc of esferaEstado.aristasDescenso) {
+          const pA = proyectadoPorCodigo[desc.origen];
+          const pB = proyectadoPorCodigo[desc.destino];
+          if (!pA || !pB) continue;
+          ctx.beginPath();
+          ctx.moveTo(pA.sx, pA.sy);
+          ctx.lineTo(pB.sx, pB.sy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 5. Ordenar nodos por profundidad Z (painter's algorithm: atrás -> adelante)
+      listaProyectada.sort((a, b) => a.z - b.z);
+      esferaEstado.proyectados = listaProyectada;
+
+      // 6. Dibujar nodos con brillo y radio proporcional a la escala 3D
+      const etiquetasFrente = [];
+      for (const item of listaProyectada) {
+        const { nodo, sx, sy, z, escala, pasaFiltro, infoEst } = item;
+        const esSel = nodo.codigo === selCodigo;
+        const esHover = nodo.codigo === esferaEstado.hoverCodigo;
+        const esVecino = vecinosSel.has(nodo.codigo);
+
+        const factorProf = Math.max(0.18, Math.min(1, (z + 1.15) / 2.15));
+        let alpha = pasaFiltro ? factorProf : 0.10 * factorProf;
+        if (selCodigo && !esVecino && !esHover) {
+          alpha *= 0.38;
+        }
+        if (resaltarEst && infoEst) {
+          alpha = Math.max(alpha, 0.95);
+        }
+        if (esSel || esHover) {
+          alpha = 1.0;
+        }
+
+        const radioBase = esSel ? 7.2 : (esHover ? 6.4 : (infoEst ? 5.6 : (esVecino ? 5.2 : 3.9)));
+        const radio = Math.max(2.0, radioBase * escala * Math.min(1.25, Math.max(0.8, esferaEstado.zoom)));
+        const colorNodo = infoEst ? infoEst.color : nodo.color;
+
+        // Halo de brillo para nodos destacados
+        if (esSel || esHover || infoEst || (pasaFiltro && z > 0.35 && hayFiltro)) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, radio * (esSel ? 2.3 : 1.85), 0, Math.PI * 2);
+          ctx.fillStyle = infoEst ? `${infoEst.color}38` : `${colorNodo}33`;
+          ctx.fill();
+        }
+
+        // Cuerpo del nodo
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.06, Math.min(1, alpha));
+        ctx.beginPath();
+        ctx.arc(sx, sy, radio, 0, Math.PI * 2);
+        ctx.fillStyle = colorNodo;
+        ctx.fill();
+
+        // Anillo exterior en seleccionado, hover o estado del estudiante
+        if (esSel || esHover || infoEst) {
+          ctx.lineWidth = esSel ? 2.4 : 1.8;
+          ctx.strokeStyle = esSel ? "#ffffff" : (infoEst ? infoEst.color : "#f8fafc");
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Recolectar candidatos a etiqueta en primer plano
+        if (
+          !esSel && !esHover && z > 0.42
+          && ((hayFiltro && pasaFiltro) || (resaltarEst && infoEst))
+        ) {
+          etiquetasFrente.push(item);
+        }
+      }
+
+      // 7. Etiquetas en primer plano (limitadas para legibilidad)
+      ctx.font = "600 11px system-ui, -apple-system, Segoe UI, sans-serif";
+      ctx.textBaseline = "middle";
+      etiquetasFrente.slice(-14).forEach((item) => {
+        ctx.fillStyle = "rgba(241, 245, 249, 0.88)";
+        ctx.fillText(item.nodo.codigo, item.sx + 8, item.sy);
+      });
+
+      // Etiqueta destacada del nodo seleccionado y/o bajo el cursor
+      const dibujarEtiquetaPildora = (item, destacado) => {
+        if (!item) return;
+        const texto = `${item.nodo.codigo} · ${item.nodo.curso}.º`;
+        ctx.font = destacado
+          ? "700 12px system-ui, -apple-system, Segoe UI, sans-serif"
+          : "600 11.5px system-ui, -apple-system, Segoe UI, sans-serif";
+        const ancho = ctx.measureText(texto).width + 14;
+        const alto = 22;
+        let lx = item.sx + 11;
+        let ly = item.sy - alto * 0.5;
+        if (lx + ancho > W - 8) lx = item.sx - ancho - 11;
+        if (ly < 8) ly = 8;
+        if (ly + alto > H - 8) ly = H - alto - 8;
+
+        ctx.fillStyle = destacado ? "rgba(15, 23, 42, 0.94)" : "rgba(30, 41, 59, 0.90)";
+        ctx.strokeStyle = item.infoEst ? item.infoEst.color : item.nodo.color;
+        ctx.lineWidth = destacado ? 1.8 : 1.2;
+        ctx.beginPath();
+        ctx.roundRect(lx, ly, ancho, alto, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(texto, lx + 7, ly + alto * 0.5 + 0.5);
+      };
+
+      if (selCodigo && proyectadoPorCodigo[selCodigo]) {
+        dibujarEtiquetaPildora(proyectadoPorCodigo[selCodigo], true);
+      }
+      if (esferaEstado.hoverCodigo && esferaEstado.hoverCodigo !== selCodigo && proyectadoPorCodigo[esferaEstado.hoverCodigo]) {
+        dibujarEtiquetaPildora(proyectadoPorCodigo[esferaEstado.hoverCodigo], false);
+      }
+
+      ctx.restore();
+    }
+
+    function bucleAnimacionEsfera(tiempo) {
+      if (!esferaEstado.abierta) {
+        esferaEstado.rafId = null;
+        return;
+      }
+      const dt = esferaEstado.ultimoTiempo ? Math.min(0.05, (tiempo - esferaEstado.ultimoTiempo) / 1000) : 0.016;
+      esferaEstado.ultimoTiempo = tiempo;
+
+      // Interpolación suave hacia un nodo enfocado si existe objetivo
+      if (esferaEstado.rotYObjetivo !== null && esferaEstado.rotXObjetivo !== null) {
+        const diffY = Math.atan2(
+          Math.sin(esferaEstado.rotYObjetivo - esferaEstado.rotY),
+          Math.cos(esferaEstado.rotYObjetivo - esferaEstado.rotY)
+        );
+        const diffX = esferaEstado.rotXObjetivo - esferaEstado.rotX;
+        esferaEstado.rotY += diffY * Math.min(1, dt * 7);
+        esferaEstado.rotX += diffX * Math.min(1, dt * 7);
+        if (Math.abs(diffY) < 0.01 && Math.abs(diffX) < 0.01) {
+          esferaEstado.rotYObjetivo = null;
+          esferaEstado.rotXObjetivo = null;
+        }
+      } else if (esferaDom.chkAutorotar?.checked && !esferaEstado.arrastrando) {
+        esferaEstado.rotY += dt * 0.18;
+      }
+
+      dibujarEsfera3D();
+      esferaEstado.rafId = requestAnimationFrame(bucleAnimacionEsfera);
+    }
+
+    function iniciarAnimacionEsfera() {
+      if (esferaEstado.rafId !== null) return;
+      esferaEstado.ultimoTiempo = 0;
+      esferaEstado.rafId = requestAnimationFrame(bucleAnimacionEsfera);
+    }
+
+    function detenerAnimacionEsfera() {
+      if (esferaEstado.rafId !== null) {
+        cancelAnimationFrame(esferaEstado.rafId);
+        esferaEstado.rafId = null;
+      }
+    }
+
+    function buscarNodoBajoCursorEsfera(clientX, clientY) {
+      const canvas = esferaDom.canvas;
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+
+      // Recorrer de adelante hacia atrás (últimos de proyectados están más cerca)
+      let mejor = null;
+      let mejorDist = 14;
+      for (let i = esferaEstado.proyectados.length - 1; i >= 0; i--) {
+        const item = esferaEstado.proyectados[i];
+        const dx = item.sx - mx;
+        const dy = item.sy - my;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= mejorDist) {
+          mejor = item.nodo;
+          mejorDist = dist;
+          if (item.pasaFiltro && item.z > 0) break;
+        }
+      }
+      return mejor;
+    }
+
+    async function cargarGrafoEsfera3D() {
+      if (esferaEstado.cargada || esferaEstado.cargando) return;
+      esferaEstado.cargando = true;
+      if (esferaDom.estado) {
+        esferaDom.estado.textContent = "Cargando Mapa Curricular SIGRA (182 OA y conexiones)...";
+      }
+      try {
+        const r = await fetch("/api/mapa-curricular/grafo");
+        const d = await r.json();
+        if (!r.ok) {
+          throw new Error(d.mensaje || `Error HTTP ${r.status}`);
+        }
+        construirCoordenadasEsfera(d.familias || [], d.nodos || []);
+        esferaEstado.aristas = Array.isArray(d.aristas) ? d.aristas : [];
+        esferaEstado.cargada = true;
+        poblarControlesYLeyendaEsfera();
+        actualizarDatosEstudianteEsfera();
+        if (esferaDom.estado) {
+          esferaDom.estado.textContent = `Mapa cargado: ${d.total_nodos || esferaEstado.nodos.length} OA en ${esferaEstado.familias.length} Familias Diagnósticas · ${d.total_aristas || esferaEstado.aristas.length} conexiones.`;
+        }
+        iniciarAnimacionEsfera();
+      } catch (err) {
+        if (esferaDom.estado) {
+          esferaDom.estado.textContent = `No se pudo cargar el mapa curricular en 3D (${err?.message || "error de red"}).`;
+        }
+      } finally {
+        esferaEstado.cargando = false;
+      }
+    }
+
+    if (esferaDom.btnToggle && esferaDom.contenedor && esferaDom.canvas) {
+      esferaDom.btnToggle.addEventListener("click", () => {
+        esferaEstado.abierta = !esferaEstado.abierta;
+        esferaDom.contenedor.classList.toggle("oculto", !esferaEstado.abierta);
+        esferaDom.btnToggle.setAttribute("aria-expanded", String(esferaEstado.abierta));
+        esferaDom.btnToggle.textContent = esferaEstado.abierta
+          ? "Ocultar Mapa Curricular en Esfera 3D"
+          : "Explorar Mapa Curricular en Esfera 3D";
+
+        if (esferaEstado.abierta) {
+          if (!esferaEstado.cargada) {
+            cargarGrafoEsfera3D();
+          } else {
+            actualizarDatosEstudianteEsfera();
+            iniciarAnimacionEsfera();
+          }
+        } else {
+          detenerAnimacionEsfera();
+        }
+      });
+
+      esferaDom.selFamilia?.addEventListener("change", () => {
+        poblarControlesYLeyendaEsfera();
+      });
+
+      esferaDom.chkResaltarEst?.addEventListener("change", () => {
+        actualizarDatosEstudianteEsfera();
+        if (esferaDom.chkResaltarEst.checked && !ultimoResultado && esferaDom.estado) {
+          esferaDom.estado.textContent = "Aún no hay un estudiante activo seleccionado; carga un resultado .json para resaltar su ruta en la esfera.";
+        }
+      });
+
+      esferaDom.btnReset?.addEventListener("click", () => {
+        esferaEstado.rotY = 0.45;
+        esferaEstado.rotX = -0.22;
+        esferaEstado.rotYObjetivo = null;
+        esferaEstado.rotXObjetivo = null;
+        esferaEstado.zoom = 1.0;
+        esferaEstado.seleccionadoCodigo = null;
+        if (esferaDom.selFamilia) esferaDom.selFamilia.value = "";
+        if (esferaDom.selCurso) esferaDom.selCurso.value = "";
+        if (esferaDom.chkTransversales) esferaDom.chkTransversales.checked = true;
+        if (esferaDom.chkAutorotar) esferaDom.chkAutorotar.checked = true;
+        poblarControlesYLeyendaEsfera();
+        renderizarFichaNodoEsfera(null);
+      });
+
+      esferaDom.canvas.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        esferaEstado.arrastrando = true;
+        esferaEstado.arrastreMovido = false;
+        esferaEstado.rotYObjetivo = null;
+        esferaEstado.rotXObjetivo = null;
+        esferaEstado.inicioX = e.clientX;
+        esferaEstado.inicioY = e.clientY;
+        esferaEstado.ultimoX = e.clientX;
+        esferaEstado.ultimoY = e.clientY;
+        esferaDom.canvas.classList.add("arrastrando");
+        try { esferaDom.canvas.setPointerCapture(e.pointerId); } catch { }
+      });
+
+      esferaDom.canvas.addEventListener("pointermove", (e) => {
+        if (esferaEstado.arrastrando) {
+          const dx = e.clientX - esferaEstado.ultimoX;
+          const dy = e.clientY - esferaEstado.ultimoY;
+          esferaEstado.ultimoX = e.clientX;
+          esferaEstado.ultimoY = e.clientY;
+          if (Math.hypot(e.clientX - esferaEstado.inicioX, e.clientY - esferaEstado.inicioY) > 5) {
+            esferaEstado.arrastreMovido = true;
+          }
+          esferaEstado.rotY += dx * 0.008;
+          esferaEstado.rotX = Math.max(-1.35, Math.min(1.35, esferaEstado.rotX + dy * 0.008));
+          return;
+        }
+        const nodo = buscarNodoBajoCursorEsfera(e.clientX, e.clientY);
+        esferaEstado.hoverCodigo = nodo ? nodo.codigo : null;
+        esferaDom.canvas.style.cursor = nodo ? "pointer" : "grab";
+      });
+
+      const finalizarInteraccionEsfera = (e) => {
+        if (!esferaEstado.arrastrando) return;
+        esferaEstado.arrastrando = false;
+        esferaDom.canvas.classList.remove("arrastrando");
+        if (e && e.pointerId !== undefined) {
+          try { esferaDom.canvas.releasePointerCapture(e.pointerId); } catch { }
+        }
+        if (!esferaEstado.arrastreMovido && e) {
+          const nodo = buscarNodoBajoCursorEsfera(e.clientX, e.clientY);
+          if (nodo) {
+            esferaEstado.seleccionadoCodigo = nodo.codigo;
+            renderizarFichaNodoEsfera(nodo);
+          } else {
+            esferaEstado.seleccionadoCodigo = null;
+            renderizarFichaNodoEsfera(null);
+          }
+        }
+      };
+
+      esferaDom.canvas.addEventListener("pointerup", finalizarInteraccionEsfera);
+      esferaDom.canvas.addEventListener("pointercancel", finalizarInteraccionEsfera);
+      esferaDom.canvas.addEventListener("pointerleave", () => {
+        if (!esferaEstado.arrastrando) {
+          esferaEstado.hoverCodigo = null;
+        }
+      });
+
+      esferaDom.canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.92 : 1.08;
+        esferaEstado.zoom = Math.max(0.65, Math.min(2.1, esferaEstado.zoom * factor));
+      }, { passive: false });
+    }
 
     actualizarIndicadorGrupoAnonimo();
     cargarSaludYMapa();

@@ -865,3 +865,44 @@ def test_interfaz_controles_plan_nivelacion_grupal():
         assert marcador in html
 
 
+def test_endpoint_grafo_visual_sigra(cliente_api):
+    """GET /mapa-curricular/grafo expone 6 familias, 182 nodos y aristas con extremos válidos."""
+    resp = cliente_api.get("/mapa-curricular/grafo")
+    assert resp.status_code == 200
+    datos = resp.json()
+
+    familias = datos["familias"]
+    nodos = datos["nodos"]
+    aristas = datos["aristas"]
+
+    assert len(familias) == 6
+    assert len(nodos) == 182
+    assert len(aristas) > 0
+
+    codigos = {n["codigo"] for n in nodos}
+    assert len(codigos) == 182
+    for arista in aristas:
+        assert arista["origen"] in codigos
+        assert arista["destino"] in codigos
+
+
+def test_interfaz_esfera_3d_presente():
+    """Verifica la presencia de los controles y canvas del visor Esfera 3D en index.html."""
+    from pathlib import Path
+
+    html = (Path(__file__).resolve().parent.parent / "interfaz" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    for marcador in (
+        'id="btn-toggle-esfera-3d"',
+        'id="canvas-esfera-3d"',
+        "/api/mapa-curricular/grafo",
+        'id="esfera-filtro-familia"',
+        'id="esfera-filtro-curso"',
+        'id="esfera-resaltar-estudiante"',
+        'id="ficha-nodo-esfera"',
+    ):
+        assert marcador in html
+
+
+

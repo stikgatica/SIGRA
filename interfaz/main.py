@@ -157,6 +157,14 @@ def proxy_mapa(curso: int | None = Query(default=None)):
     return JSONResponse(status_code=codigo, content=datos)
 
 
+@app.get("/api/mapa-curricular/grafo")
+def proxy_mapa_grafo(request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
+    codigo, datos = _reenviar_json("/mapa-curricular/grafo", metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
 @app.get("/api/matriz-q")
 def proxy_matriz_q(
     request: Request,

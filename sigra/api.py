@@ -27,6 +27,7 @@ from sigra.mapa_curricular import (
     MAPA_CURRICULAR,
     NOMBRE_MAPA,
     RUTAS_ENTRADA_POR_CURSO,
+    construir_grafo_visual_sigra,
     verificar_grafo_sin_ciclos,
 )
 from sigra.matriz_q import obtener_resumen_matriz_q
@@ -149,6 +150,12 @@ def obtener_mapa_curricular(curso: int | None = Query(default=None, ge=1, le=8))
         "habilidades_transversales_mineduc": HABILIDADES_TRANSVERSALES_MINEDUC,
         "nodos": list(MAPA_CURRICULAR.values()),
     }
+
+
+@app.get("/mapa-curricular/grafo")
+def obtener_grafo_mapa_curricular():
+    """Devuelve el grafo liviano del mapa curricular SIGRA (familias, nodos y aristas)."""
+    return construir_grafo_visual_sigra()
 
 
 @app.get("/matriz-q")
