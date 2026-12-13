@@ -204,6 +204,20 @@ async def proxy_informe_grupal(request: Request):
     return JSONResponse(status_code=codigo, content=datos)
 
 
+@app.post("/api/diagnosticos/plan-nivelacion")
+async def proxy_plan_nivelacion(request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
+    # Reenvía el resumen pedagógico anónimo del curso al endpoint de plan de nivelación grupal.
+    cuerpo = await request.body()
+    codigo, datos = _reenviar_json(
+        "/diagnosticos/plan-nivelacion",
+        metodo="POST",
+        cuerpo=cuerpo if cuerpo else b"{}",
+    )
+    return JSONResponse(status_code=codigo, content=datos)
+
+
 @app.post("/api/diagnosticos/explicacion-local")
 async def proxy_explicacion_local(request: Request):
     if not _hay_sesion_docente(request):

@@ -13,6 +13,7 @@ from sigra.esquemas import (
     ExplicacionLocalEntrada,
     InformeGrupalEntrada,
     InicioDiagnosticoEntrada,
+    PlanNivelacionGrupalEntrada,
     RespuestaConsulta,
     RespuestaDiagnosticoEntrada,
     SaludRespuesta,
@@ -219,6 +220,29 @@ def informe_grupal_diagnostico(entrada: InformeGrupalEntrada):
             }
         )
     return construir_informe_grupal(entrada.curso, items)
+
+
+@app.post("/diagnosticos/plan-nivelacion", response_model=RespuestaConsulta)
+def plan_nivelacion_grupal(entrada: PlanNivelacionGrupalEntrada):
+    """Genera un plan de nivelación grupal con RAG/Gemini a partir del resumen anónimo del curso.
+
+    Recibe parámetros pedagógicos y de calendarización sin datos personales y delega la
+    redacción estructurada al motor RAG/Gemini.
+    """
+    # Delega la generación del plan grupal al motor RAG manteniendo el contrato RespuestaConsulta.
+    respuesta_rag = motor_por_defecto.generar_plan_nivelacion_grupal(
+        curso=entrada.curso,
+        total_estudiantes=entrada.total_estudiantes,
+        semanas=entrada.semanas,
+        clases_por_semana=entrada.clases_por_semana,
+        minutos_por_clase=entrada.minutos_por_clase,
+        preguntas_diagnostico=entrada.preguntas_diagnostico,
+        oas_prioritarios=entrada.oas_prioritarios,
+        resumen_familias=entrada.resumen_familias,
+        errores_frecuentes=entrada.errores_frecuentes,
+        agrupamientos_resumen=entrada.agrupamientos_resumen,
+    )
+    return RespuestaConsulta(**respuesta_rag)
 
 
 @app.get("/diagnosticos/{sesion_id}/resultado")

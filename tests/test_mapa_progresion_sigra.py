@@ -809,3 +809,59 @@ def test_interfaz_analisis_docente_y_renderizador_seguro():
     assert "obtenerDesarrolloParaExplicacion" not in html
 
 
+def test_plan_nivelacion_grupal_parametrizable_y_validaciones(cliente_api):
+    """POST /diagnosticos/plan-nivelacion genera plan con 3 hitos según horario y rechaza 422."""
+    r_ok = cliente_api.post(
+        "/diagnosticos/plan-nivelacion",
+        json={
+            "curso": 5,
+            "total_estudiantes": 28,
+            "semanas": 4,
+            "clases_por_semana": 2,
+            "minutos_por_clase": 60,
+            "preguntas_diagnostico": 30,
+            "oas_prioritarios": ["MA04 OA 06", "MA04 OA 18"],
+            "resumen_familias": ["Sentido Numérico: 12/28 consolidado, 10 requiere apoyo"],
+            "errores_frecuentes": ["Multiplica en lugar de dividir en reparto equitativo"],
+            "agrupamientos_resumen": ["Apoyo focalizado en Sentido Numérico: 10 estudiante(s)"],
+        },
+    )
+    assert r_ok.status_code == 200
+    datos = r_ok.json()
+    assert datos["formato"] == "plan_grupal"
+    assert datos["sin_respaldo"] is False
+    assert len(datos["fuentes"]) >= 1
+    assert "Diagnóstico Inicial" in datos["respuesta"]
+    assert "Diagnóstico Intermedio" in datos["respuesta"]
+    assert "Diagnóstico Final" in datos["respuesta"]
+    assert "60" in datos["respuesta"]
+    assert "30" in datos["respuesta"]
+
+    # Rechazo 422 por rangos inválidos y por campo personal prohibido (extra="forbid")
+    for invalido in [
+        {"curso": 5, "total_estudiantes": 20, "semanas": 20},
+        {"curso": 5, "total_estudiantes": 20, "minutos_por_clase": 10},
+        {"curso": 5, "total_estudiantes": 20, "nombre": "Ana"},
+    ]:
+        r_422 = cliente_api.post("/diagnosticos/plan-nivelacion", json=invalido)
+        assert r_422.status_code == 422
+
+
+def test_interfaz_controles_plan_nivelacion_grupal():
+    """Verifica la presencia de los controles parametrizables del plan grupal en index.html."""
+    from pathlib import Path
+
+    html = (Path(__file__).resolve().parent.parent / "interfaz" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    for marcador in (
+        'id="plan-semanas"',
+        'id="plan-clases-semana"',
+        'id="plan-minutos-clase"',
+        'id="plan-preguntas-diagnostico"',
+        'id="btn-plan-nivelacion"',
+        "/api/diagnosticos/plan-nivelacion",
+    ):
+        assert marcador in html
+
+

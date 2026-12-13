@@ -781,6 +781,63 @@
       margin-bottom: 0.7rem;
     }
 
+    .tarjeta-plan-nivelacion {
+      background: #ffffff;
+      border: 1px solid var(--border-docente);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-top: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tarjeta-plan-nivelacion h4 {
+      margin: 0 0 0.35rem;
+      color: var(--primary-docente);
+    }
+
+    .grid-plan-nivelacion {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0 0.9rem;
+    }
+
+    .campo-plan-nivelacion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .campo-plan-nivelacion label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-docente);
+      margin: 0;
+    }
+
+    .campo-plan-nivelacion input,
+    .campo-plan-nivelacion select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-docente);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      color: var(--text-docente);
+    }
+
+    .acciones-plan-nivelacion {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #salida-plan-nivelacion {
+      margin-top: 0.9rem;
+    }
+
     /* Pantalla de cierre estudiantil celebratoria y cálida */
     .panel-cierre-estudiante {
       text-align: center;
@@ -1312,6 +1369,8 @@
     let nombreEstudianteLocal = "";
     let ultimoResultado = null;
     let ultimaExplicacionRag = null;
+    let ultimoInformeGrupal = null;
+    let ultimoPlanNivelacion = null;
     let fechaUltimoInforme = "";
     let preguntaActual = null;
     // Controla el recordatorio suave de pizarra (máximo 1 vez por pregunta, sin bloquear el envío).
@@ -2961,6 +3020,8 @@
       });
 
       if (!sesionesParaCurso.length) {
+        ultimoInformeGrupal = null;
+        ultimoPlanNivelacion = null;
         panelInformeGrupal.classList.remove("oculto");
         panelInformeGrupal.innerHTML = "<p class='meta'>Carga al menos un archivo <code>.json</code> o completa un diagnóstico del curso antes de consultar el informe grupal.</p>";
         return;
@@ -2976,6 +3037,8 @@
           : { etiqueta_anonima: etiqueta, sesion_id: s.sesion_id };
       });
 
+      ultimoInformeGrupal = null;
+      ultimoPlanNivelacion = null;
       panelInformeGrupal.classList.remove("oculto");
       panelInformeGrupal.innerHTML = "<p class='meta'>Generando agrupamientos flexibles del curso (solo etiquetas anónimas hacia la API)...</p>";
 
@@ -2995,6 +3058,9 @@
           panelInformeGrupal.innerHTML = `<div class="aviso">${escaparHtml(d.mensaje || "No se pudo generar el informe grupal.")}</div>`;
           return;
         }
+
+        ultimoInformeGrupal = d;
+        ultimoPlanNivelacion = null;
 
         const filasFamGrupo = (d.resumen_por_familia || []).map(f => `
           <tr>
@@ -3034,14 +3100,281 @@
           <h4>Agrupamientos flexibles sugeridos</h4>
           ${gruposHtml}
           ${recsGrupoHtml ? `<h4>Recomendaciones docentes para el curso</h4>${recsGrupoHtml}` : ""}
+          <section class="tarjeta-plan-nivelacion" aria-labelledby="titulo-plan-nivelacion">
+            <h4 id="titulo-plan-nivelacion">Planificar nivelación del curso (Gemini + RAG)</h4>
+            <p class="meta" style="margin:0 0 0.5rem;">
+              Diseña un plan de nivelación estructurado usando solo métricas agregadas y anónimas del curso (sin nombres de estudiantes).
+            </p>
+            <div class="grid-plan-nivelacion">
+              <div class="campo-plan-nivelacion">
+                <label for="plan-semanas">Semanas disponibles</label>
+                <input id="plan-semanas" type="number" min="1" max="12" value="3" />
+              </div>
+              <div class="campo-plan-nivelacion">
+                <label for="plan-clases-semana">Clases por semana</label>
+                <input id="plan-clases-semana" type="number" min="1" max="6" value="3" />
+              </div>
+              <div class="campo-plan-nivelacion">
+                <label for="plan-minutos-clase">Minutos por clase</label>
+                <input id="plan-minutos-clase" type="number" min="30" max="180" step="5" value="90" />
+              </div>
+              <div class="campo-plan-nivelacion">
+                <label for="plan-preguntas-diagnostico">Diagnóstico en los 3 hitos</label>
+                <select id="plan-preguntas-diagnostico">
+                  <option value="20" selected>Completo (20 preguntas)</option>
+                  <option value="30">Completo (30 preguntas)</option>
+                </select>
+              </div>
+            </div>
+            <div class="acciones-plan-nivelacion">
+              <button id="btn-plan-nivelacion" type="button">Diseñar plan de nivelación del curso (Gemini + RAG)</button>
+              <button id="btn-descargar-plan-nivelacion" type="button" class="btn-secundario oculto">Descargar plan de nivelación (.html)</button>
+            </div>
+            <div id="salida-plan-nivelacion"></div>
+          </section>
           <div class="nota-no-degradacion">
             <strong>Principio pedagógico y privacidad:</strong> ${escaparHtml(d.criterio_no_degradacion_global || "")} ${escaparHtml(d.nota_privacidad || "")}
           </div>
         `;
+
+        const btnPlanNivelacion = document.getElementById("btn-plan-nivelacion");
+        const btnDescargarPlan = document.getElementById("btn-descargar-plan-nivelacion");
+        if (btnPlanNivelacion) {
+          btnPlanNivelacion.addEventListener("click", solicitarPlanNivelacionCurso);
+        }
+        if (btnDescargarPlan) {
+          btnDescargarPlan.addEventListener("click", descargarHtmlPlanNivelacion);
+        }
       } catch {
+        ultimoInformeGrupal = null;
+        ultimoPlanNivelacion = null;
         panelInformeGrupal.innerHTML = "<div class='aviso'>Error de red al consultar el informe grupal.</div>";
       }
     });
+
+    function construirCuerpoAnonimoPlanNivelacion(informe, parametros) {
+      // 100 % anónimo: extrae únicamente códigos OA, conteos agregados y descripciones pedagógicas; JAMÁS nombres reales ni etiquetas personales.
+      const oasUnicos = [];
+      const vistosOa = new Set();
+      (informe.brechas_comunes || []).forEach((b) => {
+        if (!b || typeof b !== "object") return;
+        const codigo = b.tipo === "oa" ? b.identificador : b.oa;
+        const limpio = codigo ? String(codigo).trim() : "";
+        if (limpio && !vistosOa.has(limpio)) {
+          vistosOa.add(limpio);
+          oasUnicos.push(limpio);
+        }
+      });
+
+      const resumenFamilias = (informe.resumen_por_familia || [])
+        .map((f) => {
+          if (!f || typeof f !== "object") return "";
+          const nombre = String(f.familia_nombre || "Familia").trim();
+          const total = Number(f.total_evaluados || 0);
+          const consolidado = Number(f.consolidado || 0);
+          const enVerificacion = Number(f.en_verificacion || 0);
+          const requiereApoyo = Number(f.requiere_apoyo || 0);
+          const detalles = [`${consolidado}/${total} consolidado`];
+          if (enVerificacion > 0) detalles.push(`${enVerificacion} en verificación`);
+          detalles.push(`${requiereApoyo} requiere apoyo`);
+          return `${nombre}: ${detalles.join(", ")}`;
+        })
+        .filter(Boolean)
+        .slice(0, 8);
+
+      const erroresFrecuentes = (informe.posibles_errores_frecuentes_grupo || [])
+        .map((e) => {
+          if (typeof e === "string") return e.trim();
+          if (e && typeof e === "object" && e.error_conceptual) {
+            return String(e.error_conceptual).trim();
+          }
+          return "";
+        })
+        .filter(Boolean)
+        .slice(0, 8);
+
+      const agrupamientosResumen = (informe.agrupamientos_flexibles || [])
+        .map((g) => {
+          if (!g || typeof g !== "object") return "";
+          const nombreGrupo = String(g.nombre_grupo || "Grupo de apoyo").trim();
+          const cantidad = Number(g.cantidad_estudiantes || 0);
+          const oasFoco = Array.isArray(g.oas_foco)
+            ? g.oas_foco.map((oa) => String(oa || "").trim()).filter(Boolean).slice(0, 3)
+            : [];
+          const sufijoFoco = oasFoco.length ? ` — foco ${oasFoco.join(", ")}` : "";
+          return `${nombreGrupo}: ${cantidad} estudiante(s)${sufijoFoco}`;
+        })
+        .filter(Boolean)
+        .slice(0, 8);
+
+      return {
+        curso: Number(informe.curso),
+        total_estudiantes: Number(informe.total_estudiantes || 1),
+        semanas: parametros.semanas,
+        clases_por_semana: parametros.clases_por_semana,
+        minutos_por_clase: parametros.minutos_por_clase,
+        preguntas_diagnostico: parametros.preguntas_diagnostico,
+        oas_prioritarios: oasUnicos.slice(0, 6),
+        resumen_familias: resumenFamilias,
+        errores_frecuentes: erroresFrecuentes,
+        agrupamientos_resumen: agrupamientosResumen
+      };
+    }
+
+    async function solicitarPlanNivelacionCurso() {
+      const salida = document.getElementById("salida-plan-nivelacion");
+      const btnPlan = document.getElementById("btn-plan-nivelacion");
+      const btnDescargar = document.getElementById("btn-descargar-plan-nivelacion");
+      if (!salida || !ultimoInformeGrupal) return;
+
+      const semanas = Number(document.getElementById("plan-semanas")?.value);
+      const clasesPorSemana = Number(document.getElementById("plan-clases-semana")?.value);
+      const minutosPorClase = Number(document.getElementById("plan-minutos-clase")?.value);
+      const preguntasDiagnostico = Number(document.getElementById("plan-preguntas-diagnostico")?.value);
+
+      const erroresValidacion = [];
+      if (!Number.isInteger(semanas) || semanas < 1 || semanas > 12) {
+        erroresValidacion.push("Semanas disponibles debe ser un número entero entre 1 y 12.");
+      }
+      if (!Number.isInteger(clasesPorSemana) || clasesPorSemana < 1 || clasesPorSemana > 6) {
+        erroresValidacion.push("Clases por semana debe ser un número entero entre 1 y 6.");
+      }
+      if (!Number.isInteger(minutosPorClase) || minutosPorClase < 30 || minutosPorClase > 180) {
+        erroresValidacion.push("Minutos por clase debe ser un número entero entre 30 y 180.");
+      }
+      if (preguntasDiagnostico !== 20 && preguntasDiagnostico !== 30) {
+        erroresValidacion.push("Diagnóstico en los 3 hitos debe ser 20 o 30 preguntas.");
+      }
+
+      if (erroresValidacion.length) {
+        salida.innerHTML = `<div class="aviso"><strong>Revisa los parámetros del plan:</strong> ${escaparHtml(erroresValidacion.join(" "))}</div>`;
+        return;
+      }
+
+      const cuerpoPlan = construirCuerpoAnonimoPlanNivelacion(ultimoInformeGrupal, {
+        semanas,
+        clases_por_semana: clasesPorSemana,
+        minutos_por_clase: minutosPorClase,
+        preguntas_diagnostico: preguntasDiagnostico
+      });
+
+      ultimoPlanNivelacion = null;
+      if (btnDescargar) btnDescargar.classList.add("oculto");
+      if (btnPlan) btnPlan.disabled = true;
+      salida.innerHTML = "<p class='meta'>Diseñando plan de nivelación del curso (Gemini + RAG) con datos 100 % anónimos...</p>";
+
+      try {
+        const r = await fetch("/api/diagnosticos/plan-nivelacion", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cuerpoPlan)
+        });
+        const d = await r.json();
+        if (!r.ok) {
+          salida.innerHTML = `<div class="aviso"><strong>Plan de nivelación no disponible (${escaparHtml(d.codigo || r.status)}):</strong> ${escaparHtml(d.mensaje || "No se pudo generar el plan de nivelación.")}</div>`;
+          return;
+        }
+
+        const fechaLocal = new Date().toLocaleString("es-CL", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        ultimoPlanNivelacion = {
+          ...d,
+          parametros: cuerpoPlan,
+          fecha_local: fechaLocal
+        };
+
+        salida.innerHTML = `
+          <div class="respuesta-rag">${renderizarTextoAnalisisDocente(d.respuesta, { usarKatex: true })}</div>
+          <p class="meta">Modo RAG: <strong>${escaparHtml(d.modo)}</strong> | Fuentes: ${escaparHtml((d.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(d.trace_id)}</code></p>
+        `;
+        aplicarRenderMatematicoContenedor(salida.querySelector(".respuesta-rag"));
+        if (btnDescargar) btnDescargar.classList.remove("oculto");
+      } catch {
+        salida.innerHTML = "<div class='aviso'>Error de red al solicitar el plan de nivelación del curso.</div>";
+      } finally {
+        if (btnPlan) btnPlan.disabled = false;
+      }
+    }
+
+    function generarHtmlPlanNivelacionLocal() {
+      const plan = ultimoPlanNivelacion;
+      const p = plan.parametros || {};
+      const cursoSeguro = escaparHtml(p.curso || ultimoInformeGrupal?.curso || "");
+      const totalEstudiantesSeguro = escaparHtml(p.total_estudiantes || ultimoInformeGrupal?.total_estudiantes || 1);
+      const fechaSegura = escaparHtml(plan.fecha_local || "");
+      const oasPrioritariosTexto = (p.oas_prioritarios || []).length
+        ? escaparHtml(p.oas_prioritarios.join(", "))
+        : "Sin brechas priorizadas registradas";
+
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Nivelación SIGRA 2.0 — ${cursoSeguro}.º básico</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1f2937; background: #fff; margin: 2rem auto; max-width: 860px; padding: 0 1rem; line-height: 1.55; }
+    h1 { color: #1d4ed8; margin: 0 0 0.3rem; font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.35rem; color: #1e3a8a; }
+    .encabezado { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
+    .aviso-privacidad { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 0.65rem 0.9rem; font-size: 0.88rem; margin: 0.85rem 0; }
+    .respuesta-rag { white-space: pre-line; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 1rem; }
+    .respuesta-rag p { margin: 0 0 0.65rem; }
+    .respuesta-rag p:last-child { margin-bottom: 0; }
+    .respuesta-rag code { background: #e5e7eb; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    .meta { color: #6b7280; font-size: 0.88rem; }
+    .frac-math { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.14em; line-height: 1.05; font-size: 0.92em; }
+    .frac-math .num { padding: 0 0.2em 0.08em; border-bottom: 1.4px solid currentColor; }
+    .frac-math .den { padding: 0.08em 0.2em 0; }
+    .mixto-math { display: inline-flex; align-items: center; gap: 0.14em; vertical-align: middle; }
+    .raiz-math { display: inline-flex; align-items: baseline; white-space: nowrap; }
+    .raiz-math .radicando { border-top: 1.4px solid currentColor; padding: 0 0.16em; margin-left: -0.05em; }
+    @media print {
+      body { margin: 0.5rem auto; max-width: 100%; }
+      .encabezado, .respuesta-rag, .aviso-privacidad { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>SIGRA 2.0 — Plan de Nivelación Grupal (${cursoSeguro}.º básico)</h1>
+  <p class="meta">Documento imprimible generado localmente desde el Panel Docente de SIGRA 2.0.</p>
+  <div class="encabezado">
+    <p style="margin:0 0 0.35rem;"><strong>Curso:</strong> ${cursoSeguro}.º básico | <strong>Estudiantes considerados:</strong> ${totalEstudiantesSeguro} | <strong>Fecha:</strong> ${fechaSegura}</p>
+    <p style="margin:0 0 0.35rem;"><strong>Duración:</strong> ${escaparHtml(p.semanas)} semana(s), ${escaparHtml(p.clases_por_semana)} clase(s)/semana, ${escaparHtml(p.minutos_por_clase)} min/clase | <strong>Diagnóstico 3 hitos:</strong> ${escaparHtml(p.preguntas_diagnostico)} preguntas</p>
+    <p style="margin:0;"><strong>OA prioritarios:</strong> ${oasPrioritariosTexto}</p>
+  </div>
+  <div class="aviso-privacidad">
+    <strong>Privacidad:</strong> este plan fue diseñado exclusivamente a partir de estadísticas agregadas y anónimas del curso. Ningún nombre real ni dato personal de estudiantes fue enviado a la API.
+  </div>
+  <section>
+    <h2>Plan de nivelación sugerido (Gemini + RAG)</h2>
+    <div class="respuesta-rag">${renderizarTextoAnalisisDocente(plan.respuesta, { usarKatex: false })}</div>
+    <p class="meta">Modo RAG: <strong>${escaparHtml(plan.modo)}</strong> | Fuentes: ${escaparHtml((plan.fuentes || []).join(", ") || "sin fuentes")} | Trace ID: <code>${escaparHtml(plan.trace_id)}</code></p>
+  </section>
+</body>
+</html>`;
+    }
+
+    function descargarHtmlPlanNivelacion() {
+      if (!ultimoPlanNivelacion) return;
+      const contenido = generarHtmlPlanNivelacionLocal();
+      const blob = new Blob([contenido], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const curso = ultimoPlanNivelacion.parametros?.curso || ultimoInformeGrupal?.curso || "curso";
+      const fechaArchivo = new Date().toISOString().slice(0, 10);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `plan_nivelacion_sigra_${curso}basico_${fechaArchivo}.html`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     document.getElementById("btn-descargar-informe").addEventListener("click", () => {
       if (!ultimoResultado) return;

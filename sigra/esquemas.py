@@ -187,6 +187,95 @@ class InformeGrupalEntrada(BaseModel):
     )
 
 
+class PlanNivelacionGrupalEntrada(BaseModel):
+    """Contrato anónimo para solicitar un plan de nivelación grupal con Gemini + RAG."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    curso: int = Field(
+        ...,
+        ge=1,
+        le=8,
+        strict=True,
+        description="Curso escolar (1.º a 8.º básico).",
+    )
+    total_estudiantes: int = Field(
+        ...,
+        ge=1,
+        le=60,
+        strict=True,
+        description="Cantidad total de estudiantes considerados en el diagnóstico grupal (1 a 60).",
+    )
+    semanas: int = Field(
+        default=3,
+        ge=1,
+        le=12,
+        strict=True,
+        description="Duración del plan de nivelación en semanas (1 a 12).",
+    )
+    clases_por_semana: int = Field(
+        default=3,
+        ge=1,
+        le=6,
+        strict=True,
+        description="Número de clases de Matemática por semana (1 a 6).",
+    )
+    minutos_por_clase: int = Field(
+        default=90,
+        ge=30,
+        le=180,
+        strict=True,
+        description="Duración estimada de cada clase en minutos (30 a 180).",
+    )
+    preguntas_diagnostico: Literal[20, 30] = Field(
+        default=20,
+        description="Cantidad de preguntas del diagnóstico aplicado al curso (20 o 30).",
+    )
+    oas_prioritarios: list[str] = Field(
+        default_factory=list,
+        max_length=6,
+        description="Lista de OA prioritarios detectados en el curso (máximo 6).",
+    )
+    resumen_familias: list[str] = Field(
+        default_factory=list,
+        max_length=8,
+        description="Resumen de resultados por familia curricular SIGRA (máximo 8).",
+    )
+    errores_frecuentes: list[str] = Field(
+        default_factory=list,
+        max_length=8,
+        description="Errores frecuentes observados en el curso (máximo 8).",
+    )
+    agrupamientos_resumen: list[str] = Field(
+        default_factory=list,
+        max_length=8,
+        description="Resumen anónimo de agrupamientos pedagógicos sugeridos (máximo 8).",
+    )
+
+    @field_validator(
+        "oas_prioritarios",
+        "resumen_familias",
+        "errores_frecuentes",
+        "agrupamientos_resumen",
+        mode="before",
+    )
+    @classmethod
+    def limpiar_listas_texto(cls, valor: object) -> object:
+        """Recorta espacios, descarta textos vacíos y acota cada elemento a 300 caracteres."""
+        if valor is None:
+            return []
+        if not isinstance(valor, list):
+            raise ValueError("El campo debe ser una lista de cadenas de texto.")
+        limpios: list[str] = []
+        for item in valor:
+            if not isinstance(item, str):
+                raise ValueError("Cada elemento de la lista debe ser una cadena de texto.")
+            texto = item.strip()
+            if texto:
+                limpios.append(texto[:300])
+        return limpios
+
+
 class EvidenciaErrorItem(BaseModel):
     """Evidencia individual de error, omisión o 'No sé' con su pizarra opcional."""
 
@@ -407,7 +496,7 @@ class RespuestaConsulta(BaseModel):
     curso: int
     nivel_explicacion: str
     modo: Literal["real", "simulado"]
-    formato: Literal["explicacion", "pista", "mini_plan"]
+    formato: Literal["explicacion", "pista", "mini_plan", "plan_grupal"]
     sin_respaldo: bool
     tiene_pizarra: bool = False
     analisis_visual_aplicado: bool = False

@@ -153,3 +153,22 @@ def test_extraer_curso_de_oa_y_citas_agrupadas():
 
     invalida, _ = verificar_citas("Cita inventada [1, 9].", citas)
     assert invalida is False
+
+
+def test_calcular_hitos_plan_grupal():
+    """Verifica el cálculo automático de los 3 hitos según semanas y clases por semana."""
+    from sigra.motor import calcular_hitos_plan_grupal
+
+    hitos_9 = calcular_hitos_plan_grupal(semanas=3, clases_por_semana=3)
+    assert hitos_9 == {
+        "total_clases": 9,
+        "clase_inicial": 1,
+        "clase_intermedia": 5,
+        "clase_final": 9,
+    }
+
+    hitos_8 = calcular_hitos_plan_grupal(semanas=4, clases_por_semana=2)
+    assert hitos_8["total_clases"] == 8
+    assert hitos_8["clase_inicial"] == 1
+    assert hitos_8["clase_intermedia"] == 4
+    assert hitos_8["clase_final"] == 8
