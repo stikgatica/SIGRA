@@ -178,7 +178,7 @@ def clasificar_tipo_habilidad(descripcion: str, indice: int) -> str:
 
 def estado_validacion_por_curso(curso: int) -> str:
     """Asigna el estado de validación curricular según el nivel escolar."""
-    return "fundamentado_bases_mineduc" if curso <= 6 else "validado_docente"
+    return "fundamentado_bases_mineduc"
 
 
 def verificar_grafo_sin_ciclos(nodos: dict[str, dict[str, Any]]) -> list[list[str]]:

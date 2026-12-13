@@ -4,7 +4,7 @@
 
 - **Selección y corrección adaptativa:** motor determinista en Python con **182 OA oficiales** (1.º a 8.º básico), **6 Familias Diagnósticas SIGRA**, **490 microhabilidades**, **364 preguntas comprobables** (Matriz Q: 182 individuales + 182 integradas), diagnóstico cognitivo (CDA en 5 estados), control anti-ciclos y salida explícita `evidencia_insuficiente`.
 - **Apoyo pedagógico docente (RAG + Gemini):** genera análisis pedagógicos para el docente (con lectura visual de hasta 8 pizarras PNG etiquetadas) y planes de nivelación grupal parametrizables (semanas, clases y minutos) con fuentes del corpus, sin intervenir en la decisión diagnóstica. Incluye además una **Esfera 3D interactiva** del mapa curricular en el Panel Docente.
-- **Privacidad y honestidad:** no almacena datos personales en la API ni en la nube (los nombres se manejan solo en local), no emite calificaciones oficiales y registra las relaciones de 1.º a 6.º como `fundamentado_bases_mineduc` y las de 7.º y 8.º básico como `validado_docente`.
+- **Privacidad y honestidad:** no almacena datos personales en la API ni en la nube (los nombres se manejan solo en local), no emite calificaciones oficiales y todas las relaciones curriculares de 1.º a 8.º básico están fundamentadas en las Bases Curriculares MINEDUC (`fundamentado_bases_mineduc`).
 
 ---
 

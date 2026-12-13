@@ -22,10 +22,7 @@ def test_mapa_curricular_sin_ciclos_y_cobertura_completa_1_a_8():
         if ficha.get("tiene_banco_diagnostico"):
             assert len(variantes) >= 2, f"El OA {codigo} debe tener al menos 2 variantes."
             oas_con_banco += 1
-        if ficha["curso"] >= 7:
-            assert ficha["estado_validacion"] == "validado_docente"
-        else:
-            assert ficha["estado_validacion"] == "fundamentado_bases_mineduc"
+        assert ficha["estado_validacion"] == "fundamentado_bases_mineduc"
 
     assert oas_con_banco == 182
     for curso, oas_entrada in RUTAS_ENTRADA_POR_CURSO.items():

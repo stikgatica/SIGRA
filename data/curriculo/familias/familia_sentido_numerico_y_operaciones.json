@@ -8816,7 +8816,7 @@
       ],
       "justificacion_pedagogica": "La extensión a los números enteros en 7.º básico rompe la restricción de los naturales y fundamenta el álgebra lineal y el plano cartesiano.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente"
+      "estado_validacion": "fundamentado_bases_mineduc"
     },
     {
       "codigo": "MA08 OA 01",
@@ -9036,7 +9036,7 @@
       ],
       "justificacion_pedagogica": "La multiplicación y división de enteros en 8.º básico completa la estructura operativa de Z y habilita la operatoria en racionales y el álgebra de enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente"
+      "estado_validacion": "fundamentado_bases_mineduc"
     }
   ]
 }

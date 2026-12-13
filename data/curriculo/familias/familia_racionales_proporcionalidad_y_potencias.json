@@ -4045,7 +4045,7 @@
       },
       "justificacion_pedagogica": "Prioriza la comprensión conceptual y visual de la multiplicación y división de fracciones positivas, vinculándolas con los decimales antes de su uso en problemas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-02-A",
@@ -4245,7 +4245,7 @@
       },
       "justificacion_pedagogica": "Consolida la competencia de modelamiento y resolución de problemas con operatoria multiplicativa en los racionales positivos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-03-A",
@@ -4472,7 +4472,7 @@
       },
       "justificacion_pedagogica": "Desarrolla flexibilidad estratégica en el cálculo de porcentajes, vinculando el eje de Números con proporcionalidad y estadística.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-04-A",
@@ -4688,7 +4688,7 @@
       },
       "justificacion_pedagogica": "Introduce el concepto formal de potencia a través de la base más familiar para el estudiante (el sistema decimal), preparando las leyes de potencias de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-05-A",
@@ -4899,7 +4899,7 @@
       },
       "justificacion_pedagogica": "Unifica el trabajo de enteros y fracciones/decimales positivos en el conjunto completo de los números racionales (Q), pilar del álgebra de 8.º básico y enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-02-A",
@@ -5128,7 +5128,7 @@
       },
       "justificacion_pedagogica": "Construye las propiedades fundamentales de las potencias desde el significado de multiplicación repetida y representaciones geométricas (cuadrados y cubos).",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-03-A",
@@ -5327,7 +5327,7 @@
       },
       "justificacion_pedagogica": "Introduce la radicación de forma geométrica e intuitiva antes de su formalización en números irracionales, conectando directamente con el Teorema de Pitágoras.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-04-A",
@@ -5555,7 +5555,7 @@
       },
       "justificacion_pedagogica": "Culmina la progresión de proporcionalidad y porcentajes en educación básica, desarrollando alfabetización financiera y modelamiento mediante factores multiplicativos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-05-A",

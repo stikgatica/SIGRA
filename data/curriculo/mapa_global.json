@@ -410,8 +410,7 @@
     "total_conexiones_transversales": 287,
     "enlaces_oa_avance_reciprocados": 20,
     "oas_por_estado_validacion": {
-      "fundamentado_bases_mineduc": 146,
-      "validado_docente": 36
+      "fundamentado_bases_mineduc": 182
     },
     "referencias_rotas": 0,
     "ciclos_detectados": 0,
@@ -31881,7 +31880,7 @@
       ],
       "justificacion_pedagogica": "La extensión a los números enteros en 7.º básico rompe la restricción de los naturales y fundamenta el álgebra lineal y el plano cartesiano.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "eje": "Números",
       "habilidad": "Representar",
       "campo_principal": "sentido_numerico_y_operaciones",
@@ -32028,7 +32027,7 @@
       },
       "justificacion_pedagogica": "Prioriza la comprensión conceptual y visual de la multiplicación y división de fracciones positivas, vinculándolas con los decimales antes de su uso en problemas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-02-A",
@@ -32248,7 +32247,7 @@
       },
       "justificacion_pedagogica": "Consolida la competencia de modelamiento y resolución de problemas con operatoria multiplicativa en los racionales positivos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-03-A",
@@ -32494,7 +32493,7 @@
       },
       "justificacion_pedagogica": "Desarrolla flexibilidad estratégica en el cálculo de porcentajes, vinculando el eje de Números con proporcionalidad y estadística.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-04-A",
@@ -32730,7 +32729,7 @@
       },
       "justificacion_pedagogica": "Introduce el concepto formal de potencia a través de la base más familiar para el estudiante (el sistema decimal), preparando las leyes de potencias de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-05-A",
@@ -32968,7 +32967,7 @@
       },
       "justificacion_pedagogica": "Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-06-A",
@@ -33181,7 +33180,7 @@
       },
       "justificacion_pedagogica": "Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-07-A",
@@ -33403,7 +33402,7 @@
       },
       "justificacion_pedagogica": "Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-08-A",
@@ -33620,7 +33619,7 @@
       },
       "justificacion_pedagogica": "Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-09-A",
@@ -33857,7 +33856,7 @@
       },
       "justificacion_pedagogica": "En 7.º básico el estudio de ángulos interiores y exteriores de polígonos integra geometría y generalización algebraica, permitiendo descubrir invariantes (360° exterior) y fórmulas generales ((n - 2)·180°).",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-10-A",
@@ -34074,7 +34073,7 @@
       },
       "justificacion_pedagogica": "El estudio métrico del círculo en 7.º básico introduce la constante π y extiende el perímetro y el área a figuras curvas, habilitando directamente el cálculo de cilindros en 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-11-A",
@@ -34318,7 +34317,7 @@
       },
       "justificacion_pedagogica": "Profundiza la geometría euclidiana sintética en 7.º básico mediante construcciones precisas de elementos secundarios, puntos notables y congruencia, en estrecha relación con círculo y áreas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-12-A",
@@ -34525,7 +34524,7 @@
       },
       "justificacion_pedagogica": "Desarrollar y aplicar las fórmulas de áreas de triángulos, paralelogramos y trapecios en 7.º básico consolida el paso desde estrategias visuales hacia la modelación algebraica de superficies planas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-13-A",
@@ -34744,7 +34743,7 @@
       },
       "justificacion_pedagogica": "Extiende el plano cartesiano a los números enteros e introduce el vector de desplazamiento, conectando el eje de Números (enteros) con las isometrías y funciones de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-14-A",
@@ -34977,7 +34976,7 @@
       },
       "justificacion_pedagogica": "Inicia la estadística inferencial básica en 7.º básico al usar muestras aleatorias y porcentajes para estimar características de una población desconocida.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-15-A",
@@ -35229,7 +35228,7 @@
       },
       "justificacion_pedagogica": "Núcleo de la estadística descriptiva en 7.º básico: reúne las tablas de frecuencia absoluta/relativa con las tres medidas de tendencia central (media, mediana y moda).",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-16-A",
@@ -35474,7 +35473,7 @@
       },
       "justificacion_pedagogica": "Eleva el razonamiento estadístico desde el cálculo algorítmico hacia la toma de decisiones críticas: elegir la medida pertinente, evaluar dispersión (rango) y analizar valores atípicos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-17-A",
@@ -35707,7 +35706,7 @@
       },
       "justificacion_pedagogica": "Formaliza la cuantificación numérica de la probabilidad en 7.º básico a través del enfoque frecuentista y su equivalencia con razones, fracciones, decimales y porcentajes.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-18-A",
@@ -35931,7 +35930,7 @@
       },
       "justificacion_pedagogica": "Conecta el enfoque frecuentista con el modelo teórico (Laplace) apoyado en tablas y diagramas de árbol, consolidando la base conceptual para la combinatoria y probabilidad compuesta de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-19-A",
@@ -36255,7 +36254,7 @@
       ],
       "justificacion_pedagogica": "La multiplicación y división de enteros en 8.º básico completa la estructura operativa de Z y habilita la operatoria en racionales y el álgebra de enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "eje": "Números",
       "habilidad": "Representar",
       "campo_principal": "sentido_numerico_y_operaciones",
@@ -36396,7 +36395,7 @@
       },
       "justificacion_pedagogica": "Unifica el trabajo de enteros y fracciones/decimales positivos en el conjunto completo de los números racionales (Q), pilar del álgebra de 8.º básico y enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-02-A",
@@ -36646,7 +36645,7 @@
       },
       "justificacion_pedagogica": "Construye las propiedades fundamentales de las potencias desde el significado de multiplicación repetida y representaciones geométricas (cuadrados y cubos).",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-03-A",
@@ -36865,7 +36864,7 @@
       },
       "justificacion_pedagogica": "Introduce la radicación de forma geométrica e intuitiva antes de su formalización en números irracionales, conectando directamente con el Teorema de Pitágoras.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-04-A",
@@ -37112,7 +37111,7 @@
       },
       "justificacion_pedagogica": "Culmina la progresión de proporcionalidad y porcentajes en educación básica, desarrollando alfabetización financiera y modelamiento mediante factores multiplicativos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-05-A",
@@ -37346,7 +37345,7 @@
       },
       "justificacion_pedagogica": "Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-06-A",
@@ -37558,7 +37557,7 @@
       },
       "justificacion_pedagogica": "Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-07-A",
@@ -37773,7 +37772,7 @@
       },
       "justificacion_pedagogica": "Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-08-A",
@@ -37997,7 +37996,7 @@
       },
       "justificacion_pedagogica": "Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-09-A",
@@ -38204,7 +38203,7 @@
       },
       "justificacion_pedagogica": "Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-10-A",
@@ -38424,7 +38423,7 @@
       },
       "justificacion_pedagogica": "MA08 OA 11 corona la progresión de Magnitudes y Geometría Métrica de Educación Básica, sintetizando áreas planas (polígonos y círculo), redes 3D y volúmenes en un principio unificador: V = A_base · h.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-11-A",
@@ -38657,7 +38656,7 @@
       },
       "justificacion_pedagogica": "Culmina la geometría métrico-plana de Enseñanza Básica integrando triángulos rectángulos, áreas y raíces cuadradas, y proyectando hacia trigonometría y geometría analítica en Enseñanza Media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-12-A",
@@ -38905,7 +38904,7 @@
       },
       "justificacion_pedagogica": "Formaliza las transformaciones isométricas en el plano cartesiano completo, uniendo el pensamiento geométrico-espacial con la representación simbólica de coordenadas y vectores.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-13-A",
@@ -39127,7 +39126,7 @@
       },
       "justificacion_pedagogica": "Cierra la trayectoria de espacio y transformaciones en Enseñanza Básica integrando composición de isometrías y simetrías de polígonos y poliedros con aplicaciones culturales y artísticas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-14-A",
@@ -39348,7 +39347,7 @@
       },
       "justificacion_pedagogica": "Introduce las medidas de posición (cuartiles y percentiles) y el diagrama de cajón, culminando la estadística descriptiva de enseñanza básica con herramientas potentes para comparar distribuciones.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-15-A",
@@ -39551,7 +39550,7 @@
       },
       "justificacion_pedagogica": "Corona la alfabetización estadística crítica de enseñanza básica: capacita al estudiante para auditar gráficos de medios de comunicación y detectar sesgos o manipulaciones visuales.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-16-A",
@@ -39758,7 +39757,7 @@
       },
       "justificacion_pedagogica": "Cierra el eje de Probabilidad en Educación Básica formalizando el principio combinatorio multiplicativo y su aplicación al cálculo de probabilidades de eventos compuestos.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "validado_docente",
+      "estado_validacion": "fundamentado_bases_mineduc",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-17-A",
