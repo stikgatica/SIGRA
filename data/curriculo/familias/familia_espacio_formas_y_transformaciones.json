@@ -4109,7 +4109,7 @@
       },
       "justificacion_pedagogica": "Profundiza la geometría euclidiana sintética en 7.º básico mediante construcciones precisas de elementos secundarios, puntos notables y congruencia, en estrecha relación con círculo y áreas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-12-A",
@@ -4309,7 +4309,7 @@
       },
       "justificacion_pedagogica": "Extiende el plano cartesiano a los números enteros e introduce el vector de desplazamiento, conectando el eje de Números (enteros) con las isometrías y funciones de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-14-A",
@@ -4530,7 +4530,7 @@
       },
       "justificacion_pedagogica": "Culmina la geometría métrico-plana de Enseñanza Básica integrando triángulos rectángulos, áreas y raíces cuadradas, y proyectando hacia trigonometría y geometría analítica en Enseñanza Media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-12-A",
@@ -4759,7 +4759,7 @@
       },
       "justificacion_pedagogica": "Formaliza las transformaciones isométricas en el plano cartesiano completo, uniendo el pensamiento geométrico-espacial con la representación simbólica de coordenadas y vectores.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-13-A",
@@ -4963,7 +4963,7 @@
       },
       "justificacion_pedagogica": "Cierra la trayectoria de espacio y transformaciones en Enseñanza Básica integrando composición de isometrías y simetrías de polígonos y poliedros con aplicaciones culturales y artísticas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-14-A",

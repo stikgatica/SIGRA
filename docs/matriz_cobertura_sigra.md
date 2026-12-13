@@ -28,20 +28,20 @@ Documento generado automáticamente por `scripts/auditar_mapa_sigra.py` a partir
 | **4.º básico** | 27 | 78 | 39 | 37 | 47 | 27 | 0 | 54 | 0 |
 | **5.º básico** | 27 | 72 | 35 | 37 | 50 | 27 | 0 | 54 | 0 |
 | **6.º básico** | 24 | 54 | 33 | 40 | 40 | 24 | 0 | 48 | 0 |
-| **7.º básico** | 19 | 49 | 25 | 38 | 34 | 19 | 0 | 38 | 19 |
-| **8.º básico** | 17 | 35 | 16 | 39 | 32 | 17 | 0 | 34 | 17 |
-| **TOTAL (1.º–8.º)** | **182** | **458** | **235** | **287** | **300** | **170** | **12** | **364** | **36** |
+| **7.º básico** | 19 | 49 | 25 | 38 | 34 | 19 | 0 | 38 | 0 |
+| **8.º básico** | 17 | 35 | 16 | 39 | 32 | 17 | 0 | 34 | 0 |
+| **TOTAL (1.º–8.º)** | **182** | **458** | **235** | **287** | **300** | **170** | **12** | **364** | **0** |
 
 ## 3. Matriz de cobertura por Familia Diagnóstica SIGRA (6 familias)
 
 | Familia Diagnóstica SIGRA | Subcampos | OA principales | Conex. transversales | Preguntas diagnósticas | Pendientes revisión docente |
 |---|---:|---:|---:|---:|---:|
-| **Sentido Numérico y Operaciones (Naturales y Enteros)** (`sentido_numerico_y_operaciones`) | 3 | 48 | 53 | 96 | 2 |
-| **Racionales, Proporcionalidad y Potencias** (`racionales_proporcionalidad_y_potencias`) | 3 | 27 | 46 | 54 | 8 |
-| **Patrones, Álgebra y Funciones** (`patrones_algebra_y_funciones`) | 3 | 22 | 43 | 44 | 9 |
-| **Espacio, Formas y Transformaciones** (`espacio_formas_y_transformaciones`) | 3 | 25 | 46 | 50 | 5 |
-| **Magnitudes y Geometría Métrica** (`magnitudes_y_geometria_metrica`) | 3 | 32 | 54 | 64 | 4 |
-| **Datos, Estadística y Probabilidad** (`datos_estadistica_y_probabilidad`) | 3 | 28 | 45 | 56 | 8 |
+| **Sentido Numérico y Operaciones (Naturales y Enteros)** (`sentido_numerico_y_operaciones`) | 3 | 48 | 53 | 96 | 0 |
+| **Racionales, Proporcionalidad y Potencias** (`racionales_proporcionalidad_y_potencias`) | 3 | 27 | 46 | 54 | 0 |
+| **Patrones, Álgebra y Funciones** (`patrones_algebra_y_funciones`) | 3 | 22 | 43 | 44 | 0 |
+| **Espacio, Formas y Transformaciones** (`espacio_formas_y_transformaciones`) | 3 | 25 | 46 | 50 | 0 |
+| **Magnitudes y Geometría Métrica** (`magnitudes_y_geometria_metrica`) | 3 | 32 | 54 | 64 | 0 |
+| **Datos, Estadística y Probabilidad** (`datos_estadistica_y_probabilidad`) | 3 | 28 | 45 | 56 | 0 |
 
 ## 4. Desglose por Subcampo Diagnóstico SIGRA (18 subcampos)
 

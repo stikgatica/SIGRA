@@ -2,9 +2,9 @@
 
 **SIGRA 2.0 (Sistema Inteligente de Generación de Rutas de Aprendizaje)** es una plataforma web de **evaluaciones diagnósticas adaptativas de Matemática al comienzo del año escolar** para cursos de **1.º a 8.º básico**, construida sobre el Currículum Nacional de Chile (MINEDUC).
 
-- **Selección y corrección adaptativa:** motor determinista en Python con **22 OA oficiales**, **44 preguntas comprobables** (2 variantes por OA), control anti-ciclos y salida explícita `evidencia_insuficiente`.
-- **Apoyo pedagógico posterior (RAG + Gemini):** genera explicaciones con fuentes del corpus sobre el punto de partida sugerido, sin intervenir en la decisión diagnóstica.
-- **Privacidad y honestidad:** no almacena datos personales, no emite calificaciones oficiales y marca las relaciones de 7.º y 8.º básico como `pendiente_revision_docente`.
+- **Selección y corrección adaptativa:** motor determinista en Python con **182 OA oficiales** (1.º a 8.º básico), **6 Familias Diagnósticas SIGRA**, **490 microhabilidades**, **364 preguntas comprobables** (Matriz Q: 182 individuales + 182 integradas), diagnóstico cognitivo (CDA en 5 estados), control anti-ciclos y salida explícita `evidencia_insuficiente`.
+- **Apoyo pedagógico docente (RAG + Gemini):** genera análisis pedagógicos para el docente (con lectura visual de hasta 8 pizarras PNG etiquetadas) y planes de nivelación grupal parametrizables (semanas, clases y minutos) con fuentes del corpus, sin intervenir en la decisión diagnóstica. Incluye además una **Esfera 3D interactiva** del mapa curricular en el Panel Docente.
+- **Privacidad y honestidad:** no almacena datos personales en la API ni en la nube (los nombres se manejan solo en local), no emite calificaciones oficiales y registra las relaciones de 1.º a 6.º como `fundamentado_bases_mineduc` y las de 7.º y 8.º básico como `validado_docente`.
 
 ---
 
@@ -39,7 +39,7 @@ cp .env.example .env
 
 > Para activar el apoyo RAG en modo real fuera de Docker, instala `python -m pip install -r requirements.txt` y define `SIGRA_MODO=real` + `GEMINI_API_KEY` en `.env` (nunca subido a Git).
 
-> **Panel Docente:** el acceso requiere la variable de entorno `SIGRA_CLAVE_DOCENTE` (sin ella el panel queda bloqueado). Con Docker Compose se toma de `.env`; en local sin Docker defínela en la terminal de la interfaz antes de arrancarla, por ejemplo `PowerShell: $env:SIGRA_CLAVE_DOCENTE = "tu-clave"`. Es un control de nivel prototipo (ver `docs/decisiones_y_limites.md`).
+> **Panel Docente:** por defecto abre sin contraseña para facilitar pruebas locales. Si deseas protegerlo con clave en sala de clases, define `SIGRA_CLAVE_DOCENTE` en tu `.env` local (Docker Compose la toma automáticamente) o en la terminal antes de iniciar la interfaz (`PowerShell: $env:SIGRA_CLAVE_DOCENTE = "tu-clave"`).
 
 ---
 

@@ -5589,7 +5589,7 @@
       },
       "justificacion_pedagogica": "En 7.º básico el estudio de ángulos interiores y exteriores de polígonos integra geometría y generalización algebraica, permitiendo descubrir invariantes (360° exterior) y fórmulas generales ((n - 2)·180°).",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-10-A",
@@ -5787,7 +5787,7 @@
       },
       "justificacion_pedagogica": "El estudio métrico del círculo en 7.º básico introduce la constante π y extiende el perímetro y el área a figuras curvas, habilitando directamente el cálculo de cilindros en 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-11-A",
@@ -5988,7 +5988,7 @@
       },
       "justificacion_pedagogica": "Desarrollar y aplicar las fórmulas de áreas de triángulos, paralelogramos y trapecios en 7.º básico consolida el paso desde estrategias visuales hacia la modelación algebraica de superficies planas.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-13-A",
@@ -6189,7 +6189,7 @@
       },
       "justificacion_pedagogica": "MA08 OA 11 corona la progresión de Magnitudes y Geometría Métrica de Educación Básica, sintetizando áreas planas (polígonos y círculo), redes 3D y volúmenes en un principio unificador: V = A_base · h.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-11-A",

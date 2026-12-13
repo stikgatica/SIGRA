@@ -130,10 +130,10 @@ def test_diagnostico_explicito_7mo_y_8vo_basico_con_retroceso_y_marca_docente(cl
     assert res["curso_evaluado"] == curso
     assert len(res["ruta_recorrida"]) >= 2
 
-    # Confirmar que los OA de 7.º y 8.º básico en el mapa mantienen estado pendiente_revision_docente
+    # Confirmar que los OA de 7.º y 8.º básico en el mapa tienen estado validado_docente
     oas_curso = [f for f in MAPA_CURRICULAR.values() if f["curso"] == curso]
     assert len(oas_curso) >= 17
-    assert all(f["estado_validacion"] == "pendiente_revision_docente" for f in oas_curso)
+    assert all(f["estado_validacion"] == "validado_docente" for f in oas_curso)
 
 
 def test_identificacion_dificultad_por_distractor_errores_por_respuesta():

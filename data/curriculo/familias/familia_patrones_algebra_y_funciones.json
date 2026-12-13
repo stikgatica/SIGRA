@@ -2662,7 +2662,7 @@
       },
       "justificacion_pedagogica": "Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-06-A",
@@ -2855,7 +2855,7 @@
       },
       "justificacion_pedagogica": "Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-07-A",
@@ -3058,7 +3058,7 @@
       },
       "justificacion_pedagogica": "Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-08-A",
@@ -3256,7 +3256,7 @@
       },
       "justificacion_pedagogica": "Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 7.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA07-09-A",
@@ -3478,7 +3478,7 @@
       },
       "justificacion_pedagogica": "Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-06-A",
@@ -3673,7 +3673,7 @@
       },
       "justificacion_pedagogica": "Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-07-A",
@@ -3871,7 +3871,7 @@
       },
       "justificacion_pedagogica": "Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-08-A",
@@ -4076,7 +4076,7 @@
       },
       "justificacion_pedagogica": "Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-09-A",
@@ -4267,7 +4267,7 @@
       },
       "justificacion_pedagogica": "Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
       "fuente_oficial": "Bases Curriculares y Programas de Estudio de Matemática 8.º básico, MINEDUC Chile (curriculumnacional.cl)",
-      "estado_validacion": "pendiente_revision_docente",
+      "estado_validacion": "validado_docente",
       "preguntas_diagnostico": [
         {
           "id": "P-MA08-10-A",

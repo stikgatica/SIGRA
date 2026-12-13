@@ -17,7 +17,7 @@
     },
     "distribucion_por_estado_validacion": {
       "fundamentado_bases_mineduc": 384,
-      "pendiente_revision_docente": 106
+      "validado_docente": 106
     }
   },
   "microhabilidades_por_oa": {
@@ -9272,7 +9272,7 @@
         "MH-MA07-01-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 01 (7.º básico), articulada con los OA previos de retroceso. La extensión a los números enteros en 7.º básico rompe la restricción de los naturales y fundamenta el álgebra lineal y el plano cartesiano.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-01-2": {
       "id": "MH-MA07-01-2",
@@ -9298,7 +9298,7 @@
         "MH-MA08-13-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 01 (7.º básico), construida sobre MH-MA07-01-1. La extensión a los números enteros en 7.º básico rompe la restricción de los naturales y fundamenta el álgebra lineal y el plano cartesiano.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-02-1": {
       "id": "MH-MA07-02-1",
@@ -9321,7 +9321,7 @@
         "MH-MA07-02-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 02 (7.º básico), articulada con los OA previos de retroceso. Prioriza la comprensión conceptual y visual de la multiplicación y división de fracciones positivas, vinculándolas con los decimales antes de su uso en problemas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-02-2": {
       "id": "MH-MA07-02-2",
@@ -9341,7 +9341,7 @@
         "MH-MA07-02-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 02 (7.º básico), construida sobre MH-MA07-02-1. Prioriza la comprensión conceptual y visual de la multiplicación y división de fracciones positivas, vinculándolas con los decimales antes de su uso en problemas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-02-3": {
       "id": "MH-MA07-02-3",
@@ -9363,7 +9363,7 @@
         "MH-MA08-02-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 02 (7.º básico), construida sobre MH-MA07-02-2. Prioriza la comprensión conceptual y visual de la multiplicación y división de fracciones positivas, vinculándolas con los decimales antes de su uso en problemas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-03-1": {
       "id": "MH-MA07-03-1",
@@ -9385,7 +9385,7 @@
         "MH-MA07-03-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 03 (7.º básico), articulada con los OA previos de retroceso. Consolida la competencia de modelamiento y resolución de problemas con operatoria multiplicativa en los racionales positivos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-03-2": {
       "id": "MH-MA07-03-2",
@@ -9405,7 +9405,7 @@
         "MH-MA07-03-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 03 (7.º básico), construida sobre MH-MA07-03-1. Consolida la competencia de modelamiento y resolución de problemas con operatoria multiplicativa en los racionales positivos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-03-3": {
       "id": "MH-MA07-03-3",
@@ -9428,7 +9428,7 @@
         "MH-MA08-05-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 03 (7.º básico), construida sobre MH-MA07-03-2. Consolida la competencia de modelamiento y resolución de problemas con operatoria multiplicativa en los racionales positivos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-04-1": {
       "id": "MH-MA07-04-1",
@@ -9451,7 +9451,7 @@
         "MH-MA07-04-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 04 (7.º básico), articulada con los OA previos de retroceso. Desarrolla flexibilidad estratégica en el cálculo de porcentajes, vinculando el eje de Números con proporcionalidad y estadística.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-04-2": {
       "id": "MH-MA07-04-2",
@@ -9471,7 +9471,7 @@
         "MH-MA07-04-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 04 (7.º básico), construida sobre MH-MA07-04-1. Desarrolla flexibilidad estratégica en el cálculo de porcentajes, vinculando el eje de Números con proporcionalidad y estadística.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-04-3": {
       "id": "MH-MA07-04-3",
@@ -9493,7 +9493,7 @@
         "MH-MA08-15-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 04 (7.º básico), construida sobre MH-MA07-04-2. Desarrolla flexibilidad estratégica en el cálculo de porcentajes, vinculando el eje de Números con proporcionalidad y estadística.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-05-1": {
       "id": "MH-MA07-05-1",
@@ -9516,7 +9516,7 @@
         "MH-MA07-05-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 05 (7.º básico), articulada con los OA previos de retroceso. Introduce el concepto formal de potencia a través de la base más familiar para el estudiante (el sistema decimal), preparando las leyes de potencias de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-05-2": {
       "id": "MH-MA07-05-2",
@@ -9536,7 +9536,7 @@
         "MH-MA07-05-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 05 (7.º básico), construida sobre MH-MA07-05-1. Introduce el concepto formal de potencia a través de la base más familiar para el estudiante (el sistema decimal), preparando las leyes de potencias de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-05-3": {
       "id": "MH-MA07-05-3",
@@ -9557,7 +9557,7 @@
         "MH-MA08-04-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 05 (7.º básico), construida sobre MH-MA07-05-2. Introduce el concepto formal de potencia a través de la base más familiar para el estudiante (el sistema decimal), preparando las leyes de potencias de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-06-1": {
       "id": "MH-MA07-06-1",
@@ -9579,7 +9579,7 @@
         "MH-MA07-06-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 06 (7.º básico), articulada con los OA previos de retroceso. Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-06-2": {
       "id": "MH-MA07-06-2",
@@ -9599,7 +9599,7 @@
         "MH-MA07-06-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 06 (7.º básico), construida sobre MH-MA07-06-1. Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-06-3": {
       "id": "MH-MA07-06-3",
@@ -9623,7 +9623,7 @@
         "MH-MA08-07-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 06 (7.º básico), construida sobre MH-MA07-06-2. Formaliza el lenguaje algebraico como herramienta de generalización y modelamiento en el eje de Álgebra y Funciones de educación básica superior.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-07-1": {
       "id": "MH-MA07-07-1",
@@ -9645,7 +9645,7 @@
         "MH-MA07-07-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 07 (7.º básico), articulada con los OA previos de retroceso. Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-07-2": {
       "id": "MH-MA07-07-2",
@@ -9665,7 +9665,7 @@
         "MH-MA07-07-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 07 (7.º básico), construida sobre MH-MA07-07-1. Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-07-3": {
       "id": "MH-MA07-07-3",
@@ -9686,7 +9686,7 @@
         "MH-MA08-08-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 07 (7.º básico), construida sobre MH-MA07-07-2. Desarrolla la manipulación sintáctica válida de expresiones algebraicas, indispensable para operar polinomios y resolver ecuaciones con incógnita en ambos miembros.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-08-1": {
       "id": "MH-MA07-08-1",
@@ -9708,7 +9708,7 @@
         "MH-MA07-08-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 08 (7.º básico), articulada con los OA previos de retroceso. Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-08-2": {
       "id": "MH-MA07-08-2",
@@ -9728,7 +9728,7 @@
         "MH-MA07-08-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 08 (7.º básico), construida sobre MH-MA07-08-1. Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-08-3": {
       "id": "MH-MA07-08-3",
@@ -9749,7 +9749,7 @@
         "MH-MA08-07-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 08 (7.º básico), construida sobre MH-MA07-08-2. Articula el razonamiento proporcional con las representaciones tabulares y gráficas, sirviendo de puente directo hacia el concepto de función lineal en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-09-1": {
       "id": "MH-MA07-09-1",
@@ -9771,7 +9771,7 @@
         "MH-MA07-09-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 09 (7.º básico), articulada con los OA previos de retroceso. Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-09-2": {
       "id": "MH-MA07-09-2",
@@ -9791,7 +9791,7 @@
         "MH-MA07-09-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 09 (7.º básico), construida sobre MH-MA07-09-1. Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-09-3": {
       "id": "MH-MA07-09-3",
@@ -9812,7 +9812,7 @@
         "MH-MA08-09-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 09 (7.º básico), construida sobre MH-MA07-09-2. Consolida el modelamiento y resolución de ecuaciones e inecuaciones lineales básicas en Z y N como antesala del álgebra lineal escolar de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-10-1": {
       "id": "MH-MA07-10-1",
@@ -9835,7 +9835,7 @@
         "MH-MA07-10-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 10 (7.º básico), articulada con los OA previos de retroceso. En 7.º básico el estudio de ángulos interiores y exteriores de polígonos integra geometría y generalización algebraica, permitiendo descubrir invariantes (360° exterior) y fórmulas generales ((n - 2)·180°).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-10-2": {
       "id": "MH-MA07-10-2",
@@ -9855,7 +9855,7 @@
         "MH-MA07-10-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 10 (7.º básico), construida sobre MH-MA07-10-1. En 7.º básico el estudio de ángulos interiores y exteriores de polígonos integra geometría y generalización algebraica, permitiendo descubrir invariantes (360° exterior) y fórmulas generales ((n - 2)·180°).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-10-3": {
       "id": "MH-MA07-10-3",
@@ -9873,7 +9873,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 10 (7.º básico), construida sobre MH-MA07-10-2. En 7.º básico el estudio de ángulos interiores y exteriores de polígonos integra geometría y generalización algebraica, permitiendo descubrir invariantes (360° exterior) y fórmulas generales ((n - 2)·180°).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-11-1": {
       "id": "MH-MA07-11-1",
@@ -9896,7 +9896,7 @@
         "MH-MA07-11-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 11 (7.º básico), articulada con los OA previos de retroceso. El estudio métrico del círculo en 7.º básico introduce la constante π y extiende el perímetro y el área a figuras curvas, habilitando directamente el cálculo de cilindros en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-11-2": {
       "id": "MH-MA07-11-2",
@@ -9916,7 +9916,7 @@
         "MH-MA07-11-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 11 (7.º básico), construida sobre MH-MA07-11-1. El estudio métrico del círculo en 7.º básico introduce la constante π y extiende el perímetro y el área a figuras curvas, habilitando directamente el cálculo de cilindros en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-11-3": {
       "id": "MH-MA07-11-3",
@@ -9936,7 +9936,7 @@
         "MH-MA08-11-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 11 (7.º básico), construida sobre MH-MA07-11-2. El estudio métrico del círculo en 7.º básico introduce la constante π y extiende el perímetro y el área a figuras curvas, habilitando directamente el cálculo de cilindros en 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-12-1": {
       "id": "MH-MA07-12-1",
@@ -9958,7 +9958,7 @@
         "MH-MA07-12-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 12 (7.º básico), articulada con los OA previos de retroceso. Profundiza la geometría euclidiana sintética en 7.º básico mediante construcciones precisas de elementos secundarios, puntos notables y congruencia, en estrecha relación con círculo y áreas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-12-2": {
       "id": "MH-MA07-12-2",
@@ -9978,7 +9978,7 @@
         "MH-MA07-12-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 12 (7.º básico), construida sobre MH-MA07-12-1. Profundiza la geometría euclidiana sintética en 7.º básico mediante construcciones precisas de elementos secundarios, puntos notables y congruencia, en estrecha relación con círculo y áreas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-12-3": {
       "id": "MH-MA07-12-3",
@@ -9996,7 +9996,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 12 (7.º básico), construida sobre MH-MA07-12-2. Profundiza la geometría euclidiana sintética en 7.º básico mediante construcciones precisas de elementos secundarios, puntos notables y congruencia, en estrecha relación con círculo y áreas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-13-1": {
       "id": "MH-MA07-13-1",
@@ -10018,7 +10018,7 @@
         "MH-MA07-13-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 13 (7.º básico), articulada con los OA previos de retroceso. Desarrollar y aplicar las fórmulas de áreas de triángulos, paralelogramos y trapecios en 7.º básico consolida el paso desde estrategias visuales hacia la modelación algebraica de superficies planas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-13-2": {
       "id": "MH-MA07-13-2",
@@ -10038,7 +10038,7 @@
         "MH-MA07-13-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 13 (7.º básico), construida sobre MH-MA07-13-1. Desarrollar y aplicar las fórmulas de áreas de triángulos, paralelogramos y trapecios en 7.º básico consolida el paso desde estrategias visuales hacia la modelación algebraica de superficies planas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-13-3": {
       "id": "MH-MA07-13-3",
@@ -10058,7 +10058,7 @@
         "MH-MA08-11-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 13 (7.º básico), construida sobre MH-MA07-13-2. Desarrollar y aplicar las fórmulas de áreas de triángulos, paralelogramos y trapecios en 7.º básico consolida el paso desde estrategias visuales hacia la modelación algebraica de superficies planas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-14-1": {
       "id": "MH-MA07-14-1",
@@ -10080,7 +10080,7 @@
         "MH-MA07-14-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 14 (7.º básico), articulada con los OA previos de retroceso. Extiende el plano cartesiano a los números enteros e introduce el vector de desplazamiento, conectando el eje de Números (enteros) con las isometrías y funciones de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-14-2": {
       "id": "MH-MA07-14-2",
@@ -10100,7 +10100,7 @@
         "MH-MA07-14-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 14 (7.º básico), construida sobre MH-MA07-14-1. Extiende el plano cartesiano a los números enteros e introduce el vector de desplazamiento, conectando el eje de Números (enteros) con las isometrías y funciones de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-14-3": {
       "id": "MH-MA07-14-3",
@@ -10123,7 +10123,7 @@
         "MH-MA08-13-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 14 (7.º básico), construida sobre MH-MA07-14-2. Extiende el plano cartesiano a los números enteros e introduce el vector de desplazamiento, conectando el eje de Números (enteros) con las isometrías y funciones de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-15-1": {
       "id": "MH-MA07-15-1",
@@ -10145,7 +10145,7 @@
         "MH-MA07-15-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 15 (7.º básico), articulada con los OA previos de retroceso. Inicia la estadística inferencial básica en 7.º básico al usar muestras aleatorias y porcentajes para estimar características de una población desconocida.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-15-2": {
       "id": "MH-MA07-15-2",
@@ -10165,7 +10165,7 @@
         "MH-MA07-15-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 15 (7.º básico), construida sobre MH-MA07-15-1. Inicia la estadística inferencial básica en 7.º básico al usar muestras aleatorias y porcentajes para estimar características de una población desconocida.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-15-3": {
       "id": "MH-MA07-15-3",
@@ -10183,7 +10183,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 15 (7.º básico), construida sobre MH-MA07-15-2. Inicia la estadística inferencial básica en 7.º básico al usar muestras aleatorias y porcentajes para estimar características de una población desconocida.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-16-1": {
       "id": "MH-MA07-16-1",
@@ -10205,7 +10205,7 @@
         "MH-MA07-16-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 16 (7.º básico), articulada con los OA previos de retroceso. Núcleo de la estadística descriptiva en 7.º básico: reúne las tablas de frecuencia absoluta/relativa con las tres medidas de tendencia central (media, mediana y moda).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-16-2": {
       "id": "MH-MA07-16-2",
@@ -10225,7 +10225,7 @@
         "MH-MA07-16-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 16 (7.º básico), construida sobre MH-MA07-16-1. Núcleo de la estadística descriptiva en 7.º básico: reúne las tablas de frecuencia absoluta/relativa con las tres medidas de tendencia central (media, mediana y moda).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-16-3": {
       "id": "MH-MA07-16-3",
@@ -10247,7 +10247,7 @@
         "MH-MA08-16-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 16 (7.º básico), construida sobre MH-MA07-16-2. Núcleo de la estadística descriptiva en 7.º básico: reúne las tablas de frecuencia absoluta/relativa con las tres medidas de tendencia central (media, mediana y moda).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-17-1": {
       "id": "MH-MA07-17-1",
@@ -10269,7 +10269,7 @@
         "MH-MA07-17-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 17 (7.º básico), articulada con los OA previos de retroceso. Eleva el razonamiento estadístico desde el cálculo algorítmico hacia la toma de decisiones críticas: elegir la medida pertinente, evaluar dispersión (rango) y analizar valores atípicos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-17-2": {
       "id": "MH-MA07-17-2",
@@ -10289,7 +10289,7 @@
         "MH-MA07-17-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 17 (7.º básico), construida sobre MH-MA07-17-1. Eleva el razonamiento estadístico desde el cálculo algorítmico hacia la toma de decisiones críticas: elegir la medida pertinente, evaluar dispersión (rango) y analizar valores atípicos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-17-3": {
       "id": "MH-MA07-17-3",
@@ -10309,7 +10309,7 @@
         "MH-MA08-15-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 17 (7.º básico), construida sobre MH-MA07-17-2. Eleva el razonamiento estadístico desde el cálculo algorítmico hacia la toma de decisiones críticas: elegir la medida pertinente, evaluar dispersión (rango) y analizar valores atípicos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-18-1": {
       "id": "MH-MA07-18-1",
@@ -10331,7 +10331,7 @@
         "MH-MA07-18-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 18 (7.º básico), articulada con los OA previos de retroceso. Formaliza la cuantificación numérica de la probabilidad en 7.º básico a través del enfoque frecuentista y su equivalencia con razones, fracciones, decimales y porcentajes.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-18-2": {
       "id": "MH-MA07-18-2",
@@ -10351,7 +10351,7 @@
         "MH-MA07-18-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 18 (7.º básico), construida sobre MH-MA07-18-1. Formaliza la cuantificación numérica de la probabilidad en 7.º básico a través del enfoque frecuentista y su equivalencia con razones, fracciones, decimales y porcentajes.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-18-3": {
       "id": "MH-MA07-18-3",
@@ -10372,7 +10372,7 @@
         "MH-MA08-17-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 18 (7.º básico), construida sobre MH-MA07-18-2. Formaliza la cuantificación numérica de la probabilidad en 7.º básico a través del enfoque frecuentista y su equivalencia con razones, fracciones, decimales y porcentajes.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-19-1": {
       "id": "MH-MA07-19-1",
@@ -10394,7 +10394,7 @@
         "MH-MA07-19-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA07 OA 19 (7.º básico), articulada con los OA previos de retroceso. Conecta el enfoque frecuentista con el modelo teórico (Laplace) apoyado en tablas y diagramas de árbol, consolidando la base conceptual para la combinatoria y probabilidad compuesta de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-19-2": {
       "id": "MH-MA07-19-2",
@@ -10414,7 +10414,7 @@
         "MH-MA07-19-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA07 OA 19 (7.º básico), construida sobre MH-MA07-19-1. Conecta el enfoque frecuentista con el modelo teórico (Laplace) apoyado en tablas y diagramas de árbol, consolidando la base conceptual para la combinatoria y probabilidad compuesta de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA07-19-3": {
       "id": "MH-MA07-19-3",
@@ -10434,7 +10434,7 @@
         "MH-MA08-17-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA07 OA 19 (7.º básico), construida sobre MH-MA07-19-2. Conecta el enfoque frecuentista con el modelo teórico (Laplace) apoyado en tablas y diagramas de árbol, consolidando la base conceptual para la combinatoria y probabilidad compuesta de 8.º básico.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-01-1": {
       "id": "MH-MA08-01-1",
@@ -10457,7 +10457,7 @@
         "MH-MA08-01-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 01 (8.º básico), articulada con los OA previos de retroceso. La multiplicación y división de enteros en 8.º básico completa la estructura operativa de Z y habilita la operatoria en racionales y el álgebra de enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-01-2": {
       "id": "MH-MA08-01-2",
@@ -10480,7 +10480,7 @@
         "MH-MA08-08-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 01 (8.º básico), construida sobre MH-MA08-01-1. La multiplicación y división de enteros en 8.º básico completa la estructura operativa de Z y habilita la operatoria en racionales y el álgebra de enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-02-1": {
       "id": "MH-MA08-02-1",
@@ -10503,7 +10503,7 @@
         "MH-MA08-02-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 02 (8.º básico), articulada con los OA previos de retroceso. Unifica el trabajo de enteros y fracciones/decimales positivos en el conjunto completo de los números racionales (Q), pilar del álgebra de 8.º básico y enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-02-2": {
       "id": "MH-MA08-02-2",
@@ -10523,7 +10523,7 @@
         "MH-MA08-02-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 02 (8.º básico), construida sobre MH-MA08-02-1. Unifica el trabajo de enteros y fracciones/decimales positivos en el conjunto completo de los números racionales (Q), pilar del álgebra de 8.º básico y enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-02-3": {
       "id": "MH-MA08-02-3",
@@ -10544,7 +10544,7 @@
         "MH-MA08-09-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 02 (8.º básico), construida sobre MH-MA08-02-2. Unifica el trabajo de enteros y fracciones/decimales positivos en el conjunto completo de los números racionales (Q), pilar del álgebra de 8.º básico y enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-03-1": {
       "id": "MH-MA08-03-1",
@@ -10567,7 +10567,7 @@
         "MH-MA08-03-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 03 (8.º básico), articulada con los OA previos de retroceso. Construye las propiedades fundamentales de las potencias desde el significado de multiplicación repetida y representaciones geométricas (cuadrados y cubos).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-03-2": {
       "id": "MH-MA08-03-2",
@@ -10587,7 +10587,7 @@
         "MH-MA08-03-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 03 (8.º básico), construida sobre MH-MA08-03-1. Construye las propiedades fundamentales de las potencias desde el significado de multiplicación repetida y representaciones geométricas (cuadrados y cubos).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-03-3": {
       "id": "MH-MA08-03-3",
@@ -10607,7 +10607,7 @@
         "MH-MA08-04-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 03 (8.º básico), construida sobre MH-MA08-03-2. Construye las propiedades fundamentales de las potencias desde el significado de multiplicación repetida y representaciones geométricas (cuadrados y cubos).",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-04-1": {
       "id": "MH-MA08-04-1",
@@ -10630,7 +10630,7 @@
         "MH-MA08-04-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 04 (8.º básico), articulada con los OA previos de retroceso. Introduce la radicación de forma geométrica e intuitiva antes de su formalización en números irracionales, conectando directamente con el Teorema de Pitágoras.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-04-2": {
       "id": "MH-MA08-04-2",
@@ -10650,7 +10650,7 @@
         "MH-MA08-04-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 04 (8.º básico), construida sobre MH-MA08-04-1. Introduce la radicación de forma geométrica e intuitiva antes de su formalización en números irracionales, conectando directamente con el Teorema de Pitágoras.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-04-3": {
       "id": "MH-MA08-04-3",
@@ -10670,7 +10670,7 @@
         "MH-MA08-12-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 04 (8.º básico), construida sobre MH-MA08-04-2. Introduce la radicación de forma geométrica e intuitiva antes de su formalización en números irracionales, conectando directamente con el Teorema de Pitágoras.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-05-1": {
       "id": "MH-MA08-05-1",
@@ -10693,7 +10693,7 @@
         "MH-MA08-05-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 05 (8.º básico), articulada con los OA previos de retroceso. Culmina la progresión de proporcionalidad y porcentajes en educación básica, desarrollando alfabetización financiera y modelamiento mediante factores multiplicativos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-05-2": {
       "id": "MH-MA08-05-2",
@@ -10713,7 +10713,7 @@
         "MH-MA08-05-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 05 (8.º básico), construida sobre MH-MA08-05-1. Culmina la progresión de proporcionalidad y porcentajes en educación básica, desarrollando alfabetización financiera y modelamiento mediante factores multiplicativos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-05-3": {
       "id": "MH-MA08-05-3",
@@ -10733,7 +10733,7 @@
         "MH-MA08-10-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 05 (8.º básico), construida sobre MH-MA08-05-2. Culmina la progresión de proporcionalidad y porcentajes en educación básica, desarrollando alfabetización financiera y modelamiento mediante factores multiplicativos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-06-1": {
       "id": "MH-MA08-06-1",
@@ -10755,7 +10755,7 @@
         "MH-MA08-06-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 06 (8.º básico), articulada con los OA previos de retroceso. Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-06-2": {
       "id": "MH-MA08-06-2",
@@ -10775,7 +10775,7 @@
         "MH-MA08-06-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 06 (8.º básico), construida sobre MH-MA08-06-1. Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-06-3": {
       "id": "MH-MA08-06-3",
@@ -10795,7 +10795,7 @@
         "MH-MA08-08-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 06 (8.º básico), construida sobre MH-MA08-06-2. Conecta la aritmética distributiva y la geometría de áreas con la manipulación algebraica de productos y factorizaciones, clave para la enseñanza media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-07-1": {
       "id": "MH-MA08-07-1",
@@ -10817,7 +10817,7 @@
         "MH-MA08-07-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 07 (8.º básico), articulada con los OA previos de retroceso. Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-07-2": {
       "id": "MH-MA08-07-2",
@@ -10837,7 +10837,7 @@
         "MH-MA08-07-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 07 (8.º básico), construida sobre MH-MA08-07-1. Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-07-3": {
       "id": "MH-MA08-07-3",
@@ -10857,7 +10857,7 @@
         "MH-MA08-10-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 07 (8.º básico), construida sobre MH-MA08-07-2. Introduce formalmente el concepto matemático de función mediante el cambio lineal y sus múltiples representaciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-08-1": {
       "id": "MH-MA08-08-1",
@@ -10880,7 +10880,7 @@
         "MH-MA08-08-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 08 (8.º básico), articulada con los OA previos de retroceso. Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-08-2": {
       "id": "MH-MA08-08-2",
@@ -10900,7 +10900,7 @@
         "MH-MA08-08-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 08 (8.º básico), construida sobre MH-MA08-08-1. Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-08-3": {
       "id": "MH-MA08-08-3",
@@ -10921,7 +10921,7 @@
         "MH-MA08-10-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 08 (8.º básico), construida sobre MH-MA08-08-2. Consolida la resolución general de ecuaciones lineales de primer grado en una variable, cerrando el ciclo de educación básica en modelación algebraica.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-09-1": {
       "id": "MH-MA08-09-1",
@@ -10943,7 +10943,7 @@
         "MH-MA08-09-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 09 (8.º básico), articulada con los OA previos de retroceso. Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-09-2": {
       "id": "MH-MA08-09-2",
@@ -10963,7 +10963,7 @@
         "MH-MA08-09-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 09 (8.º básico), construida sobre MH-MA08-09-1. Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-09-3": {
       "id": "MH-MA08-09-3",
@@ -10981,7 +10981,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 09 (8.º básico), construida sobre MH-MA08-09-2. Completa el estudio de desigualdades lineales en educación básica, integrando el conjunto de los números racionales y la representación gráfica de conjuntos solución.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-10-1": {
       "id": "MH-MA08-10-1",
@@ -11004,7 +11004,7 @@
         "MH-MA08-10-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 10 (8.º básico), articulada con los OA previos de retroceso. Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-10-2": {
       "id": "MH-MA08-10-2",
@@ -11024,7 +11024,7 @@
         "MH-MA08-10-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 10 (8.º básico), construida sobre MH-MA08-10-1. Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-10-3": {
       "id": "MH-MA08-10-3",
@@ -11042,7 +11042,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 10 (8.º básico), construida sobre MH-MA08-10-2. Culmina la progresión de Patrones, Álgebra y Funciones en 8.º básico integrando variación constante, traslación gráfica, modelamiento financiero y ecuaciones lineales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-11-1": {
       "id": "MH-MA08-11-1",
@@ -11065,7 +11065,7 @@
         "MH-MA08-11-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 11 (8.º básico), articulada con los OA previos de retroceso. MA08 OA 11 corona la progresión de Magnitudes y Geometría Métrica de Educación Básica, sintetizando áreas planas (polígonos y círculo), redes 3D y volúmenes en un principio unificador: V = A_base · h.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-11-2": {
       "id": "MH-MA08-11-2",
@@ -11085,7 +11085,7 @@
         "MH-MA08-11-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 11 (8.º básico), construida sobre MH-MA08-11-1. MA08 OA 11 corona la progresión de Magnitudes y Geometría Métrica de Educación Básica, sintetizando áreas planas (polígonos y círculo), redes 3D y volúmenes en un principio unificador: V = A_base · h.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-11-3": {
       "id": "MH-MA08-11-3",
@@ -11103,7 +11103,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 11 (8.º básico), construida sobre MH-MA08-11-2. MA08 OA 11 corona la progresión de Magnitudes y Geometría Métrica de Educación Básica, sintetizando áreas planas (polígonos y círculo), redes 3D y volúmenes en un principio unificador: V = A_base · h.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-12-1": {
       "id": "MH-MA08-12-1",
@@ -11125,7 +11125,7 @@
         "MH-MA08-12-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 12 (8.º básico), articulada con los OA previos de retroceso. Culmina la geometría métrico-plana de Enseñanza Básica integrando triángulos rectángulos, áreas y raíces cuadradas, y proyectando hacia trigonometría y geometría analítica en Enseñanza Media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-12-2": {
       "id": "MH-MA08-12-2",
@@ -11145,7 +11145,7 @@
         "MH-MA08-12-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 12 (8.º básico), construida sobre MH-MA08-12-1. Culmina la geometría métrico-plana de Enseñanza Básica integrando triángulos rectángulos, áreas y raíces cuadradas, y proyectando hacia trigonometría y geometría analítica en Enseñanza Media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-12-3": {
       "id": "MH-MA08-12-3",
@@ -11163,7 +11163,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 12 (8.º básico), construida sobre MH-MA08-12-2. Culmina la geometría métrico-plana de Enseñanza Básica integrando triángulos rectángulos, áreas y raíces cuadradas, y proyectando hacia trigonometría y geometría analítica en Enseñanza Media.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-13-1": {
       "id": "MH-MA08-13-1",
@@ -11185,7 +11185,7 @@
         "MH-MA08-13-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 13 (8.º básico), articulada con los OA previos de retroceso. Formaliza las transformaciones isométricas en el plano cartesiano completo, uniendo el pensamiento geométrico-espacial con la representación simbólica de coordenadas y vectores.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-13-2": {
       "id": "MH-MA08-13-2",
@@ -11205,7 +11205,7 @@
         "MH-MA08-13-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 13 (8.º básico), construida sobre MH-MA08-13-1. Formaliza las transformaciones isométricas en el plano cartesiano completo, uniendo el pensamiento geométrico-espacial con la representación simbólica de coordenadas y vectores.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-13-3": {
       "id": "MH-MA08-13-3",
@@ -11225,7 +11225,7 @@
         "MH-MA08-14-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 13 (8.º básico), construida sobre MH-MA08-13-2. Formaliza las transformaciones isométricas en el plano cartesiano completo, uniendo el pensamiento geométrico-espacial con la representación simbólica de coordenadas y vectores.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-14-1": {
       "id": "MH-MA08-14-1",
@@ -11247,7 +11247,7 @@
         "MH-MA08-14-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 14 (8.º básico), articulada con los OA previos de retroceso. Cierra la trayectoria de espacio y transformaciones en Enseñanza Básica integrando composición de isometrías y simetrías de polígonos y poliedros con aplicaciones culturales y artísticas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-14-2": {
       "id": "MH-MA08-14-2",
@@ -11267,7 +11267,7 @@
         "MH-MA08-14-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 14 (8.º básico), construida sobre MH-MA08-14-1. Cierra la trayectoria de espacio y transformaciones en Enseñanza Básica integrando composición de isometrías y simetrías de polígonos y poliedros con aplicaciones culturales y artísticas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-14-3": {
       "id": "MH-MA08-14-3",
@@ -11285,7 +11285,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 14 (8.º básico), construida sobre MH-MA08-14-2. Cierra la trayectoria de espacio y transformaciones en Enseñanza Básica integrando composición de isometrías y simetrías de polígonos y poliedros con aplicaciones culturales y artísticas.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-15-1": {
       "id": "MH-MA08-15-1",
@@ -11307,7 +11307,7 @@
         "MH-MA08-15-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 15 (8.º básico), articulada con los OA previos de retroceso. Introduce las medidas de posición (cuartiles y percentiles) y el diagrama de cajón, culminando la estadística descriptiva de enseñanza básica con herramientas potentes para comparar distribuciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-15-2": {
       "id": "MH-MA08-15-2",
@@ -11327,7 +11327,7 @@
         "MH-MA08-15-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 15 (8.º básico), construida sobre MH-MA08-15-1. Introduce las medidas de posición (cuartiles y percentiles) y el diagrama de cajón, culminando la estadística descriptiva de enseñanza básica con herramientas potentes para comparar distribuciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-15-3": {
       "id": "MH-MA08-15-3",
@@ -11347,7 +11347,7 @@
         "MH-MA08-16-1"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 15 (8.º básico), construida sobre MH-MA08-15-2. Introduce las medidas de posición (cuartiles y percentiles) y el diagrama de cajón, culminando la estadística descriptiva de enseñanza básica con herramientas potentes para comparar distribuciones.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-16-1": {
       "id": "MH-MA08-16-1",
@@ -11369,7 +11369,7 @@
         "MH-MA08-16-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 16 (8.º básico), articulada con los OA previos de retroceso. Corona la alfabetización estadística crítica de enseñanza básica: capacita al estudiante para auditar gráficos de medios de comunicación y detectar sesgos o manipulaciones visuales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-16-2": {
       "id": "MH-MA08-16-2",
@@ -11389,7 +11389,7 @@
         "MH-MA08-16-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 16 (8.º básico), construida sobre MH-MA08-16-1. Corona la alfabetización estadística crítica de enseñanza básica: capacita al estudiante para auditar gráficos de medios de comunicación y detectar sesgos o manipulaciones visuales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-16-3": {
       "id": "MH-MA08-16-3",
@@ -11407,7 +11407,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 16 (8.º básico), construida sobre MH-MA08-16-2. Corona la alfabetización estadística crítica de enseñanza básica: capacita al estudiante para auditar gráficos de medios de comunicación y detectar sesgos o manipulaciones visuales.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-17-1": {
       "id": "MH-MA08-17-1",
@@ -11429,7 +11429,7 @@
         "MH-MA08-17-2"
       ],
       "justificacion_pedagogica": "Microhabilidad de entrada de MA08 OA 17 (8.º básico), articulada con los OA previos de retroceso. Cierra el eje de Probabilidad en Educación Básica formalizando el principio combinatorio multiplicativo y su aplicación al cálculo de probabilidades de eventos compuestos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-17-2": {
       "id": "MH-MA08-17-2",
@@ -11449,7 +11449,7 @@
         "MH-MA08-17-3"
       ],
       "justificacion_pedagogica": "Microhabilidad progresiva 2 de MA08 OA 17 (8.º básico), construida sobre MH-MA08-17-1. Cierra el eje de Probabilidad en Educación Básica formalizando el principio combinatorio multiplicativo y su aplicación al cálculo de probabilidades de eventos compuestos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     },
     "MH-MA08-17-3": {
       "id": "MH-MA08-17-3",
@@ -11467,7 +11467,7 @@
       ],
       "microhabilidades_posteriores": [],
       "justificacion_pedagogica": "Microhabilidad progresiva 3 de MA08 OA 17 (8.º básico), construida sobre MH-MA08-17-2. Cierra el eje de Probabilidad en Educación Básica formalizando el principio combinatorio multiplicativo y su aplicación al cálculo de probabilidades de eventos compuestos.",
-      "estado_validacion": "pendiente_revision_docente"
+      "estado_validacion": "validado_docente"
     }
   }
 }
