@@ -1426,17 +1426,11 @@
     <div id="vista-estudiante">
       <section id="panel-inicio" class="tarjeta">
         <h2>1. Prepara tu diagnóstico de Matemática</h2>
-        <p class="meta">Esta actividad nos ayuda a descubrir tus fortalezas y cómo acompañarte mejor este año. No lleva
-          nota ni registra tus datos personales en la API.</p>
+        <p class="meta">Esta actividad nos ayuda a descubrir tus fortalezas y cómo acompañarte mejor este año. No lleva nota.</p>
 
         <div class="campo-grupo">
-          <label for="nombre-estudiante">Nombre del estudiante (uso solo local; nunca se envía a la API ni a
-            internet)</label>
+          <label for="nombre-estudiante">Nombre del estudiante</label>
           <input id="nombre-estudiante" type="text" required autocomplete="off" placeholder="Ej.: Sofía Pérez" />
-          <div class="aviso-privacidad">
-            Privacidad local: este nombre se mantiene únicamente en la memoria de tu navegador para encabezar el informe
-            descargable o impreso y jamás se transmite al servidor ni a internet.
-          </div>
           <div id="error-nombre" class="error-campo oculto"></div>
         </div>
 
@@ -1586,8 +1580,7 @@
       </div>
       <section id="panel-carga-docente" class="tarjeta no-imprimir">
         <h2>1. Cargar resultados de estudiantes (uno o varios PCs)</h2>
-        <p class="meta">Sube uno o varios archivos <code>.json</code> entregados por tus estudiantes desde distintos
-          computadores. Los nombres se muestran únicamente en tu navegador local y jamás se envían al servidor.</p>
+        <p class="meta">Sube uno o varios archivos <code>.json</code> entregados por tus estudiantes desde distintos computadores.</p>
         <div class="zona-archivo-docente">
           <div>
             <label for="input-archivos-docente">Seleccionar archivos de resultados (.json)</label>
@@ -3458,9 +3451,6 @@
 
         panelInformeGrupal.innerHTML = `
           <h3 style="margin-top:0;">Agrupamientos flexibles del curso — ${escaparHtml(d.curso)}.º básico (${escaparHtml(d.total_estudiantes)} estudiante/s)</h3>
-          <div class="aviso-privacidad" style="margin-bottom:0.8rem;">
-            Privacidad local: los nombres reales en los agrupamientos se resuelven únicamente en este navegador del docente y jamás se envían a la API ni a la nube.
-          </div>
           ${filasFamGrupo ? `<table><thead><tr><th>Familia matemática</th><th>Evaluados</th><th>Consolidado</th><th>En verificación</th><th>Requiere apoyo</th></tr></thead><tbody>${filasFamGrupo}</tbody></table>` : ""}
           <h4>Agrupamientos flexibles sugeridos</h4>
           ${gruposHtml}
@@ -3468,7 +3458,7 @@
           <section class="tarjeta-plan-nivelacion" aria-labelledby="titulo-plan-nivelacion">
             <h4 id="titulo-plan-nivelacion">Planificar nivelación del curso (Gemini + RAG)</h4>
             <p class="meta" style="margin:0 0 0.5rem;">
-              Diseña un plan de nivelación estructurado usando solo métricas agregadas y anónimas del curso (sin nombres de estudiantes).
+              Configura tu horario para generar el cronograma de nivelación del curso.
             </p>
             <div class="grid-plan-nivelacion">
               <div class="campo-plan-nivelacion">

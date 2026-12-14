@@ -118,7 +118,7 @@ def test_interfaz_incluye_informe_local_sin_enviar_nombre_a_la_api(cliente_inter
     assert 'id="btn-imprimir-pdf"' in html
     assert "new Blob(" in html
     assert "function escaparHtml(" in html
-    assert "nunca se envía a la API" in html
+    assert "nombreEstudianteLocal" in html
 
     # Doble garantía en el backend: la API sigue rechazando cualquier campo 'nombre'.
     r_rechazo = cliente_api.post("/diagnosticos/iniciar", json={"curso": 6, "nombre": "Estudiante Demo"})
