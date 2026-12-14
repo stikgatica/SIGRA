@@ -172,3 +172,45 @@ def test_calcular_hitos_plan_grupal():
     assert hitos_8["clase_inicial"] == 1
     assert hitos_8["clase_intermedia"] == 4
     assert hitos_8["clase_final"] == 8
+
+
+def test_estimar_tokens_y_costo_observabilidad():
+    """Verifica el cálculo de tokens y costo estimado en USD para observabilidad (R12)."""
+    from sigra.motor import estimar_tokens_y_costo
+
+    assert estimar_tokens_y_costo(None) == (0, 0, 0.0)
+    t_in, t_out, costo = estimar_tokens_y_costo({"input_tokens": 1000, "output_tokens": 500})
+    assert t_in == 1000
+    assert t_out == 500
+    assert costo > 0.0
+
+
+def test_recuperar_chroma_usa_as_retriever():
+    """Verifica que recuperar_chroma delegue en store.as_retriever().invoke() (R2/R3)."""
+    from sigra.rag import recuperar_chroma
+
+    class DocFalso:
+        def __init__(self):
+            self.page_content = "Fracciones equivalentes en 5.º básico."
+            self.metadata = {"fuente": "niveles/nivel_5_basico.md", "firma": "abc", "curso": 5, "oas": "MA05 OA 07"}
+
+    class RetrieverFalso:
+        def __init__(self, kwargs):
+            self.kwargs = kwargs
+
+        def invoke(self, consulta):
+            return [DocFalso()]
+
+    class StoreFalso:
+        def __init__(self):
+            self.llamadas = []
+
+        def as_retriever(self, search_kwargs=None):
+            self.llamadas.append(search_kwargs)
+            return RetrieverFalso(search_kwargs)
+
+    store = StoreFalso()
+    res = recuperar_chroma(store, "fracciones equivalentes", k=3, curso=5)
+    assert len(res) == 1
+    assert res[0]["fuente"] == "niveles/nivel_5_basico.md"
+    assert store.llamadas == [{"k": 3, "filter": {"curso": 5}}]

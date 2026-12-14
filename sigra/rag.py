@@ -309,12 +309,18 @@ def asegurar_indice(
 
 
 def recuperar_chroma(store, pregunta: str, k: int = 3, curso: int | None = None) -> list[dict]:
-    """Consulta el índice Chroma con soporte opcional de filtrado por metadato `curso`."""
-    filtro = {"curso": curso} if curso is not None else None
-    docs = store.similarity_search(pregunta, k=k, filter=filtro) if filtro else store.similarity_search(pregunta, k=k)
-    if not docs and filtro:
+    """Consulta el índice Chroma usando un retriever de LangChain con filtro opcional por `curso`."""
+    search_kwargs: dict = {"k": k}
+    if curso is not None:
+        search_kwargs["filter"] = {"curso": curso}
+
+    # Usamos el retriever oficial de LangChain (R2/R3) sobre el almacén Chroma.
+    retriever = store.as_retriever(search_kwargs=search_kwargs)
+    docs = retriever.invoke(pregunta)
+    if not docs and curso is not None:
         # Si no hay coincidencia exacta con filtro de curso, buscamos sin filtro para permitir apoyo de cursos previos.
-        docs = store.similarity_search(pregunta, k=k)
+        retriever_sin_filtro = store.as_retriever(search_kwargs={"k": k})
+        docs = retriever_sin_filtro.invoke(pregunta)
     return [
         {
             "fuente": str(doc.metadata.get("fuente", "desconocido")),
@@ -328,9 +334,12 @@ def recuperar_chroma(store, pregunta: str, k: int = 3, curso: int | None = None)
 
 
 def _cli() -> None:
-    """Permite listar o indexar el corpus desde terminal: python -m sigra.rag listar|indexar."""
+    """Permite listar, indexar o buscar en el corpus: python -m sigra.rag listar|indexar|buscar."""
     parser = argparse.ArgumentParser(description="Utilidad de corpus e índice de SIGRA 2.0")
-    parser.add_argument("accion", choices=["listar", "indexar"], help="Acción a ejecutar")
+    parser.add_argument("accion", choices=["listar", "indexar", "buscar"], help="Acción a ejecutar")
+    parser.add_argument("consulta", nargs="?", default="", help="Texto a buscar (solo para 'buscar')")
+    parser.add_argument("--k", type=int, default=3, help="Cantidad de chunks a recuperar (default: 3)")
+    parser.add_argument("--curso", type=int, default=None, help="Filtro opcional de curso (1..8)")
     args = parser.parse_args()
 
     if args.accion == "listar":
@@ -342,6 +351,30 @@ def _cli() -> None:
     from dotenv import load_dotenv
 
     load_dotenv()
+
+    if args.accion == "buscar":
+        consulta = args.consulta.strip()
+        if not consulta:
+            raise SystemExit('Uso: python -m sigra.rag buscar "fracciones equivalentes"')
+        modo = os.getenv("SIGRA_MODO", "simulado").strip().lower()
+        if modo == "real" and (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+            try:
+                store = asegurar_indice()
+                resultados = recuperar_chroma(store, consulta, k=args.k, curso=args.curso)
+                origen = "Chroma (retriever vectorial)"
+            except Exception:
+                resultados = recuperar_simulado(consulta, k=args.k, curso=args.curso)
+                origen = "Corpus local (respaldo)"
+        else:
+            resultados = recuperar_simulado(consulta, k=args.k, curso=args.curso)
+            origen = "Corpus local (modo simulado)"
+
+        print(f"Búsqueda en {origen} | Consulta: {consulta!r} | Chunks recuperados: {len(resultados)}")
+        for i, chunk in enumerate(resultados, start=1):
+            extracto = " ".join(chunk["contenido"].split())[:220]
+            print(f"[{i}] ({chunk['fuente']}) {extracto}...")
+        return
+
     if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
         raise SystemExit("Error: define GEMINI_API_KEY antes de indexar con embeddings de Gemini.")
 

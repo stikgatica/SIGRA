@@ -42,6 +42,29 @@ class MotorNoDisponibleError(RuntimeError):
     """Error explícito cuando falta configuración o falla un componente del modo real."""
 
 
+# Tarifas referenciales (USD por millón de tokens) para estimar costo en observabilidad (R12).
+COSTO_USD_POR_MILLON_ENTRADA = 0.10
+COSTO_USD_POR_MILLON_SALIDA = 0.40
+
+
+def estimar_tokens_y_costo(uso: dict | None) -> tuple[int, int, float]:
+    """Extrae tokens de entrada/salida y calcula el costo estimado en USD."""
+    if not isinstance(uso, dict):
+        return 0, 0, 0.0
+    tokens_entrada = int(uso.get("input_tokens") or 0)
+    tokens_salida = int(uso.get("output_tokens") or 0)
+    costo = (
+        (tokens_entrada / 1_000_000) * COSTO_USD_POR_MILLON_ENTRADA
+        + (tokens_salida / 1_000_000) * COSTO_USD_POR_MILLON_SALIDA
+    )
+    return tokens_entrada, tokens_salida, round(costo, 6)
+
+
+def _etiqueta_consulta_segura(curso: int, formato: str, oa: str | None = None) -> str:
+    """Genera una etiqueta anónima de la consulta para observabilidad sin guardar texto libre."""
+    return f"curso_{curso}_{formato}_{oa or 'general'}"
+
+
 def _extraer_curso_de_oa(oa: str | None) -> int | None:
     """Extrae el curso numérico (1..8) desde un código oficial como 'MA07 OA 16' -> 7."""
     if not oa:
@@ -537,6 +560,7 @@ class MotorSIGRA:
             return self._invocador_llm_custom(prompt_sistema, prompt_usuario)
 
         from langchain_core.messages import HumanMessage, SystemMessage
+        from langchain_core.prompts import ChatPromptTemplate
 
         modelo = self._obtener_modelo_real()
         contenido_humano = construir_mensaje_humano_multimodal(
@@ -545,12 +569,29 @@ class MotorSIGRA:
             imagenes_etiquetadas=imagenes_etiquetadas,
         )
         try:
-            resultado = modelo.invoke(
-                [
-                    SystemMessage(content=prompt_sistema),
-                    HumanMessage(content=contenido_humano),
-                ]
-            )
+            if isinstance(contenido_humano, str):
+                # Cadena LCEL (R2/R3): plantilla ChatPromptTemplate encadenada con | al modelo Gemini.
+                plantilla = ChatPromptTemplate.from_messages(
+                    [
+                        ("system", "{instrucciones_sistema}"),
+                        ("human", "{mensaje_usuario}"),
+                    ]
+                )
+                cadena_lcel = plantilla | modelo
+                resultado = cadena_lcel.invoke(
+                    {
+                        "instrucciones_sistema": prompt_sistema,
+                        "mensaje_usuario": contenido_humano,
+                    }
+                )
+            else:
+                # Cuando hay imágenes PNG de pizarra, enviamos el mensaje multimodal directamente.
+                resultado = modelo.invoke(
+                    [
+                        SystemMessage(content=prompt_sistema),
+                        HumanMessage(content=contenido_humano),
+                    ]
+                )
         except Exception as exc:
             raise MotorNoDisponibleError(
                 "Error al consultar el servicio de Gemini. Verifica la clave y la conexión."
@@ -734,6 +775,7 @@ class MotorSIGRA:
             )
 
         # 3. Recuperación de fragmentos pertinentes (con soporte multi-OA hasta 3 OAs y máximo 5 fragmentos).
+        inicio_recuperacion = time.perf_counter()
         es_multi_oa = len(oas_evidencias) > 1
         if self._recuperador_custom is not None:
             recuperados = self._recuperador_custom(pregunta, k)
@@ -801,6 +843,7 @@ class MotorSIGRA:
                 )
 
         # 4. Filtro de inyección indirecta en los fragmentos recuperados.
+        latencia_recuperacion_ms = int((time.perf_counter() - inicio_recuperacion) * 1000)
         limpios, descartados = filtrar_fragmentos_sospechosos(recuperados)
 
         # 5. Abstención honesta si no hay evidencia limpia suficiente.
@@ -882,12 +925,14 @@ class MotorSIGRA:
                 )
             prompt_usuario = "\n\n".join(bloques_usuario)
 
+            inicio_llm = time.perf_counter()
             texto, uso = self._invocar_real(
                 prompt_sistema,
                 prompt_usuario,
                 imagen_pizarra_base64=imagen_limpia,
                 imagenes_etiquetadas=imagenes_etiquetadas or None,
             )
+            latencia_llm_ms = int((time.perf_counter() - inicio_llm) * 1000)
             es_valida, fuentes = verificar_citas(texto, citas)
             if not es_valida:
                 # Si el modelo omitió citas o citó un índice inexistente, nos abstenemos.
@@ -901,6 +946,7 @@ class MotorSIGRA:
                 texto = f"{texto}\nFuentes consultadas: {etiquetas}"
                 sin_respaldo = False
         else:
+            latencia_llm_ms = 0
             texto = self._generar_simulado(
                 limpios,
                 citas,
@@ -919,12 +965,14 @@ class MotorSIGRA:
         # 7. Sanitización de salida ante patrones de secretos.
         texto_seguro, secreto_omitido = sanitizar_salida(texto)
         latencia_ms = int((time.perf_counter() - inicio) * 1000)
+        tokens_entrada, tokens_salida, costo_estimado_usd = estimar_tokens_y_costo(uso)
 
         registrar_evento(
             "consulta_completada",
             modo=modo,
             curso=curso,
             formato=formato,
+            consulta_etiqueta=_etiqueta_consulta_segura(curso, formato, oa),
             pregunta_len=len(pregunta),
             tiene_pizarra=tiene_pizarra,
             n_pizarras=n_pizarras,
@@ -937,7 +985,12 @@ class MotorSIGRA:
             n_fuentes=len(fuentes),
             sin_respaldo=sin_respaldo,
             secreto_omitido=secreto_omitido,
+            latencia_recuperacion_ms=latencia_recuperacion_ms,
+            latencia_llm_ms=latencia_llm_ms,
             latencia_ms=latencia_ms,
+            tokens_entrada=tokens_entrada,
+            tokens_salida=tokens_salida,
+            costo_estimado_usd=costo_estimado_usd,
         )
 
         return {
@@ -1352,7 +1405,9 @@ class MotorSIGRA:
                 )
 
             prompt_usuario = "\n\n".join(bloques_usuario)
+            inicio_llm = time.perf_counter()
             texto, uso = self._invocar_real(prompt_sistema, prompt_usuario)
+            latencia_llm_ms = int((time.perf_counter() - inicio_llm) * 1000)
             es_valida, fuentes = verificar_citas(texto, citas)
             if not es_valida:
                 texto = MENSAJE_SIN_RESPALDO
@@ -1365,6 +1420,7 @@ class MotorSIGRA:
                 texto = f"{texto}\nFuentes consultadas: {etiquetas}"
                 sin_respaldo = False
         else:
+            latencia_llm_ms = 0
             texto = self._generar_plan_grupal_simulado(
                 fragmentos=limpios,
                 citas=citas,
@@ -1382,14 +1438,16 @@ class MotorSIGRA:
             fuentes = list(dict.fromkeys(citas.values()))
             sin_respaldo = False
 
-        # 7. Sanitización de salida y trazabilidad segura (solo métricas numéricas).
+        # 7. Sanitización de salida y trazabilidad segura (latencias, tokens y costo estimado).
         texto_seguro, _ = sanitizar_salida(texto)
         latencia_ms = int((time.perf_counter() - inicio) * 1000)
+        tokens_entrada, tokens_salida, costo_estimado_usd = estimar_tokens_y_costo(uso)
 
         registrar_evento(
             "plan_nivelacion_completado",
             modo=modo,
             curso=curso,
+            consulta_etiqueta=_etiqueta_consulta_segura(curso, "plan_grupal", oas_limpios[0] if oas_limpios else None),
             total_estudiantes=total_estudiantes,
             semanas=semanas,
             clases_por_semana=clases_por_semana,
@@ -1397,7 +1455,11 @@ class MotorSIGRA:
             n_oas_brecha=len(oas_limpios),
             n_fuentes=len(fuentes),
             sin_respaldo=sin_respaldo,
+            latencia_llm_ms=latencia_llm_ms,
             latencia_ms=latencia_ms,
+            tokens_entrada=tokens_entrada,
+            tokens_salida=tokens_salida,
+            costo_estimado_usd=costo_estimado_usd,
         )
 
         return {
