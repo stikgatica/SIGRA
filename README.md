@@ -30,7 +30,7 @@ Copy-Item .env.example .env
 
 ### Git Bash
 ```bash
-git clone git clone https://github.com/stikgatica/SIGRA_2.0.git
+git clone https://github.com/stikgatica/SIGRA_2.0.git
 cd SIGRA_2.0
 py -m venv .venv
 source .venv/Scripts/activate
