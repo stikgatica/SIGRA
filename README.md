@@ -20,7 +20,7 @@
 
 ### Windows 11 (PowerShell)
 ```powershell
-git clone <URL_DEL_REPOSITORIO_SIGRA_2.0>
+git clone git clone https://github.com/stikgatica/SIGRA_2.0.git
 cd SIGRA_2.0
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -30,7 +30,7 @@ Copy-Item .env.example .env
 
 ### Git Bash
 ```bash
-git clone <URL_DEL_REPOSITORIO_SIGRA_2.0>
+git clone git clone https://github.com/stikgatica/SIGRA_2.0.git
 cd SIGRA_2.0
 py -m venv .venv
 source .venv/Scripts/activate
