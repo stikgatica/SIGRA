@@ -5,6 +5,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from sigra.apoyo_auditivo import obtener_apoyo_auditivo_pregunta
+from sigra.apoyo_segmentacion import obtener_segmentacion_pregunta
+from sigra.modalidades_respuesta import obtener_modalidades_pregunta
+from sigra.apoyos_pedagogicos import (
+    construir_catalogo_revision_docente,
+    obtener_apoyo_pregunta,
+)
 from sigra.banco_preguntas import BANCO_PREGUNTAS
 from sigra.esquemas import (
     ConsultaEntrada,
@@ -165,6 +172,48 @@ def obtener_matriz_q(
 ):
     """Devuelve el resumen de la Matriz Q y microhabilidades (global o filtrado por curso/OA)."""
     return obtener_resumen_matriz_q(curso=curso, oa=oa)
+
+
+@app.get("/apoyos/{pregunta_id}")
+def obtener_apoyo(pregunta_id: str):
+    """Devuelve el apoyo pedagógico inclusivo determinista asociado a una pregunta, si existe."""
+    apoyo = obtener_apoyo_pregunta(pregunta_id)
+    return {
+        "disponible": apoyo is not None,
+        "apoyo": apoyo,
+    }
+
+
+@app.get("/apoyos/{pregunta_id}/auditivo")
+def obtener_apoyo_auditivo(pregunta_id: str):
+    """Devuelve la verbalización determinista segura para lectura auditiva de una pregunta."""
+    return obtener_apoyo_auditivo_pregunta(pregunta_id)
+
+
+@app.get("/apoyos/{pregunta_id}/segmentacion")
+def obtener_apoyo_segmentacion(pregunta_id: str):
+    """Devuelve la segmentación curada de instrucciones de una pregunta, si existe."""
+    seg = obtener_segmentacion_pregunta(pregunta_id)
+    return {
+        "disponible": seg is not None,
+        "segmentacion": seg,
+    }
+
+
+@app.get("/apoyos/{pregunta_id}/modalidades-respuesta")
+def obtener_modalidades_respuesta(pregunta_id: str):
+    """Devuelve las modalidades alternativas de respuesta compatibles con una pregunta."""
+    mod = obtener_modalidades_pregunta(pregunta_id)
+    return {
+        "disponible": mod is not None,
+        "modalidades": mod,
+    }
+
+
+@app.get("/docente/banco-apoyos")
+def obtener_banco_apoyos_docente():
+    """Devuelve el catálogo completo de 364 preguntas y apoyos para revisión docente (solo lectura)."""
+    return construir_catalogo_revision_docente()
 
 
 @app.post("/diagnosticos/iniciar")

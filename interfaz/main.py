@@ -11,12 +11,16 @@ import urllib.request
 from pathlib import Path
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
 TIMEOUT_SEGUNDOS = int(os.getenv("SIGRA_PROXY_TIMEOUT", "30"))
 HTML_PATH = Path(__file__).resolve().parent / "index.html"
+APOYOS_JS_PATH = Path(__file__).resolve().parent / "apoyos_pedagogicos.js"
+AUDIO_JS_PATH = Path(__file__).resolve().parent / "apoyo_auditivo.js"
+SEGMENTACION_JS_PATH = Path(__file__).resolve().parent / "apoyo_segmentacion.js"
+MODALIDADES_JS_PATH = Path(__file__).resolve().parent / "modalidades_respuesta.js"
 
 app = FastAPI(title="SIGRA 2.0 Interfaz", version="2.0.0")
 
@@ -138,6 +142,42 @@ def inicio():
     return HTMLResponse(content=HTML_PATH.read_text(encoding="utf-8"))
 
 
+@app.get("/apoyos_pedagogicos.js")
+def script_apoyos_pedagogicos():
+    """Entrega el módulo independiente de renderizado de apoyos pedagógicos."""
+    return Response(
+        content=APOYOS_JS_PATH.read_text(encoding="utf-8"),
+        media_type="application/javascript; charset=utf-8",
+    )
+
+
+@app.get("/apoyo_auditivo.js")
+def script_apoyo_auditivo():
+    """Entrega el componente reutilizable de lectura auditiva inclusiva (Web Speech API)."""
+    return Response(
+        content=AUDIO_JS_PATH.read_text(encoding="utf-8"),
+        media_type="application/javascript; charset=utf-8",
+    )
+
+
+@app.get("/apoyo_segmentacion.js")
+def script_apoyo_segmentacion():
+    """Entrega el componente reutilizable de segmentación de instrucciones."""
+    return Response(
+        content=SEGMENTACION_JS_PATH.read_text(encoding="utf-8"),
+        media_type="application/javascript; charset=utf-8",
+    )
+
+
+@app.get("/modalidades_respuesta.js")
+def script_modalidades_respuesta():
+    """Entrega el componente reutilizable de modalidades alternativas de respuesta."""
+    return Response(
+        content=MODALIDADES_JS_PATH.read_text(encoding="utf-8"),
+        media_type="application/javascript; charset=utf-8",
+    )
+
+
 @app.get("/salud")
 def salud_interfaz():
     """Estado propio de la interfaz para Docker HEALTHCHECK."""
@@ -180,6 +220,42 @@ def proxy_matriz_q(
         params["oa"] = oa.strip()
     ruta = f"/matriz-q?{urllib.parse.urlencode(params)}" if params else "/matriz-q"
     codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.get("/api/apoyos/{pregunta_id}")
+def proxy_apoyo_pregunta(pregunta_id: str):
+    ruta = f"/apoyos/{urllib.parse.quote(pregunta_id, safe='')}"
+    codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.get("/api/apoyos/{pregunta_id}/auditivo")
+def proxy_apoyo_auditivo_pregunta(pregunta_id: str):
+    ruta = f"/apoyos/{urllib.parse.quote(pregunta_id, safe='')}/auditivo"
+    codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.get("/api/apoyos/{pregunta_id}/segmentacion")
+def proxy_apoyo_segmentacion_pregunta(pregunta_id: str):
+    ruta = f"/apoyos/{urllib.parse.quote(pregunta_id, safe='')}/segmentacion"
+    codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.get("/api/apoyos/{pregunta_id}/modalidades-respuesta")
+def proxy_modalidades_respuesta_pregunta(pregunta_id: str):
+    ruta = f"/apoyos/{urllib.parse.quote(pregunta_id, safe='')}/modalidades-respuesta"
+    codigo, datos = _reenviar_json(ruta, metodo="GET")
+    return JSONResponse(status_code=codigo, content=datos)
+
+
+@app.get("/api/docente/banco-apoyos")
+def proxy_docente_banco_apoyos(request: Request):
+    if not _hay_sesion_docente(request):
+        return _respuesta_no_autorizado()
+    codigo, datos = _reenviar_json("/docente/banco-apoyos", metodo="GET")
     return JSONResponse(status_code=codigo, content=datos)
 
 

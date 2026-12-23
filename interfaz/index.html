@@ -1372,6 +1372,793 @@
         display: none !important;
       }
     }
+
+    /* Piloto de apoyos pedagógicos inclusivos (botón y sección expandible) */
+    .bloque-apoyo-pregunta {
+      margin: 0.75rem 0 0.95rem;
+    }
+    .btn-ver-apoyo {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 9px;
+      padding: 0.48rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ver-apoyo:hover {
+      background: #dbeafe;
+      border-color: #60a5fa;
+    }
+    .contenedor-apoyo-pedagogico {
+      margin-top: 0.65rem;
+      padding: 0.9rem 1rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+    }
+    .apoyo-cabecera {
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .apoyo-orientacion {
+      margin: 0 0 0.7rem;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .apoyo-lienzo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+      padding: 0.25rem 0;
+    }
+    .apoyo-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .apoyo-multibase-fila {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      width: 100%;
+    }
+    .apoyo-grupo-multibase {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+    }
+    .apoyo-grupo-titulo {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+      margin-bottom: 0.45rem;
+    }
+    .apoyo-columnas-du {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .apoyo-col-du {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .apoyo-etiqueta-du {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .apoyo-operador-grande {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #334155;
+    }
+    .apoyo-secuencia-fila {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .apoyo-tarjeta-secuencia {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.55rem;
+      border-radius: 8px;
+      border: 1.8px solid #94a3b8;
+      background: #ffffff;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .apoyo-tarjeta-secuencia.incognita {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #b45309;
+    }
+    .apoyo-secuencia-flecha {
+      color: #64748b;
+      font-weight: 700;
+    }
+    .apoyo-tabla {
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+    .apoyo-tabla th,
+    .apoyo-tabla td {
+      border: 1px solid #cbd5e1;
+      padding: 0.42rem 0.7rem;
+      text-align: center;
+    }
+    .apoyo-tabla th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+    }
+    .apoyo-flecha-celda {
+      color: #64748b;
+      font-weight: 700;
+    }
+    .apoyo-incognita {
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+    }
+    .apoyo-celda-combinacion {
+      color: #2563eb;
+      font-size: 1.05rem;
+    }
+    .apoyo-pictograma {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .apoyo-picto-fila {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+    }
+    .apoyo-picto-etiqueta {
+      min-width: 68px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+    .apoyo-picto-iconos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+    .apoyo-picto-leyenda {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      text-align: center;
+    }
+    .apoyo-circular-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+    }
+    .apoyo-leyenda-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+    .apoyo-leyenda-total {
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+    .apoyo-leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .apoyo-leyenda-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .apoyo-reparto-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .apoyo-reparto-titulo {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .apoyo-reparto-fichas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      max-width: 340px;
+    }
+    .apoyo-ficha-concreta {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #2563eb;
+      display: inline-block;
+    }
+    .apoyo-reparto-cajas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .apoyo-caja-reparto {
+      min-width: 72px;
+      padding: 0.4rem 0.55rem;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .apoyo-caja-reparto strong {
+      font-size: 1rem;
+      color: #b45309;
+    }
+
+    /* Sección docente: Banco de preguntas y apoyos */
+    .banco-apoyos-resumen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.75rem 0;
+    }
+    .banco-apoyos-kpi {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.84rem;
+      color: #1e293b;
+    }
+    .banco-apoyos-kpi strong {
+      font-size: 1rem;
+      margin-right: 0.25rem;
+    }
+    .banco-apoyos-filtros {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .banco-apoyos-filtros label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.2rem;
+    }
+    .banco-apoyos-filtros input,
+    .banco-apoyos-filtros select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #ffffff;
+    }
+    .banco-apoyos-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .banco-apoyos-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .banco-apoyos-lista-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .banco-apoyos-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.82rem;
+    }
+    .banco-apoyos-nav button {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .banco-apoyos-lista {
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .banco-apoyos-item {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      color: #0f172a;
+    }
+    .banco-apoyos-item:hover {
+      background: #eff6ff;
+    }
+    .banco-apoyos-item.activo {
+      background: #dbeafe;
+      border-left: 4px solid #1d4ed8;
+    }
+    .banco-apoyos-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .banco-apoyos-item-sub {
+      font-size: 0.76rem;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .banco-apoyos-ficha {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 1rem;
+    }
+    .banco-apoyos-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .badge-estado-apoyo {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .badge-estado-pendiente { background: #f1f5f9; color: #475569; }
+    .badge-estado-implementado { background: #dbeafe; color: #1d4ed8; }
+    .badge-estado-revisado { background: #dcfce7; color: #15803d; }
+    .badge-estado-requiere_correccion { background: #fee2e2; color: #b91c1c; }
+    .badge-estado-no_requiere_apoyo { background: #fef3c7; color: #92400e; }
+    .banco-apoyos-respuesta-docente {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.8rem;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #166534;
+    }
+    .banco-apoyos-fundamentacion {
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* Fase 2.1: control discreto de lectura auditiva inclusiva */
+    .barra-apoyo-auditivo {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-audio-principal,
+    .btn-audio-sec {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #f8fafc;
+      color: #1e3a8a;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-audio-principal:hover,
+    .btn-audio-sec:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .select-velocidad-audio {
+      padding: 0.28rem 0.4rem;
+      font-size: 0.8rem;
+      border: 1.2px solid #cbd5e1;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+    }
+    .aviso-audio-discreto {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Fase 2.2: botón discreto "Leer por partes" y segmentos dentro del enunciado */
+    .btn-leer-partes {
+      background: #f8fafc;
+      color: #0f766e;
+      border: 1.4px solid #99f6e4;
+      border-radius: 8px;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-leer-partes:hover {
+      background: #f0fdfa;
+      border-color: #5eead4;
+    }
+    .segmentacion-contenedor {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .segmento-item {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .segmento-item.segmento-previo {
+      opacity: 0.86;
+      background: #f8fafc;
+    }
+    .segmento-item.segmento-actual {
+      border-color: #0d9488;
+      border-left: 4px solid #0d9488;
+      background: #f0fdfa;
+    }
+    .segmento-etiqueta {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 0.2rem;
+    }
+    .segmentacion-controles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+    .segmentacion-progreso {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Fase 2.3: modalidades alternativas de respuesta */
+    .bloque-otra-forma {
+      margin: 0.65rem 0 0.85rem;
+    }
+    .btn-otra-forma {
+      background: #f8fafc;
+      color: #4338ca;
+      border: 1.4px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 0.36rem 0.78rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-otra-forma:hover {
+      background: #eef2ff;
+      border-color: #818cf8;
+    }
+    .panel-otra-forma {
+      margin-top: 0.55rem;
+      padding: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .modalidades-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+    .btn-modalidad-tab {
+      background: #ffffff;
+      color: #334155;
+      border: 1.2px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modalidad-tab.activo {
+      background: #4338ca;
+      color: #ffffff;
+      border-color: #4338ca;
+    }
+    .teclado-math-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .teclado-math-digitos {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(44px, 1fr));
+      gap: 0.35rem;
+    }
+    .teclado-math-extras {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .btn-tecla-math {
+      min-height: 38px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 1.3px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-tecla-math:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .btn-tecla-math.tecla-extra {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #c7d2fe;
+    }
+    .btn-tecla-math.tecla-accion {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+      font-size: 0.84rem;
+    }
+    .seleccion-opciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.45rem;
+    }
+    .btn-opcion-sel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .btn-opcion-sel.seleccionada {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+    .opcion-sel-sub {
+      font-size: 0.76rem;
+      color: #475569;
+    }
+    .construccion-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .construccion-controles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .construccion-valor {
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+    .marco-diez-resp {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(36px, 46px));
+      gap: 0.3rem;
+    }
+    .celda-marco-resp {
+      height: 36px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #2563eb;
+    }
+    .celda-marco-resp.llena {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .bloques-du-zona {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.6rem;
+    }
+    .bloques-du-col {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .apoyo-etiqueta-du {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .bloques-du-lienzo {
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+    .barra-decena-resp {
+      width: 12px;
+      height: 38px;
+      background: #2563eb;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .cubo-unidad-resp {
+      width: 14px;
+      height: 14px;
+      background: #059669;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .barra-frac-resp {
+      display: flex;
+      width: 100%;
+      max-width: 360px;
+      height: 36px;
+      border: 1.5px solid #475569;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .celda-frac-resp {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+      border-right: 1px solid #64748b;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .celda-frac-resp:last-child {
+      border-right: none;
+    }
+    .celda-frac-resp.pintada {
+      background: #3b82f6;
+    }
+    .orden-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .orden-tarjeta {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 0.45rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      min-width: 68px;
+    }
+    .orden-valor {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .orden-botones {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .btn-orden-mover {
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-orden-mover:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .banco-apoyos-modalidades-docente {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+    }
   </style>
 </head>
 
@@ -1491,9 +2278,20 @@
           <div class="eval-col-pregunta">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
               <h2 id="titulo-pregunta" style="margin:0;">Pregunta diagnóstica</h2>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+                <div id="control-segmentacion-evaluacion" class="oculto"></div>
+                <div id="control-audio-evaluacion"></div>
+              </div>
             </div>
             <div id="meta-oa" class="meta" style="margin-top:0.35rem;"></div>
             <div id="texto-enunciado" class="enunciado"></div>
+
+            <div id="bloque-apoyo-pregunta" class="bloque-apoyo-pregunta oculto">
+              <button id="btn-ver-apoyo" type="button" class="btn-ver-apoyo" aria-expanded="false"
+                aria-controls="contenedor-apoyo-pedagogico">Ver apoyo</button>
+              <div id="contenedor-apoyo-pedagogico" class="contenedor-apoyo-pedagogico oculto" role="region"
+                aria-label="Apoyo visual pedagógico"></div>
+            </div>
 
             <form id="form-respuesta">
               <div class="campo-grupo">
@@ -1501,6 +2299,8 @@
                 <input id="input-respuesta" type="text" required autocomplete="off"
                   placeholder="Ejemplo: 3/4, 25%, -4, 42" />
               </div>
+
+              <div id="control-modalidades-evaluacion" class="oculto"></div>
 
               <div class="acciones-respuesta">
                 <button id="btn-responder" type="submit" class="btn-grande">Enviar respuesta</button>
@@ -1716,9 +2516,89 @@
           </div>
         </div>
       </section>
+
+      <section id="seccion-banco-apoyos" class="tarjeta no-imprimir">
+        <div class="esfera-cabecera">
+          <div style="flex:1; min-width:260px;">
+            <h2>5. Banco de preguntas y apoyos</h2>
+            <p class="meta" style="margin:0;">Revisión pedagógica de solo lectura de las 364 preguntas del banco SIGRA y
+              sus apoyos inclusivos (reutiliza los mismos componentes que ve el estudiante, sin iniciar sesiones ni
+              alterar el motor adaptativo).</p>
+          </div>
+          <button id="btn-toggle-banco-apoyos" type="button" aria-expanded="false"
+            aria-controls="contenedor-banco-apoyos">Abrir Banco de preguntas y apoyos</button>
+        </div>
+
+        <div id="contenedor-banco-apoyos" class="oculto">
+          <div id="banco-apoyos-resumen" class="banco-apoyos-resumen"></div>
+
+          <div class="banco-apoyos-filtros">
+            <div>
+              <label for="filtro-banco-busqueda">Buscar (OA, ID o enunciado)</label>
+              <input id="filtro-banco-busqueda" type="search" placeholder="Ej: MA04 OA 08, P-MA03, fracción..." />
+            </div>
+            <div>
+              <label for="filtro-banco-curso">Curso</label>
+              <select id="filtro-banco-curso">
+                <option value="">Todos (1.º a 8.º)</option>
+                <option value="1">1.º básico</option>
+                <option value="2">2.º básico</option>
+                <option value="3">3.º básico</option>
+                <option value="4">4.º básico</option>
+                <option value="5">5.º básico</option>
+                <option value="6">6.º básico</option>
+                <option value="7">7.º básico</option>
+                <option value="8">8.º básico</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtro-banco-familia">Familia diagnóstica</label>
+              <select id="filtro-banco-familia">
+                <option value="">Todas las familias</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtro-banco-tipo">Tipo de representación</label>
+              <select id="filtro-banco-tipo">
+                <option value="">Todos los tipos</option>
+                <option value="__sin_apoyo__">Sin apoyo implementado</option>
+              </select>
+            </div>
+            <div>
+              <label for="filtro-banco-estado">Estado de revisión</label>
+              <select id="filtro-banco-estado">
+                <option value="">Todos los estados</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="banco-apoyos-estado-carga" class="meta" style="margin-bottom:0.5rem;"></div>
+
+          <div class="banco-apoyos-layout">
+            <div class="banco-apoyos-lista-wrap">
+              <div class="banco-apoyos-nav">
+                <button id="btn-banco-anterior" type="button" class="btn-secundario">← Anterior</button>
+                <span id="banco-apoyos-contador-nav">0 / 0</span>
+                <button id="btn-banco-siguiente" type="button" class="btn-secundario">Siguiente →</button>
+              </div>
+              <div id="banco-apoyos-lista" class="banco-apoyos-lista" role="listbox"
+                aria-label="Lista de preguntas del banco"></div>
+            </div>
+
+            <div id="banco-apoyos-ficha" class="banco-apoyos-ficha">
+              <p class="meta" style="margin:0;">Selecciona una pregunta de la lista para revisar su enunciado, apoyo
+                visual y estado.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
+  <script src="/apoyos_pedagogicos.js"></script>
+  <script src="/apoyo_auditivo.js"></script>
+  <script src="/apoyo_segmentacion.js"></script>
+  <script src="/modalidades_respuesta.js"></script>
   <script>
     let sesionId = null;
     let nombreEstudianteLocal = "";
@@ -1774,7 +2654,39 @@
     const textoProgresoEval = document.getElementById("texto-progreso-eval");
     const metaOa = document.getElementById("meta-oa");
     const textoEnunciado = document.getElementById("texto-enunciado");
+    const bloqueApoyoPregunta = document.getElementById("bloque-apoyo-pregunta");
+    const btnVerApoyo = document.getElementById("btn-ver-apoyo");
+    const contenedorApoyoPedagogico = document.getElementById("contenedor-apoyo-pedagogico");
+    let solicitudApoyoSeq = 0;
+    let apoyoActual = null;
+    let solicitudAudioSeq = 0;
+    let solicitudSegmentacionSeq = 0;
+    const slotAudioEvaluacion = document.getElementById("control-audio-evaluacion");
+    const slotSegmentacionEvaluacion = document.getElementById("control-segmentacion-evaluacion");
+    const controlAudioEvaluacion =
+      slotAudioEvaluacion && window.SigraApoyoAuditivo
+        ? window.SigraApoyoAuditivo.crearControlAuditivo(slotAudioEvaluacion, { modoDocente: false })
+        : null;
+    const controlSegmentacionEvaluacion =
+      slotSegmentacionEvaluacion && window.SigraApoyoSegmentacion
+        ? window.SigraApoyoSegmentacion.crearControlSegmentacion({
+            contenedorBoton: slotSegmentacionEvaluacion,
+            contenedorEnunciado: textoEnunciado,
+            formatearHtml: formatearMatematicaHtml,
+            modoDocente: false,
+          })
+        : null;
     const inputRespuesta = document.getElementById("input-respuesta");
+    let solicitudModalidadesSeq = 0;
+    const slotModalidadesEvaluacion = document.getElementById("control-modalidades-evaluacion");
+    const controlModalidadesEvaluacion =
+      slotModalidadesEvaluacion && window.SigraModalidadesRespuesta
+        ? window.SigraModalidadesRespuesta.crearControlModalidades({
+            contenedor: slotModalidadesEvaluacion,
+            inputDestino: inputRespuesta,
+            modoDocente: false,
+          })
+        : null;
     const pizarraCanvas = document.getElementById("pizarra-desarrollo");
     const pizarraCtx = pizarraCanvas.getContext("2d");
     const btnPizarraLapiz = document.getElementById("btn-pizarra-lapiz");
@@ -1824,6 +2736,9 @@
       document.body.classList.toggle("modo-docente", esDocente);
       inputClaveDocente.value = "";
       mensajeClaveDocente.textContent = "";
+      if (window.SigraApoyoAuditivo) {
+        window.SigraApoyoAuditivo.detenerTodo();
+      }
       if (esDocente) {
         actualizarPanelDocente();
         cargarEstadoApiDocente();
@@ -2507,6 +3422,105 @@
       barraProgresoEval.setAttribute("aria-valuenow", String(porcentaje));
     }
 
+    function reiniciarApoyoPregunta() {
+      apoyoActual = null;
+      if (!bloqueApoyoPregunta || !btnVerApoyo || !contenedorApoyoPedagogico) return;
+      bloqueApoyoPregunta.classList.add("oculto");
+      contenedorApoyoPedagogico.classList.add("oculto");
+      contenedorApoyoPedagogico.innerHTML = "";
+      btnVerApoyo.setAttribute("aria-expanded", "false");
+      btnVerApoyo.textContent = "Ver apoyo";
+    }
+
+    async function cargarApoyoParaPregunta(preguntaId) {
+      const seq = ++solicitudApoyoSeq;
+      reiniciarApoyoPregunta();
+      if (!preguntaId || !bloqueApoyoPregunta) return;
+      try {
+        const resp = await fetch(`/api/apoyos/${encodeURIComponent(preguntaId)}`);
+        if (!resp.ok || seq !== solicitudApoyoSeq) return;
+        const datos = await resp.json();
+        if (seq !== solicitudApoyoSeq || !datos || !datos.disponible || !datos.apoyo) return;
+        apoyoActual = datos.apoyo;
+        bloqueApoyoPregunta.classList.remove("oculto");
+      } catch (_err) {
+        // Si no se puede obtener apoyo, se conserva la pregunta original sin modificaciones.
+      }
+    }
+
+    if (btnVerApoyo) {
+      btnVerApoyo.addEventListener("click", () => {
+        if (!apoyoActual || !contenedorApoyoPedagogico) return;
+        const abierto = !contenedorApoyoPedagogico.classList.contains("oculto");
+        if (abierto) {
+          contenedorApoyoPedagogico.classList.add("oculto");
+          btnVerApoyo.setAttribute("aria-expanded", "false");
+          btnVerApoyo.textContent = "Ver apoyo";
+          return;
+        }
+        if (!contenedorApoyoPedagogico.innerHTML && window.SigraApoyosPedagogicos) {
+          contenedorApoyoPedagogico.innerHTML = window.SigraApoyosPedagogicos.renderizarApoyoHtml(apoyoActual);
+        }
+        contenedorApoyoPedagogico.classList.remove("oculto");
+        btnVerApoyo.setAttribute("aria-expanded", "true");
+        btnVerApoyo.textContent = "Ocultar apoyo";
+      });
+    }
+
+    async function cargarAudioParaPregunta(preguntaId) {
+      const seq = ++solicitudAudioSeq;
+      if (window.SigraApoyoAuditivo) {
+        window.SigraApoyoAuditivo.detenerTodo();
+      }
+      if (controlAudioEvaluacion) {
+        controlAudioEvaluacion.limpiar();
+      }
+      if (!preguntaId || !controlAudioEvaluacion) return;
+      try {
+        const resp = await fetch(`/api/apoyos/${encodeURIComponent(preguntaId)}/auditivo`);
+        if (!resp.ok || seq !== solicitudAudioSeq) return;
+        const datos = await resp.json();
+        if (seq !== solicitudAudioSeq) return;
+        controlAudioEvaluacion.configurar(datos);
+      } catch (_err) {
+        // Si falla la carga del apoyo auditivo, la evaluación continúa sin interrupciones.
+      }
+    }
+
+    async function cargarSegmentacionParaPregunta(preguntaId, enunciado) {
+      const seq = ++solicitudSegmentacionSeq;
+      if (controlSegmentacionEvaluacion) {
+        controlSegmentacionEvaluacion.limpiar();
+      }
+      if (!preguntaId || !controlSegmentacionEvaluacion) return;
+      try {
+        const resp = await fetch(`/api/apoyos/${encodeURIComponent(preguntaId)}/segmentacion`);
+        if (!resp.ok || seq !== solicitudSegmentacionSeq) return;
+        const datos = await resp.json();
+        if (seq !== solicitudSegmentacionSeq || !datos || !datos.disponible || !datos.segmentacion) return;
+        controlSegmentacionEvaluacion.configurar(enunciado, datos.segmentacion);
+      } catch (_err) {
+        // Si no hay segmentación disponible, se conserva el enunciado completo original.
+      }
+    }
+
+    async function cargarModalidadesParaPregunta(preguntaId) {
+      const seq = ++solicitudModalidadesSeq;
+      if (controlModalidadesEvaluacion) {
+        controlModalidadesEvaluacion.limpiar();
+      }
+      if (!preguntaId || !controlModalidadesEvaluacion) return;
+      try {
+        const resp = await fetch(`/api/apoyos/${encodeURIComponent(preguntaId)}/modalidades-respuesta`);
+        if (!resp.ok || seq !== solicitudModalidadesSeq) return;
+        const datos = await resp.json();
+        if (seq !== solicitudModalidadesSeq || !datos || !datos.disponible || !datos.modalidades) return;
+        controlModalidadesEvaluacion.configurar(datos.modalidades);
+      } catch (_err) {
+        // Si no hay modalidades alternativas compatibles, se conserva la respuesta escrita original.
+      }
+    }
+
     function mostrarPregunta(estado) {
       const p = estado.pregunta_actual;
       preguntaActual = p;
@@ -2517,6 +3531,10 @@
       metaOa.textContent = "";
       metaOa.style.display = "none";
       textoEnunciado.innerHTML = formatearMatematicaHtml(p.enunciado);
+      cargarApoyoParaPregunta(p.pregunta_id);
+      cargarAudioParaPregunta(p.pregunta_id);
+      cargarSegmentacionParaPregunta(p.pregunta_id, p.enunciado);
+      cargarModalidadesParaPregunta(p.pregunta_id);
       inputRespuesta.value = "";
       limpiarPizarraYDesarrollo();
       seleccionarModoPizarra("lapiz");
@@ -3125,6 +4143,17 @@
       const idx = registrarPaqueteDocenteLocal(paquete);
       mostrarResultadoPaquete(paquete, idx >= 0 ? idx : 0);
 
+      // Detener cualquier lectura auditiva al cerrar el diagnóstico.
+      if (window.SigraApoyoAuditivo) {
+        window.SigraApoyoAuditivo.detenerTodo();
+      }
+      if (controlAudioEvaluacion) {
+        controlAudioEvaluacion.limpiar();
+      }
+      if (controlModalidadesEvaluacion) {
+        controlModalidadesEvaluacion.limpiar();
+      }
+
       // En Vista Estudiante mostramos solo la pantalla celebratoria de cierre (sin tablas técnicas ni OA)
       panelEvaluacion.classList.add("oculto");
       panelInicio.classList.add("oculto");
@@ -3132,6 +4161,15 @@
     }
 
     function reiniciarFlujoEstudiante() {
+      if (window.SigraApoyoAuditivo) {
+        window.SigraApoyoAuditivo.detenerTodo();
+      }
+      if (controlAudioEvaluacion) {
+        controlAudioEvaluacion.limpiar();
+      }
+      if (controlModalidadesEvaluacion) {
+        controlModalidadesEvaluacion.limpiar();
+      }
       sesionId = null;
       nombreEstudianteLocal = "";
       preguntaActual = null;
@@ -4579,6 +5617,278 @@
         const factor = e.deltaY > 0 ? 0.92 : 1.08;
         esferaEstado.zoom = Math.max(0.65, Math.min(2.1, esferaEstado.zoom * factor));
       }, { passive: false });
+    }
+
+    // =========================================================================
+    // Sección Docente 5: Banco de preguntas y apoyos (solo lectura)
+    // =========================================================================
+    const bancoApoyosEstado = {
+      cargado: false,
+      datos: null,
+      filtradas: [],
+      indiceActivo: 0,
+    };
+
+    const btnToggleBancoApoyos = document.getElementById("btn-toggle-banco-apoyos");
+    const contenedorBancoApoyos = document.getElementById("contenedor-banco-apoyos");
+    const bancoApoyosResumen = document.getElementById("banco-apoyos-resumen");
+    const bancoApoyosEstadoCarga = document.getElementById("banco-apoyos-estado-carga");
+    const filtroBancoBusqueda = document.getElementById("filtro-banco-busqueda");
+    const filtroBancoCurso = document.getElementById("filtro-banco-curso");
+    const filtroBancoFamilia = document.getElementById("filtro-banco-familia");
+    const filtroBancoTipo = document.getElementById("filtro-banco-tipo");
+    const filtroBancoEstado = document.getElementById("filtro-banco-estado");
+    const btnBancoAnterior = document.getElementById("btn-banco-anterior");
+    const btnBancoSiguiente = document.getElementById("btn-banco-siguiente");
+    const bancoApoyosContadorNav = document.getElementById("banco-apoyos-contador-nav");
+    const bancoApoyosLista = document.getElementById("banco-apoyos-lista");
+    const bancoApoyosFicha = document.getElementById("banco-apoyos-ficha");
+
+    function renderizarResumenBancoApoyos(resumen) {
+      if (!bancoApoyosResumen || !resumen) return;
+      const pe = resumen.por_estado || {};
+      bancoApoyosResumen.innerHTML = `
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(resumen.total_preguntas ?? 0)}</strong>Preguntas totales</div>
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(pe.implementado ?? 0)}</strong>Implementados</div>
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(pe.revisado ?? 0)}</strong>Revisados</div>
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(pe.requiere_correccion ?? 0)}</strong>Requiere corrección</div>
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(pe.no_requiere_apoyo ?? 0)}</strong>No requiere apoyo</div>
+        <div class="banco-apoyos-kpi"><strong>${escaparHtml(pe.pendiente ?? 0)}</strong>Pendientes</div>
+      `;
+    }
+
+    function renderizarFichaBancoApoyo(item) {
+      if (window.SigraApoyoAuditivo) {
+        window.SigraApoyoAuditivo.detenerTodo();
+      }
+      if (!bancoApoyosFicha) return;
+      if (!item) {
+        bancoApoyosFicha.innerHTML = `<p class="meta" style="margin:0;">No hay preguntas que coincidan con los filtros seleccionados.</p>`;
+        return;
+      }
+
+      const badgeClase = `badge-estado-apoyo badge-estado-${escaparHtml(item.estado_revision)}`;
+      const vistaPreviaHtml = item.apoyo && window.SigraApoyosPedagogicos
+        ? `<div class="contenedor-apoyo-pedagogico" style="margin-top:0.75rem;">${window.SigraApoyosPedagogicos.renderizarApoyoHtml(item.apoyo)}</div>`
+        : `<p class="meta" style="margin:0.75rem 0 0;">Sin representación visual asignada para esta pregunta.</p>`;
+
+      const modalidadesHtml = item.modalidades_respuesta
+        ? `<div class="banco-apoyos-modalidades-docente">
+            <strong style="font-size:0.86rem; color:#312e81;">Modalidades alternativas de respuesta (vista previa local, sin envío):</strong>
+            <div style="margin-top:0.45rem;">
+              <input id="input-prueba-modalidad-docente" type="text" autocomplete="off"
+                placeholder="Respuesta generada al probar la modalidad..." style="max-width:340px;" />
+            </div>
+            <div id="control-modalidades-docente" class="oculto"></div>
+          </div>`
+        : "";
+
+      bancoApoyosFicha.innerHTML = `
+        <div class="banco-apoyos-meta-grid">
+          <span class="insignia">${escaparHtml(item.curso)}.º básico</span>
+          <span class="insignia">${escaparHtml(item.oa)}</span>
+          <span class="insignia">${escaparHtml(item.pregunta_id)} (Variante ${escaparHtml(item.variante)})</span>
+          <span class="insignia">${escaparHtml(item.habilidad || "Sin habilidad")}</span>
+          <span class="${badgeClase}">${escaparHtml(item.estado_etiqueta)}</span>
+        </div>
+        <p class="meta" style="margin:0 0 0.4rem;"><strong>Familia:</strong> ${escaparHtml(item.familia_nombre)} · <strong>Tipo de apoyo:</strong> ${escaparHtml(item.tipo_apoyo_etiqueta)}</p>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.45rem; margin:0.35rem 0 0.45rem;">
+          <div id="control-segmentacion-docente" class="oculto"></div>
+          <div id="control-audio-docente"></div>
+        </div>
+        <div id="enunciado-ficha-docente" class="enunciado" style="margin:0.45rem 0;">${formatearMatematicaHtml(item.enunciado)}</div>
+        ${vistaPreviaHtml}
+        ${modalidadesHtml}
+        <div class="banco-apoyos-respuesta-docente">
+          <strong>Respuesta esperada (solo Panel Docente):</strong> ${escaparHtml(item.respuesta_esperada)}
+        </div>
+        <div class="banco-apoyos-fundamentacion">
+          <strong>Fundamentación pedagógica:</strong> ${escaparHtml(item.fundamentacion_pedagogica)}
+        </div>
+      `;
+
+      const slotAudioDocente = document.getElementById("control-audio-docente");
+      if (slotAudioDocente && window.SigraApoyoAuditivo) {
+        const ctrlDoc = window.SigraApoyoAuditivo.crearControlAuditivo(slotAudioDocente, { modoDocente: true });
+        ctrlDoc.configurar(item.apoyo_auditivo || null);
+      }
+      const slotSegDocente = document.getElementById("control-segmentacion-docente");
+      const enunciadoDocenteEl = document.getElementById("enunciado-ficha-docente");
+      if (slotSegDocente && enunciadoDocenteEl && window.SigraApoyoSegmentacion && item.apoyo_segmentacion) {
+        const ctrlSegDoc = window.SigraApoyoSegmentacion.crearControlSegmentacion({
+          contenedorBoton: slotSegDocente,
+          contenedorEnunciado: enunciadoDocenteEl,
+          formatearHtml: formatearMatematicaHtml,
+          modoDocente: true,
+        });
+        ctrlSegDoc.configurar(item.enunciado, item.apoyo_segmentacion);
+      }
+      const slotModDocente = document.getElementById("control-modalidades-docente");
+      const inputModDocente = document.getElementById("input-prueba-modalidad-docente");
+      if (slotModDocente && inputModDocente && window.SigraModalidadesRespuesta && item.modalidades_respuesta) {
+        const ctrlModDoc = window.SigraModalidadesRespuesta.crearControlModalidades({
+          contenedor: slotModDocente,
+          inputDestino: inputModDocente,
+          modoDocente: true,
+        });
+        ctrlModDoc.configurar(item.modalidades_respuesta);
+      }
+    }
+
+    function renderizarListaBancoApoyos() {
+      const items = bancoApoyosEstado.filtradas;
+      if (bancoApoyosEstado.indiceActivo >= items.length) {
+        bancoApoyosEstado.indiceActivo = Math.max(0, items.length - 1);
+      }
+      const total = items.length;
+      const pos = total > 0 ? bancoApoyosEstado.indiceActivo + 1 : 0;
+      if (bancoApoyosContadorNav) {
+        bancoApoyosContadorNav.textContent = `${pos} / ${total}`;
+      }
+      if (btnBancoAnterior) btnBancoAnterior.disabled = total === 0 || bancoApoyosEstado.indiceActivo <= 0;
+      if (btnBancoSiguiente) btnBancoSiguiente.disabled = total === 0 || bancoApoyosEstado.indiceActivo >= total - 1;
+
+      if (bancoApoyosLista) {
+        if (total === 0) {
+          bancoApoyosLista.innerHTML = `<p class="meta" style="padding:0.8rem; margin:0;">Sin resultados.</p>`;
+        } else {
+          bancoApoyosLista.innerHTML = items.map((item, idx) => `
+            <button type="button" class="banco-apoyos-item ${idx === bancoApoyosEstado.indiceActivo ? "activo" : ""}" data-indice="${idx}">
+              <div class="banco-apoyos-item-top">
+                <span>${escaparHtml(item.pregunta_id)} · ${escaparHtml(item.curso)}.º</span>
+                <span class="badge-estado-apoyo badge-estado-${escaparHtml(item.estado_revision)}">${escaparHtml(item.estado_etiqueta)}</span>
+              </div>
+              <div class="banco-apoyos-item-sub">${escaparHtml(item.oa)} — ${escaparHtml(item.enunciado)}</div>
+            </button>
+          `).join("");
+        }
+      }
+      renderizarFichaBancoApoyo(items[bancoApoyosEstado.indiceActivo] || null);
+    }
+
+    function aplicarFiltrosBancoApoyos() {
+      if (!bancoApoyosEstado.datos) return;
+      const q = (filtroBancoBusqueda?.value || "").trim().toLowerCase();
+      const curso = filtroBancoCurso?.value || "";
+      const familia = filtroBancoFamilia?.value || "";
+      const tipo = filtroBancoTipo?.value || "";
+      const estado = filtroBancoEstado?.value || "";
+
+      bancoApoyosEstado.filtradas = (bancoApoyosEstado.datos.preguntas || []).filter((item) => {
+        if (curso && String(item.curso) !== curso) return false;
+        if (familia && item.familia_id !== familia) return false;
+        if (tipo === "__sin_apoyo__" && item.tipo_componente) return false;
+        if (tipo && tipo !== "__sin_apoyo__" && item.tipo_componente !== tipo) return false;
+        if (estado && item.estado_revision !== estado) return false;
+        if (q) {
+          const texto = `${item.pregunta_id} ${item.oa} ${item.enunciado}`.toLowerCase();
+          if (!texto.includes(q)) return false;
+        }
+        return true;
+      });
+      bancoApoyosEstado.indiceActivo = 0;
+      renderizarListaBancoApoyos();
+    }
+
+    async function cargarBancoApoyosDocente() {
+      if (bancoApoyosEstado.cargado) return;
+      if (bancoApoyosEstadoCarga) bancoApoyosEstadoCarga.textContent = "Cargando banco de preguntas y apoyos...";
+      try {
+        const resp = await fetch("/api/docente/banco-apoyos");
+        if (!resp.ok) {
+          if (bancoApoyosEstadoCarga) {
+            bancoApoyosEstadoCarga.textContent = resp.status === 401
+              ? "Inicia sesión docente para acceder al banco de preguntas y apoyos."
+              : "No fue posible cargar el banco de preguntas y apoyos.";
+          }
+          return;
+        }
+        const datos = await resp.json();
+        bancoApoyosEstado.datos = datos;
+        bancoApoyosEstado.cargado = true;
+
+        if (filtroBancoFamilia && filtroBancoFamilia.options.length <= 1) {
+          (datos.familias || []).forEach((f) => {
+            const opt = document.createElement("option");
+            opt.value = f.id;
+            opt.textContent = f.nombre;
+            filtroBancoFamilia.appendChild(opt);
+          });
+        }
+        if (filtroBancoTipo && filtroBancoTipo.options.length <= 2) {
+          (datos.tipos_componente || []).forEach((t) => {
+            const opt = document.createElement("option");
+            opt.value = t.id;
+            opt.textContent = t.nombre;
+            filtroBancoTipo.appendChild(opt);
+          });
+        }
+        if (filtroBancoEstado && filtroBancoEstado.options.length <= 1) {
+          (datos.estados_revision || []).forEach((e) => {
+            const opt = document.createElement("option");
+            opt.value = e.id;
+            opt.textContent = e.nombre;
+            filtroBancoEstado.appendChild(opt);
+          });
+        }
+
+        renderizarResumenBancoApoyos(datos.resumen);
+        if (bancoApoyosEstadoCarga) bancoApoyosEstadoCarga.textContent = "";
+        aplicarFiltrosBancoApoyos();
+      } catch (_err) {
+        if (bancoApoyosEstadoCarga) {
+          bancoApoyosEstadoCarga.textContent = "Error de conexión al cargar el banco de preguntas y apoyos.";
+        }
+      }
+    }
+
+    if (btnToggleBancoApoyos && contenedorBancoApoyos) {
+      btnToggleBancoApoyos.addEventListener("click", () => {
+        const abierto = !contenedorBancoApoyos.classList.contains("oculto");
+        if (abierto) {
+          contenedorBancoApoyos.classList.add("oculto");
+          btnToggleBancoApoyos.setAttribute("aria-expanded", "false");
+          btnToggleBancoApoyos.textContent = "Abrir Banco de preguntas y apoyos";
+          return;
+        }
+        contenedorBancoApoyos.classList.remove("oculto");
+        btnToggleBancoApoyos.setAttribute("aria-expanded", "true");
+        btnToggleBancoApoyos.textContent = "Ocultar Banco de preguntas y apoyos";
+        cargarBancoApoyosDocente();
+      });
+    }
+
+    [filtroBancoBusqueda, filtroBancoCurso, filtroBancoFamilia, filtroBancoTipo, filtroBancoEstado].forEach((el) => {
+      if (!el) return;
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", aplicarFiltrosBancoApoyos);
+    });
+
+    if (bancoApoyosLista) {
+      bancoApoyosLista.addEventListener("click", (e) => {
+        const btn = e.target.closest(".banco-apoyos-item");
+        if (!btn) return;
+        const idx = Number(btn.dataset.indice);
+        if (!Number.isNaN(idx)) {
+          bancoApoyosEstado.indiceActivo = idx;
+          renderizarListaBancoApoyos();
+        }
+      });
+    }
+    if (btnBancoAnterior) {
+      btnBancoAnterior.addEventListener("click", () => {
+        if (bancoApoyosEstado.indiceActivo > 0) {
+          bancoApoyosEstado.indiceActivo -= 1;
+          renderizarListaBancoApoyos();
+        }
+      });
+    }
+    if (btnBancoSiguiente) {
+      btnBancoSiguiente.addEventListener("click", () => {
+        if (bancoApoyosEstado.indiceActivo < bancoApoyosEstado.filtradas.length - 1) {
+          bancoApoyosEstado.indiceActivo += 1;
+          renderizarListaBancoApoyos();
+        }
+      });
     }
 
     actualizarIndicadorGrupoAnonimo();
